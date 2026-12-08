@@ -1,0 +1,69 @@
+export type Shape = "circle" | "half" | "stripes" | "stack" | "ring" | "bars" | "split" | "dots";
+
+export interface Palette {
+  /** poster background */
+  bg: string;
+  /** poster text */
+  ink: string;
+  /** one brand accent */
+  accent: string;
+}
+
+export interface Highlight {
+  title: string;
+  text: string;
+  /** optional screenshot, e.g. "projects/daily-steeze-1.jpg" (file lives in /public) */
+  image?: string;
+}
+
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
+export interface Project {
+  slug: string;
+  title: string;
+  kind: string;
+  featured: boolean;
+  disciplines: string[];
+  role: string;
+  status: string;
+  stack: string[];
+  links: ProjectLink[];
+  palette: Palette;
+  shape: Shape;
+  /** optional cover image in /public, e.g. "projects/daily-steeze.jpg" */
+  cover?: string;
+  summary: string;
+  overview: string;
+  problem: string;
+  decision: { title: string; text: string };
+  did: string[];
+  highlights: Highlight[];
+  note?: string;
+}
+
+export interface Reel {
+  title: string;
+  client: string;
+  line: string;
+  palette: Palette;
+  /** optional mp4 in /public, e.g. "reels/innovborders.mp4" */
+  video?: string;
+  poster?: string;
+}
+
+export interface Role {
+  org: string;
+  role: string;
+  when: string;
+  what: string;
+}
+
+export type Pillar = {
+  name: "Design" | "Build" | "Create";
+  line: string;
+  skills: string[];
+  projects: string[];
+};
