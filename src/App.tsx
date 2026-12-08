@@ -1,12 +1,9 @@
 import { AnimatePresence, LayoutGroup, MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
-import { Footer, Loader, Nav } from "./components/Chrome";
+import { Loader } from "./components/Chrome";
 import { Cursor } from "./components/Cursor";
-import { Hero, Marquee, Pillars, Statement } from "./components/Hero";
+import { Approach, ClientStrip, Faq, MotionReels, NoirFooter, NoirHero, NoirNav, NoirWork, Services, Timeline, Toolkit } from "./components/Noir";
 import { Player, Spotlight, type PlayRequest } from "./components/Overlays";
-import { Reels } from "./components/Reels";
-import { About, Contact, Experience } from "./components/Sections";
-import { Work } from "./components/Work";
 import { projects, site } from "./content";
 import { ScrollProvider, useProjectRoute, useScrollApi } from "./lib/scroll";
 
@@ -36,19 +33,19 @@ function Page() {
     <LayoutGroup>
       <Loader onDone={done} />
       <Cursor />
-      <Nav />
+      <NoirNav />
       <main>
-        <Hero ready={ready} onPlayReel={() => setPlay({ title: "Showreel 2026", video: site.showreel })} />
-        <Marquee />
-        <Statement />
-        <Pillars onOpen={route.open} />
-        <Work onOpen={route.open} />
-        <Reels onPlay={(r) => setPlay({ title: `${r.title}, ${r.client}`, video: r.video, reel: r })} />
-        <About />
-        <Experience />
-        <Contact />
+        <NoirHero ready={ready} onPlayReel={() => setPlay({ title: "Showreel 2026", video: site.showreel })} />
+        <ClientStrip />
+        <NoirWork onOpen={route.open} />
+        <Services />
+        <Approach />
+        <Toolkit />
+        <Timeline />
+        <MotionReels onPlay={(r) => setPlay({ title: `${r.title}, ${r.client}`, video: r.video, reel: r })} />
+        <Faq />
       </main>
-      <Footer />
+      <NoirFooter />
       <AnimatePresence>
         {project && <Spotlight key="spot" project={project} onClose={route.close} onNext={route.swap} />}
       </AnimatePresence>
