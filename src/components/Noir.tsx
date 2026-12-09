@@ -26,11 +26,16 @@ import {
   useTransform,
 } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { adobeLogos } from "../adobeLogos";
 import {
   siClaude,
   siCloudflare,
   siDavinciresolve,
   siFigma,
+  siGithub,
+  siShopify,
+  siSketch,
+  siWordpress,
   siNextdotjs,
   siReact,
   siSupabase,
@@ -521,22 +526,46 @@ export function Approach() {
 
 /* ---------- toolkit ---------- */
 
-const left = [siFigma, siReact, siTypescript, siVite];
-const right = [siSupabase, siVercel, siNextdotjs, siDavinciresolve, siClaude, siCloudflare];
+type Tool = { title: string; viewBox: string; body: string };
 
-function ToolTile({ icon }: { icon: { title: string; hex: string; path: string } }) {
-  const dark = ["000000", "181717"].includes(icon.hex);
+const si = (i: { title: string; hex: string; path: string }, title = i.title): Tool => {
+  const mono = ["000000", "181717", "233A51"].includes(i.hex.toUpperCase());
+  return { title, viewBox: "0 0 24 24", body: `<path d="${i.path}" fill="${mono ? "currentColor" : `#${i.hex}`}"/>` };
+};
+/* No public logo exists for these two in the icon sets used, so they get a simple monogram tile. */
+const mono = (title: string, letters: string, bg: string, fg: string): Tool => ({
+  title,
+  viewBox: "0 0 24 24",
+  body: `<rect width="24" height="24" rx="5" fill="${bg}"/><text x="12" y="16" text-anchor="middle" font-family="Manrope Variable, sans-serif" font-weight="800" font-size="10" fill="${fg}">${letters}</text>`,
+});
+
+const toolsLeft: Tool[] = [
+  si(siFigma), si(siSketch), ...adobeLogos.slice(0, 2), si(siReact),
+  si(siTypescript), si(siVite), si(siNextdotjs, "Next.js"), si(siGithub, "GitHub"), si(siClaude, "Claude Code"),
+];
+const toolsRight: Tool[] = [
+  ...adobeLogos.slice(2), si(siDavinciresolve, "DaVinci Resolve"), mono("CapCut", "CC", "#000000", "#ffffff"), mono("Remotion", "R", "#0B84F3", "#ffffff"),
+  si(siSupabase), si(siVercel), si(siCloudflare), si(siShopify), si(siWordpress, "WordPress"),
+];
+
+function ToolTile({ tool }: { tool: Tool }) {
   return (
-    <motion.span
-      className="grid size-14 place-items-center"
-      title={icon.title}
-      whileHover={{ y: -6, scale: 1.08 }}
-      transition={{ type: "spring", stiffness: 300, damping: 18 }}
-    >
-      <svg viewBox="0 0 24 24" className="size-10" role="img" aria-label={icon.title}>
-        <path d={icon.path} fill={dark ? "currentColor" : `#${icon.hex}`} />
-      </svg>
-    </motion.span>
+    <span tabIndex={0} aria-label={tool.title} className="group relative grid size-14 place-items-center outline-none">
+      <motion.svg
+        viewBox={tool.viewBox}
+        className="size-10"
+        aria-hidden="true"
+        whileHover={{ y: -6, scale: 1.1 }}
+        transition={{ type: "spring", stiffness: 300, damping: 18 }}
+        dangerouslySetInnerHTML={{ __html: tool.body }}
+      />
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap bg-ink px-3 py-1.5 text-[13px] text-paper opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+      >
+        {tool.title}
+      </span>
+    </span>
   );
 }
 
@@ -546,23 +575,27 @@ export function Toolkit() {
       <div className="rule band py-[120px] text-center">
         <Rise>
           <h2 className="h2">My toolkit, your advantage</h2>
-          <p className="mt-4">The tools I design, build and edit with every week.</p>
+          <p className="mt-4">The tools I design, build and edit with every week. Hover a logo to see its name.</p>
         </Rise>
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-x-10 gap-y-8">
-          {left.map((i) => <ToolTile key={i.title} icon={i} />)}
+        {/* Equal groups either side keep the logo dead centre */}
+        <div className="mt-16 grid items-center gap-8 md:grid-cols-[1fr_auto_1fr] md:gap-10">
+          <div className="order-2 grid grid-cols-5 justify-items-center gap-x-4 gap-y-6 md:order-1">
+            {toolsLeft.map((t) => <ToolTile key={t.title} tool={t} />)}
+          </div>
           <motion.span
-            className="grid size-[130px] place-items-center rounded-full bg-purple font-display text-6xl font-extrabold text-purple-ink"
+            className="order-1 mx-auto grid size-[130px] place-items-center rounded-full bg-purple font-display text-6xl font-extrabold leading-none text-purple-ink md:order-2"
             initial={{ scale: 0.6, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 140, damping: 14 }}
             aria-hidden="true"
           >
-            b
+            <span className="-mt-[0.08em]">b</span>
           </motion.span>
-          {right.map((i) => <ToolTile key={i.title} icon={i} />)}
+          <div className="order-3 grid grid-cols-5 justify-items-center gap-x-4 gap-y-6">
+            {toolsRight.map((t) => <ToolTile key={t.title} tool={t} />)}
+          </div>
         </div>
-        <p className="mt-10 text-[15px] text-muted">Also: Photoshop, Illustrator, After Effects, Premiere Pro, CapCut, Remotion, Shopify, WordPress.</p>
       </div>
     </section>
   );
