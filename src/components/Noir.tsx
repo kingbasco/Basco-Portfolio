@@ -221,7 +221,7 @@ export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: ()
       <WaveLines />
       <div className="band relative grid items-center gap-14 pb-24 pt-16 lg:min-h-[860px] lg:grid-cols-[1.15fr_0.85fr] lg:pt-0">
         <div>
-          <h1 className="font-display text-[clamp(48px,6.2vw,80px)] font-semibold leading-[1.2]">
+          <h1 className="font-dot text-[clamp(52px,7vw,96px)] font-[600] leading-[1.05] tracking-[-0.01em] [font-variation-settings:'ROND'_100]">
             {["I design.", "I build.", "I create."].map((l, i) => (
               <span key={l} className="block overflow-hidden">
                 <motion.span

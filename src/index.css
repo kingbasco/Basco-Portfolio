@@ -4,6 +4,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/manrope/wght.css";
 @import "@fontsource-variable/geist-mono/wght.css";
+@import "@fontsource-variable/doto/rond.css";
 
 :root {
   /* Dark (default) */
@@ -45,6 +46,7 @@
 
 @theme inline {
   --font-display: "Manrope Variable", system-ui, sans-serif;
+  --font-dot: "Doto Variable", "Geist Mono Variable", monospace;
   --font-sans: "Manrope Variable", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --color-paper: var(--paper);
