@@ -86,12 +86,12 @@ function Rise({ children, className = "", delay = 0, y = 40 }: { children: React
   );
 }
 
-function SectionHead({ title, link }: { title: string; link?: { label: string; href: string } }) {
+function SectionHead({ title, link }: { title: string; link?: { label: string; href: string; newTab?: boolean } }) {
   return (
     <div className="mb-14 flex flex-wrap items-center justify-between gap-6">
       <Rise><h2 className="h2">{title}</h2></Rise>
       {link && (
-        <a href={link.href} className="link-arrow">
+        <a href={link.href} className="link-arrow" {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
           <span>{link.label}</span>
           <span><ArrowRightIcon size={18} aria-hidden="true" /></span>
         </a>
@@ -607,6 +607,7 @@ const career = experience
   .map((e) => ({ ...e, year: e.when.replace("Since ", "").split("-")[0] }))
   .sort((a, b) => Number(a.year) - Number(b.year));
 
+const resumeUrl = `${import.meta.env.BASE_URL}Cyril-Adesegha-CV.pdf`;
 const STEP = 400; // px between timeline entries (template spacing)
 const TICK = 36; // px between ruler ticks
 
@@ -648,7 +649,7 @@ export function Timeline() {
     <section id="experience" className="frame">
       {/* Mobile heading */}
       <div className="rule band pt-[120px] md:hidden">
-        <SectionHead title="A Timeline of Creativity" link={{ label: "Get in touch", href: "#contact" }} />
+        <SectionHead title="A Timeline of Creativity" link={{ label: "My Resume", href: resumeUrl, newTab: true }} />
       </div>
       <div className="rule hidden md:block" aria-hidden="true" />
 
@@ -656,7 +657,7 @@ export function Timeline() {
       <div ref={wrap} className="relative hidden md:block" style={{ height: `calc(100vh + ${dist}px)` }}>
         <div className="sticky top-0 flex h-screen flex-col overflow-hidden pt-[120px]">
           <div className="band">
-            <SectionHead title="A Timeline of Creativity" link={{ label: "Get in touch", href: "#contact" }} />
+            <SectionHead title="A Timeline of Creativity" link={{ label: "My Resume", href: resumeUrl, newTab: true }} />
           </div>
           <div className="flex flex-1 items-center pb-[8vh]">
           <motion.div ref={track} className="band relative" style={{ x, width: `calc(${trackWidth}px + 2 * clamp(20px, 5.8vw, 84px))` }}>
@@ -835,6 +836,7 @@ export function NoirFooter() {
           </div>
           <div className="grid gap-4">
             <a href={`mailto:${site.email}`} className="hover:text-purple">Email me</a>
+            <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-purple">Resume</a>
             {links.map((l) => (
               <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="hover:text-purple">{l.label.replace(", ", " ")}</a>
             ))}
