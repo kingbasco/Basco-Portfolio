@@ -24,6 +24,7 @@ import {
   motion,
   animate,
   useInView,
+  useReducedMotion,
   useMotionValueEvent,
   useMotionValue,
   useScroll,
@@ -562,28 +563,66 @@ const toolsRight: Tool[] = [
   si(siSupabase), si(siVercel), si(siCloudflare), si(siShopify), si(siWordpress, "WordPress"),
 ];
 
-function ToolTile({ tool }: { tool: Tool }) {
+function ToolTile({ tool, i, side, onHover }: { tool: Tool; i: number; side: 1 | -1; onHover: (el: HTMLElement | null, t?: string) => void }) {
+  const col = i % 5;
+  // tiles fly out from the logo in the middle, nearest columns first
+  const fromCentre = side === 1 ? col : 4 - col;
   return (
-    <span tabIndex={0} aria-label={tool.title} className="group relative grid size-14 place-items-center outline-none">
-      <motion.svg
-        viewBox={tool.viewBox}
-        className="size-10"
-        aria-hidden="true"
-        whileHover={{ y: -6, scale: 1.1 }}
-        transition={{ type: "spring", stiffness: 300, damping: 18 }}
-        dangerouslySetInnerHTML={{ __html: tool.body }}
-      />
+    <motion.span
+      tabIndex={0}
+      aria-label={tool.title}
+      className="group relative grid size-14 place-items-center outline-none"
+      initial={{ opacity: 0, x: -side * (80 + fromCentre * 60), scale: 0.3 }}
+      whileInView={{ opacity: 1, x: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ type: "spring", stiffness: 120, damping: 16, delay: 0.15 + fromCentre * 0.07 + Math.floor(i / 5) * 0.05 }}
+      onPointerEnter={(e) => onHover(e.currentTarget, tool.title)}
+      onPointerLeave={() => onHover(null)}
+      onFocus={(e) => onHover(e.currentTarget, tool.title)}
+      onBlur={() => onHover(null)}
+    >
+      <span className="tool-float grid size-14 place-items-center" style={{ animationDelay: `${(i * 0.37) % 3}s` }}>
+        <span className="absolute inset-0 scale-75 rounded-2xl bg-card opacity-0 transition-all duration-300 ease-out-expo group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100" aria-hidden="true" />
+        <motion.svg
+          viewBox={tool.viewBox}
+          className="relative size-10"
+          aria-hidden="true"
+          whileHover={{ y: -6, scale: 1.15, rotate: side * 6 }}
+          transition={{ type: "spring", stiffness: 300, damping: 14 }}
+          dangerouslySetInnerHTML={{ __html: tool.body }}
+        />
+      </span>
       <span
         role="tooltip"
         className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap bg-ink px-3 py-1.5 text-[13px] text-paper opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
       >
         {tool.title}
       </span>
-    </span>
+    </motion.span>
   );
 }
 
 export function Toolkit() {
+  const box = useRef<HTMLDivElement>(null);
+  const hub = useRef<HTMLSpanElement>(null);
+  const [link, setLink] = useState<{ d: string; name: string } | null>(null);
+  const [pulse, setPulse] = useState(0);
+
+  // Hovering a logo draws a live wire from it into the logo in the middle, which pulses.
+  const onHover = (el: HTMLElement | null, name?: string) => {
+    if (!el || !box.current || !hub.current || window.innerWidth < 768) return setLink(null);
+    const b = box.current.getBoundingClientRect();
+    const a = el.getBoundingClientRect();
+    const h = hub.current.getBoundingClientRect();
+    const x1 = a.left + a.width / 2 - b.left;
+    const y1 = a.top + a.height / 2 - b.top;
+    const x2 = h.left + h.width / 2 - b.left;
+    const y2 = h.top + h.height / 2 - b.top;
+    const mx = (x1 + x2) / 2;
+    setLink({ d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, name: name ?? "" });
+    setPulse((p) => p + 1);
+  };
+
   return (
     <section className="frame">
       <div className="rule band py-[120px] text-center">
@@ -592,22 +631,64 @@ export function Toolkit() {
           <p className="mt-4">The tools I design, build and edit with every week. Hover a logo to see its name.</p>
         </Rise>
         {/* Equal groups either side keep the logo dead centre */}
-        <div className="mt-16 grid items-center gap-8 md:grid-cols-[1fr_auto_1fr] md:gap-10">
+        <div ref={box} className="relative mt-16 grid items-center gap-8 md:grid-cols-[1fr_auto_1fr] md:gap-10">
+          <svg className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true">
+            <AnimatePresence>
+              {link && (
+                <motion.path
+                  key={link.d}
+                  d={link.d}
+                  fill="none"
+                  stroke="var(--purple)"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 6"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1, strokeDashoffset: [0, -40] }}
+                  exit={{ opacity: 0 }}
+                  transition={{ pathLength: { duration: 0.45, ease }, opacity: { duration: 0.2 }, strokeDashoffset: { duration: 1.2, repeat: Infinity, ease: "linear" } }}
+                />
+              )}
+            </AnimatePresence>
+          </svg>
           <div className="order-2 grid grid-cols-5 justify-items-center gap-x-4 gap-y-6 md:order-1">
-            {toolsLeft.map((t) => <ToolTile key={t.title} tool={t} />)}
+            {toolsLeft.map((t, i) => <ToolTile key={t.title} tool={t} i={i} side={-1} onHover={onHover} />)}
           </div>
-          <motion.span
-            className="order-1 mx-auto grid size-[130px] place-items-center rounded-full bg-purple text-purple-ink md:order-2"
-            initial={{ scale: 0.6, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 140, damping: 14 }}
-            aria-hidden="true"
-          >
-            <BascoIcon mono className="h-[62px] w-auto" />
-          </motion.span>
+          <span ref={hub} className="relative order-1 mx-auto grid size-[130px] place-items-center md:order-2" aria-hidden="true">
+            {/* radar ripples */}
+            {[0, 1, 2].map((k) => (
+              <span key={k} className="tool-ripple absolute inset-0 rounded-full border border-purple" style={{ animationDelay: `${k * 1.1}s` }} />
+            ))}
+            {/* slow orbit */}
+            <span className="tool-orbit absolute -inset-5 rounded-full border border-dashed border-line-strong">
+              <span className="absolute -top-1 left-1/2 size-2 -translate-x-1/2 rounded-full bg-purple" />
+            </span>
+            <motion.span
+              key={pulse}
+              className="relative grid size-[130px] place-items-center rounded-full bg-purple text-purple-ink"
+              initial={pulse ? { scale: 1.1 } : { scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              whileInView={pulse ? undefined : { scale: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ type: "spring", stiffness: 180, damping: 12 }}
+            >
+              <BascoIcon mono className="h-[62px] w-auto" />
+            </motion.span>
+            <AnimatePresence>
+              {link && (
+                <motion.span
+                  key={link.name}
+                  className="absolute top-full mt-8 whitespace-nowrap font-mono text-[13px] uppercase tracking-[0.04em] text-purple"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                >
+                  + {link.name}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </span>
           <div className="order-3 grid grid-cols-5 justify-items-center gap-x-4 gap-y-6">
-            {toolsRight.map((t) => <ToolTile key={t.title} tool={t} />)}
+            {toolsRight.map((t, i) => <ToolTile key={t.title} tool={t} i={i} side={1} onHover={onHover} />)}
           </div>
         </div>
       </div>
@@ -623,7 +704,8 @@ const career = experience
 
 export const resumeUrl = `${import.meta.env.BASE_URL}Cyril-Adesegha-CV.pdf`;
 const STEP = 402; // px between timeline entries (template spacing)
-const TICK = STEP / 11; // ruler notch spacing, so every entry sits on a notch
+const PER = 11; // notches per entry
+const TICK = STEP / PER; // ruler notch spacing, so every entry sits on a notch
 
 function SoundToggle() {
   const [on, setOn] = useState(soundOn());
@@ -646,9 +728,37 @@ export function Timeline() {
   const track = useRef<HTMLDivElement>(null);
   const notch = useRef<number | null>(null);
   const [dist, setDist] = useState(0);
+  const [hover, setHover] = useState(-1);
+  const ptr = useRef<{ x: number; y: number } | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
+
+  // Which entry sits under the pointer: works while the pointer moves and while the track scrolls beneath it.
+  const pick = (xv: number) => {
+    const p = ptr.current;
+    const t = track.current;
+    const st = stage.current;
+    if (!p || !t || !st) return setHover(-1);
+    const sr = st.getBoundingClientRect();
+    if (p.y < sr.top || p.y > sr.bottom || p.x < sr.left || p.x > sr.right) return setHover(-1);
+    const pad = parseFloat(getComputedStyle(t).paddingLeft) || 0;
+    const origin = t.getBoundingClientRect().left - xv + pad;
+    const i = Math.floor((p.x - origin - xv) / STEP);
+    setHover(i >= 0 && i < career.length ? i : -1);
+  };
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      ptr.current = { x: e.clientX, y: e.clientY };
+      pick(x.get());
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -dist]);
   const trackWidth = (career.length - 1) * STEP + 240;
+  const notches = Math.floor(trackWidth / TICK) + 1;
 
   // Each notch that passes the middle of the screen clicks, like turning a tuning knob.
   useMotionValueEvent(x, "change", (xv) => {
@@ -660,6 +770,7 @@ export function Timeline() {
       tick(Math.round(n * TICK) % STEP < 2);
     }
     notch.current = n;
+    pick(xv);
   });
 
   useLayoutEffect(() => {
@@ -688,31 +799,55 @@ export function Timeline() {
           <div className="band">
             <SectionHead title="A Timeline of Creativity" link={{ label: "My Resume", href: resumeUrl, newTab: true }} />
           </div>
-          <div className="flex flex-1 items-center pb-[6vh]">
+          <div ref={stage} className="flex flex-1 items-center pb-[6vh]">
             <motion.div ref={track} className="band relative" style={{ x, width: `calc(${trackWidth}px + 2 * clamp(20px, 5.8vw, 84px))` }}>
               <ol className="relative flex">
-                {career.map((c) => (
-                  <li key={c.org} className="relative shrink-0 pl-[6px]" style={{ width: STEP }}>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-purple px-4 py-2 font-display text-base font-medium text-purple-ink">
-                      <span className="size-1 rounded-full bg-current" aria-hidden="true" />
-                      {c.year}
-                    </span>
-                    <h3 className="h3 mt-4">{c.org}</h3>
-                    <p className="mt-1 font-mono text-[15px]">{c.role}</p>
-                    {/* connector: from under the entry down through the ruler, fading in from the page */}
-                    <span
-                      className="absolute left-0 top-full h-[140px] w-px"
-                      style={{ background: "linear-gradient(var(--paper), var(--line-strong))" }}
-                      aria-hidden="true"
-                    />
-                  </li>
-                ))}
+                {career.map((c, i) => {
+                  const on = hover === i;
+                  return (
+                    <li
+                      key={c.org}
+                      className="relative shrink-0 cursor-default pl-[6px]"
+                      style={{ width: STEP }}
+                    >
+                      <span
+                        className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-base font-medium transition-colors duration-300 ${
+                          on ? "bg-purple text-purple-ink" : "bg-muted text-paper"
+                        }`}
+                      >
+                        <span className="size-1 rounded-full bg-current" aria-hidden="true" />
+                        {c.year}
+                      </span>
+                      <h3 className={`h3 mt-4 transition-colors duration-300 ${on ? "text-purple" : ""}`}>{c.org}</h3>
+                      <p className={`mt-1 font-mono text-[15px] transition-colors duration-300 ${on ? "text-purple" : ""}`}>{c.role}</p>
+                      {/* connector: from under the entry down through the ruler */}
+                      <span
+                        className="absolute left-0 top-full h-[140px] w-px transition-opacity duration-300"
+                        style={{ background: on ? "var(--purple)" : "linear-gradient(var(--paper), var(--line-strong))" }}
+                        aria-hidden="true"
+                      />
+                    </li>
+                  );
+                })}
               </ol>
-              <div
-                className="mt-[108px] h-8"
-                style={{ width: trackWidth, backgroundImage: `repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px ${TICK}px)` }}
-                aria-hidden="true"
-              />
+              {/* Ruler: the notches of the hovered entry light up one after another */}
+              <div className="relative mt-[108px] h-8" style={{ width: trackWidth }} aria-hidden="true">
+                {Array.from({ length: notches }, (_, n) => {
+                  const seg = Math.floor(n / PER);
+                  const lit = hover >= 0 && seg === hover && n % PER !== 0;
+                  return (
+                    <span
+                      key={n}
+                      className="absolute top-0 h-8 w-px"
+                      style={{
+                        left: n * TICK,
+                        background: lit ? "var(--purple)" : "var(--line)",
+                        transition: `background-color 0.25s ${lit ? (n % PER) * 0.03 : 0}s`,
+                      }}
+                    />
+                  );
+                })}
+              </div>
             </motion.div>
           </div>
           <div className="band flex justify-end pb-8">
@@ -754,10 +889,145 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
 }
 
 const sinceYear = 2016;
+const SLIDE_MS = 6500;
+
+/* Big quote card that moves through the testimonials on its own. Pauses on hover or focus;
+   each quote writes itself in word by word, and the avatars below double as progress and navigation. */
+function QuoteCarousel() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
+  const box = useRef<HTMLDivElement>(null);
+  const inView = useInView(box, { amount: 0.4 });
+  const n = testimonials.length;
+  const go = (k: number) => setI(((k % n) + n) % n);
+  const running = inView && !paused && n > 1;
+
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setTimeout(() => go(i + 1), SLIDE_MS);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i, running]);
+
+  const t = testimonials[i];
+  const words = t.quote.split(" ");
+  const hue = (name: string) => [...name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
+
+  return (
+    <motion.div
+      ref={box}
+      className="relative mt-4 overflow-hidden bg-purple p-[clamp(24px,3.4vw,44px)] text-purple-ink"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.9, ease }}
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      aria-roledescription="carousel"
+      aria-label="What people say"
+    >
+      {/* big drifting quote mark in the background */}
+      <motion.span
+        key={`q${i}`}
+        className="pointer-events-none absolute -right-6 -top-10 opacity-10"
+        initial={reduce ? false : { rotate: -20, scale: 0.7, opacity: 0 }}
+        animate={{ rotate: 0, scale: 1, opacity: 0.1 }}
+        transition={{ type: "spring", stiffness: 90, damping: 14 }}
+        aria-hidden="true"
+      >
+        <QuotesIcon size={320} weight="fill" />
+      </motion.span>
+
+      <div className="relative flex items-start justify-between gap-4">
+        <QuotesIcon size={56} weight="fill" aria-hidden="true" />
+        <span className="font-mono text-[13px] tabular-nums opacity-80">
+          {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+        </span>
+      </div>
+
+      <div className="relative min-h-[clamp(180px,16vw,220px)]" aria-live={running ? "off" : "polite"}>
+        <AnimatePresence mode="wait">
+          <motion.figure key={i} exit={{ opacity: 0, y: -16, filter: "blur(6px)" }} transition={{ duration: 0.35 }}>
+            <blockquote className="mt-12 max-w-[56ch] font-display text-[clamp(20px,1.9vw,28px)] leading-snug">
+              {words.map((w, k) => (
+                <motion.span
+                  key={k}
+                  className="inline-block whitespace-pre"
+                  initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.5, delay: 0.1 + k * 0.025, ease }}
+                >
+                  {w + (k < words.length - 1 ? " " : "")}
+                </motion.span>
+              ))}
+            </blockquote>
+            <motion.figcaption
+              className="mt-6 flex items-center gap-3"
+              initial={reduce ? false : { opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.25 + words.length * 0.025, ease }}
+            >
+              <span>
+                <span className="block font-display text-lg">{t.name}</span>
+                <span className="block text-sm opacity-80">{t.role}</span>
+              </span>
+              {t.sample && <span className="ml-2 border border-current px-2 py-0.5 font-mono text-[11px] uppercase opacity-70">Sample</span>}
+            </motion.figcaption>
+          </motion.figure>
+        </AnimatePresence>
+      </div>
+
+      {/* avatars: pick a story; the active one shows how long until the next */}
+      <div className="relative mt-10 flex flex-wrap items-center gap-3">
+        {testimonials.map((p, k) => {
+          const on = k === i;
+          return (
+            <button
+              key={p.name}
+              type="button"
+              onClick={() => go(k)}
+              aria-label={`Show story from ${p.name}`}
+              aria-current={on}
+              className={`relative grid size-12 place-items-center rounded-full transition-transform duration-500 ease-out-expo ${on ? "scale-110" : "opacity-60 hover:opacity-100"}`}
+            >
+              {p.photo ? (
+                <img src={asset(p.photo)} alt="" className="size-10 rounded-full object-cover" />
+              ) : (
+                <span
+                  className="grid size-10 place-items-center rounded-full font-display text-sm font-semibold text-white"
+                  style={{ background: `linear-gradient(135deg, hsl(${hue(p.name)} 70% 55%), hsl(${(hue(p.name) + 60) % 360} 70% 35%))` }}
+                >
+                  {p.name.split(" ").map((x) => x[0]).join("")}
+                </span>
+              )}
+              {on && (
+                <svg viewBox="0 0 48 48" className="absolute inset-0 size-12 -rotate-90" aria-hidden="true">
+                  <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
+                  <motion.circle
+                    key={`${i}-${running}`}
+                    cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" strokeWidth="2"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: running ? 1 : 0 }}
+                    transition={{ duration: running ? SLIDE_MS / 1000 : 0.2, ease: "linear" }}
+                  />
+                </svg>
+              )}
+            </button>
+          );
+        })}
+        <span className="ml-auto flex gap-2">
+          <button type="button" aria-label="Previous story" onClick={() => go(i - 1)} className="grid size-11 place-items-center border border-current transition-colors hover:bg-purple-ink hover:text-purple"><ArrowLeftIcon size={18} /></button>
+          <button type="button" aria-label="Next story" onClick={() => go(i + 1)} className="grid size-11 place-items-center border border-current transition-colors hover:bg-purple-ink hover:text-purple"><ArrowRightIcon size={18} /></button>
+        </span>
+      </div>
+    </motion.div>
+  );
+}
 
 export function Stories() {
-  const [i, setI] = useState(0);
-  const t = testimonials[i];
   const initials = credits.slice(0, 4).map((c) => c.split(/\s+/).map((w) => w[0]).join("").slice(0, 2));
   return (
     <section className="frame">
@@ -810,33 +1080,7 @@ export function Stories() {
           </div>
         </div>
 
-        {t && (
-          <Rise className="mt-4 bg-purple p-[clamp(24px,3.4vw,44px)] text-purple-ink">
-            <QuotesIcon size={56} weight="fill" aria-hidden="true" />
-            <AnimatePresence mode="wait">
-              <motion.figure key={t.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45, ease }}>
-                <blockquote className="mt-16 max-w-[56ch] font-display text-[clamp(20px,1.9vw,26px)] leading-snug">{t.quote}</blockquote>
-                <figcaption className="mt-6 flex items-center gap-3">
-                  {t.photo ? (
-                    <img src={asset(t.photo)} alt="" className="size-11 rounded-full object-cover" />
-                  ) : (
-                    <span className="grid size-11 place-items-center rounded-full bg-purple-ink font-mono text-sm text-purple">{t.name.slice(0, 1)}</span>
-                  )}
-                  <span>
-                    <span className="block font-display text-lg">{t.name}</span>
-                    <span className="block text-sm opacity-80">{t.role}</span>
-                  </span>
-                </figcaption>
-              </motion.figure>
-            </AnimatePresence>
-            {testimonials.length > 1 && (
-              <div className="mt-8 flex gap-2">
-                <button type="button" aria-label="Previous story" onClick={() => setI((i - 1 + testimonials.length) % testimonials.length)} className="grid size-11 place-items-center border border-current transition-colors hover:bg-purple-ink hover:text-purple"><ArrowLeftIcon size={18} /></button>
-                <button type="button" aria-label="Next story" onClick={() => setI((i + 1) % testimonials.length)} className="grid size-11 place-items-center border border-current transition-colors hover:bg-purple-ink hover:text-purple"><ArrowRightIcon size={18} /></button>
-              </div>
-            )}
-          </Rise>
-        )}
+        {testimonials.length > 0 && <QuoteCarousel />}
       </div>
     </section>
   );
@@ -845,16 +1089,84 @@ export function Stories() {
 /* ---------- motion reels ---------- */
 
 export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
+  const strip = useRef<HTMLDivElement>(null);
+  const drag = useRef({ down: false, x: 0, left: 0, moved: 0 });
+  const progress = useMotionValue(0);
+  const bar = useSpring(progress, { stiffness: 200, damping: 30 });
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  const sync = () => {
+    const el = strip.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    progress.set(el.scrollWidth > 0 ? (el.scrollLeft + el.clientWidth) / el.scrollWidth : 1);
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft > max - 8 });
+  };
+  useEffect(() => { sync(); window.addEventListener("resize", sync); return () => window.removeEventListener("resize", sync); }, []);
+
+  const step = (dir: number) => {
+    const el = strip.current;
+    if (!el) return;
+    const card = el.querySelector("button");
+    el.scrollBy({ left: dir * ((card?.getBoundingClientRect().width ?? 300) + 24), behavior: "smooth" });
+  };
+
+  const arrow = "grid size-12 place-items-center bg-paper-2 transition-colors duration-300 hover:bg-purple hover:text-purple-ink disabled:pointer-events-none disabled:opacity-30";
+
   return (
     <section id="reels" className="frame">
       <div className="rule band py-[120px]">
         <SectionHead title="Motion & Reels" />
-        <p className="-mt-6 mb-10 max-w-[60ch] text-muted">Vertical cuts for social, and landscape motion graphics for launches, explainers and campaigns.</p>
-        <div className="-mx-[clamp(20px,5.8vw,84px)] flex snap-x snap-mandatory gap-6 overflow-x-auto px-[clamp(20px,5.8vw,84px)] pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {reels.map((r) => {
+        <div className="-mt-6 mb-10 flex flex-wrap items-end justify-between gap-6">
+          <p className="max-w-[60ch] text-muted">Vertical cuts for social, and landscape motion graphics for launches, explainers and campaigns. Drag, swipe or use the arrows.</p>
+          <div className="flex gap-2">
+            <button type="button" aria-label="Previous reels" onClick={() => step(-1)} disabled={edge.start} className={arrow}><ArrowLeftIcon size={20} /></button>
+            <button type="button" aria-label="Next reels" onClick={() => step(1)} disabled={edge.end} className={arrow}><ArrowRightIcon size={20} /></button>
+          </div>
+        </div>
+        <div
+          ref={strip}
+          tabIndex={0}
+          aria-label="Reels. Scroll sideways, drag, or use the arrow keys."
+          onScroll={sync}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+            if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+          }}
+          onPointerDown={(e) => {
+            if (e.pointerType !== "mouse") return;
+            drag.current = { down: true, x: e.clientX, left: strip.current!.scrollLeft, moved: 0 };
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current;
+            if (!d.down) return;
+            const dx = e.clientX - d.x;
+            d.moved = Math.max(d.moved, Math.abs(dx));
+            if (d.moved > 5) strip.current!.style.scrollSnapType = "none";
+            strip.current!.scrollLeft = d.left - dx;
+          }}
+          onPointerUp={() => { drag.current.down = false; strip.current!.style.scrollSnapType = ""; }}
+          onPointerLeave={() => { drag.current.down = false; strip.current!.style.scrollSnapType = ""; }}
+          onClickCapture={(e) => {
+            if (drag.current.moved > 5) { e.preventDefault(); e.stopPropagation(); drag.current.moved = 0; }
+          }}
+          className="-mx-[clamp(20px,5.8vw,84px)] flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto px-[clamp(20px,5.8vw,84px)] pb-4 outline-none [scrollbar-width:none] active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-purple [&::-webkit-scrollbar]:hidden"
+        >
+          {reels.map((r, i) => {
             const wide = r.format === "landscape";
             return (
-              <button key={r.title} type="button" onClick={() => onPlay(r)} data-cursor="Play" className="group shrink-0 snap-start bg-paper-2 p-4 text-left">
+              <motion.button
+                key={r.title}
+                type="button"
+                onClick={() => onPlay(r)}
+                data-cursor="Play"
+                draggable={false}
+                className="group shrink-0 snap-start bg-paper-2 p-4 text-left"
+                initial={{ opacity: 0, x: 60 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.9, delay: i * 0.08, ease }}
+              >
                 <span className={`relative block overflow-hidden ${wide ? "aspect-video" : "aspect-[9/16]"} h-[400px] md:h-[480px]`}>
                   <span className="block size-full transition-transform duration-700 ease-out-expo group-hover:scale-105"><ReelFace reel={r} /></span>
                   <span className="absolute right-3 top-3 grid size-12 place-items-center bg-purple text-purple-ink"><PlayIcon size={18} weight="fill" aria-hidden="true" /></span>
@@ -866,9 +1178,13 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
                     {wide ? "16:9" : "9:16"}
                   </span>
                 </span>
-              </button>
+              </motion.button>
             );
           })}
+        </div>
+        {/* scroll position */}
+        <div className="mt-6 h-px w-full bg-line" aria-hidden="true">
+          <motion.div className="h-px origin-left bg-purple" style={{ scaleX: bar }} />
         </div>
       </div>
     </section>

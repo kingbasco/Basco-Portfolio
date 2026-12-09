@@ -378,9 +378,35 @@ export const reels: Reel[] = [
   { title: "Programme motion", client: "Emerging Communities", line: "Incubation and NGO campaign films", format: "landscape", palette: { bg: "#10241C", ink: "#E6F5EC", accent: "#2FBF71" } },
 ];
 
-/* Testimonials: add real quotes here (name, role and company exactly as the person approved).
-   The quote card on the home page stays hidden while this list is empty. */
-export const testimonials: Testimonial[] = [];
+/* Testimonials. These four are SAMPLES (sample: true shows a small "Sample" tag on the card).
+   Replace them with real quotes, name, role and company exactly as each person approved,
+   add a photo in /public/people/ if you have one, and delete `sample: true`. */
+export const testimonials: Testimonial[] = [
+  {
+    quote: "Basco took our rough idea to a clickable prototype in a week, then built it. Fewer meetings, fewer handoffs, and the product looked like our brand from day one.",
+    name: "Tolu A.",
+    role: "Founder, e-commerce brand",
+    sample: true,
+  },
+  {
+    quote: "The dashboard finally made sense to our merchants. He sat with real users, cut what confused them and shipped the redesign with a launch video to match.",
+    name: "Daniel K.",
+    role: "Product manager, fintech",
+    sample: true,
+  },
+  {
+    quote: "Our programme content went from flat flyers to motion people actually shared. Clear, on time, and he explains design to non-designers better than anyone.",
+    name: "Amaka O.",
+    role: "Programme lead, non-profit",
+    sample: true,
+  },
+  {
+    quote: "Rare to find one person who can design the system, write the front-end and cut the reel. Working with him felt like adding a small studio to the team.",
+    name: "Sarah M.",
+    role: "Creative director, agency",
+    sample: true,
+  },
+];
 
 export const pillars: Pillar[] = [
   {

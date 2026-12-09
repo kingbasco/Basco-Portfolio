@@ -64,6 +64,8 @@ export interface Testimonial {
   role: string;
   /** optional photo in /public, e.g. "people/jane.jpg" */
   photo?: string;
+  /** true while this is placeholder text; shows a small "Sample" tag on the site */
+  sample?: boolean;
 }
 
 export interface Role {
