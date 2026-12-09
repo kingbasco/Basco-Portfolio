@@ -607,53 +607,112 @@ const career = experience
   .map((e) => ({ ...e, year: e.when.replace("Since ", "").split("-")[0] }))
   .sort((a, b) => Number(a.year) - Number(b.year));
 
+const STEP = 400; // px between timeline entries (template spacing)
+const TICK = 36; // px between ruler ticks
+
 export function Timeline() {
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
+  const [threshold, setThreshold] = useState(0); // track-space x where the accent starts
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -dist]);
+  const trackWidth = career.length * STEP;
+
+  const update = (xv: number) => {
+    if (!track.current) return;
+    const pad = parseFloat(getComputedStyle(track.current).paddingLeft) || 0;
+    const origin = track.current.getBoundingClientRect().left - xv + pad; // first entry, without the pan
+    setThreshold(window.innerWidth * 0.35 - origin - xv);
+  };
+  useMotionValueEvent(x, "change", update);
 
   useLayoutEffect(() => {
     const measure = () => {
       if (!track.current) return;
-      setDist(Math.max(0, track.current.scrollWidth - window.innerWidth + 120));
+      setDist(Math.max(0, track.current.scrollWidth - window.innerWidth + 200));
+      update(x.get());
     };
     measure();
     const ro = new ResizeObserver(measure);
     if (track.current) ro.observe(track.current);
     window.addEventListener("resize", measure);
     return () => { ro.disconnect(); window.removeEventListener("resize", measure); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const items = (
-    <>
-      {career.map((c) => (
-        <div key={c.org} className="relative w-[300px] shrink-0 pr-12 md:w-[392px]">
-          <span className="relative z-10 inline-block rounded-full bg-purple px-4 py-2 font-display text-base font-medium text-purple-ink">
-            {c.year}
-          </span>
-          <h3 className="h3 mt-6">{c.org}</h3>
-          <p className="mt-1.5">{c.role}</p>
-          <p className="mt-3 max-w-[32ch] text-[15px] text-muted">{c.what}</p>
-        </div>
-      ))}
-    </>
-  );
+  const ticks = (color: string) =>
+    `repeating-linear-gradient(to right, ${color} 0 1px, transparent 1px ${TICK}px)`;
 
   return (
     <section id="experience" className="frame">
-      <div className="rule band pt-[120px]">
+      {/* Mobile heading */}
+      <div className="rule band pt-[120px] md:hidden">
         <SectionHead title="A Timeline of Creativity" link={{ label: "Get in touch", href: "#contact" }} />
       </div>
-      {/* Desktop: pinned horizontal pan. Mobile: plain vertical list. */}
+      <div className="rule hidden md:block" aria-hidden="true" />
+
+      {/* Desktop: pinned, pans sideways. Entries right of the playhead light up in the accent. */}
       <div ref={wrap} className="relative hidden md:block" style={{ height: `calc(100vh + ${dist}px)` }}>
-        <div className="sticky top-0 flex h-screen items-start overflow-hidden pt-[24vh]">
-          <div className="absolute left-0 right-0 top-[calc(24vh+21px)] h-px bg-line" aria-hidden="true" />
-          <motion.div ref={track} className="band flex" style={{ x }}>{items}</motion.div>
+        <div className="sticky top-0 flex h-screen flex-col overflow-hidden pt-[120px]">
+          <div className="band">
+            <SectionHead title="A Timeline of Creativity" link={{ label: "Get in touch", href: "#contact" }} />
+          </div>
+          <div className="flex flex-1 items-center pb-[8vh]">
+          <motion.div ref={track} className="band relative" style={{ x, width: `calc(${trackWidth}px + 2 * clamp(20px, 5.8vw, 84px))` }}>
+            <div className="flex">
+              {career.map((c, i) => {
+                const active = i * STEP >= threshold;
+                return (
+                  <div key={c.org} className="relative h-[262px] shrink-0" style={{ width: STEP }}>
+                    <span
+                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-base font-medium transition-colors duration-500 ${
+                        active ? "bg-purple text-purple-ink" : "bg-muted text-paper"
+                      }`}
+                    >
+                      <span className="size-1 rounded-full bg-current" aria-hidden="true" />
+                      {c.year}
+                    </span>
+                    <h3 className={`h3 mt-4 transition-colors duration-500 ${active ? "text-purple" : ""}`}>{c.org}</h3>
+                    <p className={`mt-1 transition-colors duration-500 ${active ? "text-purple" : ""}`}>{c.role}</p>
+                    <span
+                      className={`absolute bottom-0 left-0 top-[136px] w-px transition-colors duration-500 ${active ? "bg-purple/60" : "bg-line"}`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+            {/* Ruler: muted ticks, with the accent ticks revealed from the playhead onward */}
+            <div className="relative mt-0 h-8" style={{ width: trackWidth }} aria-hidden="true">
+              <div className="absolute inset-0" style={{ backgroundImage: ticks("var(--line)") }} />
+              <div
+                className="absolute inset-y-0 right-0"
+                style={{
+                  left: Math.max(0, Math.min(trackWidth, Math.ceil(threshold / TICK) * TICK)),
+                  backgroundImage: ticks("var(--purple)"),
+                }}
+              />
+            </div>
+          </motion.div>
+          </div>
         </div>
       </div>
-      <div className="band grid gap-12 pb-24 md:hidden">{items}</div>
+
+      {/* Mobile: vertical list */}
+      <ol className="band grid gap-10 border-l border-line pb-24 md:hidden">
+        {career.map((c) => (
+          <li key={c.org}>
+            <span className="inline-flex items-center gap-2 rounded-full bg-purple px-4 py-2 font-display text-base font-medium text-purple-ink">
+              <span className="size-1 rounded-full bg-current" aria-hidden="true" />
+              {c.year}
+            </span>
+            <h3 className="h3 mt-4">{c.org}</h3>
+            <p className="mt-1">{c.role}</p>
+            <p className="mt-2 text-[15px] text-muted">{c.what}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
