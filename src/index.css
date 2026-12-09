@@ -1,23 +1,39 @@
-/* Design: rebuilt from the Noirspace Framer template (free remix).
-   Night #0D0D0D, cards #121212 / #141414, beige #DBCAAF, muted #B7AB98, accent #EB5939.
+/* Design: rebuilt from the Noirspace Framer template (free remix), recoloured to Basco purple.
+   Dark and light themes switch via html[data-theme].
    Manrope for headings, Geist Mono for body, labels and buttons. Square corners. */
 @import "tailwindcss";
 @import "@fontsource-variable/manrope/wght.css";
 @import "@fontsource-variable/geist-mono/wght.css";
 
 :root {
+  /* Dark (default) */
   --paper: #0d0d0d;
-  --paper-2: #121212;
-  --card: #141414;
-  --ink: #dbcaaf;
-  --muted: #b7ab98;
+  --paper-2: #131216;
+  --card: #17151b;
+  --ink: #ebe6f3;
+  --muted: #a8a0b8;
   --line: rgb(255 255 255 / 0.12);
-  /* the one accent. Change it here to recolour the site, e.g. #7C3AED for purple */
-  --purple: #eb5939;
-  --purple-ink: #121212;
-  --lilac: #b7ab98;
-  --sun: #eb5939;
+  --wave: rgb(255 255 255 / 0.07);
+  /* The one accent: brand purple */
+  --purple: #8b5cf6;
+  --purple-ink: #ffffff;
+  --lilac: #2a1f42;
+  --sun: #8b5cf6;
   color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --paper: #f6f4fa;
+  --paper-2: #ece8f4;
+  --card: #ffffff;
+  --ink: #1a1424;
+  --muted: #5f5870;
+  --line: rgb(26 20 36 / 0.12);
+  --wave: rgb(26 20 36 / 0.07);
+  --purple: #6d28d9;
+  --purple-ink: #ffffff;
+  --lilac: #ddd0fb;
+  --sun: #6d28d9;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -93,6 +109,14 @@
   .link-arrow { display: inline-flex; align-items: center; gap: 14px; font: 400 20px var(--font-display); }
   .link-arrow > span:last-child { display: grid; place-items: center; width: 52px; height: 36px; border-radius: 999px; background: rgb(255 255 255 / 0.12); transition: background .3s, color .3s; }
   .link-arrow:hover > span:last-child { background: var(--purple); color: var(--purple-ink); }
+
+  .hero-waves::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--wave);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='84' height='240' viewBox='0 0 84 240'><path d='M42 0c-16 30 16 60 0 90s16 60 0 90 16 45 0 60' fill='none' stroke='black' stroke-width='1.5'/></svg>");
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='84' height='240' viewBox='0 0 84 240'><path d='M42 0c-16 30 16 60 0 90s16 60 0 90 16 45 0 60' fill='none' stroke='black' stroke-width='1.5'/></svg>");
+  }
+  /* smooth colour change when switching themes */
+  .theme-fade, .theme-fade * { transition: background-color .4s ease, color .4s ease, border-color .4s ease !important; }
 
   .h2 { font: 500 clamp(32px, 3.4vw, 48px)/1.25 var(--font-display); }
   .h3 { font: 500 clamp(24px, 2.3vw, 32px)/1.3 var(--font-display); }

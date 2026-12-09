@@ -2,7 +2,7 @@ import { AnimatePresence, LayoutGroup, MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { Loader } from "./components/Chrome";
 import { Cursor } from "./components/Cursor";
-import { Approach, ClientStrip, Faq, MotionReels, NoirFooter, NoirHero, NoirNav, NoirWork, Services, Timeline, Toolkit } from "./components/Noir";
+import { Approach, ClientStrip, WhatIDo, Faq, MotionReels, NoirFooter, NoirHero, NoirNav, NoirWork, Services, Timeline, Toolkit } from "./components/Noir";
 import { Player, Spotlight, type PlayRequest } from "./components/Overlays";
 import { projects, site } from "./content";
 import { ScrollProvider, useProjectRoute, useScrollApi } from "./lib/scroll";
@@ -37,6 +37,7 @@ function Page() {
       <main>
         <NoirHero ready={ready} onPlayReel={() => setPlay({ title: "Showreel 2026", video: site.showreel })} />
         <ClientStrip />
+        <WhatIDo onOpen={route.open} />
         <NoirWork onOpen={route.open} />
         <Services />
         <Approach />

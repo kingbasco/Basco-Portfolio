@@ -6,9 +6,16 @@
     <title>Cyril Adesegha, designer & creative technologist</title>
     <meta name="claude:search" content="Portfolio website of a product designer and creative technologist. Visitors browse product, brand and motion projects, open each as a full case study, play reels and copy a contact email. Very large wide bold type on a pale lilac ground with a purple accent, a tilted showreel card and colourful project posters, like a design studio portfolio." />
     <meta name="description" content="Cyril Adesegha (Basco) designs digital products, builds them in code and makes the motion that launches them." />
-    <meta name="theme-color" content="#6A2BE0" />
+    <meta name="theme-color" content="#8B5CF6" />
     <meta property="og:title" content="Cyril Adesegha. I design. I build. I create." />
     <meta property="og:description" content="Product design, front-end development, branding and motion." />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = "dark"; }
+    </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   </head>
   <body>

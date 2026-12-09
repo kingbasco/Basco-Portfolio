@@ -13,6 +13,8 @@ import {
   RocketLaunchIcon,
   SealCheckIcon,
   GithubLogoIcon,
+  MoonIcon,
+  SunIcon,
 } from "@phosphor-icons/react";
 import {
   AnimatePresence,
@@ -36,7 +38,7 @@ import {
   siVercel,
   siVite,
 } from "simple-icons";
-import { credits, experience, projects, reels, site } from "../content";
+import { credits, experience, pillars, projects, reels, site } from "../content";
 import type { Reel } from "../types";
 import { Magnetic } from "./Cursor";
 import { Poster } from "./Poster";
@@ -93,6 +95,45 @@ function SectionHead({ title, link }: { title: string; link?: { label: string; h
   );
 }
 
+/* ---------- theme toggle ---------- */
+
+type Theme = "dark" | "light";
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme as Theme) || "dark");
+  const flip = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    root.classList.add("theme-fade");
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch { /* storage unavailable */ }
+    setTheme(next);
+    window.setTimeout(() => root.classList.remove("theme-fade"), 450);
+  };
+  const toLight = theme === "dark";
+  return (
+    <button
+      type="button"
+      onClick={flip}
+      aria-label={toLight ? "Switch to light mode" : "Switch to dark mode"}
+      title={toLight ? "Light mode" : "Dark mode"}
+      className="relative grid size-12 shrink-0 place-items-center overflow-hidden shadow-[inset_0_0_0_1px_var(--line)] transition-colors hover:bg-ink hover:text-paper md:size-14"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={theme}
+          initial={{ y: 18, rotate: -90, opacity: 0 }}
+          animate={{ y: 0, rotate: 0, opacity: 1 }}
+          exit={{ y: -18, rotate: 90, opacity: 0 }}
+          transition={{ duration: 0.3, ease }}
+        >
+          {toLight ? <SunIcon size={20} aria-hidden="true" /> : <MoonIcon size={20} aria-hidden="true" />}
+        </motion.span>
+      </AnimatePresence>
+    </button>
+  );
+}
+
 /* ---------- nav ---------- */
 
 export function NoirNav() {
@@ -101,6 +142,7 @@ export function NoirNav() {
   useMotionValueEvent(scrollY, "change", (y) => setHidden(y > 600 && y > (scrollY.getPrevious() ?? 0)));
   const links = [
     ["Home", "top"],
+    ["What I do", "what-i-do"],
     ["Work", "work"],
     ["Motion", "reels"],
     ["Contact", "contact"],
@@ -113,16 +155,19 @@ export function NoirNav() {
     >
       <div className="band flex items-center justify-between gap-4 border-x border-b border-line bg-paper/90 py-[18px] backdrop-blur-md">
         <Logo />
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-10 md:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-8 lg:flex">
           {links.map(([l, id]) => (
             <a key={id} href={`#${id}`} className="text-[15px] uppercase transition-colors hover:text-purple">{l}</a>
           ))}
         </nav>
+        <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:ml-4">
+        <ThemeToggle />
         <Magnetic strength={0.2}>
-          <a href="#contact" className="btn btn-accent ml-4 min-h-12 px-5 text-[15px] md:min-h-14 md:px-6">
-            Let’s talk <ArrowUpRightIcon size={18} aria-hidden="true" />
+          <a href="#contact" aria-label="Let’s talk" className="btn btn-accent size-12 min-h-12 p-0 text-[15px] sm:size-auto sm:px-5 md:min-h-14 md:px-6">
+            <span className="hidden sm:inline">Let’s talk</span> <ArrowUpRightIcon size={18} aria-hidden="true" />
           </a>
         </Magnetic>
+        </div>
       </div>
     </motion.header>
   );
@@ -130,13 +175,10 @@ export function NoirNav() {
 
 /* ---------- hero ---------- */
 
-const wave = encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="84" height="240" viewBox="0 0 84 240"><path d="M42 0c-16 30 16 60 0 90s16 60 0 90 16 45 0 60" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1.5"/></svg>`,
-);
 
 export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: () => void }) {
   return (
-    <section id="top" className="frame relative overflow-hidden pt-[92px]" style={{ backgroundImage: `url("data:image/svg+xml,${wave}")` }}>
+    <section id="top" className="frame hero-waves relative overflow-hidden pt-[92px]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,transparent_20%,var(--paper)_75%)]" aria-hidden="true" />
       <div className="band relative grid items-center gap-14 pb-24 pt-16 lg:min-h-[860px] lg:grid-cols-[1.15fr_0.85fr] lg:pt-0">
         <div>
@@ -220,11 +262,11 @@ function Badge({ ready, onPlay }: { ready: boolean; onPlay: () => void }) {
         aria-label="Play showreel"
         className="block w-full overflow-hidden rounded-xl bg-white text-left text-[#121212] shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)]"
       >
-        <span className="relative block aspect-[4/3.3] bg-[#2b2620]">
+        <span className="relative block aspect-[4/3.3] bg-[#1d1430]">
           {photo ? (
             <img src={asset("portrait.jpg")} alt="Cyril Adesegha" className="size-full object-cover" onError={() => setPhoto(false)} />
           ) : (
-            <span className="grid size-full place-items-center font-display text-[110px] font-bold text-ink/90">CA</span>
+            <span className="grid size-full place-items-center font-display text-[110px] font-bold text-[#cbb8f5]">CA</span>
           )}
           <span className="absolute -bottom-5 left-5 grid size-11 place-items-center rounded-full bg-purple text-purple-ink ring-4 ring-white">
             <SealCheckIcon size={24} weight="fill" aria-hidden="true" />
@@ -271,6 +313,87 @@ export function ClientStrip() {
         <div className="flex w-max animate-[marquee_60s_linear_infinite]">{row}{row}</div>
       </div>
     </div>
+  );
+}
+
+/* ---------- what I do (Design / Build / Create) ---------- */
+
+export function WhatIDo({ onOpen }: { onOpen: (slug: string) => void }) {
+  const [active, setActive] = useState(0);
+  const p = pillars[active];
+  return (
+    <section id="what-i-do" className="frame">
+      <div className="rule band py-[120px]">
+        <SectionHead title="What I do" />
+        <div role="tablist" aria-label="What I do" className="flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-x-10">
+          {pillars.map((x, i) => (
+            <button
+              key={x.name}
+              role="tab"
+              id={`tab-${x.name}`}
+              aria-selected={i === active}
+              aria-controls="pillar-panel"
+              onClick={() => setActive(i)}
+              onPointerEnter={() => setActive(i)}
+              className={`text-left font-display text-[clamp(52px,7.4vw,120px)] font-semibold leading-[1.05] transition-colors duration-500 ${
+                i === active ? "text-purple" : "text-ink/20 hover:text-ink/45"
+              }`}
+            >
+              {x.name}
+            </button>
+          ))}
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={p.name}
+            id="pillar-panel"
+            role="tabpanel"
+            aria-labelledby={`tab-${p.name}`}
+            className="mt-10 grid gap-10 bg-paper-2 p-[clamp(24px,4vw,48px)] md:grid-cols-[1.1fr_1fr]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.45, ease }}
+          >
+            <div>
+              <p className="h3">{p.line}</p>
+              <ul className="mt-8 grid gap-3">
+                {p.skills.map((s) => (
+                  <li key={s} className="flex items-center gap-3">
+                    <Star className="size-4 shrink-0 text-purple" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="mb-4 text-[15px] text-muted">Where to see it</p>
+              <ul className="grid gap-px bg-line">
+                {p.projects.map((slug) => {
+                  const pr = projects.find((q) => q.slug === slug)!;
+                  return (
+                    <li key={slug}>
+                      <button
+                        type="button"
+                        onClick={() => onOpen(slug)}
+                        data-peek={slug}
+                        className="group flex w-full items-center justify-between gap-4 bg-card px-6 py-5 text-left transition-colors hover:bg-purple hover:text-purple-ink"
+                      >
+                        <span className="font-display text-xl font-medium">{pr.title}</span>
+                        <span className="flex items-center gap-3 text-sm opacity-75">
+                          {pr.kind}
+                          <ArrowUpRightIcon size={16} aria-hidden="true" />
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
   );
 }
 
@@ -411,7 +534,7 @@ function ToolTile({ icon }: { icon: { title: string; hex: string; path: string }
       transition={{ type: "spring", stiffness: 300, damping: 18 }}
     >
       <svg viewBox="0 0 24 24" className="size-10" role="img" aria-label={icon.title}>
-        <path d={icon.path} fill={dark ? "#DBCAAF" : `#${icon.hex}`} />
+        <path d={icon.path} fill={dark ? "currentColor" : `#${icon.hex}`} />
       </svg>
     </motion.span>
   );
@@ -474,7 +597,7 @@ export function Timeline() {
     <>
       {career.map((c) => (
         <div key={c.org} className="relative w-[300px] shrink-0 pr-12 md:w-[392px]">
-          <span className="relative z-10 inline-block rounded-full bg-muted px-4 py-2 font-display text-base font-medium text-[#121212]">
+          <span className="relative z-10 inline-block rounded-full bg-purple px-4 py-2 font-display text-base font-medium text-purple-ink">
             {c.year}
           </span>
           <h3 className="h3 mt-6">{c.org}</h3>
