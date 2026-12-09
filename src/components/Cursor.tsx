@@ -1,3 +1,4 @@
+import { ArrowUpRightIcon, CopyIcon, PlayIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useVelocity, useTransform } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { projects } from "../content";
@@ -54,7 +55,7 @@ export function Cursor() {
 
   if (!enabled) return null;
   const p = peek ? projects.find((q) => q.slug === peek) : undefined;
-  const size = label ? 96 : hover ? 56 : 28;
+  const size = label ? 64 : hover ? 44 : 24;
 
   return (
     <>
@@ -81,7 +82,7 @@ export function Cursor() {
           width: size,
           height: size,
           opacity: visible && !p ? 1 : 0,
-          backgroundColor: label ? "var(--purple)" : "rgba(106,43,224,0)",
+          backgroundColor: label ? "rgba(13,13,13,0.82)" : "rgba(13,13,13,0)",
           borderWidth: label ? 0 : 1.5,
         }}
         transition={{ type: "spring", stiffness: 380, damping: 30 }}
@@ -91,13 +92,13 @@ export function Cursor() {
           {label && (
             <motion.span
               key={label}
-              className="font-display text-[13px] font-bold text-purple-ink"
-              style={{ fontStretch: "112%" }}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
+              className="text-[#ebe6f3]"
+              initial={{ opacity: 0, scale: 0.4, rotate: -45 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.4 }}
+              transition={{ type: "spring", stiffness: 400, damping: 24 }}
             >
-              {label}
+              {label === "Play" ? <PlayIcon size={22} weight="fill" /> : label === "Copy" ? <CopyIcon size={22} /> : <ArrowUpRightIcon size={24} />}
             </motion.span>
           )}
         </AnimatePresence>

@@ -10,7 +10,7 @@
    Anything left empty falls back to a typographic poster in the
    project's own brand colours.
    ===================================================================== */
-import type { Pillar, Project, Reel, Role } from "./types";
+import type { Pillar, Post, Project, Reel, Role } from "./types";
 
 export const site = {
   name: "Cyril Adesegha",
@@ -30,6 +30,7 @@ export const site = {
 export const projects: Project[] = [
   {
     slug: "daily-steeze",
+    category: "Ecommerce",
     title: "Daily Steeze",
     kind: "Fashion ecommerce",
     featured: true,
@@ -66,6 +67,7 @@ export const projects: Project[] = [
   },
   {
     slug: "getmontra",
+    category: "Product",
     title: "GetMontra",
     kind: "Personal finance",
     featured: true,
@@ -102,6 +104,7 @@ export const projects: Project[] = [
   },
   {
     slug: "apply-flow",
+    category: "Product",
     title: "Apply Flow",
     kind: "Education platform",
     featured: true,
@@ -141,6 +144,7 @@ export const projects: Project[] = [
   },
   {
     slug: "creator-os",
+    category: "Motion",
     title: "Creator OS",
     kind: "Video system",
     featured: true,
@@ -174,6 +178,7 @@ export const projects: Project[] = [
   },
   {
     slug: "innovborders",
+    category: "Branding",
     title: "InnovBorders",
     kind: "Brand campaigns",
     featured: true,
@@ -207,6 +212,7 @@ export const projects: Project[] = [
   },
   {
     slug: "vephla-university",
+    category: "Branding",
     title: "Vephla University",
     kind: "Education comms",
     featured: true,
@@ -239,6 +245,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hertisan",
+    category: "Product",
     title: "EC Africa / HERTISAN",
     kind: "Community programmes",
     featured: false,
@@ -273,6 +280,7 @@ export const projects: Project[] = [
   },
   {
     slug: "qnduit",
+    category: "Research",
     title: "Qnduit",
     kind: "Product research",
     featured: false,
@@ -307,6 +315,7 @@ export const projects: Project[] = [
   },
   {
     slug: "vephla-report-agent",
+    category: "Product",
     title: "Vephla Reporting Agent",
     kind: "Reporting automation",
     featured: false,
@@ -336,6 +345,7 @@ export const projects: Project[] = [
   },
   {
     slug: "career-move-strategy",
+    category: "Branding",
     title: "Career Move Strategy",
     kind: "Brand identity",
     featured: false,
@@ -408,4 +418,129 @@ export const tools: Record<string, string[]> = {
 export const credits = [
   "Brands Mind Agency", "NAFA", "Beta Minds Africa", "Zcriptta", "Cosmo & Uni Services", "Cold Sylos", "Akure Tech Hub",
   "NextTED HQ", "Annikedel", "Ondo City Enterprise", "BF Wears", "Jakovie Energy", "Foremost Institute", "Brandsong",
+];
+
+/* Blog: drafts written from the project write-ups above. Edit freely. */
+export const posts: Post[] = [
+  {
+    slug: "colour-first-shopping",
+    title: "Colour First: How Shoppers Actually Find a Shirt",
+    date: "Dec 9, 2026",
+    tags: ["Ecommerce", "UX"],
+    coverFrom: "daily-steeze",
+    intro: "While designing Daily Steeze I noticed something simple: people remember the colour of a shirt before they remember its name. The store had to work the same way.",
+    sections: [
+      {
+        heading: "The problem with dropdowns",
+        body: [
+          "Most stores show one card per product and hide the colours inside a dropdown on the product page. That makes sense for the database, not for the shopper.",
+          "If you spotted the green one, you want to click the green one. Making people open a product to find out whether it comes in green adds a step for no reason.",
+        ],
+      },
+      {
+        heading: "One card per colour",
+        body: [
+          "The homepage shows one card per design, so it stays calm. The shop shows a card for every colourway, so browsing matches how people look.",
+          "When you open a product, it opens on the colour you clicked, with matching photos. That colour stays selected through size selection and into the bag.",
+        ],
+      },
+      {
+        heading: "The other side of the screen",
+        body: [
+          "The same thinking carried into the staff tools. Stock is tracked per size, not per product, because that is what actually runs out.",
+          "Guest checkout shows delivery totals before payment, so nobody meets a surprise at the last step.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "design-by-role",
+    title: "Design by Role, Not by Page",
+    date: "Dec 9, 2026",
+    tags: ["Product", "Education"],
+    coverFrom: "apply-flow",
+    intro: "Apply Flow serves three groups at once: participants, programme staff and administrators. The trick was giving each of them only what they need.",
+    sections: [
+      {
+        heading: "Same work, different screens",
+        body: [
+          "A learner submitting an assignment and the staff member grading it are working on the same thing. They just need very different views of it.",
+          "So I started from roles instead of pages: what does this person need to see and do right now?",
+        ],
+      },
+      {
+        heading: "A small example: Birthday Studio",
+        body: [
+          "A coordinator sees members celebrating this month, with a flyer download beside each name. They sign in with their normal member login.",
+          "They can use approved templates but cannot edit them. The brand stays consistent and the coordinator never has to open a design tool.",
+        ],
+      },
+      {
+        heading: "Why it keeps the system simple",
+        body: [
+          "Small, role-shaped views are easier to build, test and explain than one giant dashboard with permissions bolted on.",
+          "Attendance, group comparisons and certificates all sit in the staff view, in the same flow as the learner’s submission.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "video-as-code",
+    title: "Video as Code: Building Creator OS with Remotion",
+    date: "Dec 9, 2026",
+    tags: ["Motion", "Code"],
+    coverFrom: "creator-os",
+    intro: "Every new video used to start from an empty timeline. Creator OS is my attempt to stop rebuilding the same motion over and over.",
+    sections: [
+      {
+        heading: "Scenes are components",
+        body: [
+          "A video is a sequence of scenes, and each scene is built from React components with props: a title, a caption style, a product shot.",
+          "Change the copy or the brand colour, render again, and the motion stays consistent.",
+        ],
+      },
+      {
+        heading: "What the pipeline covers",
+        body: [
+          "Reusable animated components, scene-based composition, rendering, and a voice pipeline that generates voiceover and syncs it to scenes.",
+          "I proved it out by rendering a multi-scene vertical video end to end.",
+        ],
+      },
+      {
+        heading: "Where it helps most",
+        body: [
+          "Repeatable formats: explainers, product updates and social cuts that share a structure. That is where code beats a blank timeline.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ai-on-the-timeline",
+    title: "Testing AI on a Real Edit",
+    date: "Dec 9, 2026",
+    tags: ["AI", "Video"],
+    coverFrom: "innovborders",
+    intro: "I’m interested in what AI can actually do on an editor’s timeline. My rule: start with a job I really need to do.",
+    sections: [
+      {
+        heading: "Same input, side by side",
+        body: [
+          "When I compare tools I give them the same input, put the outputs next to each other, and say what I would keep or fix.",
+          "A voiceover and a screen recording are usually enough to show the difference.",
+        ],
+      },
+      {
+        heading: "The tools in my workflow",
+        body: [
+          "Whisper for transcripts, FFmpeg for the heavy lifting, HyperFrames for motion and Kokoro for text to speech.",
+        ],
+      },
+      {
+        heading: "Where I still make the call",
+        body: [
+          "AI is fast at the first pass. Pacing, taste and what to cut are still decisions I make myself, and I show exactly where that happened.",
+        ],
+      },
+    ],
+  },
 ];

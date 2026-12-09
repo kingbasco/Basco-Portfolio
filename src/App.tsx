@@ -7,7 +7,7 @@ import { NoirFooter, NoirNav } from "./components/Noir";
 import { Player, type PlayRequest } from "./components/Overlays";
 import { site } from "./content";
 import { ScrollProvider, useScrollApi } from "./lib/scroll";
-import { AboutPage, CaseStudyPage, ContactPage, HomePage, NotFoundPage, WorkPage } from "./pages";
+import { AboutPage, BlogPage, BlogPostPage, CaseStudyPage, ContactPage, HomePage, NotFoundPage, WorkPage } from "./pages";
 
 /** Scroll to the top (or to #hash) on every route change, and upgrade old #work-slug links. */
 function RouteEffects() {
@@ -67,7 +67,10 @@ function Layout() {
           />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/work/:slug" element={<CaseStudyPage />} />
+          <Route path="/works" element={<Navigate to="/work" replace />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFoundPage />} />

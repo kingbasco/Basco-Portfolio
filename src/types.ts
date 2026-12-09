@@ -23,6 +23,8 @@ export interface ProjectLink {
 
 export interface Project {
   slug: string;
+  /** used by the filter on the Work page */
+  category: "Product" | "Ecommerce" | "Branding" | "Motion" | "Research";
   title: string;
   kind: string;
   featured: boolean;
@@ -67,3 +69,14 @@ export type Pillar = {
   skills: string[];
   projects: string[];
 };
+
+export interface Post {
+  slug: string;
+  title: string;
+  date: string;
+  tags: string[];
+  /** project slug whose poster is used as the cover */
+  coverFrom: string;
+  intro: string;
+  sections: { heading: string; body: string[] }[];
+}

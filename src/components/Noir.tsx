@@ -3,8 +3,6 @@ import {
   ArrowRightIcon,
   ArrowUpRightIcon,
   CaretDownIcon,
-  CheckIcon,
-  CopyIcon,
   CubeIcon,
   FlowArrowIcon,
   LightbulbIcon,
@@ -27,12 +25,15 @@ import {
 } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { BtnInner, Roll, WaveLines } from "./fx";
 import { adobeLogos } from "../adobeLogos";
 import {
   siClaude,
   siCloudflare,
   siDavinciresolve,
+  siBehance,
   siFigma,
+  siInstagram,
   siGithub,
   siShopify,
   siSketch,
@@ -157,6 +158,7 @@ export function NoirNav() {
     ["Home", "/"],
     ["Work", "/work"],
     ["About", "/about"],
+    ["Blog", "/blog"],
     ["Contact", "/contact"],
   ];
   return (
@@ -174,9 +176,9 @@ export function NoirNav() {
                 key={to}
                 to={to}
                 end={to === "/"}
-                className={({ isActive }) => `text-[15px] font-medium uppercase transition-colors hover:text-purple ${isActive ? "text-purple" : ""}`}
+                className={({ isActive }) => `text-[15px] font-medium uppercase ${isActive ? "text-purple" : ""}`}
               >
-                {l}
+                <Roll text={l.toUpperCase()} />
               </NavLink>
             ))}
           </nav>
@@ -184,7 +186,7 @@ export function NoirNav() {
             <ThemeToggle />
             <Magnetic strength={0.2}>
               <Link to="/contact" aria-label="Let’s talk" className="btn btn-accent size-12 min-h-12 p-0 text-[15px] sm:size-auto sm:px-5 md:min-h-14 md:px-6">
-                <span className="hidden sm:inline">Let’s talk</span> <ArrowUpRightIcon size={18} aria-hidden="true" />
+                <BtnInner><span className="hidden sm:inline">Let’s talk</span></BtnInner>
               </Link>
             </Magnetic>
           </div>
@@ -206,8 +208,8 @@ export function NoirNav() {
 
 export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: () => void }) {
   return (
-    <section id="top" className="frame hero-waves relative overflow-hidden pt-[136px] lg:pt-[92px]">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,transparent_20%,var(--paper)_75%)]" aria-hidden="true" />
+    <section id="top" className="frame relative overflow-hidden pt-[136px] lg:pt-[92px]">
+      <WaveLines />
       <div className="band relative grid items-center gap-14 pb-24 pt-16 lg:min-h-[860px] lg:grid-cols-[1.15fr_0.85fr] lg:pt-0">
         <div>
           <h1 className="font-display text-[clamp(48px,6.2vw,80px)] font-semibold leading-[1.2]">
@@ -228,10 +230,10 @@ export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: ()
             <p className="mt-6 max-w-[46ch]">Product designer and creative technologist. I design interfaces, build them in code, and make the motion that launches them.</p>
             <div className="mt-12 flex flex-wrap gap-4">
               <Magnetic strength={0.2}>
-                <Link to="/contact" className="btn btn-accent">Connect now <ArrowUpRightIcon size={18} aria-hidden="true" /></Link>
+                <Link to="/contact" className="btn btn-accent"><BtnInner>Connect now</BtnInner></Link>
               </Magnetic>
               <Magnetic strength={0.2}>
-                <a href="#work" className="btn btn-dark">See the work</a>
+                <Link to="/work" className="btn btn-dark"><BtnInner>See the work</BtnInner></Link>
               </Magnetic>
             </div>
             <div className="mt-12 flex flex-wrap items-center gap-x-12 gap-y-6">
@@ -449,15 +451,15 @@ export function NoirWork({
         <div className="grid gap-8 md:grid-cols-2">
           {featured.map((p, i) => (
             <Rise key={p.slug} delay={(i % 2) * 0.08}>
-              <Link to={`/work/${p.slug}`} onClick={() => onOpen(p.slug)} data-cursor="View" className="group block bg-paper-2 p-8">
+              <Link to={`/work/${p.slug}`} onClick={() => onOpen(p.slug)} data-cursor="View" className="group block bg-paper-2 p-8 transition-colors duration-500 ease-out-expo hover:bg-purple">
                 <div className="aspect-square overflow-hidden">
                   <div className="size-full transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]">
                     <Poster title={p.title} kind={p.kind} palette={p.palette} shape={p.shape} cover={p.cover} />
                   </div>
                 </div>
                 <div className="flex items-center justify-between gap-4 pt-6">
-                  <h3 className="h3 transition-colors group-hover:text-purple">{p.title}</h3>
-                  <p className="font-display text-sm font-medium">/ {p.kind}</p>
+                  <h3 className="h3 transition-colors duration-500 group-hover:text-purple-ink">{p.title}</h3>
+                  <p className="font-display text-sm font-medium transition-colors duration-500 group-hover:text-purple-ink">/ {p.kind}</p>
                 </div>
               </Link>
             </Rise>
@@ -837,52 +839,114 @@ export function Faq() {
   );
 }
 
-/* ---------- footer / contact ---------- */
+/* ---------- footer (Noirspace layout) ---------- */
+
+function FooterLink({ to, label, external = false }: { to: string; label: string; external?: boolean }) {
+  const cls = "group flex items-center justify-between border-b border-dashed border-line py-4 uppercase";
+  const inner = (
+    <>
+      <Roll text={label} />
+      <ArrowUpRightIcon size={18} className="transition-transform duration-500 ease-out-expo group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-purple" aria-hidden="true" />
+    </>
+  );
+  return external ? (
+    <a href={to} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
+  ) : to.startsWith("mailto:") ? (
+    <a href={to} className={cls}>{inner}</a>
+  ) : (
+    <Link to={to} className={cls}>{inner}</Link>
+  );
+}
+
+const social: { label: string; url: string; icon: { path: string; hex: string } }[] = [
+  { label: "Behance (product & UI)", url: "https://behance.net/bascocreative", icon: siBehance },
+  { label: "GitHub", url: "https://github.com/kingbasco", icon: siGithub },
+  { label: "Behance (brand & graphics)", url: "https://behance.net/kingbasco", icon: siBehance },
+  { label: "Instagram showreel", url: "https://www.instagram.com/reel/DgMu4UVxxKb/", icon: siInstagram },
+];
 
 export function NoirFooter() {
-  const [copied, setCopied] = useState<"idle" | "ok" | "fail">("idle");
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(site.email); setCopied("ok"); } catch { setCopied("fail"); }
-    setTimeout(() => setCopied("idle"), 2400);
+  const [from, setFrom] = useState("");
+  const send = (e: React.FormEvent) => {
+    e.preventDefault();
+    const body = `Hi Basco,%0D%0A%0D%0AI'd like to talk about a project. You can reach me at ${encodeURIComponent(from)}.`;
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Project enquiry")}&body=${body}`;
   };
-  const links = site.links.filter((l) => l.url);
   return (
     <footer className="frame">
-      <div className="rule band grid gap-14 py-[84px] lg:grid-cols-[1fr_1fr]">
-        <div>
+      <div className="rule band grid grid-cols-1 gap-14 py-[84px] lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="min-w-0">
           <p className="font-display text-xl">Basco © 2026</p>
-          <p className="mt-4 max-w-[46ch]">Designing products, building them in code and making the motion that launches them. If you have a product, a brand or a role in mind, let’s talk.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={`mailto:${site.email}`} className="btn btn-accent">Email me <ArrowUpRightIcon size={18} aria-hidden="true" /></a>
-            <button type="button" onClick={copy} className="btn btn-dark" data-cursor="Copy">
-              {copied === "ok" ? <CheckIcon size={18} aria-hidden="true" /> : <CopyIcon size={18} aria-hidden="true" />}
-              {copied === "ok" ? "Copied" : "Copy email"}
-            </button>
-          </div>
-          <p className="mt-3 min-h-6 text-sm text-muted" aria-live="polite">{copied === "fail" ? "Copy failed. The address is below." : ""}</p>
+          <p className="mt-4 max-w-[44ch]">
+            Designing products, building them in code and making the motion that launches them. If your product has friction instead of
+            flow, drop me a line and let’s make something that just works.
+          </p>
+          <form onSubmit={send} className="mt-8 flex max-w-[460px] gap-2">
+            <label htmlFor="footer-email" className="sr-only">Your email</label>
+            <input
+              id="footer-email"
+              type="email"
+              required
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
+              placeholder="sample@company.com"
+              className="min-h-14 min-w-0 flex-1 bg-paper-2 px-4 text-base text-ink placeholder:text-muted focus:outline-2 focus:outline-purple"
+            />
+            <button type="submit" className="btn btn-accent shrink-0 px-8"><BtnInner arrow={false}>Submit</BtnInner></button>
+          </form>
+          <p className="mt-2 text-[13px] text-muted">Opens your email app with a message to me.</p>
         </div>
-        <div className="grid grid-cols-2 gap-x-10 gap-y-4 self-start uppercase">
-          <div className="grid gap-4">
-            <Link to="/work" className="hover:text-purple">Works</Link>
-            <Link to="/about" className="hover:text-purple">About</Link>
-            <Link to="/contact" className="hover:text-purple">Contact</Link>
-            <a href="#top" className="hover:text-purple">Back to top</a>
+        <div className="grid min-w-0 grid-cols-2 gap-x-4 self-start sm:gap-x-8 [&>*]:min-w-0">
+          <div>
+            <FooterLink to="/work" label="Works" />
+            <FooterLink to="/blog" label="Blog" />
+            <FooterLink to="/about" label="About" />
+            <FooterLink to="/contact" label="Contact" />
           </div>
-          <div className="grid gap-4">
-            <a href={`mailto:${site.email}`} className="hover:text-purple">Email me</a>
-            <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-purple">Resume</a>
-            {links.map((l) => (
-              <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="hover:text-purple">{l.label.replace(", ", " ")}</a>
-            ))}
+          <div>
+            <FooterLink to={`mailto:${site.email}`} label="Email me" />
+            <FooterLink to={resumeUrl} label="Resume" external />
+            <FooterLink to="https://github.com/kingbasco" label="GitHub" external />
+            <FooterLink to="https://behance.net/bascocreative" label="Behance" external />
           </div>
         </div>
       </div>
-      <div className="rule band flex flex-wrap items-end justify-between gap-6 pb-10 pt-14">
-        <div>
+
+      <div className="rule grid items-stretch md:grid-cols-[1fr_auto]">
+        <div className="band py-8">
           <p className="font-display text-xl">Contact me:</p>
-          <a href={`mailto:${site.email}`} className="font-display text-[clamp(22px,4vw,56px)] font-medium break-all hover:text-purple">{site.email}</a>
+          <a href={`mailto:${site.email}`} className="font-display text-xl transition-colors hover:text-purple">{site.email}</a>
         </div>
-        <p className="text-[15px] text-muted">Layout based on the Noirspace template by nxson.</p>
+        <ul className="flex min-w-0 border-t border-line md:border-t-0">
+          {social.map((s) => (
+            <li key={s.label} className="min-w-0 flex-1 border-l border-line first:border-l-0 md:flex-none md:first:border-l">
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                title={s.label}
+                className="grid h-full min-h-[96px] place-items-center px-4 transition-colors sm:px-8 duration-300 hover:bg-purple hover:text-purple-ink"
+              >
+                <svg viewBox="0 0 24 24" className="size-9" aria-hidden="true"><path d={s.icon.path} fill="currentColor" /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="rule band py-[72px]">
+        <Link to="/" aria-label="Basco, home" className="group flex items-center gap-[3vw]">
+          <span className="grid aspect-square w-[clamp(60px,15.4vw,252px)] shrink-0 place-items-center bg-purple font-display text-[clamp(44px,11vw,180px)] font-extrabold leading-none text-purple-ink transition-transform duration-700 ease-out-expo group-hover:-rotate-6">
+            <span className="-mt-[0.1em]">b</span>
+          </span>
+          <span className="font-display text-[clamp(80px,22vw,360px)] font-semibold leading-[0.85] tracking-[-0.04em] text-muted">Basco</span>
+        </Link>
+      </div>
+
+      <div className="rule band flex flex-wrap items-center justify-between gap-4 py-6">
+        <span className="grid size-8 place-items-center bg-purple font-display text-lg font-extrabold text-purple-ink" aria-hidden="true">b</span>
+        <p className="text-[15px]">Built by Basco 2026. Layout from the Noirspace template by nxson.</p>
       </div>
     </footer>
   );
