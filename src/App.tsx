@@ -2,6 +2,7 @@ import { AnimatePresence, LayoutGroup, MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { Loader } from "./components/Chrome";
 import { Cursor } from "./components/Cursor";
+import { Marquee } from "./components/Hero";
 import { Approach, ClientStrip, WhatIDo, Faq, MotionReels, NoirFooter, NoirHero, NoirNav, NoirWork, Services, Timeline, Toolkit } from "./components/Noir";
 import { Player, Spotlight, type PlayRequest } from "./components/Overlays";
 import { projects, site } from "./content";
@@ -36,6 +37,9 @@ function Page() {
       <NoirNav />
       <main>
         <NoirHero ready={ready} onPlayReel={() => setPlay({ title: "Showreel 2026", video: site.showreel })} />
+        <div className="overflow-hidden py-8">
+          <Marquee />
+        </div>
         <ClientStrip />
         <WhatIDo onOpen={route.open} />
         <NoirWork onOpen={route.open} />
