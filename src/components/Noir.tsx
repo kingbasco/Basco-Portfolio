@@ -23,6 +23,7 @@ import {
   AnimatePresence,
   motion,
   animate,
+  useAnimationFrame,
   useInView,
   useReducedMotion,
   useMotionValueEvent,
@@ -60,6 +61,7 @@ import { Magnetic } from "./Cursor";
 import { Poster } from "./Poster";
 import { ReelFace } from "./Reels";
 import { onSoundChange, setSound, soundOn, tick } from "../lib/tick";
+import { Centred, useCentered } from "./Motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
@@ -87,8 +89,8 @@ export function Rise({ children, className = "", delay = 0, y = 40 }: { children
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y, filter: "blur(10px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.9, delay, ease }}
     >
@@ -381,7 +383,8 @@ export function NoirWork({
         <div className="grid gap-8 md:grid-cols-2">
           {featured.map((p, i) => (
             <Rise key={p.slug} delay={(i % 2) * 0.08}>
-              <Link to={`/work/${p.slug}`} onClick={() => onOpen(p.slug)} data-cursor="View" className="group block bg-paper-2 p-8 transition-colors duration-500 ease-out-expo hover:bg-purple">
+              <Centred>
+              <Link to={`/work/${p.slug}`} onClick={() => onOpen(p.slug)} data-cursor="View" className="block bg-paper-2 p-8 transition-colors duration-500 ease-out-expo group-hover:bg-purple">
                 <div className="aspect-square overflow-hidden">
                   <div className="size-full transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]">
                     <Poster title={p.title} kind={p.kind} palette={p.palette} shape={p.shape} cover={p.cover} />
@@ -392,6 +395,7 @@ export function NoirWork({
                   <p className="font-display text-sm font-medium transition-colors duration-500 group-hover:text-purple-ink">/ {p.kind}</p>
                 </div>
               </Link>
+              </Centred>
             </Rise>
           ))}
         </div>
@@ -460,6 +464,7 @@ const steps = [
 
 /* One approach card: tilts toward the pointer, a spotlight follows it, the icon wakes up and a progress line fills. */
 function ApproachCard({ s, i }: { s: (typeof steps)[number]; i: number }) {
+  const [cref, centred] = useCentered<HTMLDivElement>();
   const ref = useRef<HTMLDivElement>(null);
   const rx = useSpring(0, { stiffness: 200, damping: 20 });
   const ry = useSpring(0, { stiffness: 200, damping: 20 });
@@ -476,12 +481,13 @@ function ApproachCard({ s, i }: { s: (typeof steps)[number]; i: number }) {
   };
   const leave = () => { rx.set(0); ry.set(0); };
   return (
+    <div ref={cref} className="group h-full" data-on={centred || undefined}>
     <motion.div
       ref={ref}
       onPointerMove={move}
       onPointerLeave={leave}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      className="approach-card group relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden bg-card p-10 lg:min-h-[560px]"
+      className="approach-card relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden bg-card p-10 lg:min-h-[560px]"
     >
       <span className="approach-glow pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
       <span className="relative flex items-center justify-between">
@@ -501,6 +507,7 @@ function ApproachCard({ s, i }: { s: (typeof steps)[number]; i: number }) {
         </span>
       </span>
     </motion.div>
+    </div>
   );
 }
 
@@ -723,6 +730,42 @@ function SoundToggle() {
   );
 }
 
+function MobileEntry({ c }: { c: (typeof career)[number] }) {
+  const [ref, on] = useCentered<HTMLLIElement>();
+  return (
+    <motion.li
+      ref={ref}
+      className="relative pl-8"
+      initial={{ opacity: 0, x: 30, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.7, ease }}
+    >
+      <span className={`absolute -left-[7px] top-3 size-3.5 rounded-full border-2 transition-all duration-500 ${on ? "scale-125 border-purple bg-purple" : "border-line-strong bg-paper"}`} aria-hidden="true" />
+      <span className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-base font-medium transition-colors duration-500 ${on ? "bg-purple text-purple-ink" : "bg-muted text-paper"}`}>
+        <span className="size-1 rounded-full bg-current" aria-hidden="true" />
+        {c.year}
+      </span>
+      <h3 className={`h3 mt-4 transition-colors duration-500 ${on ? "text-purple" : ""}`}>{c.org}</h3>
+      <p className="mt-1 font-mono text-[15px]">{c.role}</p>
+      <p className="mt-2 text-[15px] text-muted">{c.what}</p>
+    </motion.li>
+  );
+}
+
+function MobileTimeline() {
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 60%", "end 60%"] });
+  return (
+    <div className="band pb-24 md:hidden">
+      <ol ref={ref} className="relative grid gap-12 border-l border-line">
+        <motion.span className="absolute -left-px top-0 h-full w-0.5 origin-top bg-purple" style={{ scaleY: scrollYProgress }} aria-hidden="true" />
+        {career.map((c) => <MobileEntry key={c.org} c={c} />)}
+      </ol>
+    </div>
+  );
+}
+
 export function Timeline() {
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -856,20 +899,8 @@ export function Timeline() {
         </div>
       </div>
 
-      {/* Mobile: vertical list */}
-      <ol className="band grid gap-10 border-l border-line pb-24 md:hidden">
-        {career.map((c) => (
-          <li key={c.org}>
-            <span className="inline-flex items-center gap-2 rounded-full bg-purple px-4 py-2 font-display text-base font-medium text-purple-ink">
-              <span className="size-1 rounded-full bg-current" aria-hidden="true" />
-              {c.year}
-            </span>
-            <h3 className="h3 mt-4">{c.org}</h3>
-            <p className="mt-1 font-mono text-[15px]">{c.role}</p>
-            <p className="mt-2 text-[15px] text-muted">{c.what}</p>
-          </li>
-        ))}
-      </ol>
+      {/* Mobile: vertical list with a line that fills as you scroll; the entry in the middle lights up */}
+      <MobileTimeline />
     </section>
   );
 }
@@ -1027,56 +1058,191 @@ function QuoteCarousel() {
   );
 }
 
+/* A card that tilts toward the pointer with a glow under it. On touch screens it lights up when centred. */
+function TiltCard({ children, className = "", delay = 0 }: { children: (on: boolean) => ReactNode; className?: string; delay?: number }) {
+  const [wrapRef, centred] = useCentered<HTMLDivElement>();
+  const ref = useRef<HTMLDivElement>(null);
+  const [hover, setHover] = useState(false);
+  const rx = useSpring(0, { stiffness: 200, damping: 20 });
+  const ry = useSpring(0, { stiffness: 200, damping: 20 });
+  const move = (e: React.PointerEvent) => {
+    const el = ref.current;
+    if (!el || e.pointerType !== "mouse") return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    rx.set((0.5 - py) * 8);
+    ry.set((px - 0.5) * 10);
+    el.style.setProperty("--mx", `${px * 100}%`);
+    el.style.setProperty("--my", `${py * 100}%`);
+  };
+  const on = hover || centred;
+  return (
+    <motion.div
+      ref={wrapRef}
+      className="min-w-0"
+      initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.9, delay, ease }}
+    >
+      <motion.div
+        ref={ref}
+        onPointerMove={move}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+        onPointerLeave={() => { setHover(false); rx.set(0); ry.set(0); }}
+        style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+        className={`relative h-full overflow-hidden bg-card ${className}`}
+      >
+        <span className={`approach-glow pointer-events-none absolute inset-0 transition-opacity duration-500 ${on ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
+        <div className="relative h-full">{children(on)}</div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export function Stories() {
-  const initials = credits.slice(0, 4).map((c) => c.split(/\s+/).map((w) => w[0]).join("").slice(0, 2));
+  const [open, setOpen] = useState(false);
+  const years = new Date().getFullYear() - sinceYear;
+  const brands = credits.slice(0, 5);
+  const initials = (c: string) => c.split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
   return (
     <section className="frame">
       <div className="rule band py-[120px]">
         <SectionHead title="Real Stories, Real Results" link={{ label: "Start a Project", href: "/contact" }} />
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="grid gap-4">
-            <Rise className="flex min-h-[92px] items-center justify-center gap-3 bg-card px-6 py-6">
-              <span className="flex -space-x-2" aria-hidden="true">
-                {initials.map((x) => (
-                  <span key={x} className="grid size-9 place-items-center rounded-full border-2 border-card bg-paper-2 font-mono text-[11px] text-ink">{x}</span>
-                ))}
-                <span className="grid size-9 place-items-center rounded-full border-2 border-card bg-purple text-purple-ink"><SealCheckIcon size={18} weight="fill" /></span>
-              </span>
-              <span className="font-mono text-[15px]">{credits.length}+ brands credited</span>
-            </Rise>
-            <Rise className="flex min-h-[280px] flex-col justify-between gap-10 bg-card p-[clamp(24px,3vw,40px)]" delay={0.05}>
-              <h3 className="h3 max-w-[18ch]">Design, code and motion from one person</h3>
-              <span>
-                <span className="block font-display text-[clamp(44px,4.4vw,64px)] font-medium leading-none text-purple"><CountUp to={new Date().getFullYear() - sinceYear} suffix="+" /></span>
-                <span className="mt-2 block font-mono text-[15px]">Years designing, since {sinceYear}</span>
-              </span>
-            </Rise>
+        <div className="grid gap-4 md:grid-cols-2 [&>*]:min-w-0">
+          <div className="grid min-w-0 gap-4">
+            {/* brands: the avatars fan out and name themselves */}
+            <TiltCard className="flex min-h-[92px] items-center justify-center gap-4 px-6 py-6">
+              {(on) => (
+                <div className="flex h-full flex-wrap items-center justify-center gap-4">
+                  <span className="flex" aria-hidden="true">
+                    {brands.map((c, k) => (
+                      <motion.span
+                        key={c}
+                        title={c}
+                        className="group/av relative grid size-9 place-items-center rounded-full border-2 border-card bg-paper-2 font-mono text-[11px] text-ink"
+                        animate={{ marginLeft: k === 0 ? 0 : on ? 6 : -8, y: on ? [0, -6, 0] : 0 }}
+                        transition={{ marginLeft: { type: "spring", stiffness: 260, damping: 20 }, y: { duration: 0.5, delay: k * 0.06 } }}
+                        whileHover={{ scale: 1.2, zIndex: 2 }}
+                      >
+                        {initials(c)}
+                        <span className="pointer-events-none absolute bottom-full mb-2 whitespace-nowrap bg-ink px-2 py-1 font-display text-[11px] text-paper opacity-0 transition-opacity group-hover/av:opacity-100">{c}</span>
+                      </motion.span>
+                    ))}
+                    <motion.span
+                      className="ml-[-8px] grid size-9 place-items-center rounded-full border-2 border-card bg-purple text-purple-ink"
+                      animate={{ rotate: on ? 360 : 0, marginLeft: on ? 6 : -8 }}
+                      transition={{ type: "spring", stiffness: 120, damping: 14 }}
+                    >
+                      <SealCheckIcon size={18} weight="fill" />
+                    </motion.span>
+                  </span>
+                  <span className="font-mono text-[15px]"><CountUp to={credits.length} key={on ? "a" : "b"} />+ brands credited</span>
+                </div>
+              )}
+            </TiltCard>
+
+            {/* years: a strip of years lights up from 2016 to now */}
+            <TiltCard className="min-h-[280px] p-[clamp(24px,3vw,40px)]" delay={0.05}>
+              {(on) => (
+                <div className="flex h-full flex-col justify-between gap-10">
+                  <h3 className="h3 max-w-[18ch]">Design, code and motion from one person</h3>
+                  <div>
+                    <div className="mb-6 flex gap-1" aria-hidden="true">
+                      {Array.from({ length: years + 1 }, (_, k) => (
+                        <motion.span
+                          key={k}
+                          className="h-6 flex-1 origin-bottom"
+                          initial={{ backgroundColor: "var(--line)", scaleY: 0.4 }}
+                          whileInView={{ backgroundColor: "var(--purple)", scaleY: 1 }}
+                          animate={on ? { scaleY: [1, 1.6, 1] } : undefined}
+                          viewport={{ once: true }}
+                          transition={{ delay: (on ? 0 : 0.4) + k * 0.06, duration: 0.4 }}
+                          title={String(sinceYear + k)}
+                        />
+                      ))}
+                    </div>
+                    <span className="block font-display text-[clamp(44px,4.4vw,64px)] font-medium leading-none text-purple">
+                      <CountUp to={years} suffix="+" key={on ? "a" : "b"} />
+                    </span>
+                    <span className="mt-2 flex justify-between font-mono text-[15px]">
+                      <span>Years designing, since {sinceYear}</span>
+                    </span>
+                  </div>
+                </div>
+              )}
+            </TiltCard>
           </div>
-          <div className="grid gap-4">
-            <Rise className="flex min-h-[280px] flex-col justify-between gap-10 bg-card p-[clamp(24px,3vw,40px)]" delay={0.1}>
-              <h3 className="h3 max-w-[20ch]">Products, brands and films for teams in Nigeria and remote</h3>
-              <span>
-                <span className="block font-display text-[clamp(44px,4.4vw,64px)] font-medium leading-none text-purple"><CountUp to={projects.length} /></span>
-                <span className="mt-2 block font-mono text-[15px]">Case studies on this site</span>
-              </span>
-            </Rise>
-            <Rise className="flex min-h-[92px] flex-wrap items-center justify-center gap-4 bg-card px-6 py-6" delay={0.15}>
-              <span className="inline-flex items-center gap-2 font-mono text-[15px]">
-                <LightningIcon size={18} weight="fill" className="text-purple" aria-hidden="true" />
-                Available for freelance and remote roles
-              </span>
-              <span className="relative inline-flex h-7 w-12 items-center rounded-full bg-purple p-1" aria-hidden="true">
-                <motion.span
-                  className="grid size-5 place-items-center rounded-full bg-purple-ink text-purple"
-                  initial={{ x: 0 }}
-                  whileInView={{ x: 20 }}
-                  viewport={{ once: true }}
-                  transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.4 }}
-                >
-                  <CheckIcon size={12} weight="bold" />
-                </motion.span>
-              </span>
-            </Rise>
+
+          <div className="grid min-w-0 gap-4">
+            {/* case studies: project names roll past */}
+            <TiltCard className="min-h-[280px] p-[clamp(24px,3vw,40px)]" delay={0.1}>
+              {(on) => (
+                <div className="flex h-full flex-col justify-between gap-10">
+                  <h3 className="h3 max-w-[20ch]">Products, brands and films for teams in Nigeria and remote</h3>
+                  <div>
+                    <div className="mb-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_15%,#000_85%,transparent)]" aria-hidden="true">
+                      <div className="flex w-max gap-2" style={{ animation: `marquee ${on ? 10 : 24}s linear infinite` }}>
+                        {[...projects, ...projects].map((pr, k) => (
+                          <span key={k} className={`whitespace-nowrap border px-3 py-1 font-mono text-[12px] transition-colors duration-500 ${on ? "border-purple text-purple" : "border-line text-muted"}`}>{pr.title}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <span className="block font-display text-[clamp(44px,4.4vw,64px)] font-medium leading-none text-purple">
+                      <CountUp to={projects.length} key={on ? "a" : "b"} />
+                    </span>
+                    <Link to="/work" className="link-underline mt-2 inline-block font-mono text-[15px]">Case studies on this site</Link>
+                  </div>
+                </div>
+              )}
+            </TiltCard>
+
+            {/* availability: the switch is real, flip it */}
+            <TiltCard className="min-h-[92px] px-6 py-6" delay={0.15}>
+              {() => (
+                <div className="flex h-full flex-wrap items-center justify-center gap-4">
+                  <span className="inline-flex items-center gap-2 font-mono text-[15px]">
+                    <span className="relative grid size-4 place-items-center" aria-hidden="true">
+                      <span className="absolute inset-0 animate-ping rounded-full bg-purple/40" />
+                      <LightningIcon size={16} weight="fill" className="relative text-purple" />
+                    </span>
+                    Available for freelance and remote roles
+                  </span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={open}
+                    aria-label="Show how to book me"
+                    onClick={() => setOpen((v) => !v)}
+                    className="relative inline-flex h-7 w-12 items-center rounded-full bg-purple p-1"
+                  >
+                    <motion.span
+                      className="grid size-5 place-items-center rounded-full bg-purple-ink text-purple"
+                      initial={{ x: 0 }}
+                      whileInView={{ x: 20 }}
+                      animate={{ x: 20, rotate: open ? 360 : 0 }}
+                      viewport={{ once: true }}
+                      transition={{ type: "spring", stiffness: 300, damping: 18, delay: open ? 0 : 0.4 }}
+                    >
+                      <CheckIcon size={12} weight="bold" />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence>
+                    {open && (
+                      <motion.span
+                        className="basis-full text-center"
+                        initial={{ opacity: 0, height: 0, y: -8 }}
+                        animate={{ opacity: 1, height: "auto", y: 0 }}
+                        exit={{ opacity: 0, height: 0 }}
+                      >
+                        <Link to="/contact" className="btn btn-accent mt-2 inline-flex px-6 py-3"><BtnInner>Book a call</BtnInner></Link>
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )}
+            </TiltCard>
           </div>
         </div>
 
@@ -1088,103 +1254,123 @@ export function Stories() {
 
 /* ---------- motion reels ---------- */
 
-export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
-  const strip = useRef<HTMLDivElement>(null);
-  const drag = useRef({ down: false, x: 0, left: 0, moved: 0 });
-  const progress = useMotionValue(0);
-  const bar = useSpring(progress, { stiffness: 200, damping: 30 });
-  const [edge, setEdge] = useState({ start: true, end: false });
+const REEL_SPEED = 38; // px per second: slow enough to read, quick enough to feel alive
 
-  const sync = () => {
-    const el = strip.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    progress.set(el.scrollWidth > 0 ? (el.scrollLeft + el.clientWidth) / el.scrollWidth : 1);
-    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft > max - 8 });
+export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
+  const set = useRef<HTMLDivElement>(null); // one copy of the cards; the loop wraps at its width
+  const x = useMotionValue(0);
+  const progress = useMotionValue(0);
+  const hovered = useRef(false);
+  const drag = useRef({ down: false, x: 0, start: 0, moved: 0, id: -1 });
+  const nudge = useRef<ReturnType<typeof animate> | null>(null);
+  const reduce = useReducedMotion();
+  const box = useRef<HTMLDivElement>(null);
+  const inView = useInView(box, { amount: 0.1 });
+
+  const wrap = (v: number) => {
+    const w = (set.current?.offsetWidth ?? 1) + 24; // one copy plus the gap to the next
+    let n = v % w;
+    if (n > 0) n -= w;
+    return n;
   };
-  useEffect(() => { sync(); window.addEventListener("resize", sync); return () => window.removeEventListener("resize", sync); }, []);
+
+  // The strip drifts on its own in a seamless loop; it pauses while hovered, dragged or off screen.
+  useAnimationFrame((_, delta) => {
+    if (reduce || !inView || hovered.current || drag.current.down || nudge.current) return;
+    const nx = wrap(x.get() - (REEL_SPEED * delta) / 1000);
+    x.set(nx);
+  });
+  useMotionValueEvent(x, "change", (v) => {
+    const w = (set.current?.offsetWidth ?? 1) + 24;
+    progress.set(-wrap(v) / w);
+  });
 
   const step = (dir: number) => {
-    const el = strip.current;
-    if (!el) return;
-    const card = el.querySelector("button");
-    el.scrollBy({ left: dir * ((card?.getBoundingClientRect().width ?? 300) + 24), behavior: "smooth" });
+    const card = set.current?.querySelector("button");
+    const by = ((card?.getBoundingClientRect().width ?? 300) + 24) * dir;
+    nudge.current?.stop();
+    nudge.current = animate(x, x.get() - by, {
+      duration: 0.7,
+      ease,
+      onUpdate: (v) => x.set(wrap(v)),
+      onComplete: () => { nudge.current = null; },
+    });
   };
 
-  const arrow = "grid size-12 place-items-center bg-paper-2 transition-colors duration-300 hover:bg-purple hover:text-purple-ink disabled:pointer-events-none disabled:opacity-30";
+  const arrow = "grid size-12 place-items-center bg-paper-2 transition-colors duration-300 hover:bg-purple hover:text-purple-ink";
+  const cards = (copy: number) =>
+    reels.map((r) => {
+      const wide = r.format === "landscape";
+      return (
+        <button
+          key={`${copy}-${r.title}`}
+          type="button"
+          onClick={() => onPlay(r)}
+          data-cursor="Play"
+          draggable={false}
+          tabIndex={copy === 0 ? 0 : -1}
+          aria-hidden={copy === 0 ? undefined : true}
+          onFocus={() => (hovered.current = true)}
+          onBlur={() => (hovered.current = false)}
+          className="group shrink-0 bg-paper-2 p-4 text-left"
+        >
+          <span className={`relative block overflow-hidden ${wide ? "aspect-video" : "aspect-[9/16]"} h-[360px] md:h-[480px]`}>
+            <span className="block size-full transition-transform duration-700 ease-out-expo group-hover:scale-105"><ReelFace reel={r} /></span>
+            <span className="absolute right-3 top-3 grid size-12 place-items-center bg-purple text-purple-ink transition-transform duration-500 ease-out-expo group-hover:scale-110"><PlayIcon size={18} weight="fill" aria-hidden="true" /></span>
+          </span>
+          <span className="flex items-center justify-between gap-4 pt-4">
+            <span className="font-display text-xl font-medium">{r.client}</span>
+            <span className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.04em] text-muted">
+              <span className={`inline-block border border-current ${wide ? "h-2.5 w-4" : "h-4 w-2.5"}`} aria-hidden="true" />
+              {wide ? "16:9" : "9:16"}
+            </span>
+          </span>
+        </button>
+      );
+    });
 
   return (
     <section id="reels" className="frame">
       <div className="rule band py-[120px]">
         <SectionHead title="Motion & Reels" />
         <div className="-mt-6 mb-10 flex flex-wrap items-end justify-between gap-6">
-          <p className="max-w-[60ch] text-muted">Vertical cuts for social, and landscape motion graphics for launches, explainers and campaigns. Drag, swipe or use the arrows.</p>
+          <p className="max-w-[60ch] text-muted">Vertical cuts for social, and landscape motion graphics for launches, explainers and campaigns. Hover to pause, drag or use the arrows.</p>
           <div className="flex gap-2">
-            <button type="button" aria-label="Previous reels" onClick={() => step(-1)} disabled={edge.start} className={arrow}><ArrowLeftIcon size={20} /></button>
-            <button type="button" aria-label="Next reels" onClick={() => step(1)} disabled={edge.end} className={arrow}><ArrowRightIcon size={20} /></button>
+            <button type="button" aria-label="Previous reels" onClick={() => step(-1)} className={arrow}><ArrowLeftIcon size={20} /></button>
+            <button type="button" aria-label="Next reels" onClick={() => step(1)} className={arrow}><ArrowRightIcon size={20} /></button>
           </div>
         </div>
         <div
-          ref={strip}
-          tabIndex={0}
-          aria-label="Reels. Scroll sideways, drag, or use the arrow keys."
-          onScroll={sync}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
-            if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-          }}
+          ref={box}
+          className="-mx-[clamp(20px,5.8vw,84px)] cursor-grab touch-pan-y overflow-hidden active:cursor-grabbing"
+          onPointerEnter={(e) => { if (e.pointerType === "mouse") hovered.current = true; }}
+          onPointerLeave={() => { hovered.current = false; drag.current.down = false; }}
           onPointerDown={(e) => {
-            if (e.pointerType !== "mouse") return;
-            drag.current = { down: true, x: e.clientX, left: strip.current!.scrollLeft, moved: 0 };
+            nudge.current?.stop(); nudge.current = null;
+            drag.current = { down: true, x: e.clientX, start: x.get(), moved: 0, id: e.pointerId };
           }}
           onPointerMove={(e) => {
             const d = drag.current;
             if (!d.down) return;
             const dx = e.clientX - d.x;
             d.moved = Math.max(d.moved, Math.abs(dx));
-            if (d.moved > 5) strip.current!.style.scrollSnapType = "none";
-            strip.current!.scrollLeft = d.left - dx;
+            if (d.moved > 6) (e.currentTarget as HTMLElement).setPointerCapture?.(d.id);
+            x.set(wrap(d.start + dx));
           }}
-          onPointerUp={() => { drag.current.down = false; strip.current!.style.scrollSnapType = ""; }}
-          onPointerLeave={() => { drag.current.down = false; strip.current!.style.scrollSnapType = ""; }}
+          onPointerUp={() => { drag.current.down = false; }}
+          onPointerCancel={() => { drag.current.down = false; }}
           onClickCapture={(e) => {
-            if (drag.current.moved > 5) { e.preventDefault(); e.stopPropagation(); drag.current.moved = 0; }
+            if (drag.current.moved > 6) { e.preventDefault(); e.stopPropagation(); drag.current.moved = 0; }
           }}
-          className="-mx-[clamp(20px,5.8vw,84px)] flex cursor-grab snap-x snap-mandatory gap-6 overflow-x-auto px-[clamp(20px,5.8vw,84px)] pb-4 outline-none [scrollbar-width:none] active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-purple [&::-webkit-scrollbar]:hidden"
         >
-          {reels.map((r, i) => {
-            const wide = r.format === "landscape";
-            return (
-              <motion.button
-                key={r.title}
-                type="button"
-                onClick={() => onPlay(r)}
-                data-cursor="Play"
-                draggable={false}
-                className="group shrink-0 snap-start bg-paper-2 p-4 text-left"
-                initial={{ opacity: 0, x: 60 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, delay: i * 0.08, ease }}
-              >
-                <span className={`relative block overflow-hidden ${wide ? "aspect-video" : "aspect-[9/16]"} h-[400px] md:h-[480px]`}>
-                  <span className="block size-full transition-transform duration-700 ease-out-expo group-hover:scale-105"><ReelFace reel={r} /></span>
-                  <span className="absolute right-3 top-3 grid size-12 place-items-center bg-purple text-purple-ink"><PlayIcon size={18} weight="fill" aria-hidden="true" /></span>
-                </span>
-                <span className="flex items-center justify-between gap-4 pt-4">
-                  <span className="font-display text-xl font-medium">{r.client}</span>
-                  <span className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.04em] text-muted">
-                    <span className={`inline-block border border-current ${wide ? "h-2.5 w-4" : "h-4 w-2.5"}`} aria-hidden="true" />
-                    {wide ? "16:9" : "9:16"}
-                  </span>
-                </span>
-              </motion.button>
-            );
-          })}
+          <motion.div className="flex w-max gap-6 pl-[clamp(20px,5.8vw,84px)]" style={{ x }}>
+            <div ref={set} className="flex gap-6 pr-0">{cards(0)}</div>
+            <div className="flex gap-6" aria-hidden="true">{cards(1)}</div>
+            <div className="flex gap-6" aria-hidden="true">{cards(2)}</div>
+          </motion.div>
         </div>
-        {/* scroll position */}
         <div className="mt-6 h-px w-full bg-line" aria-hidden="true">
-          <motion.div className="h-px origin-left bg-purple" style={{ scaleX: bar }} />
+          <motion.div className="h-px w-1/4 bg-purple" style={{ x: useTransform(progress, (p) => `${p * 300}%`) }} />
         </div>
       </div>
     </section>
@@ -1284,6 +1470,41 @@ const social: { label: string; url: string; icon: { path: string; hex: string } 
   { label: "Instagram showreel", url: "https://www.instagram.com/reel/DgMu4UVxxKb/", icon: siInstagram },
 ];
 
+/* Giant logo: rises out of a mask as the footer scrolls in, and a purple glow follows the pointer across it. */
+function FooterLogo() {
+  const box = useRef<HTMLAnchorElement>(null);
+  const { scrollYProgress } = useScroll({ target: box, offset: ["start end", "end end"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["60%", "0%"]);
+  const clip = useTransform(scrollYProgress, [0, 0.85], ["inset(100% 0% 0% 0%)", "inset(0% 0% 0% 0%)"]);
+  const [ref, centred] = useCentered<HTMLDivElement>();
+  const move = (e: React.PointerEvent) => {
+    const el = box.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  };
+  return (
+    <div ref={ref} className="rule band overflow-hidden py-[72px]">
+      <Link
+        ref={box}
+        to="/"
+        aria-label="Basco Creative, home"
+        onPointerMove={move}
+        className={`footer-logo group relative block ${centred ? "is-lit" : ""}`}
+      >
+        <motion.span className="relative block text-muted" style={{ y, clipPath: clip }}>
+          <BascoLogo className="h-auto w-full" title="Basco Creative" />
+          {/* purple copy, only visible inside the glow around the pointer */}
+          <span className="footer-logo-glow absolute inset-0 text-purple" aria-hidden="true">
+            <BascoLogo className="h-auto w-full" />
+          </span>
+        </motion.span>
+      </Link>
+    </div>
+  );
+}
+
 export function NoirFooter() {
   const [from, setFrom] = useState("");
   const send = (e: React.FormEvent) => {
@@ -1291,10 +1512,16 @@ export function NoirFooter() {
     const body = `Hi Basco,%0D%0A%0D%0AI'd like to talk about a project. You can reach me at ${encodeURIComponent(from)}.`;
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Project enquiry")}&body=${body}`;
   };
+  const rowIn = (i: number) => ({
+    initial: { opacity: 0, x: -24, filter: "blur(6px)" },
+    whileInView: { opacity: 1, x: 0, filter: "blur(0px)" },
+    viewport: { once: true, amount: 0.5 },
+    transition: { duration: 0.7, delay: i * 0.06, ease },
+  });
   return (
     <footer className="frame">
       <div className="rule band grid grid-cols-1 gap-14 py-[84px] lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="min-w-0">
+        <Rise className="min-w-0">
           <p className="font-display text-xl">Basco © 2026</p>
           <p className="mt-4 max-w-[44ch]">
             Designing products, building them in code and making the motion that launches them. If your product has friction instead of
@@ -1309,59 +1536,62 @@ export function NoirFooter() {
               value={from}
               onChange={(e) => setFrom(e.target.value)}
               placeholder="sample@company.com"
-              className="min-h-14 min-w-0 flex-1 bg-paper-2 px-4 text-base text-ink placeholder:text-muted focus:outline-2 focus:outline-purple"
+              className="min-h-14 min-w-0 flex-1 bg-paper-2 px-4 text-base text-ink transition-shadow duration-300 placeholder:text-muted focus:shadow-[inset_0_-2px_0_var(--purple)] focus:outline-none"
             />
             <button type="submit" className="btn btn-accent shrink-0 px-8"><BtnInner arrow={false}>Submit</BtnInner></button>
           </form>
           <p className="mt-2 text-[13px] text-muted">Opens your email app with a message to me.</p>
-        </div>
+        </Rise>
         <div className="grid min-w-0 grid-cols-2 gap-x-4 self-start sm:gap-x-8 [&>*]:min-w-0">
           <div>
-            <FooterLink to="/work" label="Works" />
-            <FooterLink to="/blog" label="Blog" />
-            <FooterLink to="/about" label="About" />
-            <FooterLink to="/contact" label="Contact" />
+            {[["/work", "Works"], ["/blog", "Blog"], ["/about", "About"], ["/contact", "Contact"]].map(([to, label], i) => (
+              <motion.div key={label} {...rowIn(i)}><FooterLink to={to} label={label} /></motion.div>
+            ))}
           </div>
           <div>
-            <FooterLink to={`mailto:${site.email}`} label="Email me" />
-            <FooterLink to={resumeUrl} label="Resume" external />
-            <FooterLink to="https://github.com/kingbasco" label="GitHub" external />
-            <FooterLink to="https://behance.net/bascocreative" label="Behance" external />
+            {([[`mailto:${site.email}`, "Email me", false], [resumeUrl, "Resume", true], ["https://github.com/kingbasco", "GitHub", true], ["https://behance.net/bascocreative", "Behance", true]] as const).map(([to, label, ext], i) => (
+              <motion.div key={label} {...rowIn(i + 2)}><FooterLink to={to} label={label} external={ext} /></motion.div>
+            ))}
           </div>
         </div>
       </div>
 
       <div className="rule grid items-stretch md:grid-cols-[1fr_auto]">
-        <div className="band py-8">
+        <Rise className="band py-8">
           <p className="font-display text-xl">Contact me:</p>
-          <a href={`mailto:${site.email}`} className="font-display text-xl transition-colors hover:text-purple">{site.email}</a>
-        </div>
+          <a href={`mailto:${site.email}`} className="link-underline font-display text-xl transition-colors hover:text-purple">{site.email}</a>
+        </Rise>
         <ul className="flex min-w-0 border-t border-line md:border-t-0">
-          {social.map((s) => (
-            <li key={s.label} className="min-w-0 flex-1 border-l border-line first:border-l-0 md:flex-none md:first:border-l">
+          {social.map((s, i) => (
+            <motion.li
+              key={s.label}
+              className="min-w-0 flex-1 border-l border-line first:border-l-0 md:flex-none md:first:border-l"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ type: "spring", stiffness: 200, damping: 18, delay: i * 0.08 }}
+            >
               <a
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
                 title={s.label}
-                className="grid h-full min-h-[96px] place-items-center px-4 transition-colors sm:px-8 duration-300 hover:bg-purple hover:text-purple-ink"
+                className="social-cell group relative grid h-full min-h-[96px] place-items-center overflow-hidden px-4 sm:px-8"
               >
-                <svg viewBox="0 0 24 24" className="size-9" aria-hidden="true"><path d={s.icon.path} fill="currentColor" /></svg>
+                <svg viewBox="0 0 24 24" className="relative size-9 transition-transform duration-500 ease-out-expo group-hover:-rotate-12 group-hover:scale-110" aria-hidden="true"><path d={s.icon.path} fill="currentColor" /></svg>
               </a>
-            </li>
+            </motion.li>
           ))}
         </ul>
       </div>
 
-      <div className="rule band py-[72px]">
-        <Link to="/" aria-label="Basco Creative, home" className="block text-muted transition-colors duration-500 hover:text-ink">
-          <BascoLogo className="h-auto w-full" title="Basco Creative" />
-        </Link>
-      </div>
+      <FooterLogo />
 
       <div className="rule band flex flex-wrap items-center justify-between gap-4 py-6">
-        <BascoIcon className="h-8 w-auto" />
+        <motion.span whileHover={{ rotate: 360 }} transition={{ duration: 0.8, ease }} className="inline-block">
+          <BascoIcon className="h-8 w-auto" />
+        </motion.span>
         <p className="text-[15px]">Built by Basco 2026.</p>
       </div>
     </footer>

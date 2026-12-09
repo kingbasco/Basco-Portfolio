@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from
 import { Loader } from "./components/Chrome";
 import { Cursor } from "./components/Cursor";
 import { NoirFooter, NoirNav } from "./components/Noir";
+import { BackToTop, EdgeBlur } from "./components/Motion";
 import { Player, type PlayRequest } from "./components/Overlays";
 import { site } from "./content";
 import { ScrollProvider, useScrollApi } from "./lib/scroll";
@@ -77,6 +78,8 @@ function Layout() {
         </Routes>
       </main>
       <NoirFooter />
+      <EdgeBlur />
+      <BackToTop />
       <Player req={play} onClose={() => setPlay(null)} />
     </>
   );

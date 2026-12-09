@@ -1,8 +1,8 @@
 /* Page-level routes, laid out like the Noirspace template:
    Home, Works, a page per project, About, Blog, a page per post, Contact. */
 import { ArrowUpRightIcon, CheckIcon, LinkSimpleIcon, AsteriskIcon } from "@phosphor-icons/react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BtnInner, Roll, WaveLines } from "./components/fx";
 import { Poster } from "./components/Poster";
@@ -22,6 +22,7 @@ import {
   resumeUrl,
 } from "./components/Noir";
 import { WhatIDo } from "./components/WhatIDo";
+import { Centred, DotTitle, Stagger } from "./components/Motion";
 import { posts, projects, site } from "./content";
 import type { Post, Project, Reel } from "./types";
 
@@ -37,11 +38,17 @@ function useTitle(title: string) {
 /* ---------- shared: page title with wave lines and breadcrumb ---------- */
 
 function PageTitle({ crumb, title, sub }: { crumb: { label: string; to?: string }[]; title: string; sub?: string }) {
+  const sec = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sec, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, 140]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const blur = useTransform(scrollYProgress, [0, 0.8], ["blur(0px)", "blur(8px)"]);
   return (
-    <section className="frame pt-[136px] lg:pt-[92px]">
+    <section ref={sec} className="frame pt-[136px] lg:pt-[92px]">
       <div className="relative flex min-h-[520px] flex-col items-center justify-center overflow-hidden px-6 text-center lg:min-h-[600px]">
         <WaveLines />
-        <nav aria-label="Breadcrumb" className="relative flex items-center gap-3">
+        <motion.div className="relative flex flex-col items-center" style={{ y, opacity: fade, filter: blur }}>
+        <motion.nav aria-label="Breadcrumb" className="relative flex items-center gap-3" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
           <Link to="/" className="transition-colors hover:text-purple"><Roll text="Home" className="roll-plain" /></Link>
           {crumb.map((c) => (
             <span key={c.label} className="flex items-center gap-3">
@@ -49,15 +56,8 @@ function PageTitle({ crumb, title, sub }: { crumb: { label: string; to?: string 
               {c.to ? <Link to={c.to} className="transition-colors hover:text-purple">{c.label}</Link> : <span aria-current="page">{c.label}</span>}
             </span>
           ))}
-        </nav>
-        <motion.h1
-          className="dot relative mt-6 max-w-[18ch] text-[clamp(44px,5.6vw,76px)] leading-[1.1] text-balance"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease }}
-        >
-          {title}
-        </motion.h1>
+        </motion.nav>
+        <DotTitle text={title} className="dot relative mt-6 max-w-[18ch] text-[clamp(44px,5.6vw,76px)] leading-[1.1] text-balance" delay={0.15} />
         {sub && (
           <motion.p
             className="relative mt-5 max-w-[60ch]"
@@ -68,6 +68,7 @@ function PageTitle({ crumb, title, sub }: { crumb: { label: string; to?: string 
             {sub}
           </motion.p>
         )}
+        </motion.div>
       </div>
     </section>
   );
@@ -87,11 +88,12 @@ function Filters<T extends string>({ options, value, onChange }: { options: T[];
             aria-selected={on}
             onClick={() => onChange(o)}
             className={`relative inline-flex min-h-12 items-center gap-2 overflow-hidden px-5 transition-colors duration-300 ${
-              on ? "bg-purple text-purple-ink" : "bg-paper-2 hover:bg-card hover:text-purple"
+              on ? "text-purple-ink" : "bg-paper-2 hover:bg-card hover:text-purple"
             }`}
           >
-            {on && <CheckIcon size={18} aria-hidden="true" />}
-            {o}
+            {on && <motion.span layoutId={`chip-${options.join("")}`} className="absolute inset-0 bg-purple" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+            {on && <motion.span className="relative" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }}><CheckIcon size={18} aria-hidden="true" /></motion.span>}
+            <span className="relative">{o}</span>
           </button>
         );
       })}
@@ -103,7 +105,8 @@ function Filters<T extends string>({ options, value, onChange }: { options: T[];
 
 function ProjectCard({ p }: { p: Project }) {
   return (
-    <Link to={`/work/${p.slug}`} data-cursor="View" className="group block bg-paper-2 p-8 transition-colors duration-500 ease-out-expo hover:bg-purple">
+    <Centred>
+    <Link to={`/work/${p.slug}`} data-cursor="View" className="block bg-paper-2 p-8 transition-colors duration-500 ease-out-expo group-hover:bg-purple">
       <div className="aspect-square overflow-hidden">
         <div className="size-full transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]">
           <Poster title={p.title} kind={p.kind} palette={p.palette} shape={p.shape} cover={p.cover} />
@@ -114,8 +117,11 @@ function ProjectCard({ p }: { p: Project }) {
         <p className="shrink-0 font-display text-sm font-medium transition-colors duration-500 group-hover:text-purple-ink">/ {p.category}</p>
       </div>
     </Link>
+    </Centred>
   );
 }
+
+const formIn = { off: { opacity: 0, y: 24, filter: "blur(6px)" }, on: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease } } };
 
 /* ---------- Home ---------- */
 
@@ -170,14 +176,15 @@ export function WorkPage() {
           <Filters options={[...categories]} value={cat} onChange={setCat} />
           <motion.div layout className="mt-8 grid gap-8 md:grid-cols-2">
             <AnimatePresence mode="popLayout">
-              {list.map((p) => (
+              {list.map((p, i) => (
                 <motion.div
                   key={p.slug}
                   layout
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.5, ease }}
+                  initial={{ opacity: 0, y: 60, filter: "blur(10px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  exit={{ opacity: 0, scale: 0.94, filter: "blur(6px)" }}
+                  transition={{ duration: 0.8, delay: (i % 2) * 0.1, ease }}
                 >
                   <ProjectCard p={p} />
                 </motion.div>
@@ -327,6 +334,49 @@ export function CaseStudyPage() {
 
 /* ---------- About ---------- */
 
+/* Portrait card: reveals with a wipe, drifts on scroll, tilts toward the pointer, with a slowly turning badge. */
+function Portrait({ photo, onError }: { photo: boolean; onError: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const rx = useSpring(0, { stiffness: 180, damping: 18 });
+  const ry = useSpring(0, { stiffness: 180, damping: 18 });
+  return (
+    <motion.div
+      ref={ref}
+      style={{ y }}
+      className="relative mx-auto w-full max-w-[420px]"
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        rx.set(((e.clientY - r.top) / r.height - 0.5) * -10);
+        ry.set(((e.clientX - r.left) / r.width - 0.5) * 12);
+      }}
+      onPointerLeave={() => { rx.set(0); ry.set(0); }}
+      initial="off"
+      whileInView="on"
+      viewport={{ once: true, amount: 0.3 }}
+    >
+      <motion.div
+        className="relative aspect-[4/5] overflow-hidden bg-[#1d1430]"
+        style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+        variants={{ off: { clipPath: "inset(100% 0% 0% 0%)" }, on: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.2, ease } } }}
+      >
+        {photo ? (
+          <img src={asset("portrait.jpg")} alt="Cyril Adesegha" className="size-full object-cover" onError={onError} />
+        ) : (
+          <span className="grid size-full place-items-center font-display text-[120px] font-bold text-[#cbb8f5]">CA</span>
+        )}
+      </motion.div>
+      <span className="tool-orbit absolute -bottom-8 -left-8 grid size-28 place-items-center rounded-full bg-purple text-purple-ink" aria-hidden="true">
+        <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
+          <defs><path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+          <text className="fill-current font-mono text-[9px] uppercase tracking-[0.08em]"><textPath href="#badge-circle" textLength="236" lengthAdjust="spacing">Design · Build · Create · Since 2016 ·</textPath></text>
+        </svg>
+      </span>
+    </motion.div>
+  );
+}
+
 export function AboutPage() {
   const navigate = useNavigate();
   const [photo, setPhoto] = useState(true);
@@ -336,31 +386,25 @@ export function AboutPage() {
       <PageTitle crumb={[{ label: "About" }]} title="Hi, I’m Cyril. Most people call me Basco." />
       <section className="frame">
         <div className="rule band grid items-center gap-14 py-[120px] lg:grid-cols-[1.2fr_0.8fr]">
-          <Rise className="grid max-w-[60ch] gap-5">
-            <p>
+          <Stagger className="grid max-w-[60ch] gap-5">{[
+            <p key="a">
               I’m a product designer and creative technologist in Nigeria with a computer science degree from FUTA, and I’ve been designing
               since 2016.
-            </p>
-            <p>
+            </p>,
+            <p key="b">
               I’ve worked on both sides of the screen: the shopper choosing a shirt on Daily Steeze and the team keeping its sizes in stock,
               the learner submitting work on Apply Flow and the staff reviewing it.
-            </p>
-            <p>
+            </p>,
+            <p key="c">
               I also edit video and build motion. At Zent that meant designing the merchant dashboard and making the explainers for its
               launch. In my own work it means testing AI tools on real edits, and showing where I still had to make the call myself.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            </p>,
+            <div key="d" className="mt-4 flex flex-wrap gap-3">
               <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-accent"><BtnInner>My resume</BtnInner></a>
               <Link to="/contact" className="btn btn-dark"><BtnInner>Get in touch</BtnInner></Link>
-            </div>
-          </Rise>
-          <Rise delay={0.1} className="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-[#1d1430]">
-            {photo ? (
-              <img src={asset("portrait.jpg")} alt="Cyril Adesegha" className="size-full object-cover" onError={() => setPhoto(false)} />
-            ) : (
-              <span className="grid size-full place-items-center font-display text-[120px] font-bold text-[#cbb8f5]">CA</span>
-            )}
-          </Rise>
+            </div>,
+          ]}</Stagger>
+          <Portrait photo={photo} onError={() => setPhoto(false)} />
         </div>
       </section>
       <WhatIDo onOpen={(s) => navigate(`/work/${s}`)} />
@@ -378,7 +422,7 @@ function PostCard({ post, compact = false }: { post: Post; compact?: boolean }) 
   const cover = projects.find((p) => p.slug === post.coverFrom)!;
   if (compact) {
     return (
-      <Link to={`/blog/${post.slug}`} data-cursor="Read" className="group block">
+      <Centred><Link to={`/blog/${post.slug}`} data-cursor="Read" className="block">
         <div className="aspect-[4/3] overflow-hidden">
           <div className="size-full transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]">
             <Poster title="" palette={cover.palette} shape={cover.shape} cover={cover.cover} size="peek" />
@@ -386,11 +430,12 @@ function PostCard({ post, compact = false }: { post: Post; compact?: boolean }) 
         </div>
         <p className="mt-5 text-muted">{post.date}</p>
         <h3 className="mt-2 font-display text-[clamp(20px,1.8vw,26px)] font-medium leading-snug transition-colors group-hover:text-purple">{post.title}</h3>
-      </Link>
+      </Link></Centred>
     );
   }
   return (
-    <Link to={`/blog/${post.slug}`} data-cursor="Read" className="group grid gap-6 bg-paper-2 p-4 md:grid-cols-2 md:gap-4">
+    <Centred>
+    <Link to={`/blog/${post.slug}`} data-cursor="Read" className="grid gap-6 bg-paper-2 p-4 md:grid-cols-2 md:gap-4">
       <div className="aspect-[4/3] overflow-hidden">
         <div className="size-full transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]">
           <Poster title="" palette={cover.palette} shape={cover.shape} cover={cover.cover} size="peek" />
@@ -406,6 +451,7 @@ function PostCard({ post, compact = false }: { post: Post; compact?: boolean }) 
         <h3 className="max-w-[24ch] font-display text-[clamp(22px,2vw,28px)] font-medium leading-snug">{post.title}</h3>
       </div>
     </Link>
+    </Centred>
   );
 }
 
@@ -421,8 +467,16 @@ export function BlogPage() {
           <Filters options={tagsAll} value={tag} onChange={setTag} />
           <div className="mt-8 grid gap-6">
             <AnimatePresence mode="popLayout">
-              {list.map((p) => (
-                <motion.div key={p.slug} layout initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.5, ease }}>
+              {list.map((p, i) => (
+                <motion.div
+                  key={p.slug}
+                  layout
+                  initial={{ opacity: 0, x: i % 2 ? 60 : -60, filter: "blur(10px)" }}
+                  whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  exit={{ opacity: 0, filter: "blur(6px)" }}
+                  transition={{ duration: 0.8, ease }}
+                >
                   <PostCard post={p} />
                 </motion.div>
               ))}
@@ -532,7 +586,7 @@ export function ContactPage() {
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry from ${form.name}`)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
-  const input = "mt-3 w-full bg-paper-2 px-6 py-5 font-mono text-base text-ink placeholder:text-muted/70 focus:outline-2 focus:outline-purple";
+  const input = "mt-3 w-full bg-paper-2 px-6 py-5 font-mono text-base text-ink transition-[box-shadow,background-color] duration-300 placeholder:text-muted/70 hover:bg-card focus:bg-card focus:shadow-[inset_0_-2px_0_var(--purple)] focus:outline-none";
   return (
     <>
     <section className="frame relative overflow-hidden pt-[136px] lg:pt-[92px]">
@@ -544,26 +598,25 @@ export function ContactPage() {
       />
       <div className="relative mx-auto max-w-[1100px] px-6 pb-[120px] pt-24 text-center">
         <HelloSticker />
-        <motion.h1
-          className="dot mt-10 text-[clamp(44px,5.6vw,76px)] leading-[1.1]"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.1, ease }}
-        >
-          Say Hi! and tell me about your idea
-        </motion.h1>
-        <p className="mt-6">Have a product, a brand or a role in mind? Reach out and let’s chat.</p>
+        <DotTitle text="Say Hi! and tell me about your idea" className="dot mt-10 text-[clamp(44px,5.6vw,76px)] leading-[1.1]" delay={0.1} />
+        <motion.p className="mt-6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.7, ease }}>Have a product, a brand or a role in mind? Reach out and let’s chat.</motion.p>
 
-        <form onSubmit={submit} className="mt-10 grid gap-6 text-left">
-          <label htmlFor="c-name" className="font-display">Your Name<input {...field("name")} required placeholder="Jane Smith" className={input} /></label>
-          <label htmlFor="c-email" className="font-display">Email Address<input {...field("email")} required type="email" placeholder="sample@company.com" className={input} /></label>
-          <label htmlFor="c-phone" className="font-display">Phone Number<input {...field("phone")} type="tel" placeholder="e.g. +1 234 567 8900" className={input} /></label>
-          <label htmlFor="c-message" className="font-display">Message<textarea {...field("message")} required rows={5} placeholder="Your Message" className={input} /></label>
-          <button type="submit" className="btn btn-accent w-full"><BtnInner>Submit</BtnInner></button>
-          <p className="text-center text-[13px] text-muted" aria-live="polite">
+        <motion.form
+          onSubmit={submit}
+          className="mt-10 grid gap-6 text-left"
+          initial="off"
+          animate="on"
+          variants={{ on: { transition: { staggerChildren: 0.08, delayChildren: 0.4 } } }}
+        >
+          <motion.label variants={formIn} htmlFor="c-name" className="font-display">Your Name<input {...field("name")} required placeholder="Jane Smith" className={input} /></motion.label>
+          <motion.label variants={formIn} htmlFor="c-email" className="font-display">Email Address<input {...field("email")} required type="email" placeholder="sample@company.com" className={input} /></motion.label>
+          <motion.label variants={formIn} htmlFor="c-phone" className="font-display">Phone Number<input {...field("phone")} type="tel" placeholder="e.g. +1 234 567 8900" className={input} /></motion.label>
+          <motion.label variants={formIn} htmlFor="c-message" className="font-display">Message<textarea {...field("message")} required rows={5} placeholder="Your Message" className={input} /></motion.label>
+          <motion.button variants={formIn} whileTap={{ scale: 0.98 }} type="submit" className="btn btn-accent w-full"><BtnInner>Submit</BtnInner></motion.button>
+          <motion.p variants={formIn} className="text-center text-[13px] text-muted" aria-live="polite">
             {sent ? "Your email app should now be open with the message ready to send." : `Submitting opens your email app addressed to ${site.email}.`}
-          </p>
-        </form>
+          </motion.p>
+        </motion.form>
       </div>
     </section>
     <Faq />

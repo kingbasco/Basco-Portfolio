@@ -5,6 +5,11 @@
 @import "@fontsource-variable/manrope/wght.css";
 @import "@fontsource-variable/geist-mono/wght.css";
 @import "@fontsource-variable/doto/rond.css";
+/* Touch screens have no hover: a .group marked data-on (set when it is centred on screen) gets its hover styles. */
+@custom-variant group-hover {
+  @media (hover: hover) { &:is(:where(.group):hover *) { @slot; } }
+  &:is(:where(.group[data-on]) *) { @slot; }
+}
 
 :root {
   /* Dark (default) */
@@ -122,6 +127,24 @@
   .approach-glow {
     background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--purple) 22%, transparent), transparent 70%);
   }
+  /* footer: social cell fills from the bottom; giant logo glows purple around the pointer */
+  .social-cell::before { content: ""; position: absolute; inset: 0; background: var(--purple); transform: translateY(101%); transition: transform 0.5s var(--ease-out-expo); }
+  .social-cell:hover, .social-cell:focus-visible { color: var(--purple-ink); }
+  .social-cell:hover::before, .social-cell:focus-visible::before { transform: translateY(0); }
+  .footer-logo-glow {
+    opacity: 0; transition: opacity 0.4s;
+    mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 70%);
+  }
+  .footer-logo:hover .footer-logo-glow, .footer-logo.is-lit .footer-logo-glow { opacity: 1; }
+  .footer-logo.is-lit .footer-logo-glow { animation: logo-sweep 4s ease-in-out infinite; }
+  .link-underline { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease-out-expo), color 0.3s; }
+  .link-underline:hover { background-size: 100% 1px; }
+  /* progressive blur at the screen edges */
+  .edge-blur { position: fixed; left: 0; right: 0; z-index: 30; pointer-events: none; height: 72px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .edge-blur-top { top: 0; mask-image: linear-gradient(to bottom, #000 0%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%); }
+  .edge-blur-bottom { bottom: 0; height: 96px; mask-image: linear-gradient(to top, #000 0%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%); }
+  @media (prefers-reduced-transparency: reduce) { .edge-blur { display: none; } }
   /* toolkit: idle float, radar ripples around the logo, slow orbit */
   .tool-float { animation: tool-float 4.2s ease-in-out infinite; }
   .tool-ripple { animation: tool-ripple 3.3s cubic-bezier(0.16, 1, 0.3, 1) infinite; opacity: 0; }
@@ -181,6 +204,8 @@
   .h3 { font: 500 clamp(24px, 2.3vw, 32px)/1.3 var(--font-display); }
 }
 
+@property --mx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@keyframes logo-sweep { 0%, 100% { --mx: 10%; } 50% { --mx: 90%; } }
 @keyframes tool-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @keyframes tool-ripple { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.9); opacity: 0; } }
 @keyframes tool-orbit { to { transform: rotate(360deg); } }
