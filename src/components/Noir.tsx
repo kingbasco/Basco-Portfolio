@@ -2,8 +2,7 @@
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
-  CaretDownIcon,
-  CubeIcon,
+  PlusIcon,
   FlowArrowIcon,
   LightbulbIcon,
   PaintBrushIcon,
@@ -13,10 +12,18 @@ import {
   GithubLogoIcon,
   MoonIcon,
   SunIcon,
+  SpeakerHighIcon,
+  ArrowLeftIcon,
+  CheckIcon,
+  LightningIcon,
+  QuotesIcon,
+  SpeakerSlashIcon,
 } from "@phosphor-icons/react";
 import {
   AnimatePresence,
   motion,
+  animate,
+  useInView,
   useMotionValueEvent,
   useMotionValue,
   useScroll,
@@ -46,11 +53,12 @@ import {
   siVercel,
   siVite,
 } from "simple-icons";
-import { credits, experience, pillars, projects, reels, site } from "../content";
+import { credits, experience, projects, reels, site, testimonials } from "../content";
 import type { Reel } from "../types";
 import { Magnetic } from "./Cursor";
 import { Poster } from "./Poster";
 import { ReelFace } from "./Reels";
+import { onSoundChange, setSound, soundOn, tick } from "../lib/tick";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
@@ -348,85 +356,6 @@ export function ClientStrip() {
 
 /* ---------- what I do (Design / Build / Create) ---------- */
 
-export function WhatIDo({ onOpen }: { onOpen: (slug: string) => void }) {
-  const [active, setActive] = useState(0);
-  const p = pillars[active];
-  return (
-    <section id="what-i-do" className="frame">
-      <div className="rule band py-[120px]">
-        <SectionHead title="What I do" />
-        <div role="tablist" aria-label="What I do" className="flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-x-10">
-          {pillars.map((x, i) => (
-            <button
-              key={x.name}
-              role="tab"
-              id={`tab-${x.name}`}
-              aria-selected={i === active}
-              aria-controls="pillar-panel"
-              onClick={() => setActive(i)}
-              onPointerEnter={() => setActive(i)}
-              className={`text-left font-display text-[clamp(52px,7.4vw,120px)] font-semibold leading-[1.05] transition-colors duration-500 ${
-                i === active ? "text-purple" : "text-ink/20 hover:text-ink/45"
-              }`}
-            >
-              {x.name}
-            </button>
-          ))}
-        </div>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={p.name}
-            id="pillar-panel"
-            role="tabpanel"
-            aria-labelledby={`tab-${p.name}`}
-            className="mt-10 grid gap-10 bg-paper-2 p-[clamp(24px,4vw,48px)] md:grid-cols-[1.1fr_1fr]"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.45, ease }}
-          >
-            <div>
-              <p className="h3">{p.line}</p>
-              <ul className="mt-8 grid gap-3">
-                {p.skills.map((s) => (
-                  <li key={s} className="flex items-center gap-3">
-                    <Star className="size-4 shrink-0 text-purple" />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="mb-4 text-[15px] text-muted">Where to see it</p>
-              <ul className="grid gap-px bg-line">
-                {p.projects.map((slug) => {
-                  const pr = projects.find((q) => q.slug === slug)!;
-                  return (
-                    <li key={slug}>
-                      <button
-                        type="button"
-                        onClick={() => onOpen(slug)}
-                        data-peek={slug}
-                        className="group flex w-full items-center justify-between gap-4 bg-card px-6 py-5 text-left transition-colors hover:bg-purple hover:text-purple-ink"
-                      >
-                        <span className="font-display text-xl font-medium">{pr.title}</span>
-                        <span className="flex items-center gap-3 text-sm opacity-75">
-                          {pr.kind}
-                          <ArrowUpRightIcon size={16} aria-hidden="true" />
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- work ---------- */
 
 export function NoirWork({
@@ -528,30 +457,79 @@ const steps = [
   { t: "Launch with motion", d: "Test, refine, ship, and make the video that announces it.", Icon: RocketLaunchIcon, offset: 100 },
 ];
 
-export function Approach() {
+/* One approach card: tilts toward the pointer, a spotlight follows it, the icon wakes up and a progress line fills. */
+function ApproachCard({ s, i }: { s: (typeof steps)[number]; i: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const rx = useSpring(0, { stiffness: 200, damping: 20 });
+  const ry = useSpring(0, { stiffness: 200, damping: 20 });
+  const move = (e: React.PointerEvent) => {
+    const el = ref.current;
+    if (!el || e.pointerType !== "mouse") return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    rx.set((0.5 - py) * 10);
+    ry.set((px - 0.5) * 12);
+    el.style.setProperty("--mx", `${px * 100}%`);
+    el.style.setProperty("--my", `${py * 100}%`);
+  };
+  const leave = () => { rx.set(0); ry.set(0); };
   return (
-    <section className="frame">
+    <motion.div
+      ref={ref}
+      onPointerMove={move}
+      onPointerLeave={leave}
+      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+      className="approach-card group relative flex h-full min-h-[420px] flex-col justify-between overflow-hidden bg-card p-10 lg:min-h-[560px]"
+    >
+      <span className="approach-glow pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
+      <span className="relative flex items-center justify-between">
+        <span className="font-display text-lg">
+          <span className="inline-block transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5">0{i + 1}</span>
+          <span className="text-muted">/</span>
+        </span>
+        <span className="grid size-14 place-items-center rounded-full bg-paper-2 text-purple transition-all duration-500 ease-out-expo group-hover:rotate-[-12deg] group-hover:scale-110 group-hover:bg-purple group-hover:text-purple-ink">
+          <s.Icon size={26} weight="fill" aria-hidden="true" />
+        </span>
+      </span>
+      <span className="relative">
+        <h3 className="h3 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">{s.t}</h3>
+        <p className="mt-4 text-[15px]">{s.d}</p>
+        <span className="mt-8 block h-px w-full bg-line" aria-hidden="true">
+          <span className="block h-px w-full origin-left scale-x-0 bg-purple transition-transform duration-700 ease-out-expo group-hover:scale-x-100" />
+        </span>
+      </span>
+    </motion.div>
+  );
+}
+
+export function Approach() {
+  const sec = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sec, offset: ["start end", "end start"] });
+  // Cards drift at slightly different speeds while scrolling past, so the staircase breathes.
+  const y0 = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const y1 = useTransform(scrollYProgress, [0, 1], [90, -90]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [20, -20]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [70, -70]);
+  const ys = [y0, y1, y2, y3];
+  return (
+    <section ref={sec} className="frame">
       <div className="rule band py-[120px]">
         <SectionHead title="My Design Approach" link={{ label: "Contact Me", href: "/contact" }} />
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <motion.li
               key={s.t}
-              className="flex min-h-[420px] flex-col justify-between bg-card p-10 lg:mt-[var(--o)] lg:min-h-[560px]"
+              className="lg:mt-[var(--o)]"
               style={{ ["--o" as string]: `${s.offset}px` }}
-              initial={{ opacity: 0, y: 80 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 80, rotate: i % 2 ? 3 : -3 }}
+              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 1, delay: i * 0.08, ease }}
+              transition={{ duration: 1.1, delay: i * 0.1, ease }}
             >
-              <span className="flex items-center justify-between">
-                <span className="font-display text-lg">0{i + 1}/</span>
-                <s.Icon size={26} weight="fill" className="text-purple" aria-hidden="true" />
-              </span>
-              <span>
-                <h3 className="h3">{s.t}</h3>
-                <p className="mt-4 text-[15px]">{s.d}</p>
-              </span>
+              <motion.div style={{ y: ys[i] }} className="h-full max-lg:!transform-none">
+                <ApproachCard s={s} i={i} />
+              </motion.div>
             </motion.li>
           ))}
         </ol>
@@ -644,42 +622,57 @@ const career = experience
   .sort((a, b) => Number(a.year) - Number(b.year));
 
 export const resumeUrl = `${import.meta.env.BASE_URL}Cyril-Adesegha-CV.pdf`;
-const STEP = 400; // px between timeline entries (template spacing)
-const TICK = 36; // px between ruler ticks
+const STEP = 402; // px between timeline entries (template spacing)
+const TICK = STEP / 11; // ruler notch spacing, so every entry sits on a notch
+
+function SoundToggle() {
+  const [on, setOn] = useState(soundOn());
+  useEffect(() => onSoundChange(setOn), []);
+  return (
+    <button
+      type="button"
+      onClick={() => setSound(!on)}
+      aria-pressed={on}
+      className="inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-muted transition-colors hover:text-ink"
+    >
+      {on ? <SpeakerHighIcon size={16} aria-hidden="true" /> : <SpeakerSlashIcon size={16} aria-hidden="true" />}
+      {on ? "Knob sound on" : "Knob sound off"}
+    </button>
+  );
+}
 
 export function Timeline() {
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const notch = useRef<number | null>(null);
   const [dist, setDist] = useState(0);
-  const [threshold, setThreshold] = useState(0); // track-space x where the accent starts
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -dist]);
-  const trackWidth = career.length * STEP;
+  const trackWidth = (career.length - 1) * STEP + 240;
 
-  const update = (xv: number) => {
+  // Each notch that passes the middle of the screen clicks, like turning a tuning knob.
+  useMotionValueEvent(x, "change", (xv) => {
     if (!track.current) return;
     const pad = parseFloat(getComputedStyle(track.current).paddingLeft) || 0;
-    const origin = track.current.getBoundingClientRect().left - xv + pad; // first entry, without the pan
-    setThreshold(window.innerWidth * 0.35 - origin - xv);
-  };
-  useMotionValueEvent(x, "change", update);
+    const origin = track.current.getBoundingClientRect().left - xv + pad;
+    const n = Math.floor((window.innerWidth / 2 - origin - xv) / TICK);
+    if (notch.current !== null && n !== notch.current && n >= 0 && n * TICK <= trackWidth) {
+      tick(Math.round(n * TICK) % STEP < 2);
+    }
+    notch.current = n;
+  });
 
   useLayoutEffect(() => {
     const measure = () => {
       if (!track.current) return;
-      setDist(Math.max(0, track.current.scrollWidth - window.innerWidth + 200));
-      update(x.get());
+      setDist(Math.max(0, track.current.scrollWidth - window.innerWidth + 120));
     };
     measure();
     const ro = new ResizeObserver(measure);
     if (track.current) ro.observe(track.current);
     window.addEventListener("resize", measure);
     return () => { ro.disconnect(); window.removeEventListener("resize", measure); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const ticks = (color: string) =>
-    `repeating-linear-gradient(to right, ${color} 0 1px, transparent 1px ${TICK}px)`;
 
   return (
     <section id="experience" className="frame">
@@ -689,49 +682,41 @@ export function Timeline() {
       </div>
       <div className="rule hidden md:block" aria-hidden="true" />
 
-      {/* Desktop: pinned, pans sideways. Entries right of the playhead light up in the accent. */}
+      {/* Desktop: the heading stays pinned while the ruler pans sideways under it. */}
       <div ref={wrap} className="relative hidden md:block" style={{ height: `calc(100vh + ${dist}px)` }}>
         <div className="sticky top-0 flex h-screen flex-col overflow-hidden pt-[120px]">
           <div className="band">
             <SectionHead title="A Timeline of Creativity" link={{ label: "My Resume", href: resumeUrl, newTab: true }} />
           </div>
-          <div className="flex flex-1 items-center pb-[8vh]">
-          <motion.div ref={track} className="band relative" style={{ x, width: `calc(${trackWidth}px + 2 * clamp(20px, 5.8vw, 84px))` }}>
-            <div className="flex">
-              {career.map((c, i) => {
-                const active = i * STEP >= threshold;
-                return (
-                  <div key={c.org} className="relative h-[262px] shrink-0" style={{ width: STEP }}>
-                    <span
-                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-base font-medium transition-colors duration-500 ${
-                        active ? "bg-purple text-purple-ink" : "bg-muted text-paper"
-                      }`}
-                    >
+          <div className="flex flex-1 items-center pb-[6vh]">
+            <motion.div ref={track} className="band relative" style={{ x, width: `calc(${trackWidth}px + 2 * clamp(20px, 5.8vw, 84px))` }}>
+              <ol className="relative flex">
+                {career.map((c) => (
+                  <li key={c.org} className="relative shrink-0 pl-[6px]" style={{ width: STEP }}>
+                    <span className="inline-flex items-center gap-2 rounded-full bg-purple px-4 py-2 font-display text-base font-medium text-purple-ink">
                       <span className="size-1 rounded-full bg-current" aria-hidden="true" />
                       {c.year}
                     </span>
-                    <h3 className={`h3 mt-4 transition-colors duration-500 ${active ? "text-purple" : ""}`}>{c.org}</h3>
-                    <p className={`mt-1 transition-colors duration-500 ${active ? "text-purple" : ""}`}>{c.role}</p>
+                    <h3 className="h3 mt-4">{c.org}</h3>
+                    <p className="mt-1 font-mono text-[15px]">{c.role}</p>
+                    {/* connector: from under the entry down through the ruler, fading in from the page */}
                     <span
-                      className={`absolute bottom-0 left-0 top-[136px] w-px transition-colors duration-500 ${active ? "bg-purple/60" : "bg-line"}`}
+                      className="absolute left-0 top-full h-[140px] w-px"
+                      style={{ background: "linear-gradient(var(--paper), var(--line-strong))" }}
                       aria-hidden="true"
                     />
-                  </div>
-                );
-              })}
-            </div>
-            {/* Ruler: muted ticks, with the accent ticks revealed from the playhead onward */}
-            <div className="relative mt-0 h-8" style={{ width: trackWidth }} aria-hidden="true">
-              <div className="absolute inset-0" style={{ backgroundImage: ticks("var(--line)") }} />
+                  </li>
+                ))}
+              </ol>
               <div
-                className="absolute inset-y-0 right-0"
-                style={{
-                  left: Math.max(0, Math.min(trackWidth, Math.ceil(threshold / TICK) * TICK)),
-                  backgroundImage: ticks("var(--purple)"),
-                }}
+                className="mt-[108px] h-8"
+                style={{ width: trackWidth, backgroundImage: `repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px ${TICK}px)` }}
+                aria-hidden="true"
               />
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
+          <div className="band flex justify-end pb-8">
+            <SoundToggle />
           </div>
         </div>
       </div>
@@ -745,11 +730,114 @@ export function Timeline() {
               {c.year}
             </span>
             <h3 className="h3 mt-4">{c.org}</h3>
-            <p className="mt-1">{c.role}</p>
+            <p className="mt-1 font-mono text-[15px]">{c.role}</p>
             <p className="mt-2 text-[15px] text-muted">{c.what}</p>
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+/* ---------- real stories (testimonials) ---------- */
+
+function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const c = animate(0, to, { duration: 1.6, ease, onUpdate: (v) => setN(Math.round(v)) });
+    return () => c.stop();
+  }, [inView, to]);
+  return <span ref={ref}>{n}{suffix}</span>;
+}
+
+const sinceYear = 2016;
+
+export function Stories() {
+  const [i, setI] = useState(0);
+  const t = testimonials[i];
+  const initials = credits.slice(0, 4).map((c) => c.split(/\s+/).map((w) => w[0]).join("").slice(0, 2));
+  return (
+    <section className="frame">
+      <div className="rule band py-[120px]">
+        <SectionHead title="Real Stories, Real Results" link={{ label: "Start a Project", href: "/contact" }} />
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4">
+            <Rise className="flex min-h-[92px] items-center justify-center gap-3 bg-card px-6 py-6">
+              <span className="flex -space-x-2" aria-hidden="true">
+                {initials.map((x) => (
+                  <span key={x} className="grid size-9 place-items-center rounded-full border-2 border-card bg-paper-2 font-mono text-[11px] text-ink">{x}</span>
+                ))}
+                <span className="grid size-9 place-items-center rounded-full border-2 border-card bg-purple text-purple-ink"><SealCheckIcon size={18} weight="fill" /></span>
+              </span>
+              <span className="font-mono text-[15px]">{credits.length}+ brands credited</span>
+            </Rise>
+            <Rise className="flex min-h-[280px] flex-col justify-between gap-10 bg-card p-[clamp(24px,3vw,40px)]" delay={0.05}>
+              <h3 className="h3 max-w-[18ch]">Design, code and motion from one person</h3>
+              <span>
+                <span className="block font-display text-[clamp(44px,4.4vw,64px)] font-medium leading-none text-purple"><CountUp to={new Date().getFullYear() - sinceYear} suffix="+" /></span>
+                <span className="mt-2 block font-mono text-[15px]">Years designing, since {sinceYear}</span>
+              </span>
+            </Rise>
+          </div>
+          <div className="grid gap-4">
+            <Rise className="flex min-h-[280px] flex-col justify-between gap-10 bg-card p-[clamp(24px,3vw,40px)]" delay={0.1}>
+              <h3 className="h3 max-w-[20ch]">Products, brands and films for teams in Nigeria and remote</h3>
+              <span>
+                <span className="block font-display text-[clamp(44px,4.4vw,64px)] font-medium leading-none text-purple"><CountUp to={projects.length} /></span>
+                <span className="mt-2 block font-mono text-[15px]">Case studies on this site</span>
+              </span>
+            </Rise>
+            <Rise className="flex min-h-[92px] flex-wrap items-center justify-center gap-4 bg-card px-6 py-6" delay={0.15}>
+              <span className="inline-flex items-center gap-2 font-mono text-[15px]">
+                <LightningIcon size={18} weight="fill" className="text-purple" aria-hidden="true" />
+                Available for freelance and remote roles
+              </span>
+              <span className="relative inline-flex h-7 w-12 items-center rounded-full bg-purple p-1" aria-hidden="true">
+                <motion.span
+                  className="grid size-5 place-items-center rounded-full bg-purple-ink text-purple"
+                  initial={{ x: 0 }}
+                  whileInView={{ x: 20 }}
+                  viewport={{ once: true }}
+                  transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.4 }}
+                >
+                  <CheckIcon size={12} weight="bold" />
+                </motion.span>
+              </span>
+            </Rise>
+          </div>
+        </div>
+
+        {t && (
+          <Rise className="mt-4 bg-purple p-[clamp(24px,3.4vw,44px)] text-purple-ink">
+            <QuotesIcon size={56} weight="fill" aria-hidden="true" />
+            <AnimatePresence mode="wait">
+              <motion.figure key={t.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45, ease }}>
+                <blockquote className="mt-16 max-w-[56ch] font-display text-[clamp(20px,1.9vw,26px)] leading-snug">{t.quote}</blockquote>
+                <figcaption className="mt-6 flex items-center gap-3">
+                  {t.photo ? (
+                    <img src={asset(t.photo)} alt="" className="size-11 rounded-full object-cover" />
+                  ) : (
+                    <span className="grid size-11 place-items-center rounded-full bg-purple-ink font-mono text-sm text-purple">{t.name.slice(0, 1)}</span>
+                  )}
+                  <span>
+                    <span className="block font-display text-lg">{t.name}</span>
+                    <span className="block text-sm opacity-80">{t.role}</span>
+                  </span>
+                </figcaption>
+              </motion.figure>
+            </AnimatePresence>
+            {testimonials.length > 1 && (
+              <div className="mt-8 flex gap-2">
+                <button type="button" aria-label="Previous story" onClick={() => setI((i - 1 + testimonials.length) % testimonials.length)} className="grid size-11 place-items-center border border-current transition-colors hover:bg-purple-ink hover:text-purple"><ArrowLeftIcon size={18} /></button>
+                <button type="button" aria-label="Next story" onClick={() => setI((i + 1) % testimonials.length)} className="grid size-11 place-items-center border border-current transition-colors hover:bg-purple-ink hover:text-purple"><ArrowRightIcon size={18} /></button>
+              </div>
+            )}
+          </Rise>
+        )}
+      </div>
     </section>
   );
 }
@@ -761,19 +849,26 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
     <section id="reels" className="frame">
       <div className="rule band py-[120px]">
         <SectionHead title="Motion & Reels" />
+        <p className="-mt-6 mb-10 max-w-[60ch] text-muted">Vertical cuts for social, and landscape motion graphics for launches, explainers and campaigns.</p>
         <div className="-mx-[clamp(20px,5.8vw,84px)] flex snap-x snap-mandatory gap-6 overflow-x-auto px-[clamp(20px,5.8vw,84px)] pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {reels.map((r) => (
-            <button key={r.title} type="button" onClick={() => onPlay(r)} data-cursor="Play" className="group w-[260px] shrink-0 snap-start bg-paper-2 p-4 text-left md:w-[300px]">
-              <span className="relative block aspect-[9/16] overflow-hidden">
-                <span className="block size-full transition-transform duration-700 ease-out-expo group-hover:scale-105"><ReelFace reel={r} /></span>
-                <span className="absolute right-3 top-3 grid size-12 place-items-center bg-purple text-purple-ink"><PlayIcon size={18} weight="fill" aria-hidden="true" /></span>
-              </span>
-              <span className="flex items-center justify-between pt-4">
-                <span className="font-display text-xl font-medium">{r.client}</span>
-                <CubeIcon size={18} className="text-muted" aria-hidden="true" />
-              </span>
-            </button>
-          ))}
+          {reels.map((r) => {
+            const wide = r.format === "landscape";
+            return (
+              <button key={r.title} type="button" onClick={() => onPlay(r)} data-cursor="Play" className="group shrink-0 snap-start bg-paper-2 p-4 text-left">
+                <span className={`relative block overflow-hidden ${wide ? "aspect-video" : "aspect-[9/16]"} h-[400px] md:h-[480px]`}>
+                  <span className="block size-full transition-transform duration-700 ease-out-expo group-hover:scale-105"><ReelFace reel={r} /></span>
+                  <span className="absolute right-3 top-3 grid size-12 place-items-center bg-purple text-purple-ink"><PlayIcon size={18} weight="fill" aria-hidden="true" /></span>
+                </span>
+                <span className="flex items-center justify-between gap-4 pt-4">
+                  <span className="font-display text-xl font-medium">{r.client}</span>
+                  <span className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.04em] text-muted">
+                    <span className={`inline-block border border-current ${wide ? "h-2.5 w-4" : "h-4 w-2.5"}`} aria-hidden="true" />
+                    {wide ? "16:9" : "9:16"}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -796,25 +891,31 @@ export function Faq() {
   return (
     <section className="frame">
       <div className="rule band py-[120px]">
-        <Rise className="mx-auto max-w-[860px] text-center">
+        <Rise className="text-center">
           <h2 className="h2">Let’s Clear Things Up</h2>
           <p className="mt-4">Quick answers about how I work and what I do.</p>
         </Rise>
-        <div className="mx-auto mt-14 grid max-w-[860px] gap-4">
+        <div className="mt-14 grid gap-2">
           {faqs.map(([q, a], i) => {
             const isOpen = open === i;
             return (
-              <div key={q} className="bg-paper-2">
+              <div key={q} className={`transition-colors duration-500 ${isOpen ? "bg-paper-2" : ""}`}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`faq-${i}`}
                   onClick={() => setOpen(isOpen ? -1 : i)}
-                  className="flex w-full items-center gap-4 p-8 text-left md:px-10"
+                  className="faq-row group relative flex min-h-[73px] w-full items-center gap-3 px-5 py-6 text-left md:px-7"
                 >
-                  <span className="font-display text-2xl font-medium text-muted/50">0{i + 1}.</span>
-                  <span className="flex-1 font-display text-[clamp(19px,1.8vw,24px)] font-medium">{q}</span>
-                  <CaretDownIcon size={22} className={`shrink-0 transition-transform duration-500 ${isOpen ? "rotate-180 text-purple" : ""}`} aria-hidden="true" />
+                  <span className="relative font-display text-[clamp(17px,1.4vw,19px)] font-medium text-muted transition-colors duration-300 group-hover:text-purple-ink">
+                    {String(i + 1).padStart(2, "0")}.
+                  </span>
+                  <span className="relative flex-1 font-display text-[clamp(17px,1.4vw,19px)] font-medium transition-colors duration-300 group-hover:text-purple-ink">{q}</span>
+                  <PlusIcon
+                    size={20}
+                    className={`relative shrink-0 text-muted transition-transform duration-500 ease-out-expo group-hover:text-purple-ink ${isOpen ? "rotate-45" : ""}`}
+                    aria-hidden="true"
+                  />
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
@@ -826,7 +927,7 @@ export function Faq() {
                       transition={{ duration: 0.45, ease }}
                       className="overflow-hidden"
                     >
-                      <p className="px-8 pb-8 md:pl-[94px] md:pr-10">{a}</p>
+                      <p className="max-w-[90ch] px-5 pb-7 font-mono text-[15px] leading-relaxed text-muted md:px-7">{a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -842,11 +943,13 @@ export function Faq() {
 /* ---------- footer (Noirspace layout) ---------- */
 
 function FooterLink({ to, label, external = false }: { to: string; label: string; external?: boolean }) {
-  const cls = "group flex items-center justify-between border-b border-dashed border-line py-4 uppercase";
+  // Template hover: the whole row fills with the accent, text turns dark, the arrow turns 45° to point right.
+  const cls =
+    "group flex items-center justify-between border-b border-dashed border-line px-2 py-4 uppercase transition-colors duration-300 ease-out-expo hover:border-purple hover:bg-purple hover:text-purple-ink focus-visible:bg-purple focus-visible:text-purple-ink";
   const inner = (
     <>
-      <Roll text={label} />
-      <ArrowUpRightIcon size={18} className="transition-transform duration-500 ease-out-expo group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-purple" aria-hidden="true" />
+      <span className="truncate">{label}</span>
+      <ArrowUpRightIcon size={18} className="shrink-0 text-muted transition-transform duration-500 ease-out-expo group-hover:rotate-45 group-hover:text-purple-ink" aria-hidden="true" />
     </>
   );
   return external ? (
@@ -943,7 +1046,7 @@ export function NoirFooter() {
 
       <div className="rule band flex flex-wrap items-center justify-between gap-4 py-6">
         <BascoIcon className="h-8 w-auto" />
-        <p className="text-[15px]">Built by Basco 2026. Layout from the Noirspace template by nxson.</p>
+        <p className="text-[15px]">Built by Basco 2026.</p>
       </div>
     </footer>
   );

@@ -116,6 +116,15 @@
   .btn:hover::before, .btn:focus-visible::before { width: 100%; opacity: 1; }
   .btn > * { position: relative; z-index: 1; }
   .btn:active { transform: scale(0.98); }
+  .approach-glow {
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--purple) 22%, transparent), transparent 70%);
+  }
+  /* FAQ row: accent sweeps in from the left on hover */
+  .faq-row::before {
+    content: ""; position: absolute; inset: 0; width: 0; background: var(--purple);
+    transition: width 0.55s var(--ease-out-expo);
+  }
+  .faq-row:hover::before, .faq-row:focus-visible::before { width: 100%; }
   .btn-accent { background: var(--purple); color: var(--purple-ink); }
   .btn-accent::before { background: var(--ink); }
   .btn-accent:hover { color: var(--paper); }

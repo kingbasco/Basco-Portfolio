@@ -1,7 +1,7 @@
 /* Page-level routes, laid out like the Noirspace template:
    Home, Works, a page per project, About, Blog, a page per post, Contact. */
 import { ArrowUpRightIcon, CheckIcon, LinkSimpleIcon, AsteriskIcon } from "@phosphor-icons/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { BtnInner, Roll, WaveLines } from "./components/fx";
@@ -16,11 +16,12 @@ import {
   Rise,
   SectionHead,
   Services,
+  Stories,
   Timeline,
   Toolkit,
-  WhatIDo,
   resumeUrl,
 } from "./components/Noir";
+import { WhatIDo } from "./components/WhatIDo";
 import { posts, projects, site } from "./content";
 import type { Post, Project, Reel } from "./types";
 
@@ -131,6 +132,7 @@ export function HomePage({ ready, onPlayReel, onPlay }: { ready: boolean; onPlay
       <Approach />
       <Toolkit />
       <Timeline />
+      <Stories />
       <MotionReels onPlay={onPlay} />
       <Faq />
       <BlogTeaser />
@@ -477,6 +479,44 @@ export function BlogPostPage() {
 
 /* ---------- Contact ---------- */
 
+/* Greeting bubble that cycles "hello" through many languages. The old word grows and fades out, the new one springs in. */
+const hellos = [
+  ["Hello!", "en"], ["Hallo!", "de"], ["Bonjour!", "fr"], ["¡Hola!", "es"], ["Ciao!", "it"], ["Olá!", "pt"], ["Bawo!", "yo"],
+  ["Nnọọ!", "ig"], ["Sannu!", "ha"], ["Jambo!", "sw"], ["Sawubona!", "zu"], ["Akwaaba!", "ak"], ["Salut!", "ro"], ["Hej!", "sv"],
+  ["Hoi!", "nl"], ["Ahoj!", "cs"], ["Cześć!", "pl"], ["Merhaba!", "tr"], ["Γειά!", "el"], ["Привет!", "ru"], ["Shalom!", "he"],
+  ["مرحبا!", "ar"], ["Salaam!", "fa"], ["नमस्ते!", "hi"], ["Vanakkam!", "ta"], ["Kamusta!", "tl"], ["Xin chào!", "vi"],
+  ["สวัสดี!", "th"], ["你好!", "zh"], ["こんにちは!", "ja"], ["안녕!", "ko"], ["Aloha!", "haw"], ["Kia ora!", "mi"], ["Halo!", "id"],
+] as const;
+
+function HelloSticker() {
+  const [i, setI] = useState(0);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const id = window.setInterval(() => setI((n) => (n + 1) % hellos.length), 2200);
+    return () => window.clearInterval(id);
+  }, []);
+  const [word, lang] = hellos[i];
+  return (
+    <div className="relative mx-auto grid h-[120px] place-items-center" aria-label="Hello in many languages" role="img">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={word}
+          lang={lang}
+          aria-hidden="true"
+          className="relative inline-block -rotate-6 whitespace-nowrap bg-purple px-6 py-3 font-display text-3xl font-bold text-purple-ink"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.3 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 3 }}
+          transition={{ scale: { type: "spring", stiffness: 260, damping: 14 }, opacity: { duration: 0.3 } }}
+        >
+          {word}
+          <span className="absolute -bottom-3 left-6 size-0 border-x-[10px] border-t-[14px] border-x-transparent border-t-purple" aria-hidden="true" />
+        </motion.span>
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [sent, setSent] = useState(false);
@@ -503,15 +543,7 @@ export function ContactPage() {
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-[1100px] px-6 pb-[120px] pt-24 text-center">
-        <motion.span
-          className="relative inline-block -rotate-6 bg-purple px-6 py-3 font-display text-3xl font-bold text-purple-ink"
-          initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
-          animate={{ opacity: 1, scale: 1, rotate: -6 }}
-          transition={{ type: "spring", stiffness: 180, damping: 12 }}
-        >
-          Ciao!
-          <span className="absolute -bottom-3 left-6 size-0 border-x-[10px] border-t-[14px] border-x-transparent border-t-purple" aria-hidden="true" />
-        </motion.span>
+        <HelloSticker />
         <motion.h1
           className="mt-10 font-display text-[clamp(40px,5vw,64px)] font-semibold leading-[1.15]"
           initial={{ opacity: 0, y: 30 }}

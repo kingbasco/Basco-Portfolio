@@ -199,7 +199,9 @@ export function Player({ req, onClose }: { req: PlayRequest | null; onClose: () 
             <XIcon size={20} />
           </button>
           <motion.div
-            className="relative aspect-[9/16] h-[min(76vh,760px)] max-w-full overflow-hidden rounded-[28px]"
+            className={`relative max-w-full overflow-hidden rounded-[28px] ${
+              req.reel?.format === "landscape" ? "aspect-video w-[min(92vw,1280px,calc(76vh*16/9))]" : "aspect-[9/16] h-[min(76vh,760px)]"
+            }`}
             initial={{ scale: 0.9, y: 20 }}
             animate={{ scale: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 200, damping: 24 }}

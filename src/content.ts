@@ -10,7 +10,7 @@
    Anything left empty falls back to a typographic poster in the
    project's own brand colours.
    ===================================================================== */
-import type { Pillar, Post, Project, Reel, Role } from "./types";
+import type { Pillar, Post, Project, Reel, Role, Testimonial } from "./types";
 
 export const site = {
   name: "Cyril Adesegha",
@@ -371,11 +371,16 @@ export const projects: Project[] = [
 
 export const reels: Reel[] = [
   { title: "Editorial reel", client: "InnovBorders", line: "Highlighted type, timed captions", palette: { bg: "#F3E7D6", ink: "#47126B", accent: "#FCA311" } },
-  { title: "Launch explainers", client: "Zent", line: "Merchant dashboard, explained", palette: { bg: "#0F1B2D", ink: "#E8F0FF", accent: "#4F8CFF" } },
+  { title: "Launch explainers", client: "Zent", line: "Merchant dashboard, explained", format: "landscape", palette: { bg: "#0F1B2D", ink: "#E8F0FF", accent: "#4F8CFF" } },
   { title: "Vertical, in scenes", client: "Creator OS", line: "Rendered from React", palette: { bg: "#1B1030", ink: "#F3EEFF", accent: "#FF8A3D" } },
-  { title: "Advocacy & training", client: "Beta Minds Africa", line: "Animation for campaigns", palette: { bg: "#FDF0DA", ink: "#2B1A0E", accent: "#D9480F" } },
+  { title: "Advocacy & training", client: "Beta Minds Africa", line: "Animation for campaigns", format: "landscape", palette: { bg: "#FDF0DA", ink: "#2B1A0E", accent: "#D9480F" } },
   { title: "AI on the timeline", client: "Creator practice", line: "Same edit, two tools", palette: { bg: "#DCCFFB", ink: "#1E0B3B", accent: "#6A2BE0" } },
+  { title: "Programme motion", client: "Emerging Communities", line: "Incubation and NGO campaign films", format: "landscape", palette: { bg: "#10241C", ink: "#E6F5EC", accent: "#2FBF71" } },
 ];
+
+/* Testimonials: add real quotes here (name, role and company exactly as the person approved).
+   The quote card on the home page stays hidden while this list is empty. */
+export const testimonials: Testimonial[] = [];
 
 export const pillars: Pillar[] = [
   {

@@ -54,6 +54,16 @@ export interface Reel {
   /** optional mp4 in /public, e.g. "reels/innovborders.mp4" */
   video?: string;
   poster?: string;
+  /** vertical 9:16 (default) or landscape 16:9 */
+  format?: "vertical" | "landscape";
+}
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  /** optional photo in /public, e.g. "people/jane.jpg" */
+  photo?: string;
 }
 
 export interface Role {
