@@ -26,6 +26,7 @@ import {
   useTransform,
 } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Link, NavLink } from "react-router-dom";
 import { adobeLogos } from "../adobeLogos";
 import {
   siClaude,
@@ -55,7 +56,7 @@ const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 /* ---------- shared bits ---------- */
 
 /** The 4-point star used across the template. */
-function Star({ className = "" }: { className?: string }) {
+export function Star({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
       <path d="M12 2c.6 4.9 3.1 7.4 10 10-6.9 2.6-9.4 5.1-10 10-.6-4.9-3.1-7.4-10-10 6.9-2.6 9.4-5.1 10-10Z" />
@@ -65,14 +66,14 @@ function Star({ className = "" }: { className?: string }) {
 
 function Logo() {
   return (
-    <a href="#top" className="flex items-center gap-2.5" aria-label="Basco, back to top">
+    <Link to="/" className="flex items-center gap-2.5" aria-label="Basco, home">
       <span className="grid size-8 place-items-center bg-purple font-display text-lg font-extrabold text-purple-ink">b</span>
       <span className="font-display text-[22px] font-semibold tracking-tight">Basco</span>
-    </a>
+    </Link>
   );
 }
 
-function Rise({ children, className = "", delay = 0, y = 40 }: { children: ReactNode; className?: string; delay?: number; y?: number }) {
+export function Rise({ children, className = "", delay = 0, y = 40 }: { children: ReactNode; className?: string; delay?: number; y?: number }) {
   return (
     <motion.div
       className={className}
@@ -86,15 +87,22 @@ function Rise({ children, className = "", delay = 0, y = 40 }: { children: React
   );
 }
 
-function SectionHead({ title, link }: { title: string; link?: { label: string; href: string; newTab?: boolean } }) {
+export function SectionHead({ title, link }: { title: string; link?: { label: string; href: string; newTab?: boolean } }) {
   return (
     <div className="mb-14 flex flex-wrap items-center justify-between gap-6">
       <Rise><h2 className="h2">{title}</h2></Rise>
       {link && (
-        <a href={link.href} className="link-arrow" {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-          <span>{link.label}</span>
-          <span><ArrowRightIcon size={18} aria-hidden="true" /></span>
-        </a>
+        link.href.startsWith("/") && !link.newTab ? (
+          <Link to={link.href} className="link-arrow">
+            <span>{link.label}</span>
+            <span><ArrowRightIcon size={18} aria-hidden="true" /></span>
+          </Link>
+        ) : (
+          <a href={link.href} className="link-arrow" {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            <span>{link.label}</span>
+            <span><ArrowRightIcon size={18} aria-hidden="true" /></span>
+          </a>
+        )
       )}
     </div>
   );
@@ -146,34 +154,49 @@ export function NoirNav() {
   const [hidden, setHidden] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setHidden(y > 600 && y > (scrollY.getPrevious() ?? 0)));
   const links = [
-    ["Home", "top"],
-    ["What I do", "what-i-do"],
-    ["Work", "work"],
-    ["Motion", "reels"],
-    ["Contact", "contact"],
+    ["Home", "/"],
+    ["Work", "/work"],
+    ["About", "/about"],
+    ["Contact", "/contact"],
   ];
   return (
     <motion.header
-      className="fixed inset-x-0 top-0 z-50 px-4"
+      className="fixed inset-x-0 top-0 z-50 bg-paper/90 backdrop-blur-md"
       animate={{ y: hidden ? "-110%" : "0%" }}
       transition={{ duration: 0.45, ease }}
     >
-      <div className="band flex items-center justify-between gap-4 border-x border-b border-line bg-paper/90 py-[18px] backdrop-blur-md">
-        <Logo />
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-8 lg:flex">
-          {links.map(([l, id]) => (
-            <a key={id} href={`#${id}`} className="text-[15px] uppercase transition-colors hover:text-purple">{l}</a>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:ml-4">
-        <ThemeToggle />
-        <Magnetic strength={0.2}>
-          <a href="#contact" aria-label="Let’s talk" className="btn btn-accent size-12 min-h-12 p-0 text-[15px] sm:size-auto sm:px-5 md:min-h-14 md:px-6">
-            <span className="hidden sm:inline">Let’s talk</span> <ArrowUpRightIcon size={18} aria-hidden="true" />
-          </a>
-        </Magnetic>
+      <div className="frame">
+        <div className="band flex h-[92px] items-center justify-between gap-4">
+          <Logo />
+          <nav aria-label="Main" className="ml-auto hidden items-center gap-12 lg:flex">
+            {links.map(([l, to]) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === "/"}
+                className={({ isActive }) => `text-[15px] font-medium uppercase transition-colors hover:text-purple ${isActive ? "text-purple" : ""}`}
+              >
+                {l}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:ml-12">
+            <ThemeToggle />
+            <Magnetic strength={0.2}>
+              <Link to="/contact" aria-label="Let’s talk" className="btn btn-accent size-12 min-h-12 p-0 text-[15px] sm:size-auto sm:px-5 md:min-h-14 md:px-6">
+                <span className="hidden sm:inline">Let’s talk</span> <ArrowUpRightIcon size={18} aria-hidden="true" />
+              </Link>
+            </Magnetic>
+          </div>
         </div>
+        <div className="rule" aria-hidden="true" />
       </div>
+      {/* mobile links */}
+      <nav aria-label="Main mobile" className="frame flex justify-between gap-2 overflow-x-auto px-5 py-3 text-[13px] uppercase lg:hidden">
+        {links.map(([l, to]) => (
+          <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (isActive ? "text-purple" : "")}>{l}</NavLink>
+        ))}
+      </nav>
     </motion.header>
   );
 }
@@ -183,7 +206,7 @@ export function NoirNav() {
 
 export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: () => void }) {
   return (
-    <section id="top" className="frame hero-waves relative overflow-hidden pt-[92px]">
+    <section id="top" className="frame hero-waves relative overflow-hidden pt-[136px] lg:pt-[92px]">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,transparent_20%,var(--paper)_75%)]" aria-hidden="true" />
       <div className="band relative grid items-center gap-14 pb-24 pt-16 lg:min-h-[860px] lg:grid-cols-[1.15fr_0.85fr] lg:pt-0">
         <div>
@@ -205,7 +228,7 @@ export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: ()
             <p className="mt-6 max-w-[46ch]">Product designer and creative technologist. I design interfaces, build them in code, and make the motion that launches them.</p>
             <div className="mt-12 flex flex-wrap gap-4">
               <Magnetic strength={0.2}>
-                <a href="#contact" className="btn btn-accent">Connect now <ArrowUpRightIcon size={18} aria-hidden="true" /></a>
+                <Link to="/contact" className="btn btn-accent">Connect now <ArrowUpRightIcon size={18} aria-hidden="true" /></Link>
               </Magnetic>
               <Magnetic strength={0.2}>
                 <a href="#work" className="btn btn-dark">See the work</a>
@@ -404,54 +427,65 @@ export function WhatIDo({ onOpen }: { onOpen: (slug: string) => void }) {
 
 /* ---------- work ---------- */
 
-export function NoirWork({ onOpen }: { onOpen: (slug: string) => void }) {
-  const featured = projects.filter((p) => p.featured);
+export function NoirWork({
+  onOpen,
+  limit,
+  showMore = true,
+  title = "Work – Highlights",
+  link,
+}: {
+  onOpen: (slug: string) => void;
+  limit?: number;
+  showMore?: boolean;
+  title?: string;
+  link?: { label: string; href: string };
+}) {
+  const featured = projects.filter((p) => p.featured).slice(0, limit);
   const more = projects.filter((p) => !p.featured);
   return (
     <section id="work" className="frame">
       <div className="rule band py-[120px]">
-        <SectionHead title="Work – Highlights" link={{ label: "All Work", href: "#more-work" }} />
+        <SectionHead title={title} link={link} />
         <div className="grid gap-8 md:grid-cols-2">
           {featured.map((p, i) => (
             <Rise key={p.slug} delay={(i % 2) * 0.08}>
-              <a
-                href={`#work-${p.slug}`}
-                onClick={(e) => { e.preventDefault(); onOpen(p.slug); }}
-                data-cursor="View"
-                className="group block bg-paper-2 p-8"
-              >
-                <motion.div layoutId={`poster-${p.slug}`} className="aspect-square overflow-hidden" transition={{ duration: 0.8, ease }}>
+              <Link to={`/work/${p.slug}`} onClick={() => onOpen(p.slug)} data-cursor="View" className="group block bg-paper-2 p-8">
+                <div className="aspect-square overflow-hidden">
                   <div className="size-full transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]">
                     <Poster title={p.title} kind={p.kind} palette={p.palette} shape={p.shape} cover={p.cover} />
                   </div>
-                </motion.div>
+                </div>
                 <div className="flex items-center justify-between gap-4 pt-6">
                   <h3 className="h3 transition-colors group-hover:text-purple">{p.title}</h3>
                   <p className="font-display text-sm font-medium">/ {p.kind}</p>
                 </div>
-              </a>
+              </Link>
             </Rise>
           ))}
         </div>
 
-        <ul id="more-work" className="mt-16 grid gap-px bg-line md:grid-cols-2">
-          {more.map((p) => (
-            <li key={p.slug} className="bg-paper">
-              <button
-                type="button"
-                onClick={() => onOpen(p.slug)}
-                data-peek={p.slug}
-                className="group flex w-full items-center justify-between gap-6 bg-paper-2 px-8 py-7 text-left transition-colors hover:bg-card"
-              >
-                <span>
-                  <span className="h3 block transition-colors group-hover:text-purple">{p.title}</span>
-                  <span className="text-[15px] text-muted">{p.kind} / {p.status}</span>
-                </span>
-                <ArrowUpRightIcon size={22} className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
-              </button>
-            </li>
-          ))}
-        </ul>
+        {showMore && (
+          <>
+            <h3 className="h3 mb-6 mt-24">More projects</h3>
+            <ul id="more-work" className="grid gap-px bg-line md:grid-cols-2">
+              {more.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    to={`/work/${p.slug}`}
+                    data-peek={p.slug}
+                    className="group flex w-full items-center justify-between gap-6 bg-paper-2 px-8 py-7 text-left transition-colors hover:bg-card"
+                  >
+                    <span>
+                      <span className="h3 block transition-colors group-hover:text-purple">{p.title}</span>
+                      <span className="text-[15px] text-muted">{p.kind} / {p.status}</span>
+                    </span>
+                    <ArrowUpRightIcon size={22} className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </section>
   );
@@ -496,7 +530,7 @@ export function Approach() {
   return (
     <section className="frame">
       <div className="rule band py-[120px]">
-        <SectionHead title="My Design Approach" link={{ label: "Contact Me", href: "#contact" }} />
+        <SectionHead title="My Design Approach" link={{ label: "Contact Me", href: "/contact" }} />
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <motion.li
@@ -607,7 +641,7 @@ const career = experience
   .map((e) => ({ ...e, year: e.when.replace("Since ", "").split("-")[0] }))
   .sort((a, b) => Number(a.year) - Number(b.year));
 
-const resumeUrl = `${import.meta.env.BASE_URL}Cyril-Adesegha-CV.pdf`;
+export const resumeUrl = `${import.meta.env.BASE_URL}Cyril-Adesegha-CV.pdf`;
 const STEP = 400; // px between timeline entries (template spacing)
 const TICK = 36; // px between ruler ticks
 
@@ -813,7 +847,7 @@ export function NoirFooter() {
   };
   const links = site.links.filter((l) => l.url);
   return (
-    <footer id="contact" className="frame">
+    <footer className="frame">
       <div className="rule band grid gap-14 py-[84px] lg:grid-cols-[1fr_1fr]">
         <div>
           <p className="font-display text-xl">Basco © 2026</p>
@@ -829,9 +863,9 @@ export function NoirFooter() {
         </div>
         <div className="grid grid-cols-2 gap-x-10 gap-y-4 self-start uppercase">
           <div className="grid gap-4">
-            <a href="#work" className="hover:text-purple">Works</a>
-            <a href="#reels" className="hover:text-purple">Motion</a>
-            <a href="#experience" className="hover:text-purple">Timeline</a>
+            <Link to="/work" className="hover:text-purple">Works</Link>
+            <Link to="/about" className="hover:text-purple">About</Link>
+            <Link to="/contact" className="hover:text-purple">Contact</Link>
             <a href="#top" className="hover:text-purple">Back to top</a>
           </div>
           <div className="grid gap-4">

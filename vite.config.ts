@@ -2,9 +2,9 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// base "./" keeps every asset path relative, so the build works on
-// GitHub Pages at https://<user>.github.io/<repo>/ and on a custom domain.
+// Vercel serves the site from the domain root. The GitHub Pages workflow
+// serves it from /basco-portfolio/, so it builds with that base instead.
 export default defineConfig({
-  base: "./",
+  base: process.env.GITHUB_ACTIONS ? "/basco-portfolio/" : "/",
   plugins: [react(), tailwindcss()],
 });

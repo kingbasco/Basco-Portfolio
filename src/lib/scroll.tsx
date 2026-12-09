@@ -6,9 +6,11 @@ interface ScrollApi {
   to: (id: string) => void;
   /** pause page scrolling while an overlay is open */
   lock: (locked: boolean) => void;
+  /** jump to the top instantly (used on page changes) */
+  top: () => void;
 }
 
-const Ctx = createContext<ScrollApi>({ to: () => {}, lock: () => {} });
+const Ctx = createContext<ScrollApi>({ to: () => {}, lock: () => {}, top: () => {} });
 export const useScrollApi = () => useContext(Ctx);
 
 export const prefersReducedMotion = () =>
@@ -22,6 +24,10 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       if (!el) return;
       if (lenis.current) lenis.current.scrollTo(el, { offset: id === "top" ? 0 : -72, duration: 1.4 });
       else el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    },
+    top: () => {
+      if (lenis.current) lenis.current.scrollTo(0, { immediate: true, force: true });
+      else window.scrollTo(0, 0);
     },
     lock: (locked) => {
       document.documentElement.style.overflow = locked ? "hidden" : "";
@@ -53,6 +59,7 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       if (!a) return;
       const id = a.getAttribute("href")!.slice(1);
       if (!id || id.startsWith("work-")) return;
+      if (id !== "top" && !document.getElementById(id)) return;
       e.preventDefault();
       api.to(id);
     };

@@ -1,66 +1,92 @@
-import { AnimatePresence, LayoutGroup, MotionConfig } from "motion/react";
+import { MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Loader } from "./components/Chrome";
 import { Cursor } from "./components/Cursor";
-import { Approach, ClientStrip, WhatIDo, Faq, MotionReels, NoirFooter, NoirHero, NoirNav, NoirWork, Services, Timeline, Toolkit } from "./components/Noir";
-import { Player, Spotlight, type PlayRequest } from "./components/Overlays";
-import { projects, site } from "./content";
-import { ScrollProvider, useProjectRoute, useScrollApi } from "./lib/scroll";
+import { NoirFooter, NoirNav } from "./components/Noir";
+import { Player, type PlayRequest } from "./components/Overlays";
+import { site } from "./content";
+import { ScrollProvider, useScrollApi } from "./lib/scroll";
+import { AboutPage, CaseStudyPage, ContactPage, HomePage, NotFoundPage, WorkPage } from "./pages";
 
-function Page() {
+/** Scroll to the top (or to #hash) on every route change, and upgrade old #work-slug links. */
+function RouteEffects() {
+  const { pathname, hash } = useLocation();
+  const navigate = useNavigate();
+  const scroll = useScrollApi();
+  useEffect(() => {
+    if (hash.startsWith("#work-")) {
+      navigate(`/work/${hash.slice(6)}`, { replace: true });
+      return;
+    }
+    if (hash) {
+      const id = hash.slice(1);
+      setTimeout(() => scroll.to(id), 60);
+    } else {
+      scroll.top();
+    }
+  }, [pathname, hash, navigate, scroll]);
+  return null;
+}
+
+function Layout() {
   const [ready, setReady] = useState(false);
   const [play, setPlay] = useState<PlayRequest | null>(null);
-  const route = useProjectRoute();
   const scroll = useScrollApi();
-  const project = route.slug ? projects.find((p) => p.slug === route.slug) : undefined;
   const done = useCallback(() => setReady(true), []);
 
   useEffect(() => {
-    scroll.lock(!!project || !!play);
-  }, [project, play, scroll]);
+    scroll.lock(!!play);
+  }, [play, scroll]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      if (play) setPlay(null);
-      else if (project) route.close();
+      if (e.key === "Escape" && play) setPlay(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [play, project, route]);
+  }, [play]);
 
   return (
-    <LayoutGroup>
+    <>
       <Loader onDone={done} />
       <Cursor />
+      <RouteEffects />
       <NoirNav />
       <main>
-        <NoirHero ready={ready} onPlayReel={() => setPlay({ title: "Showreel 2026", video: site.showreel })} />
-        <ClientStrip />
-        <WhatIDo onOpen={route.open} />
-        <NoirWork onOpen={route.open} />
-        <Services />
-        <Approach />
-        <Toolkit />
-        <Timeline />
-        <MotionReels onPlay={(r) => setPlay({ title: `${r.title}, ${r.client}`, video: r.video, reel: r })} />
-        <Faq />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                ready={ready}
+                onPlayReel={() => setPlay({ title: "Showreel 2026", video: site.showreel })}
+                onPlay={(r) => setPlay({ title: `${r.title}, ${r.client}`, video: r.video, reel: r })}
+              />
+            }
+          />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/work/:slug" element={<CaseStudyPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/index.html" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
       <NoirFooter />
-      <AnimatePresence>
-        {project && <Spotlight key="spot" project={project} onClose={route.close} onNext={route.swap} />}
-      </AnimatePresence>
       <Player req={play} onClose={() => setPlay(null)} />
-    </LayoutGroup>
+    </>
   );
 }
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <ScrollProvider>
-        <Page />
-      </ScrollProvider>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "") || "/"}>
+        <ScrollProvider>
+          <Layout />
+        </ScrollProvider>
+      </BrowserRouter>
     </MotionConfig>
   );
 }
