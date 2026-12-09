@@ -26,6 +26,7 @@ import {
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { BtnInner, Roll, WaveLines } from "./fx";
+import { BascoIcon, BascoLogo } from "./Brand";
 import { adobeLogos } from "../adobeLogos";
 import {
   siClaude,
@@ -67,9 +68,8 @@ export function Star({ className = "" }: { className?: string }) {
 
 function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="Basco, home">
-      <span className="grid size-8 place-items-center bg-purple font-display text-lg font-extrabold text-purple-ink">b</span>
-      <span className="font-display text-[22px] font-semibold tracking-tight">Basco</span>
+    <Link to="/" className="flex items-center" aria-label="Basco Creative, home">
+      <BascoLogo className="h-7 w-auto md:h-8" />
     </Link>
   );
 }
@@ -619,14 +619,14 @@ export function Toolkit() {
             {toolsLeft.map((t) => <ToolTile key={t.title} tool={t} />)}
           </div>
           <motion.span
-            className="order-1 mx-auto grid size-[130px] place-items-center rounded-full bg-purple font-display text-6xl font-extrabold leading-none text-purple-ink md:order-2"
+            className="order-1 mx-auto grid size-[130px] place-items-center rounded-full bg-purple text-purple-ink md:order-2"
             initial={{ scale: 0.6, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 140, damping: 14 }}
             aria-hidden="true"
           >
-            <span className="-mt-[0.08em]">b</span>
+            <BascoIcon mono className="h-[62px] w-auto" />
           </motion.span>
           <div className="order-3 grid grid-cols-5 justify-items-center gap-x-4 gap-y-6">
             {toolsRight.map((t) => <ToolTile key={t.title} tool={t} />)}
@@ -936,16 +936,13 @@ export function NoirFooter() {
       </div>
 
       <div className="rule band py-[72px]">
-        <Link to="/" aria-label="Basco, home" className="group flex items-center gap-[3vw]">
-          <span className="grid aspect-square w-[clamp(60px,15.4vw,252px)] shrink-0 place-items-center bg-purple font-display text-[clamp(44px,11vw,180px)] font-extrabold leading-none text-purple-ink transition-transform duration-700 ease-out-expo group-hover:-rotate-6">
-            <span className="-mt-[0.1em]">b</span>
-          </span>
-          <span className="font-display text-[clamp(80px,22vw,360px)] font-semibold leading-[0.85] tracking-[-0.04em] text-muted">Basco</span>
+        <Link to="/" aria-label="Basco Creative, home" className="block text-muted transition-colors duration-500 hover:text-ink">
+          <BascoLogo className="h-auto w-full" title="Basco Creative" />
         </Link>
       </div>
 
       <div className="rule band flex flex-wrap items-center justify-between gap-4 py-6">
-        <span className="grid size-8 place-items-center bg-purple font-display text-lg font-extrabold text-purple-ink" aria-hidden="true">b</span>
+        <BascoIcon className="h-8 w-auto" />
         <p className="text-[15px]">Built by Basco 2026. Layout from the Noirspace template by nxson.</p>
       </div>
     </footer>

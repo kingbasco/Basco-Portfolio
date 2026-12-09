@@ -2,6 +2,7 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useState } from "react";
 import { site } from "../content";
 import { Magnetic } from "./Cursor";
+import { BascoLogo } from "./Brand";
 
 const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
@@ -33,7 +34,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
       transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
       style={{ pointerEvents: gone ? "none" : "auto" }}
     >
-      <p className="display-md text-xl">basco.</p>
+      <BascoLogo mono className="h-8 w-auto self-start text-purple-ink" />
       <p className="display text-[clamp(80px,22vw,320px)] tabular-nums">{n}</p>
     </motion.div>
   );
