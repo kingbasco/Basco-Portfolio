@@ -51,7 +51,7 @@ function PageTitle({ crumb, title, sub }: { crumb: { label: string; to?: string 
           ))}
         </nav>
         <motion.h1
-          className="relative mt-6 max-w-[18ch] font-display text-[clamp(40px,5vw,64px)] font-semibold leading-[1.2] text-balance"
+          className="dot relative mt-6 max-w-[18ch] text-[clamp(44px,5.6vw,76px)] leading-[1.1] text-balance"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease }}
@@ -217,7 +217,7 @@ export function CaseStudyPage() {
       <section className="frame pt-[136px] lg:pt-[92px]">
         <div className="px-4 pb-14 pt-20 md:px-8 md:pt-24">
           <motion.h1
-            className="font-display text-[clamp(38px,4.6vw,52px)] font-semibold leading-[1.15]"
+            className="dot text-[clamp(40px,5vw,64px)] leading-[1.1]"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease }}
@@ -545,7 +545,7 @@ export function ContactPage() {
       <div className="relative mx-auto max-w-[1100px] px-6 pb-[120px] pt-24 text-center">
         <HelloSticker />
         <motion.h1
-          className="mt-10 font-display text-[clamp(40px,5vw,64px)] font-semibold leading-[1.15]"
+          className="dot mt-10 text-[clamp(44px,5.6vw,76px)] leading-[1.1]"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1, ease }}
