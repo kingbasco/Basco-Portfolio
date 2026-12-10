@@ -210,6 +210,12 @@
       },
       {
         "name": "Claude Code"
+      },
+      {
+        "name": "ChatGPT"
+      },
+      {
+        "name": "Lovable"
       }
     ],
     "right": [
@@ -242,6 +248,12 @@
       },
       {
         "name": "WordPress"
+      },
+      {
+        "name": "Laravel"
+      },
+      {
+        "name": "VS Code"
       }
     ]
   },

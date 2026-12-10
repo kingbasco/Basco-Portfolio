@@ -23,6 +23,7 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 import {
+  siLaravel,
   siAirtable,
   siAnthropic,
   siAstro,
@@ -100,6 +101,7 @@ import {
   siZapier,
 } from "simple-icons";
 import { adobeLogos } from "./adobeLogos";
+import { extraLogos } from "./extraLogos";
 
 export type Tool = { title: string; viewBox: string; body: string };
 type SimpleIcon = { title: string; hex: string; path: string };
@@ -115,14 +117,14 @@ const monogram = (title: string, letters: string, bg: string, fg: string): Tool 
   body: `<rect width="24" height="24" rx="5" fill="${bg}"/><text x="12" y="16" text-anchor="middle" font-family="Manrope Variable, sans-serif" font-weight="800" font-size="${letters.length > 2 ? 7 : 10}" fill="${fg}">${letters}</text>`,
 });
 
-const S: Record<string, SimpleIcon> = { siAirtable, siAnthropic, siAstro, siAudacity, siBehance, siBlender, siCinema4d, siClaude, siClickup, siCloudflare, siCoreldraw, siCss, siCursor, siDavinciresolve, siDocker, siDribbble, siFacebook, siFigma, siFirebase, siFiverr, siFramer, siGimp, siGit, siGithub, siGooglegemini, siGsap, siHtml5, siInkscape, siInstagram, siJavascript, siJira, siKrita, siLinear, siLottiefiles, siMake, siMedium, siMiro, siMongodb, siNetlify, siNextdotjs, siNodedotjs, siNotion, siObsidian, siObsstudio, siPinterest, siPostgresql, siPostman, siPrisma, siPython, siReact, siRive, siShopify, siSketch, siSpotify, siStorybook, siStripe, siSupabase, siSvelte, siTailwindcss, siThreads, siThreedotjs, siTiktok, siTrello, siTypescript, siUpwork, siVercel, siVimeo, siVite, siVuedotjs, siWebflow, siWhatsapp, siWordpress, siX, siYoutube, siZapier };
+const S: Record<string, SimpleIcon> = { siLaravel, siAirtable, siAnthropic, siAstro, siAudacity, siBehance, siBlender, siCinema4d, siClaude, siClickup, siCloudflare, siCoreldraw, siCss, siCursor, siDavinciresolve, siDocker, siDribbble, siFacebook, siFigma, siFirebase, siFiverr, siFramer, siGimp, siGit, siGithub, siGooglegemini, siGsap, siHtml5, siInkscape, siInstagram, siJavascript, siJira, siKrita, siLinear, siLottiefiles, siMake, siMedium, siMiro, siMongodb, siNetlify, siNextdotjs, siNodedotjs, siNotion, siObsidian, siObsstudio, siPinterest, siPostgresql, siPostman, siPrisma, siPython, siReact, siRive, siShopify, siSketch, siSpotify, siStorybook, siStripe, siSupabase, siSvelte, siTailwindcss, siThreads, siThreedotjs, siTiktok, siTrello, siTypescript, siUpwork, siVercel, siVimeo, siVite, siVuedotjs, siWebflow, siWhatsapp, siWordpress, siX, siYoutube, siZapier };
 const pick: [string, string?][] = [
   ["siFigma"], ["siSketch"], ["siFramer"], ["siWebflow"], ["siBlender"], ["siCinema4d", "Cinema 4D"], ["siDavinciresolve", "DaVinci Resolve"],
   ["siReact"], ["siTypescript", "TypeScript"], ["siJavascript", "JavaScript"], ["siHtml5", "HTML5"], ["siCss", "CSS"], ["siTailwindcss", "Tailwind CSS"],
   ["siVite"], ["siNextdotjs", "Next.js"], ["siVuedotjs", "Vue"], ["siSvelte"], ["siAstro"], ["siNodedotjs", "Node.js"], ["siPython"],
   ["siGsap", "GSAP"], ["siThreedotjs", "Three.js"], ["siLottiefiles", "LottieFiles"], ["siRive"],
   ["siGithub", "GitHub"], ["siGit"], ["siSupabase"], ["siFirebase"], ["siVercel"], ["siNetlify"], ["siCloudflare"], ["siDocker"],
-  ["siPostgresql", "PostgreSQL"], ["siMongodb", "MongoDB"], ["siPrisma"], ["siStripe"], ["siShopify"], ["siWordpress", "WordPress"],
+  ["siPostgresql", "PostgreSQL"], ["siMongodb", "MongoDB"], ["siPrisma"], ["siStripe"], ["siShopify"], ["siWordpress", "WordPress"], ["siLaravel"],
   ["siClaude", "Claude Code"], ["siAnthropic"], ["siGooglegemini", "Gemini"], ["siCursor"],
   ["siNotion"], ["siObsidian"], ["siLinear"], ["siMiro"], ["siTrello"], ["siJira"], ["siClickup", "ClickUp"], ["siAirtable"], ["siZapier"], ["siMake"],
   ["siStorybook"], ["siPostman"], ["siCoreldraw", "CorelDRAW"], ["siInkscape"], ["siGimp", "GIMP"], ["siKrita"], ["siObsstudio", "OBS Studio"], ["siAudacity"],
@@ -136,7 +138,7 @@ for (const [key, title] of pick) {
     toolCatalog[t.title] = t;
   }
 }
-for (const a of adobeLogos) toolCatalog[a.title] = a;
+for (const a of [...adobeLogos, ...extraLogos]) toolCatalog[a.title] = a;
 Object.assign(toolCatalog, {
   CapCut: monogram("CapCut", "CC", "#000000", "#ffffff"),
   Remotion: monogram("Remotion", "R", "#0B84F3", "#ffffff"),
