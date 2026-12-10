@@ -384,7 +384,7 @@ export const sections: Section[] = [
     id: "projects",
     group: "Works & blog",
     title: "Works",
-    help: "Add, edit, reorder or remove case studies. Featured works show on the home page.",
+    help: "Add, edit, reorder or remove case studies. Featured works show on the home page. Open a work to add its images.",
     path: ["projects"],
     route: "/work",
     fields: [],
@@ -412,6 +412,12 @@ export const sections: Section[] = [
         decision: { title: "", text: "" },
         did: [],
         highlights: [],
+        gallery: [
+          { size: "full", image: "", alt: "" },
+          { size: "half", image: "", alt: "" },
+          { size: "half", image: "", alt: "" },
+          { size: "full", image: "", alt: "" },
+        ],
       }),
       fields: [
         { type: "group", key: "", columns: true, fields: [
@@ -424,7 +430,7 @@ export const sections: Section[] = [
         ] },
         { type: "toggle", key: "featured", label: "Featured on the home page" },
         { type: "textarea", key: "summary", label: "One-line summary", rows: 2 },
-        { type: "image", key: "cover", label: "Cover image", help: "Square works best. Without one, a poster is drawn in the colours below." },
+        { type: "image", key: "cover", label: "Cover image", help: "Used on cards and at the top of the case study. Best size 1890 × 1000 px (cards crop the centre). Without one, a poster is drawn in the colours below." },
         palette,
         { type: "select", key: "shape", label: "Poster shape", options: ["circle", "half", "stripes", "stack", "ring", "bars", "split", "dots"] },
         { type: "list", key: "disciplines", label: "Disciplines" },
@@ -445,6 +451,19 @@ export const sections: Section[] = [
           { type: "textarea", key: "text", label: "Text", rows: 2 },
           { type: "image", key: "image", label: "Screenshot (optional)" },
         ], itemLabel: (v) => v.title || "Highlight", newItem: () => ({ title: "", text: "" }) },
+        { type: "repeat", key: "gallery", label: "Case study images", help: "Shown after “What I did”, in this order. Full width: 1890 × 1000 px. Half width (two side by side): 914 × 1000 px. Empty slots show a placeholder with the size; delete a slot to hide it.", fields: [
+          { type: "select", key: "size", label: "Width", options: ["full", "half"] },
+          { type: "image", key: "image", label: "Image" },
+          { type: "text", key: "alt", label: "Describe the image (for screen readers)", wide: true },
+        ], itemLabel: (v) => `${v.size === "half" ? "Half width" : "Full width"}${v.image ? "" : " (placeholder)"}`, newItem: () => ({ size: "full", image: "", alt: "" }) },
+        { type: "group", key: "quote", label: "Client quote (optional)", help: "Shown near the end of the case study. Leave the quote empty to hide it.", fields: [
+          { type: "textarea", key: "text", label: "Quote", rows: 3 },
+          { type: "group", key: "", columns: true, fields: [
+            { type: "text", key: "name", label: "Name" },
+            { type: "text", key: "role", label: "Role and company" },
+          ] },
+          { type: "image", key: "photo", label: "Photo (optional)" },
+        ] },
         { type: "textarea", key: "note", label: "Note (optional)", rows: 2, help: "Small honest caveat shown under the case study." },
       ],
     },
@@ -453,6 +472,7 @@ export const sections: Section[] = [
     id: "posts",
     group: "Works & blog",
     title: "Blog posts",
+    help: "The first post in this list is shown large on the blog page; drag to choose which.",
     path: ["posts"],
     route: "/blog",
     fields: [],
@@ -477,7 +497,7 @@ export const sections: Section[] = [
           { type: "text", key: "date", label: "Date", help: "Like Dec 9, 2026." },
           { type: "select", key: "coverFrom", label: "Use the poster of", options: slugs },
         ] },
-        { type: "image", key: "cover", label: "Cover image (optional)" },
+        { type: "image", key: "cover", label: "Cover image (optional)", help: "Square, at least 1000 × 1000 px. The first post shows it large; the others show it as a small square." },
         { type: "list", key: "tags", label: "Tags" },
         { type: "textarea", key: "intro", label: "Intro", rows: 3 },
         { type: "repeat", key: "sections", label: "Sections", open: true, fields: [

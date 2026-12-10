@@ -614,7 +614,34 @@
           "text": "A successful Stripe payment marks an order as paid, separate from the later bank payout."
         }
       ],
-      "note": "The paid-order rule is shown as a design requirement. Payment reconciliation was still being verified in production."
+      "note": "The paid-order rule is shown as a design requirement. Payment reconciliation was still being verified in production.",
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
+      ]
     },
     {
       "slug": "getmontra",
@@ -682,7 +709,34 @@
           "text": "Ask about your own money in plain language."
         }
       ],
-      "note": "Statement import, test payment plans and parts of the AI integration ran in a test environment. The public site may differ."
+      "note": "Statement import, test payment plans and parts of the AI integration ran in a test environment. The public site may differ.",
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
+      ]
     },
     {
       "slug": "apply-flow",
@@ -755,7 +809,34 @@
           "text": "A coordinator view with locked, approved templates."
         }
       ],
-      "note": "Birthday Studio and the champion email flow are shown as design examples."
+      "note": "Birthday Studio and the champion email flow are shown as design examples.",
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
+      ]
     },
     {
       "slug": "creator-os",
@@ -817,6 +898,33 @@
           "title": "Voice pipeline",
           "text": "Voiceover generated and synced to scenes."
         }
+      ],
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
       ]
     },
     {
@@ -874,6 +982,33 @@
           "title": "Vertical reel",
           "text": "Highlighted type, waveform and timed captions."
         }
+      ],
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
       ]
     },
     {
@@ -927,6 +1062,33 @@
           "title": "Department materials",
           "text": "Educational content for programmes."
         }
+      ],
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
       ]
     },
     {
@@ -972,7 +1134,34 @@
           "text": "At one reporting point: 399 applications, 150 participants onboarded and 120 completing the learning journey."
         }
       ],
-      "note": "These are programme figures, not design performance metrics."
+      "note": "These are programme figures, not design performance metrics.",
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
+      ]
     },
     {
       "slug": "qnduit",
@@ -1016,7 +1205,34 @@
           "text": "CV tailoring, cover letters, interview prep, application tracking, portfolio pages, employer matching and skills gaps."
         }
       ],
-      "note": "Research and strategy work. It does not claim the full product was built."
+      "note": "Research and strategy work. It does not claim the full product was built.",
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
+      ]
     },
     {
       "slug": "vephla-report-agent",
@@ -1062,7 +1278,34 @@
         "Set up deployment with production safeguards."
       ],
       "highlights": [],
-      "note": "Not a live production service."
+      "note": "Not a live production service.",
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
+      ]
     },
     {
       "slug": "career-move-strategy",
@@ -1100,7 +1343,34 @@
         "Built the identity study.",
         "Applied it to social posts and a long brand presentation."
       ],
-      "highlights": []
+      "highlights": [],
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
+      ]
     }
   ],
   "posts": [

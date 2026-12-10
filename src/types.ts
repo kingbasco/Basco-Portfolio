@@ -43,6 +43,10 @@ export interface Project {
   decision: { title: string; text: string };
   did: string[];
   highlights: Highlight[];
+  /** case study images, in order. Two "half" images in a row sit side by side. */
+  gallery?: GalleryImage[];
+  /** optional client quote shown near the end of the case study */
+  quote?: { text: string; name: string; role: string; photo?: string };
   note?: string;
 }
 
@@ -174,4 +178,11 @@ export interface SiteContent {
   };
   projects: Project[];
   posts: Post[];
+}
+
+export interface GalleryImage {
+  /** uploaded path or link; empty shows a placeholder at the right size */
+  image?: string;
+  alt?: string;
+  size: "full" | "half";
 }

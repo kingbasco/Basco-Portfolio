@@ -1524,7 +1524,7 @@ export function NoirFooter() {
               className={`mt-2 text-[13px] ${state === "error" ? "text-[#ff8f8f]" : state === "sent" ? "text-purple" : "text-muted"}`}
               aria-live="polite"
             >
-              {state === "sent" ? "Thanks! I’ll be in touch at that address soon." : state === "error" ? err : "Leave your email and I’ll get back to you."}
+              {state === "sent" ? "Thanks! I’ll be in touch at that address soon." : state === "error" ? err : "\u00a0"}
             </motion.p>
           </AnimatePresence>
         </Rise>

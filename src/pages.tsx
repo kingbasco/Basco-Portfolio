@@ -25,7 +25,7 @@ import { WhatIDo } from "./components/WhatIDo";
 import { Centred, DotTitle, Stagger } from "./components/Motion";
 import { sendMessage } from "./lib/contact";
 import { asset, content, posts, projects, site } from "./content";
-import type { Post, Project, Reel } from "./types";
+import type { GalleryImage, Post, Project, Reel } from "./types";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 /* A post's cover: its own image, or the poster of the project it is linked to. */
@@ -216,6 +216,34 @@ function MetaCell({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+/* One case-study image. Full images span the row (1890 × 1000), halves sit two to a row (914 × 1000).
+   With no image yet, a placeholder in the project's colours shows the size to upload. */
+const SHAPES: Project["shape"][] = ["circle", "half", "stripes", "stack", "ring", "bars", "split", "dots"];
+function GalleryShot({ g, k, project }: { g: GalleryImage; k: number; project: Project }) {
+  const full = g.size !== "half";
+  const size = full ? "1890 × 1000" : "914 × 1000";
+  return (
+    <motion.figure
+      className={`relative overflow-hidden ${full ? "aspect-[1890/1000] md:col-span-2" : "aspect-[914/1000]"}`}
+      initial={{ opacity: 0, y: 50, clipPath: "inset(12% 0% 0% 0%)" }}
+      whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 1.1, delay: full ? 0 : (k % 2) * 0.1, ease }}
+    >
+      {g.image ? (
+        <img src={asset(g.image)} alt={g.alt || `${project.title} image ${k + 1}`} loading="lazy" className="size-full object-cover transition-transform duration-[1400ms] ease-out-expo hover:scale-[1.03]" />
+      ) : (
+        <div className="relative size-full">
+          <Poster title="" palette={project.palette} shape={SHAPES[(SHAPES.indexOf(project.shape) + k + 1) % SHAPES.length]} size="peek" />
+          <span className="absolute bottom-4 left-4 bg-paper/80 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-ink backdrop-blur-sm">
+            Image placeholder · {size} px
+          </span>
+        </div>
+      )}
+    </motion.figure>
+  );
+}
+
 export function CaseStudyPage() {
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
@@ -273,7 +301,7 @@ export function CaseStudyPage() {
       <section className="frame">
         <div className="rule px-4 py-4 md:px-8">
           <motion.div
-            className="aspect-[4/3] overflow-hidden md:aspect-[1130/500]"
+            className="aspect-[4/3] overflow-hidden md:aspect-[1890/1000]"
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2, ease }}
@@ -295,6 +323,14 @@ export function CaseStudyPage() {
           </div>
         </div>
       </section>
+
+      {project.gallery && project.gallery.length > 0 && (
+        <section className="frame">
+          <div className="rule grid gap-4 px-4 py-4 md:grid-cols-2 md:px-8">
+            {project.gallery.map((g, k) => <GalleryShot key={k} g={g} k={k} project={project} />)}
+          </div>
+        </section>
+      )}
 
       <section className="frame">
         <div className="rule grid gap-4 px-4 py-4 md:grid-cols-2 md:px-8">
@@ -321,6 +357,22 @@ export function CaseStudyPage() {
             <p className="font-display text-[13px] uppercase opacity-80">The key decision: {project.decision.title}</p>
             <p className="mt-4 max-w-[48ch] font-display text-[clamp(22px,2.6vw,34px)] font-medium leading-snug">{project.decision.text}</p>
           </Rise>
+          {project.quote?.text && (
+            <Rise className="mt-4 bg-paper-2 p-[clamp(28px,5vw,64px)]">
+              <p className="max-w-[44ch] font-display text-[clamp(24px,2.8vw,38px)] font-medium leading-snug">“{project.quote.text}”</p>
+              <div className="mt-8 flex items-center gap-4">
+                {project.quote.photo ? (
+                  <img src={asset(project.quote.photo)} alt="" className="size-12 rounded-full object-cover" />
+                ) : (
+                  <span className="grid size-12 place-items-center rounded-full bg-purple font-display text-purple-ink">{project.quote.name.slice(0, 1)}</span>
+                )}
+                <span>
+                  <span className="block">{project.quote.name},</span>
+                  <span className="block text-muted">{project.quote.role}</span>
+                </span>
+              </div>
+            </Rise>
+          )}
           {project.note && <p className="mt-6 max-w-[70ch] text-[15px] text-muted">Note: {project.note}</p>}
           <div className="mt-6 flex flex-wrap gap-2">{project.stack.map((s) => <span key={s} className="tag">{s}</span>)}</div>
         </div>
@@ -413,6 +465,29 @@ export function AboutPage() {
 
 const tagsAll = ["All", ...Array.from(new Set(posts.flatMap((p) => p.tags)))];
 
+/* Blog grid card, as in the template: small square cover top left, arrow top right, date and title at the bottom. */
+function PostTile({ post }: { post: Post }) {
+  const cover = postCover(post);
+  return (
+    <Centred className="h-full">
+      <Link to={`/blog/${post.slug}`} data-cursor="Read" className="flex h-full min-h-[clamp(340px,36vw,500px)] flex-col justify-between bg-paper-2 p-8 transition-colors duration-500 group-hover:bg-card">
+        <div className="flex items-start justify-between gap-4">
+          <div className="size-[100px] overflow-hidden transition-[width,height] duration-700 ease-out-expo group-hover:size-[128px]">
+            <Poster title="" palette={cover.palette} shape={cover.shape} cover={cover.cover} size="peek" />
+          </div>
+          <span className="grid size-9 place-items-center text-muted transition-colors duration-300 group-hover:bg-purple group-hover:text-purple-ink">
+            <ArrowUpRightIcon size={20} aria-hidden="true" />
+          </span>
+        </div>
+        <div>
+          <p className="font-mono text-[15px] text-muted">{post.date}</p>
+          <h3 className="mt-3 max-w-[22ch] font-display text-[clamp(22px,2vw,28px)] font-medium leading-snug">{post.title}</h3>
+        </div>
+      </Link>
+    </Centred>
+  );
+}
+
 function PostCard({ post, compact = false }: { post: Post; compact?: boolean }) {
   const cover = postCover(post);
   if (compact) {
@@ -430,20 +505,20 @@ function PostCard({ post, compact = false }: { post: Post; compact?: boolean }) 
   }
   return (
     <Centred>
-    <Link to={`/blog/${post.slug}`} data-cursor="Read" className="grid gap-6 bg-paper-2 p-4 md:grid-cols-2 md:gap-4">
-      <div className="aspect-[4/3] overflow-hidden">
+    <Link to={`/blog/${post.slug}`} data-cursor="Read" className="grid gap-6 bg-paper-2 p-8 transition-colors duration-500 group-hover:bg-card md:min-h-[500px] md:grid-cols-2 md:gap-8">
+      <div className="aspect-square overflow-hidden md:aspect-auto md:h-full">
         <div className="size-full transition-transform duration-[1200ms] ease-out-expo group-hover:scale-[1.05]">
           <Poster title="" palette={cover.palette} shape={cover.shape} cover={cover.cover} size="peek" />
         </div>
       </div>
       <div className="flex flex-col justify-between gap-8 p-2 md:p-4">
         <div className="flex items-start justify-between gap-4">
-          <p className="text-muted">{post.date}</p>
-          <span className="grid size-9 place-items-center transition-colors duration-300 group-hover:bg-purple group-hover:text-purple-ink">
+          <p className="font-mono text-[15px] text-muted">{post.date}</p>
+          <span className="grid size-9 place-items-center text-muted transition-colors duration-300 group-hover:bg-purple group-hover:text-purple-ink">
             <ArrowUpRightIcon size={20} aria-hidden="true" />
           </span>
         </div>
-        <h3 className="max-w-[24ch] font-display text-[clamp(22px,2vw,28px)] font-medium leading-snug">{post.title}</h3>
+        <h3 className="max-w-[24ch] font-display text-[clamp(24px,2.4vw,34px)] font-medium leading-snug">{post.title}</h3>
       </div>
     </Link>
     </Centred>
@@ -460,19 +535,20 @@ export function BlogPage() {
       <section className="frame">
         <div className="rule band py-[60px]">
           <Filters options={tagsAll} value={tag} onChange={setTag} />
-          <div className="mt-8 grid gap-6">
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             <AnimatePresence mode="popLayout">
               {list.map((p, i) => (
                 <motion.div
                   key={p.slug}
                   layout
-                  initial={{ opacity: 0, x: i % 2 ? 60 : -60, filter: "blur(10px)" }}
-                  whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  exit={{ opacity: 0, filter: "blur(6px)" }}
-                  transition={{ duration: 0.8, ease }}
+                  className={i === 0 ? "md:col-span-2" : ""}
+                  initial={{ opacity: 0, y: 60, filter: "blur(10px)" }}
+                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  exit={{ opacity: 0, scale: 0.96, filter: "blur(6px)" }}
+                  transition={{ duration: 0.8, delay: i === 0 ? 0 : ((i - 1) % 2) * 0.1, ease }}
                 >
-                  <PostCard post={p} />
+                  {i === 0 ? <PostCard post={p} /> : <PostTile post={p} />}
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -618,7 +694,7 @@ export function ContactPage() {
               className={`text-center text-[15px] ${state === "error" ? "text-[#ff8f8f]" : state === "sent" ? "text-purple" : "text-muted"}`}
               aria-live="polite"
             >
-              {state === "sent" ? cp.sent : state === "error" ? err : `Your message goes straight to ${site.email}.`}
+              {state === "sent" ? cp.sent : state === "error" ? err : "\u00a0"}
             </motion.p>
           </AnimatePresence>
         </motion.form>
