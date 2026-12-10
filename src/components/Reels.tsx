@@ -3,11 +3,18 @@ import { motion } from "motion/react";
 import { useRef } from "react";
 import { reels } from "../content";
 import type { Reel } from "../types";
+import { asset } from "../content";
 
-const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 export function ReelFace({ reel, big = false }: { reel: Reel; big?: boolean }) {
   const { bg, ink, accent } = reel.palette;
+  if (reel.poster) {
+    return (
+      <div className="relative size-full overflow-hidden bg-black">
+        <img src={asset(reel.poster)} alt="" className="size-full object-cover" loading="lazy" />
+      </div>
+    );
+  }
   return (
     <div className="relative size-full overflow-hidden" style={{ background: bg, color: ink }}>
       <span className="absolute -right-[18%] -top-[8%] aspect-square w-[70%] rounded-full" style={{ background: accent }} />

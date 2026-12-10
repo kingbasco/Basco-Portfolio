@@ -5,9 +5,9 @@ import { projects } from "../content";
 import type { Project, Reel } from "../types";
 import { Poster } from "./Poster";
 import { ReelFace } from "./Reels";
+import { asset } from "../content";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 const up = (d = 0) => ({
   initial: { opacity: 0, y: 30 },
@@ -168,6 +168,17 @@ export interface PlayRequest {
 }
 
 /** Plays the mp4 if it exists; otherwise shows the reel poster and says the cut is on its way. */
+/** YouTube, Vimeo and Google Drive links play in their own player; anything else is treated as a video file. */
+export function embedUrl(url: string): string | null {
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}?autoplay=1&rel=0&playsinline=1`;
+  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm) return `https://player.vimeo.com/video/${vm[1]}?autoplay=1`;
+  const gd = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (gd) return `https://drive.google.com/file/d/${gd[1]}/preview`;
+  return null;
+}
+
 export function Player({ req, onClose }: { req: PlayRequest | null; onClose: () => void }) {
   const [hasVideo, setHasVideo] = useState(false);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -207,7 +218,17 @@ export function Player({ req, onClose }: { req: PlayRequest | null; onClose: () 
             transition={{ type: "spring", stiffness: 200, damping: 24 }}
           >
             <ReelFace reel={fallback} big />
-            {req.video && (
+            {req.video && embedUrl(req.video) && (
+              <iframe
+                src={embedUrl(req.video)!}
+                title={req.title}
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                onLoad={() => setHasVideo(true)}
+                className="absolute inset-0 size-full bg-black"
+              />
+            )}
+            {req.video && !embedUrl(req.video) && (
               <video
                 src={asset(req.video)}
                 autoPlay

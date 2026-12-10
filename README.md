@@ -38,3 +38,21 @@ Without an image, each project shows a typographic poster in its own brand colou
 
 The site uses relative paths (`base: "./"`), so it works at `https://<user>.github.io/<repo>/` and on a custom domain.
 Project pages use URLs like `#work-daily-steeze`, so they can be shared and the back button works.
+
+## Editing the site (admin)
+
+Everything on the site lives in `content/site.json` and is edited at **/admin**.
+Publishing commits that file to GitHub; Vercel rebuilds and the change is live in about a minute.
+Uploaded images and files go to `public/uploads/`.
+
+Vercel environment variables (Project → Settings → Environment Variables):
+
+| Name | What it is |
+| --- | --- |
+| `ADMIN_PASSWORD` | Password for /admin |
+| `GITHUB_TOKEN` | Fine-grained GitHub token, this repo only, Contents: read and write |
+| `GMAIL_USER` | Gmail address that sends contact-form messages |
+| `GMAIL_APP_PASSWORD` | 16-character Gmail app password |
+| `CONTACT_TO` | Optional. Inbox for messages; defaults to `GMAIL_USER` |
+
+The Vercel project must be connected to this repo (Settings → Git) so each publish deploys automatically.

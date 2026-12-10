@@ -76,7 +76,7 @@ export interface Role {
 }
 
 export type Pillar = {
-  name: "Design" | "Build" | "Create";
+  name: string;
   line: string;
   skills: string[];
   projects: string[];
@@ -89,6 +89,89 @@ export interface Post {
   tags: string[];
   /** project slug whose poster is used as the cover */
   coverFrom: string;
+  /** optional cover image, used instead of the project poster */
+  cover?: string;
   intro: string;
   sections: { heading: string; body: string[] }[];
+}
+
+export interface LinkItem {
+  label: string;
+  url: string;
+}
+
+export interface ToolItem {
+  /** a name from the built-in logo set, or any name when `image` is set */
+  name: string;
+  /** optional uploaded logo, e.g. "uploads/my-tool.svg" */
+  image?: string;
+}
+
+export interface SiteContent {
+  meta?: { updatedAt: string };
+  settings: {
+    name: string;
+    alias: string;
+    title: string;
+    email: string;
+    pageTitle: string;
+    resume: string;
+    portrait: string;
+    logo: string;
+    icon: string;
+    favicon: string;
+    showreel: string;
+    since: number;
+  };
+  nav: { cta: string };
+  hero: {
+    lines: string[];
+    intro: string;
+    primary: { label: string; href: string };
+    secondary: { label: string; href: string };
+    stat: { value: string; label: string; avatars: { initials: string; color: string }[] };
+    github: { handle: string; label: string; url: string };
+    badge: { name: string; role: string; status: string; aka: string };
+  };
+  clients: string[];
+  whatIDo: { title: string; pillars: Pillar[] };
+  work: { title: string; link: string; moreTitle: string };
+  services: { rowA: string[]; rowB: string[] };
+  approach: { title: string; link: string; steps: { title: string; text: string; icon: string }[] };
+  toolkit: { title: string; intro: string; left: ToolItem[]; right: ToolItem[] };
+  timeline: { title: string; link: string; entries: Role[] };
+  stories: {
+    title: string;
+    link: string;
+    brands: string;
+    yearsTitle: string;
+    yearsLabel: string;
+    projectsTitle: string;
+    projectsLabel: string;
+    available: string;
+    book: string;
+    testimonials: Testimonial[];
+  };
+  reels: { title: string; intro: string; items: Reel[] };
+  faq: { title: string; intro: string; items: { q: string; a: string }[] };
+  blogTeaser: { title: string; link: string };
+  footer: {
+    heading: string;
+    text: string;
+    placeholder: string;
+    button: string;
+    contactLabel: string;
+    builtBy: string;
+    links: LinkItem[];
+  };
+  social: { label: string; url: string; icon: string }[];
+  pages: {
+    work: { title: string };
+    about: { title: string; paragraphs: string[]; resume: string; contact: string; badge: string };
+    blog: { title: string };
+    contact: { title: string; intro: string; button: string; sent: string; hellos: string[] };
+    notFound: { title: string; sub: string };
+  };
+  projects: Project[];
+  posts: Post[];
 }

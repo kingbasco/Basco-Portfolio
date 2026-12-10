@@ -3,7 +3,7 @@
 import { ArrowUpRightIcon, CursorIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { pillars, projects } from "../content";
+import { content, pillars, projects } from "../content";
 import { SectionHead } from "./Noir";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -162,11 +162,11 @@ export function WhatIDo({ onOpen }: { onOpen: (slug: string) => void }) {
   return (
     <section id="what-i-do" className="frame">
       <div className="rule band py-[120px]">
-        <SectionHead title="What I do" />
+        <SectionHead title={content.whatIDo.title} />
         <div ref={wrap} role="tablist" aria-label="What I do" className="flex flex-col gap-2 lg:h-[620px] lg:flex-row">
           {pillars.map((p, i) => {
             const on = i === active;
-            const Scene = scenes[i];
+            const Scene = scenes[i % scenes.length];
             return (
               <div
                 key={p.name}
@@ -221,7 +221,8 @@ export function WhatIDo({ onOpen }: { onOpen: (slug: string) => void }) {
                           </ul>
                           <ul className="grid">
                             {p.projects.map((slug) => {
-                              const pr = projects.find((q) => q.slug === slug)!;
+                              const pr = projects.find((q) => q.slug === slug);
+                              if (!pr) return null;
                               return (
                                 <li key={slug}>
                                   <button

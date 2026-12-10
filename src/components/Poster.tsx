@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Palette, Shape } from "../types";
+import { asset } from "../content";
 
-const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 /** One simple geometric mark per project, in the project's own accent colour. */
 function Mark({ shape, palette }: { shape: Shape; palette: Palette }) {

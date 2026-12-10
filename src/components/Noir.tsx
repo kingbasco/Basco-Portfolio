@@ -3,11 +3,7 @@ import {
   ArrowRightIcon,
   ArrowUpRightIcon,
   PlusIcon,
-  FlowArrowIcon,
-  LightbulbIcon,
-  PaintBrushIcon,
   PlayIcon,
-  RocketLaunchIcon,
   SealCheckIcon,
   GithubLogoIcon,
   MoonIcon,
@@ -36,35 +32,17 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Link, NavLink } from "react-router-dom";
 import { BtnInner, Roll, WaveLines } from "./fx";
 import { BascoIcon, BascoLogo } from "./Brand";
-import { adobeLogos } from "../adobeLogos";
-import {
-  siClaude,
-  siCloudflare,
-  siDavinciresolve,
-  siBehance,
-  siFigma,
-  siInstagram,
-  siGithub,
-  siShopify,
-  siSketch,
-  siWordpress,
-  siNextdotjs,
-  siReact,
-  siSupabase,
-  siTypescript,
-  siVercel,
-  siVite,
-} from "simple-icons";
-import { credits, experience, projects, reels, site, testimonials } from "../content";
+import { asset, content, credits, experience, projects, reels, resumeUrl, site, testimonials } from "../content";
+import { SocialIcon, stepIcons, toolCatalog, type Tool } from "../catalog";
 import type { Reel } from "../types";
 import { Magnetic } from "./Cursor";
 import { Poster } from "./Poster";
 import { ReelFace } from "./Reels";
 import { onSoundChange, setSound, soundOn, tick } from "../lib/tick";
+import { sendMessage } from "../lib/contact";
 import { Centred, useCentered } from "./Motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 /* ---------- shared bits ---------- */
 
@@ -80,7 +58,7 @@ export function Star({ className = "" }: { className?: string }) {
 function Logo() {
   return (
     <Link to="/" className="flex items-center" aria-label="Basco Creative, home">
-      <BascoLogo className="h-7 w-auto md:h-8" />
+      {site.logo ? <img src={asset(site.logo)} alt={site.name} className="h-7 w-auto md:h-8" /> : <BascoLogo className="h-7 w-auto md:h-8" />}
     </Link>
   );
 }
@@ -118,6 +96,14 @@ export function SectionHead({ title, link }: { title: string; link?: { label: st
       )}
     </div>
   );
+}
+
+/** Link that routes inside the site for "/paths" and opens everything else (URLs, email, the resume) normally. */
+export function SmartLink({ to, className, children }: { to: string; className?: string; children: ReactNode }) {
+  const href = to === "resume" ? resumeUrl : to;
+  if (href.startsWith("/") && !href.startsWith("//")) return <Link to={href} className={className}>{children}</Link>;
+  const ext = /^https?:/.test(href) || href === resumeUrl;
+  return <a href={href} className={className} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a>;
 }
 
 /* ---------- theme toggle ---------- */
@@ -196,8 +182,8 @@ export function NoirNav() {
           <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:ml-12">
             <ThemeToggle />
             <Magnetic strength={0.2}>
-              <Link to="/contact" aria-label="Let’s talk" className="btn btn-accent size-12 min-h-12 p-0 text-[15px] sm:size-auto sm:px-5 md:min-h-14 md:px-6">
-                <BtnInner><span className="hidden sm:inline">Let’s talk</span></BtnInner>
+              <Link to="/contact" aria-label={content.nav.cta} className="btn btn-accent size-12 min-h-12 p-0 text-[15px] sm:size-auto sm:px-5 md:min-h-14 md:px-6">
+                <BtnInner><span className="hidden sm:inline">{content.nav.cta}</span></BtnInner>
               </Link>
             </Magnetic>
           </div>
@@ -224,7 +210,7 @@ export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: ()
       <div className="band relative grid items-center gap-14 pb-24 pt-16 lg:min-h-[860px] lg:grid-cols-[1.15fr_0.85fr] lg:pt-0">
         <div>
           <h1 className="font-dot text-[clamp(52px,7vw,96px)] font-[600] leading-[1.05] tracking-[-0.01em] [font-variation-settings:'ROND'_100]">
-            {["I design.", "I build.", "I create."].map((l, i) => (
+            {content.hero.lines.map((l, i) => (
               <span key={l} className="block overflow-hidden">
                 <motion.span
                   className="block"
@@ -238,33 +224,35 @@ export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: ()
             ))}
           </h1>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.9, delay: 0.45, ease }}>
-            <p className="mt-6 max-w-[46ch]">Product designer and creative technologist. I design interfaces, build them in code, and make the motion that launches them.</p>
+            <p className="mt-6 max-w-[46ch]">{content.hero.intro}</p>
             <div className="mt-12 flex flex-wrap gap-4">
               <Magnetic strength={0.2}>
-                <Link to="/contact" className="btn btn-accent"><BtnInner>Connect now</BtnInner></Link>
+                <SmartLink to={content.hero.primary.href} className="btn btn-accent"><BtnInner>{content.hero.primary.label}</BtnInner></SmartLink>
               </Magnetic>
               <Magnetic strength={0.2}>
-                <Link to="/work" className="btn btn-dark"><BtnInner>See the work</BtnInner></Link>
+                <SmartLink to={content.hero.secondary.href} className="btn btn-dark"><BtnInner>{content.hero.secondary.label}</BtnInner></SmartLink>
               </Magnetic>
             </div>
             <div className="mt-12 flex flex-wrap items-center gap-x-12 gap-y-6">
               <div className="flex items-center gap-4">
                 <div className="flex -space-x-3" aria-hidden="true">
-                  {["#47126B", "#2F6B45", "#101B35"].map((c, i) => (
-                    <span key={c} className="grid size-11 place-items-center rounded-full border-2 border-paper font-display text-xs font-bold text-white" style={{ background: c }}>
-                      {["IB", "DS", "VU"][i]}
+                  {content.hero.stat.avatars.map((a, i) => (
+                    <span key={i} className="grid size-11 place-items-center rounded-full border-2 border-paper font-display text-xs font-bold text-white" style={{ background: a.color }}>
+                      {a.initials}
                     </span>
                   ))}
                 </div>
                 <div>
-                  <p className="font-display text-2xl font-medium">Since 2016</p>
-                  <p>Designing for brands</p>
+                  <p className="font-display text-2xl font-medium">{content.hero.stat.value}</p>
+                  <p>{content.hero.stat.label}</p>
                 </div>
               </div>
-              <a href="https://github.com/kingbasco" target="_blank" rel="noopener noreferrer" className="group">
-                <p className="flex items-center gap-2 font-display text-2xl font-medium"><GithubLogoIcon size={26} weight="fill" aria-hidden="true" /> kingbasco</p>
-                <p className="transition-colors group-hover:text-purple">Code on GitHub ↗</p>
-              </a>
+              {content.hero.github.url && (
+                <a href={content.hero.github.url} target="_blank" rel="noopener noreferrer" className="group">
+                  <p className="flex items-center gap-2 font-display text-2xl font-medium"><GithubLogoIcon size={26} weight="fill" aria-hidden="true" /> {content.hero.github.handle}</p>
+                  <p className="transition-colors group-hover:text-purple">{content.hero.github.label}</p>
+                </a>
+              )}
             </div>
           </motion.div>
         </div>
@@ -305,7 +293,7 @@ function Badge({ ready, onPlay }: { ready: boolean; onPlay: () => void }) {
       >
         <span className="relative block aspect-[4/3.3] bg-[#1d1430]">
           {photo ? (
-            <img src={asset("portrait.jpg")} alt="Cyril Adesegha" className="size-full object-cover" onError={() => setPhoto(false)} />
+            <img src={asset(site.portrait)} alt={site.name} className="size-full object-cover" onError={() => setPhoto(false)} />
           ) : (
             <span className="grid size-full place-items-center font-display text-[110px] font-bold text-[#cbb8f5]">CA</span>
           )}
@@ -316,15 +304,15 @@ function Badge({ ready, onPlay }: { ready: boolean; onPlay: () => void }) {
         <span className="block px-5 pb-5 pt-8">
           <span className="flex items-start justify-between gap-3">
             <span>
-              <span className="block font-display text-[clamp(24px,2.2vw,32px)] font-medium leading-tight">Cyril Adesegha</span>
-              <span className="block text-[15px]">Product Designer</span>
+              <span className="block font-display text-[clamp(24px,2.2vw,32px)] font-medium leading-tight">{content.hero.badge.name}</span>
+              <span className="block text-[15px]">{content.hero.badge.role}</span>
             </span>
             <span className="mt-2 flex items-center gap-1.5 whitespace-nowrap text-[15px] text-purple">
-              <span className="size-2 rounded-full bg-purple" aria-hidden="true" /> Available now
+              <span className="size-2 rounded-full bg-purple" aria-hidden="true" /> {content.hero.badge.status}
             </span>
           </span>
           <span className="mt-5 flex items-end justify-between">
-            <span className="font-display text-2xl italic">aka Basco</span>
+            <span className="font-display text-2xl italic">{content.hero.badge.aka}</span>
             <span className="grid size-14 place-items-center bg-[#121212] text-white">
               <PlayIcon size={22} weight="fill" aria-hidden="true" />
             </span>
@@ -350,7 +338,7 @@ export function ClientStrip() {
   );
   return (
     <div className="frame">
-      <div className="rule overflow-hidden py-9" aria-label="Clients and collaborators">
+      <div id="clients" className="rule overflow-hidden py-9" aria-label="Clients and collaborators">
         <div className="flex w-max animate-[marquee_60s_linear_infinite]">{row}{row}</div>
       </div>
     </div>
@@ -365,7 +353,7 @@ export function NoirWork({
   onOpen,
   limit,
   showMore = true,
-  title = "Work – Highlights",
+  title = content.work.title,
   link,
 }: {
   onOpen: (slug: string) => void;
@@ -402,7 +390,7 @@ export function NoirWork({
 
         {showMore && (
           <>
-            <h3 className="h3 mb-6 mt-24">More projects</h3>
+            <h3 className="h3 mb-6 mt-24">{content.work.moreTitle}</h3>
             <ul id="more-work" className="grid gap-px bg-line md:grid-cols-2">
               {more.map((p) => (
                 <li key={p.slug}>
@@ -429,8 +417,8 @@ export function NoirWork({
 
 /* ---------- services marquee ---------- */
 
-const rowA = ["Product design", "UI/UX", "Front-end development", "Brand identity", "Design systems"];
-const rowB = ["Motion graphics", "Video editing", "Vibe coding", "Web apps", "Creative direction"];
+const rowA = content.services.rowA;
+const rowB = content.services.rowB;
 
 export function Services() {
   const make = (items: string[]) => (
@@ -444,7 +432,7 @@ export function Services() {
     </span>
   );
   return (
-    <div className="frame" aria-label="Services">
+    <div id="services" className="frame" aria-label="Services">
       <div className="rule space-y-8 overflow-hidden py-24">
         <div className="flex w-max animate-[marquee_40s_linear_infinite]">{make(rowA)}{make(rowA)}</div>
         <div className="flex w-max animate-[marquee-rev_40s_linear_infinite]">{make(rowB)}{make(rowB)}</div>
@@ -455,12 +443,8 @@ export function Services() {
 
 /* ---------- approach ---------- */
 
-const steps = [
-  { t: "Understand the brief", d: "Users, goals and the real problem behind the request.", Icon: LightbulbIcon, offset: 0 },
-  { t: "Structure the flow", d: "Journeys, information architecture and wireframes.", Icon: FlowArrowIcon, offset: 160 },
-  { t: "Design and build", d: "The interface, then the working product in code.", Icon: PaintBrushIcon, offset: 64 },
-  { t: "Launch with motion", d: "Test, refine, ship, and make the video that announces it.", Icon: RocketLaunchIcon, offset: 100 },
-];
+const offsets = [0, 160, 64, 100];
+const steps = content.approach.steps.map((x, i) => ({ t: x.title, d: x.text, Icon: stepIcons[x.icon] ?? stepIcons.lightbulb, offset: offsets[i % 4] }));
 
 /* One approach card: tilts toward the pointer, a spotlight follows it, the icon wakes up and a progress line fills. */
 function ApproachCard({ s, i }: { s: (typeof steps)[number]; i: number }) {
@@ -521,9 +505,9 @@ export function Approach() {
   const y3 = useTransform(scrollYProgress, [0, 1], [70, -70]);
   const ys = [y0, y1, y2, y3];
   return (
-    <section ref={sec} className="frame">
+    <section ref={sec} id="approach" className="frame">
       <div className="rule band py-[120px]">
-        <SectionHead title="My Design Approach" link={{ label: "Contact Me", href: "/contact" }} />
+        <SectionHead title={content.approach.title} link={content.approach.link ? { label: content.approach.link, href: "/contact" } : undefined} />
         <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <motion.li
@@ -548,29 +532,19 @@ export function Approach() {
 
 /* ---------- toolkit ---------- */
 
-type Tool = { title: string; viewBox: string; body: string };
+/* Each entry is a built-in logo by name, or an uploaded image. Unknown names show as a monogram. */
+const toTool = (t: { name: string; image?: string }): Tool & { image?: string } =>
+  t.image
+    ? { title: t.name, viewBox: "0 0 24 24", body: "", image: t.image }
+    : toolCatalog[t.name] ?? {
+        title: t.name,
+        viewBox: "0 0 24 24",
+        body: `<rect width="24" height="24" rx="5" fill="currentColor" opacity=".15"/><text x="12" y="16" text-anchor="middle" font-family="Manrope Variable, sans-serif" font-weight="800" font-size="10" fill="currentColor">${t.name.slice(0, 2)}</text>`,
+      };
+const toolsLeft = content.toolkit.left.map(toTool);
+const toolsRight = content.toolkit.right.map(toTool);
 
-const si = (i: { title: string; hex: string; path: string }, title = i.title): Tool => {
-  const mono = ["000000", "181717", "233A51"].includes(i.hex.toUpperCase());
-  return { title, viewBox: "0 0 24 24", body: `<path d="${i.path}" fill="${mono ? "currentColor" : `#${i.hex}`}"/>` };
-};
-/* No public logo exists for these two in the icon sets used, so they get a simple monogram tile. */
-const mono = (title: string, letters: string, bg: string, fg: string): Tool => ({
-  title,
-  viewBox: "0 0 24 24",
-  body: `<rect width="24" height="24" rx="5" fill="${bg}"/><text x="12" y="16" text-anchor="middle" font-family="Manrope Variable, sans-serif" font-weight="800" font-size="10" fill="${fg}">${letters}</text>`,
-});
-
-const toolsLeft: Tool[] = [
-  si(siFigma), si(siSketch), ...adobeLogos.slice(0, 2), si(siReact),
-  si(siTypescript), si(siVite), si(siNextdotjs, "Next.js"), si(siGithub, "GitHub"), si(siClaude, "Claude Code"),
-];
-const toolsRight: Tool[] = [
-  ...adobeLogos.slice(2), si(siDavinciresolve, "DaVinci Resolve"), mono("CapCut", "CC", "#000000", "#ffffff"), mono("Remotion", "R", "#0B84F3", "#ffffff"),
-  si(siSupabase), si(siVercel), si(siCloudflare), si(siShopify), si(siWordpress, "WordPress"),
-];
-
-function ToolTile({ tool, i, side, onHover }: { tool: Tool; i: number; side: 1 | -1; onHover: (el: HTMLElement | null, t?: string) => void }) {
+function ToolTile({ tool, i, side, onHover }: { tool: Tool & { image?: string }; i: number; side: 1 | -1; onHover: (el: HTMLElement | null, t?: string) => void }) {
   const col = i % 5;
   // tiles fly out from the logo in the middle, nearest columns first
   const fromCentre = side === 1 ? col : 4 - col;
@@ -590,14 +564,24 @@ function ToolTile({ tool, i, side, onHover }: { tool: Tool; i: number; side: 1 |
     >
       <span className="tool-float grid size-14 place-items-center" style={{ animationDelay: `${(i * 0.37) % 3}s` }}>
         <span className="absolute inset-0 scale-75 rounded-2xl bg-card opacity-0 transition-all duration-300 ease-out-expo group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100" aria-hidden="true" />
-        <motion.svg
-          viewBox={tool.viewBox}
-          className="relative size-10"
-          aria-hidden="true"
-          whileHover={{ y: -6, scale: 1.15, rotate: side * 6 }}
-          transition={{ type: "spring", stiffness: 300, damping: 14 }}
-          dangerouslySetInnerHTML={{ __html: tool.body }}
-        />
+        {tool.image ? (
+          <motion.img
+            src={asset(tool.image)}
+            alt=""
+            className="relative size-10 object-contain"
+            whileHover={{ y: -6, scale: 1.15, rotate: side * 6 }}
+            transition={{ type: "spring", stiffness: 300, damping: 14 }}
+          />
+        ) : (
+          <motion.svg
+            viewBox={tool.viewBox}
+            className="relative size-10"
+            aria-hidden="true"
+            whileHover={{ y: -6, scale: 1.15, rotate: side * 6 }}
+            transition={{ type: "spring", stiffness: 300, damping: 14 }}
+            dangerouslySetInnerHTML={{ __html: tool.body }}
+          />
+        )}
       </span>
       <span
         role="tooltip"
@@ -631,11 +615,11 @@ export function Toolkit() {
   };
 
   return (
-    <section className="frame">
+    <section id="toolkit" className="frame">
       <div className="rule band py-[120px] text-center">
         <Rise>
-          <h2 className="h2">My toolkit, your advantage</h2>
-          <p className="mt-4">The tools I design, build and edit with every week. Hover a logo to see its name.</p>
+          <h2 className="h2">{content.toolkit.title}</h2>
+          <p className="mt-4">{content.toolkit.intro}</p>
         </Rise>
         {/* Equal groups either side keep the logo dead centre */}
         <div ref={box} className="relative mt-16 grid items-center gap-8 md:grid-cols-[1fr_auto_1fr] md:gap-10">
@@ -658,7 +642,7 @@ export function Toolkit() {
             </AnimatePresence>
           </svg>
           <div className="order-2 grid grid-cols-5 justify-items-center gap-x-4 gap-y-6 md:order-1">
-            {toolsLeft.map((t, i) => <ToolTile key={t.title} tool={t} i={i} side={-1} onHover={onHover} />)}
+            {toolsLeft.map((t, i) => <ToolTile key={`${t.title}-${i}`} tool={t} i={i} side={-1} onHover={onHover} />)}
           </div>
           <span ref={hub} className="relative order-1 mx-auto grid size-[130px] place-items-center md:order-2" aria-hidden="true">
             {/* radar ripples */}
@@ -678,7 +662,7 @@ export function Toolkit() {
               viewport={{ once: true }}
               transition={{ type: "spring", stiffness: 180, damping: 12 }}
             >
-              <BascoIcon mono className="h-[62px] w-auto" />
+              {site.icon ? <img src={asset(site.icon)} alt="" className="h-[62px] w-auto" /> : <BascoIcon mono className="h-[62px] w-auto" />}
             </motion.span>
             <AnimatePresence>
               {link && (
@@ -695,7 +679,7 @@ export function Toolkit() {
             </AnimatePresence>
           </span>
           <div className="order-3 grid grid-cols-5 justify-items-center gap-x-4 gap-y-6">
-            {toolsRight.map((t, i) => <ToolTile key={t.title} tool={t} i={i} side={1} onHover={onHover} />)}
+            {toolsRight.map((t, i) => <ToolTile key={`${t.title}-${i}`} tool={t} i={i} side={1} onHover={onHover} />)}
           </div>
         </div>
       </div>
@@ -709,7 +693,7 @@ const career = experience
   .map((e) => ({ ...e, year: e.when.replace("Since ", "").split("-")[0] }))
   .sort((a, b) => Number(a.year) - Number(b.year));
 
-export const resumeUrl = `${import.meta.env.BASE_URL}Cyril-Adesegha-CV.pdf`;
+export { resumeUrl };
 const STEP = 402; // px between timeline entries (template spacing)
 const PER = 11; // notches per entry
 const TICK = STEP / PER; // ruler notch spacing, so every entry sits on a notch
@@ -832,7 +816,7 @@ export function Timeline() {
     <section id="experience" className="frame">
       {/* Mobile heading */}
       <div className="rule band pt-[120px] md:hidden">
-        <SectionHead title="A Timeline of Creativity" link={{ label: "My Resume", href: resumeUrl, newTab: true }} />
+        <SectionHead title={content.timeline.title} link={content.timeline.link ? { label: content.timeline.link, href: resumeUrl, newTab: true } : undefined} />
       </div>
       <div className="rule hidden md:block" aria-hidden="true" />
 
@@ -840,7 +824,7 @@ export function Timeline() {
       <div ref={wrap} className="relative hidden md:block" style={{ height: `calc(100vh + ${dist}px)` }}>
         <div className="sticky top-0 flex h-screen flex-col overflow-hidden pt-[120px]">
           <div className="band">
-            <SectionHead title="A Timeline of Creativity" link={{ label: "My Resume", href: resumeUrl, newTab: true }} />
+            <SectionHead title={content.timeline.title} link={content.timeline.link ? { label: content.timeline.link, href: resumeUrl, newTab: true } : undefined} />
           </div>
           <div ref={stage} className="flex flex-1 items-center pb-[6vh]">
             <motion.div ref={track} className="band relative" style={{ x, width: `calc(${trackWidth}px + 2 * clamp(20px, 5.8vw, 84px))` }}>
@@ -919,7 +903,7 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   return <span ref={ref}>{n}{suffix}</span>;
 }
 
-const sinceYear = 2016;
+const sinceYear = Number(site.since) || 2016;
 const SLIDE_MS = 6500;
 
 /* Big quote card that moves through the testimonials on its own. Pauses on hover or focus;
@@ -1107,9 +1091,9 @@ export function Stories() {
   const brands = credits.slice(0, 5);
   const initials = (c: string) => c.split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
   return (
-    <section className="frame">
+    <section id="stories" className="frame">
       <div className="rule band py-[120px]">
-        <SectionHead title="Real Stories, Real Results" link={{ label: "Start a Project", href: "/contact" }} />
+        <SectionHead title={content.stories.title} link={content.stories.link ? { label: content.stories.link, href: "/contact" } : undefined} />
         <div className="grid gap-4 md:grid-cols-2 [&>*]:min-w-0">
           <div className="grid min-w-0 gap-4">
             {/* brands: the avatars fan out and name themselves */}
@@ -1138,7 +1122,7 @@ export function Stories() {
                       <SealCheckIcon size={18} weight="fill" />
                     </motion.span>
                   </span>
-                  <span className="font-mono text-[15px]"><CountUp to={credits.length} key={on ? "a" : "b"} />+ brands credited</span>
+                  <span className="font-mono text-[15px]"><CountUp to={credits.length} key={on ? "a" : "b"} />+ {content.stories.brands}</span>
                 </div>
               )}
             </TiltCard>
@@ -1147,7 +1131,7 @@ export function Stories() {
             <TiltCard className="min-h-[280px] p-[clamp(24px,3vw,40px)]" delay={0.05}>
               {(on) => (
                 <div className="flex h-full flex-col justify-between gap-10">
-                  <h3 className="h3 max-w-[18ch]">Design, code and motion from one person</h3>
+                  <h3 className="h3 max-w-[18ch]">{content.stories.yearsTitle}</h3>
                   <div>
                     <div className="mb-6 flex gap-1" aria-hidden="true">
                       {Array.from({ length: years + 1 }, (_, k) => (
@@ -1167,7 +1151,7 @@ export function Stories() {
                       <CountUp to={years} suffix="+" key={on ? "a" : "b"} />
                     </span>
                     <span className="mt-2 flex justify-between font-mono text-[15px]">
-                      <span>Years designing, since {sinceYear}</span>
+                      <span>{content.stories.yearsLabel}</span>
                     </span>
                   </div>
                 </div>
@@ -1180,7 +1164,7 @@ export function Stories() {
             <TiltCard className="min-h-[280px] p-[clamp(24px,3vw,40px)]" delay={0.1}>
               {(on) => (
                 <div className="flex h-full flex-col justify-between gap-10">
-                  <h3 className="h3 max-w-[20ch]">Products, brands and films for teams in Nigeria and remote</h3>
+                  <h3 className="h3 max-w-[20ch]">{content.stories.projectsTitle}</h3>
                   <div>
                     <div className="mb-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_15%,#000_85%,transparent)]" aria-hidden="true">
                       <div className="flex w-max gap-2" style={{ animation: `marquee ${on ? 10 : 24}s linear infinite` }}>
@@ -1192,7 +1176,7 @@ export function Stories() {
                     <span className="block font-display text-[clamp(44px,4.4vw,64px)] font-medium leading-none text-purple">
                       <CountUp to={projects.length} key={on ? "a" : "b"} />
                     </span>
-                    <Link to="/work" className="link-underline mt-2 inline-block font-mono text-[15px]">Case studies on this site</Link>
+                    <Link to="/work" className="link-underline mt-2 inline-block font-mono text-[15px]">{content.stories.projectsLabel}</Link>
                   </div>
                 </div>
               )}
@@ -1207,7 +1191,7 @@ export function Stories() {
                       <span className="absolute inset-0 animate-ping rounded-full bg-purple/40" />
                       <LightningIcon size={16} weight="fill" className="relative text-purple" />
                     </span>
-                    Available for freelance and remote roles
+                    {content.stories.available}
                   </span>
                   <button
                     type="button"
@@ -1236,7 +1220,7 @@ export function Stories() {
                         animate={{ opacity: 1, height: "auto", y: 0 }}
                         exit={{ opacity: 0, height: 0 }}
                       >
-                        <Link to="/contact" className="btn btn-accent mt-2 inline-flex px-6 py-3"><BtnInner>Book a call</BtnInner></Link>
+                        <Link to="/contact" className="btn btn-accent mt-2 inline-flex px-6 py-3"><BtnInner>{content.stories.book}</BtnInner></Link>
                       </motion.span>
                     )}
                   </AnimatePresence>
@@ -1332,9 +1316,9 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
   return (
     <section id="reels" className="frame">
       <div className="rule band py-[120px]">
-        <SectionHead title="Motion & Reels" />
+        <SectionHead title={content.reels.title} />
         <div className="-mt-6 mb-10 flex flex-wrap items-end justify-between gap-6">
-          <p className="max-w-[60ch] text-muted">Vertical cuts for social, and landscape motion graphics for launches, explainers and campaigns. Hover to pause, drag or use the arrows.</p>
+          <p className="max-w-[60ch] text-muted">{content.reels.intro}</p>
           <div className="flex gap-2">
             <button type="button" aria-label="Previous reels" onClick={() => step(-1)} className={arrow}><ArrowLeftIcon size={20} /></button>
             <button type="button" aria-label="Next reels" onClick={() => step(1)} className={arrow}><ArrowRightIcon size={20} /></button>
@@ -1379,23 +1363,16 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
 
 /* ---------- FAQ ---------- */
 
-const faqs = [
-  ["What do you work on?", "Product and UI/UX design, front-end builds in React and TypeScript, brand identities and campaigns, and motion: video editing, explainers and reels."],
-  ["Are you available?", "Yes. I take freelance and contract work, remotely, worldwide. I’m based in Nigeria (GMT+1) and I’m open to remote full-time UI/UX and graphic design roles."],
-  ["Can you design and build the same product?", "Yes. I design in Figma and build in React, TypeScript, Supabase and Vercel, so the handoff happens inside one head."],
-  ["How do you use AI in your work?", "As a tool, not a replacement. I use AI-assisted coding to move from idea to working prototype faster, and I test AI editing tools on real projects, keeping the judgment calls myself."],
-  ["What tools do you use?", "Figma, Adobe XD, Photoshop, Illustrator, After Effects, Premiere Pro, DaVinci Resolve, CapCut, Remotion, React, Next.js, Vite, Supabase, Vercel and Cloudflare."],
-  ["How do we start?", "Email me with what you are building and when you need it. I reply with questions, a plan and a timeline."],
-];
+const faqs = content.faq.items.map((f) => [f.q, f.a] as const);
 
 export function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="frame">
+    <section id="faq" className="frame">
       <div className="rule band py-[120px]">
         <Rise className="text-center">
-          <h2 className="h2">Let’s Clear Things Up</h2>
-          <p className="mt-4">Quick answers about how I work and what I do.</p>
+          <h2 className="h2">{content.faq.title}</h2>
+          <p className="mt-4">{content.faq.intro}</p>
         </Rise>
         <div className="mt-14 grid gap-2">
           {faqs.map(([q, a], i) => {
@@ -1463,12 +1440,7 @@ function FooterLink({ to, label, external = false }: { to: string; label: string
   );
 }
 
-const social: { label: string; url: string; icon: { path: string; hex: string } }[] = [
-  { label: "Behance (product & UI)", url: "https://behance.net/bascocreative", icon: siBehance },
-  { label: "GitHub", url: "https://github.com/kingbasco", icon: siGithub },
-  { label: "Behance (brand & graphics)", url: "https://behance.net/kingbasco", icon: siBehance },
-  { label: "Instagram showreel", url: "https://www.instagram.com/reel/DgMu4UVxxKb/", icon: siInstagram },
-];
+const social = content.social;
 
 /* Giant logo: rises out of a mask as the footer scrolls in, and a purple glow follows the pointer across it. */
 function FooterLogo() {
@@ -1494,10 +1466,10 @@ function FooterLogo() {
         className={`footer-logo group relative block ${centred ? "is-lit" : ""}`}
       >
         <motion.span className="relative block text-muted" style={{ y, clipPath: clip }}>
-          <BascoLogo className="h-auto w-full" title="Basco Creative" />
+          {site.logo ? <img src={asset(site.logo)} alt={site.name} className="h-auto w-full" /> : <BascoLogo className="h-auto w-full" title="Basco Creative" />}
           {/* purple copy, only visible inside the glow around the pointer */}
           <span className="footer-logo-glow absolute inset-0 text-purple" aria-hidden="true">
-            <BascoLogo className="h-auto w-full" />
+            {site.logo ? <img src={asset(site.logo)} alt="" className="h-auto w-full" /> : <BascoLogo className="h-auto w-full" />}
           </span>
         </motion.span>
       </Link>
@@ -1506,11 +1478,17 @@ function FooterLogo() {
 }
 
 export function NoirFooter() {
+  const f = content.footer;
   const [from, setFrom] = useState("");
-  const send = (e: React.FormEvent) => {
+  const [hp, setHp] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [err, setErr] = useState("");
+  const shownAt = useRef(Date.now());
+  const send = async (e: React.FormEvent) => {
     e.preventDefault();
-    const body = `Hi Basco,%0D%0A%0D%0AI'd like to talk about a project. You can reach me at ${encodeURIComponent(from)}.`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Project enquiry")}&body=${body}`;
+    setState("sending");
+    const r = await sendMessage({ email: from, source: "footer", website: hp, shownAt: shownAt.current, message: "Please get in touch about a project." });
+    if (r.ok) { setState("sent"); setFrom(""); } else { setState("error"); setErr(r.error); }
   };
   const rowIn = (i: number) => ({
     initial: { opacity: 0, x: -24, filter: "blur(6px)" },
@@ -1519,14 +1497,11 @@ export function NoirFooter() {
     transition: { duration: 0.7, delay: i * 0.06, ease },
   });
   return (
-    <footer className="frame">
+    <footer id="footer" className="frame">
       <div className="rule band grid grid-cols-1 gap-14 py-[84px] lg:grid-cols-[0.9fr_1.1fr]">
         <Rise className="min-w-0">
-          <p className="font-display text-xl">Basco © 2026</p>
-          <p className="mt-4 max-w-[44ch]">
-            Designing products, building them in code and making the motion that launches them. If your product has friction instead of
-            flow, drop me a line and let’s make something that just works.
-          </p>
+          <p className="font-display text-xl">{f.heading}</p>
+          <p className="mt-4 max-w-[44ch]">{f.text}</p>
           <form onSubmit={send} className="mt-8 flex max-w-[460px] gap-2">
             <label htmlFor="footer-email" className="sr-only">Your email</label>
             <input
@@ -1535,12 +1510,23 @@ export function NoirFooter() {
               required
               value={from}
               onChange={(e) => setFrom(e.target.value)}
-              placeholder="sample@company.com"
+              placeholder={f.placeholder}
               className="min-h-14 min-w-0 flex-1 bg-paper-2 px-4 text-base text-ink transition-shadow duration-300 placeholder:text-muted focus:shadow-[inset_0_-2px_0_var(--purple)] focus:outline-none"
             />
-            <button type="submit" className="btn btn-accent shrink-0 px-8"><BtnInner arrow={false}>Submit</BtnInner></button>
+            <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={hp} onChange={(e) => setHp(e.target.value)} name="website" />
+            <button type="submit" disabled={state === "sending"} className="btn btn-accent shrink-0 px-8 disabled:opacity-70"><BtnInner arrow={false}>{state === "sending" ? "Sending…" : f.button}</BtnInner></button>
           </form>
-          <p className="mt-2 text-[13px] text-muted">Opens your email app with a message to me.</p>
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={state}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`mt-2 text-[13px] ${state === "error" ? "text-[#ff8f8f]" : state === "sent" ? "text-purple" : "text-muted"}`}
+              aria-live="polite"
+            >
+              {state === "sent" ? "Thanks! I’ll be in touch at that address soon." : state === "error" ? err : "Leave your email and I’ll get back to you."}
+            </motion.p>
+          </AnimatePresence>
         </Rise>
         <div className="grid min-w-0 grid-cols-2 gap-x-4 self-start sm:gap-x-8 [&>*]:min-w-0">
           <div>
@@ -1549,16 +1535,17 @@ export function NoirFooter() {
             ))}
           </div>
           <div>
-            {([[`mailto:${site.email}`, "Email me", false], [resumeUrl, "Resume", true], ["https://github.com/kingbasco", "GitHub", true], ["https://behance.net/bascocreative", "Behance", true]] as const).map(([to, label, ext], i) => (
-              <motion.div key={label} {...rowIn(i + 2)}><FooterLink to={to} label={label} external={ext} /></motion.div>
-            ))}
+            {f.links.map((l, i) => {
+              const to = l.url === "resume" ? resumeUrl : l.url;
+              return <motion.div key={`${l.label}-${i}`} {...rowIn(i + 2)}><FooterLink to={to} label={l.label} external={/^https?:/.test(to) || to === resumeUrl} /></motion.div>;
+            })}
           </div>
         </div>
       </div>
 
       <div className="rule grid items-stretch md:grid-cols-[1fr_auto]">
         <Rise className="band py-8">
-          <p className="font-display text-xl">Contact me:</p>
+          <p className="font-display text-xl">{f.contactLabel}</p>
           <a href={`mailto:${site.email}`} className="link-underline font-display text-xl transition-colors hover:text-purple">{site.email}</a>
         </Rise>
         <ul className="flex min-w-0 border-t border-line md:border-t-0">
@@ -1579,7 +1566,7 @@ export function NoirFooter() {
                 title={s.label}
                 className="social-cell group relative grid h-full min-h-[96px] place-items-center overflow-hidden px-4 sm:px-8"
               >
-                <svg viewBox="0 0 24 24" className="relative size-9 transition-transform duration-500 ease-out-expo group-hover:-rotate-12 group-hover:scale-110" aria-hidden="true"><path d={s.icon.path} fill="currentColor" /></svg>
+                <SocialIcon name={s.icon} className="relative size-9 transition-transform duration-500 ease-out-expo group-hover:-rotate-12 group-hover:scale-110" />
               </a>
             </motion.li>
           ))}
@@ -1590,9 +1577,9 @@ export function NoirFooter() {
 
       <div className="rule band flex flex-wrap items-center justify-between gap-4 py-6">
         <motion.span whileHover={{ rotate: 360 }} transition={{ duration: 0.8, ease }} className="inline-block">
-          <BascoIcon className="h-8 w-auto" />
+          {site.icon ? <img src={asset(site.icon)} alt="" className="h-8 w-auto" /> : <BascoIcon className="h-8 w-auto" />}
         </motion.span>
-        <p className="text-[15px]">Built by Basco 2026.</p>
+        <p className="text-[15px]">{f.builtBy}</p>
       </div>
     </footer>
   );

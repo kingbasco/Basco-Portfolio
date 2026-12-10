@@ -6,7 +6,7 @@ import { Cursor } from "./components/Cursor";
 import { NoirFooter, NoirNav } from "./components/Noir";
 import { BackToTop, EdgeBlur } from "./components/Motion";
 import { Player, type PlayRequest } from "./components/Overlays";
-import { site } from "./content";
+import { asset, isPreview, site } from "./content";
 import { ScrollProvider, useScrollApi } from "./lib/scroll";
 import { AboutPage, BlogPage, BlogPostPage, CaseStudyPage, ContactPage, HomePage, NotFoundPage, WorkPage } from "./pages";
 
@@ -20,18 +20,45 @@ function RouteEffects() {
       navigate(`/work/${hash.slice(6)}`, { replace: true });
       return;
     }
+    const saved = isPreview && !hash ? Number(sessionStorage.getItem(`pv-scroll:${pathname}`) || 0) : 0;
     if (hash) {
       const id = hash.slice(1);
-      setTimeout(() => scroll.to(id), 60);
+      setTimeout(() => scroll.to(id), isPreview ? 500 : 60);
+    } else if (saved) {
+      // admin preview reloads after every edit: stay where the editor was looking
+      setTimeout(() => scroll.toY(saved), 350);
     } else {
       scroll.top();
     }
   }, [pathname, hash, navigate, scroll]);
+  useEffect(() => {
+    if (!isPreview) return;
+    let t = 0;
+    const save = () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => sessionStorage.setItem(`pv-scroll:${pathname}`, String(Math.round(window.scrollY))), 150);
+    };
+    window.addEventListener("scroll", save, { passive: true });
+    return () => window.removeEventListener("scroll", save);
+  }, [pathname]);
   return null;
 }
 
+/** Applies a custom browser-tab icon from the admin, if one is set. */
+function useFavicon() {
+  useEffect(() => {
+    if (!site.favicon) return;
+    const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (link) {
+      link.href = asset(site.favicon);
+      link.type = "";
+    }
+  }, []);
+}
+
 function Layout() {
-  const [ready, setReady] = useState(false);
+  useFavicon();
+  const [ready, setReady] = useState(isPreview);
   const [play, setPlay] = useState<PlayRequest | null>(null);
   const scroll = useScrollApi();
   const done = useCallback(() => setReady(true), []);
@@ -50,7 +77,7 @@ function Layout() {
 
   return (
     <>
-      <Loader onDone={done} />
+      {!isPreview && <Loader onDone={done} />}
       <Cursor />
       <RouteEffects />
       <NoirNav />
@@ -81,6 +108,11 @@ function Layout() {
       <EdgeBlur />
       <BackToTop />
       <Player req={play} onClose={() => setPlay(null)} />
+      {isPreview && (
+        <div className="pointer-events-none fixed left-1/2 top-3 z-[70] -translate-x-1/2 bg-purple px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-purple-ink">
+          Preview of unpublished changes
+        </div>
+      )}
     </>
   );
 }

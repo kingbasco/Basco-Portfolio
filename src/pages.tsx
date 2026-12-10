@@ -23,11 +23,17 @@ import {
 } from "./components/Noir";
 import { WhatIDo } from "./components/WhatIDo";
 import { Centred, DotTitle, Stagger } from "./components/Motion";
-import { posts, projects, site } from "./content";
+import { sendMessage } from "./lib/contact";
+import { asset, content, posts, projects, site } from "./content";
 import type { Post, Project, Reel } from "./types";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
+/* A post's cover: its own image, or the poster of the project it is linked to. */
+const fallbackCover = { title: "", kind: "", palette: { bg: "#1d1430", ink: "#ebe6f3", accent: "#8b5cf6" }, shape: "circle" as const, cover: undefined as string | undefined };
+const postCover = (post: Post) => {
+  const p = projects.find((q) => q.slug === post.coverFrom) ?? fallbackCover;
+  return { title: p.title, kind: p.kind, palette: p.palette, shape: p.shape, cover: post.cover || p.cover };
+};
 
 function useTitle(title: string) {
   useEffect(() => {
@@ -127,7 +133,7 @@ const formIn = { off: { opacity: 0, y: 24, filter: "blur(6px)" }, on: { opacity:
 
 export function HomePage({ ready, onPlayReel, onPlay }: { ready: boolean; onPlayReel: () => void; onPlay: (r: Reel) => void }) {
   const navigate = useNavigate();
-  useTitle("Cyril Adesegha, designer & creative technologist");
+  useTitle(site.pageTitle);
   return (
     <>
       <NoirHero ready={ready} onPlayReel={onPlayReel} />
@@ -148,9 +154,9 @@ export function HomePage({ ready, onPlayReel, onPlay }: { ready: boolean; onPlay
 
 function BlogTeaser() {
   return (
-    <section className="frame">
+    <section id="blog-teaser" className="frame">
       <div className="rule band py-[120px]">
-        <SectionHead title="Behind the Pixels" link={{ label: "View All", href: "/blog" }} />
+        <SectionHead title={content.blogTeaser.title} link={{ label: content.blogTeaser.link, href: "/blog" }} />
         <div className="grid gap-8 md:grid-cols-3">
           {posts.slice(0, 3).map((p) => <PostCard key={p.slug} post={p} compact />)}
         </div>
@@ -166,11 +172,11 @@ type Cat = (typeof categories)[number];
 
 export function WorkPage() {
   const [cat, setCat] = useState<Cat>("All");
-  useTitle("Works, Cyril Adesegha");
+  useTitle(`Works, ${site.name}`);
   const list = projects.filter((p) => cat === "All" || p.category === cat);
   return (
     <>
-      <PageTitle crumb={[{ label: "Works" }]} title="Works Crafted with Purpose" />
+      <PageTitle crumb={[{ label: "Works" }]} title={content.pages.work.title} />
       <section className="frame">
         <div className="rule band py-[60px]">
           <Filters options={[...categories]} value={cat} onChange={setCat} />
@@ -362,7 +368,7 @@ function Portrait({ photo, onError }: { photo: boolean; onError: () => void }) {
         variants={{ off: { clipPath: "inset(100% 0% 0% 0%)" }, on: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.2, ease } } }}
       >
         {photo ? (
-          <img src={asset("portrait.jpg")} alt="Cyril Adesegha" className="size-full object-cover" onError={onError} />
+          <img src={asset(site.portrait)} alt={site.name} className="size-full object-cover" onError={onError} />
         ) : (
           <span className="grid size-full place-items-center font-display text-[120px] font-bold text-[#cbb8f5]">CA</span>
         )}
@@ -370,7 +376,7 @@ function Portrait({ photo, onError }: { photo: boolean; onError: () => void }) {
       <span className="tool-orbit absolute -bottom-8 -left-8 grid size-28 place-items-center rounded-full bg-purple text-purple-ink" aria-hidden="true">
         <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
           <defs><path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
-          <text className="fill-current font-mono text-[9px] uppercase tracking-[0.08em]"><textPath href="#badge-circle" textLength="236" lengthAdjust="spacing">Design · Build · Create · Since 2016 ·</textPath></text>
+          <text className="fill-current font-mono text-[9px] uppercase tracking-[0.08em]"><textPath href="#badge-circle" textLength="236" lengthAdjust="spacing">{content.pages.about.badge}</textPath></text>
         </svg>
       </span>
     </motion.div>
@@ -380,28 +386,17 @@ function Portrait({ photo, onError }: { photo: boolean; onError: () => void }) {
 export function AboutPage() {
   const navigate = useNavigate();
   const [photo, setPhoto] = useState(true);
-  useTitle("About, Cyril Adesegha");
+  useTitle(`About, ${site.name}`);
   return (
     <>
-      <PageTitle crumb={[{ label: "About" }]} title="Hi, I’m Cyril. Most people call me Basco." />
+      <PageTitle crumb={[{ label: "About" }]} title={content.pages.about.title} />
       <section className="frame">
         <div className="rule band grid items-center gap-14 py-[120px] lg:grid-cols-[1.2fr_0.8fr]">
           <Stagger className="grid max-w-[60ch] gap-5">{[
-            <p key="a">
-              I’m a product designer and creative technologist in Nigeria with a computer science degree from FUTA, and I’ve been designing
-              since 2016.
-            </p>,
-            <p key="b">
-              I’ve worked on both sides of the screen: the shopper choosing a shirt on Daily Steeze and the team keeping its sizes in stock,
-              the learner submitting work on Apply Flow and the staff reviewing it.
-            </p>,
-            <p key="c">
-              I also edit video and build motion. At Zent that meant designing the merchant dashboard and making the explainers for its
-              launch. In my own work it means testing AI tools on real edits, and showing where I still had to make the call myself.
-            </p>,
-            <div key="d" className="mt-4 flex flex-wrap gap-3">
-              <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-accent"><BtnInner>My resume</BtnInner></a>
-              <Link to="/contact" className="btn btn-dark"><BtnInner>Get in touch</BtnInner></Link>
+            ...content.pages.about.paragraphs.map((t, i) => <p key={i}>{t}</p>),
+            <div key="cta" className="mt-4 flex flex-wrap gap-3">
+              <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-accent"><BtnInner>{content.pages.about.resume}</BtnInner></a>
+              <Link to="/contact" className="btn btn-dark"><BtnInner>{content.pages.about.contact}</BtnInner></Link>
             </div>,
           ]}</Stagger>
           <Portrait photo={photo} onError={() => setPhoto(false)} />
@@ -419,7 +414,7 @@ export function AboutPage() {
 const tagsAll = ["All", ...Array.from(new Set(posts.flatMap((p) => p.tags)))];
 
 function PostCard({ post, compact = false }: { post: Post; compact?: boolean }) {
-  const cover = projects.find((p) => p.slug === post.coverFrom)!;
+  const cover = postCover(post);
   if (compact) {
     return (
       <Centred><Link to={`/blog/${post.slug}`} data-cursor="Read" className="block">
@@ -457,11 +452,11 @@ function PostCard({ post, compact = false }: { post: Post; compact?: boolean }) 
 
 export function BlogPage() {
   const [tag, setTag] = useState("All");
-  useTitle("Blog, Cyril Adesegha");
+  useTitle(`Blog, ${site.name}`);
   const list = posts.filter((p) => tag === "All" || p.tags.includes(tag));
   return (
     <>
-      <PageTitle crumb={[{ label: "Blog" }]} title="Behind the Design" />
+      <PageTitle crumb={[{ label: "Blog" }]} title={content.pages.blog.title} />
       <section className="frame">
         <div className="rule band py-[60px]">
           <Filters options={tagsAll} value={tag} onChange={setTag} />
@@ -493,7 +488,7 @@ export function BlogPostPage() {
   const post = posts.find((p) => p.slug === slug);
   useTitle(post ? `${post.title}, Cyril Adesegha` : "Post not found");
   if (!post) return <NotFoundPage />;
-  const cover = projects.find((p) => p.slug === post.coverFrom)!;
+  const cover = postCover(post);
   const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
   return (
     <article key={post.slug}>
@@ -522,7 +517,7 @@ export function BlogPostPage() {
         <div className="rule px-4 py-[84px] md:px-8">
           <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
             <h2 className="h2">Related Writing</h2>
-            <Link to="/blog" className="link-arrow"><span>View All</span><span><ArrowUpRightIcon size={18} aria-hidden="true" /></span></Link>
+            <Link to="/blog" className="link-arrow"><span>{content.blogTeaser.link}</span><span><ArrowUpRightIcon size={18} aria-hidden="true" /></span></Link>
           </div>
           <div className="grid gap-8 md:grid-cols-2">{related.map((p) => <PostCard key={p.slug} post={p} compact />)}</div>
         </div>
@@ -534,13 +529,7 @@ export function BlogPostPage() {
 /* ---------- Contact ---------- */
 
 /* Greeting bubble that cycles "hello" through many languages. The old word grows and fades out, the new one springs in. */
-const hellos = [
-  ["Hello!", "en"], ["Hallo!", "de"], ["Bonjour!", "fr"], ["¡Hola!", "es"], ["Ciao!", "it"], ["Olá!", "pt"], ["Bawo!", "yo"],
-  ["Nnọọ!", "ig"], ["Sannu!", "ha"], ["Jambo!", "sw"], ["Sawubona!", "zu"], ["Akwaaba!", "ak"], ["Salut!", "ro"], ["Hej!", "sv"],
-  ["Hoi!", "nl"], ["Ahoj!", "cs"], ["Cześć!", "pl"], ["Merhaba!", "tr"], ["Γειά!", "el"], ["Привет!", "ru"], ["Shalom!", "he"],
-  ["مرحبا!", "ar"], ["Salaam!", "fa"], ["नमस्ते!", "hi"], ["Vanakkam!", "ta"], ["Kamusta!", "tl"], ["Xin chào!", "vi"],
-  ["สวัสดี!", "th"], ["你好!", "zh"], ["こんにちは!", "ja"], ["안녕!", "ko"], ["Aloha!", "haw"], ["Kia ora!", "mi"], ["Halo!", "id"],
-] as const;
+const hellos = content.pages.contact.hellos.length ? content.pages.contact.hellos : ["Hello!"];
 
 function HelloSticker() {
   const [i, setI] = useState(0);
@@ -549,13 +538,12 @@ function HelloSticker() {
     const id = window.setInterval(() => setI((n) => (n + 1) % hellos.length), 2200);
     return () => window.clearInterval(id);
   }, []);
-  const [word, lang] = hellos[i];
+  const word = hellos[i % hellos.length];
   return (
     <div className="relative mx-auto grid h-[120px] place-items-center" aria-label="Hello in many languages" role="img">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={word}
-          lang={lang}
           aria-hidden="true"
           className="relative inline-block -rotate-6 whitespace-nowrap bg-purple px-6 py-3 font-display text-3xl font-bold text-purple-ink"
           initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.3 }}
@@ -573,18 +561,23 @@ function HelloSticker() {
 
 export function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
-  const [sent, setSent] = useState(false);
-  useTitle("Contact, Cyril Adesegha");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [err, setErr] = useState("");
+  const [hp, setHp] = useState("");
+  const shownAt = useRef(Date.now());
+  const cp = content.pages.contact;
+  useTitle(`Contact, ${site.name}`);
   const field = (k: keyof typeof form) => ({
     id: `c-${k}`,
     value: form[k],
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value }),
   });
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const body = [`Name: ${form.name}`, `Email: ${form.email}`, form.phone ? `Phone: ${form.phone}` : null, "", form.message].filter((x) => x !== null).join("\n");
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry from ${form.name}`)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setState("sending");
+    const r = await sendMessage({ ...form, source: "contact", website: hp, shownAt: shownAt.current });
+    if (r.ok) { setState("sent"); setForm({ name: "", email: "", phone: "", message: "" }); }
+    else { setState("error"); setErr(r.error); }
   };
   const input = "mt-3 w-full bg-paper-2 px-6 py-5 font-mono text-base text-ink transition-[box-shadow,background-color] duration-300 placeholder:text-muted/70 hover:bg-card focus:bg-card focus:shadow-[inset_0_-2px_0_var(--purple)] focus:outline-none";
   return (
@@ -598,8 +591,8 @@ export function ContactPage() {
       />
       <div className="relative mx-auto max-w-[1100px] px-6 pb-[120px] pt-24 text-center">
         <HelloSticker />
-        <DotTitle text="Say Hi! and tell me about your idea" className="dot mt-10 text-[clamp(44px,5.6vw,76px)] leading-[1.1]" delay={0.1} />
-        <motion.p className="mt-6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.7, ease }}>Have a product, a brand or a role in mind? Reach out and let’s chat.</motion.p>
+        <DotTitle text={cp.title} className="dot mt-10 text-[clamp(44px,5.6vw,76px)] leading-[1.1]" delay={0.1} />
+        <motion.p className="mt-6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.7, ease }}>{cp.intro}</motion.p>
 
         <motion.form
           onSubmit={submit}
@@ -612,10 +605,22 @@ export function ContactPage() {
           <motion.label variants={formIn} htmlFor="c-email" className="font-display">Email Address<input {...field("email")} required type="email" placeholder="sample@company.com" className={input} /></motion.label>
           <motion.label variants={formIn} htmlFor="c-phone" className="font-display">Phone Number<input {...field("phone")} type="tel" placeholder="e.g. +1 234 567 8900" className={input} /></motion.label>
           <motion.label variants={formIn} htmlFor="c-message" className="font-display">Message<textarea {...field("message")} required rows={5} placeholder="Your Message" className={input} /></motion.label>
-          <motion.button variants={formIn} whileTap={{ scale: 0.98 }} type="submit" className="btn btn-accent w-full"><BtnInner>Submit</BtnInner></motion.button>
-          <motion.p variants={formIn} className="text-center text-[13px] text-muted" aria-live="polite">
-            {sent ? "Your email app should now be open with the message ready to send." : `Submitting opens your email app addressed to ${site.email}.`}
-          </motion.p>
+          <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" name="website" value={hp} onChange={(e) => setHp(e.target.value)} />
+          <motion.button variants={formIn} whileTap={{ scale: 0.98 }} type="submit" disabled={state === "sending"} className="btn btn-accent w-full disabled:opacity-70">
+            <BtnInner>{state === "sending" ? "Sending…" : cp.button}</BtnInner>
+          </motion.button>
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={state}
+              initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0 }}
+              className={`text-center text-[15px] ${state === "error" ? "text-[#ff8f8f]" : state === "sent" ? "text-purple" : "text-muted"}`}
+              aria-live="polite"
+            >
+              {state === "sent" ? cp.sent : state === "error" ? err : `Your message goes straight to ${site.email}.`}
+            </motion.p>
+          </AnimatePresence>
         </motion.form>
       </div>
     </section>
@@ -627,10 +632,10 @@ export function ContactPage() {
 /* ---------- 404 ---------- */
 
 export function NotFoundPage() {
-  useTitle("Page not found, Cyril Adesegha");
+  useTitle(`Page not found, ${site.name}`);
   return (
     <>
-      <PageTitle crumb={[{ label: "404" }]} title="This page doesn’t exist." sub="The link may be old, or the page has moved." />
+      <PageTitle crumb={[{ label: "404" }]} title={content.pages.notFound.title} sub={content.pages.notFound.sub} />
       <section className="frame">
         <div className="rule flex flex-wrap justify-center gap-3 py-16">
           <Link to="/" className="btn btn-accent"><BtnInner>Go home</BtnInner></Link>

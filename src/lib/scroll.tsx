@@ -8,9 +8,11 @@ interface ScrollApi {
   lock: (locked: boolean) => void;
   /** jump to the top instantly (used on page changes) */
   top: () => void;
+  /** jump to a pixel position instantly */
+  toY: (y: number) => void;
 }
 
-const Ctx = createContext<ScrollApi>({ to: () => {}, lock: () => {}, top: () => {} });
+const Ctx = createContext<ScrollApi>({ to: () => {}, lock: () => {}, top: () => {}, toY: () => {} });
 export const useScrollApi = () => useContext(Ctx);
 
 export const prefersReducedMotion = () =>
@@ -28,6 +30,10 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     top: () => {
       if (lenis.current) lenis.current.scrollTo(0, { immediate: true, force: true });
       else window.scrollTo(0, 0);
+    },
+    toY: (y) => {
+      if (lenis.current) lenis.current.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
     },
     lock: (locked) => {
       document.documentElement.style.overflow = locked ? "hidden" : "";
