@@ -56,3 +56,5 @@ Vercel environment variables (Project → Settings → Environment Variables):
 | `CONTACT_TO` | Optional. Inbox for messages; defaults to `GMAIL_USER` |
 
 The Vercel project must be connected to this repo (Settings → Git) so each publish deploys automatically.
+
+Edit the site at `/admin`.
