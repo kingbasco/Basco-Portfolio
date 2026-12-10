@@ -67,8 +67,8 @@ export function Rise({ children, className = "", delay = 0, y = 40 }: { children
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y, filter: "blur(10px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.9, delay, ease }}
     >
@@ -720,8 +720,8 @@ function MobileEntry({ c }: { c: (typeof career)[number] }) {
     <motion.li
       ref={ref}
       className="relative pl-8"
-      initial={{ opacity: 0, x: 30, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, x: 30 }}
+      whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.7, ease }}
     >
@@ -965,14 +965,14 @@ function QuoteCarousel() {
 
       <div className="relative min-h-[clamp(180px,16vw,220px)]" aria-live={running ? "off" : "polite"}>
         <AnimatePresence mode="wait">
-          <motion.figure key={i} exit={{ opacity: 0, y: -16, filter: "blur(6px)" }} transition={{ duration: 0.35 }}>
+          <motion.figure key={i} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.35 }}>
             <blockquote className="mt-12 max-w-[56ch] font-display text-[clamp(20px,1.9vw,28px)] leading-snug">
               {words.map((w, k) => (
                 <motion.span
                   key={k}
                   className="inline-block whitespace-pre"
-                  initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={reduce ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 + k * 0.025, ease }}
                 >
                   {w + (k < words.length - 1 ? " " : "")}
@@ -1065,8 +1065,8 @@ function TiltCard({ children, className = "", delay = 0 }: { children: (on: bool
     <motion.div
       ref={wrapRef}
       className="min-w-0"
-      initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.9, delay, ease }}
     >
@@ -1491,8 +1491,8 @@ export function NoirFooter() {
     if (r.ok) { setState("sent"); setFrom(""); } else { setState("error"); setErr(r.error); }
   };
   const rowIn = (i: number) => ({
-    initial: { opacity: 0, x: -24, filter: "blur(6px)" },
-    whileInView: { opacity: 1, x: 0, filter: "blur(0px)" },
+    initial: { opacity: 0, x: -24 },
+    whileInView: { opacity: 1, x: 0 },
     viewport: { once: true, amount: 0.5 },
     transition: { duration: 0.7, delay: i * 0.06, ease },
   });

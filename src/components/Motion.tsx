@@ -28,7 +28,7 @@ export function DotTitle({ text, className = "", as = "h1", delay = 0 }: { text:
                 variants={
                   reduce
                     ? { off: { opacity: 1 }, on: { opacity: 1 } }
-                    : { off: { opacity: 0, filter: "blur(8px)" }, on: { opacity: [0, 1, 0.35, 1], filter: "blur(0px)", transition: { duration: 0.6, delay: d, times: [0, 0.4, 0.6, 1] } } }
+                    : { off: { opacity: 0 }, on: { opacity: [0, 1, 0.35, 1], transition: { duration: 0.6, delay: d, times: [0, 0.4, 0.6, 1] } } }
                 }
               >
                 {ch}
@@ -105,8 +105,8 @@ export function Stagger({ children, className = "", gap = 0.08 }: { children: Re
       {children.map((c, i) => (
         <motion.div
           key={i}
-          initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, delay: i * gap, ease }}
         >

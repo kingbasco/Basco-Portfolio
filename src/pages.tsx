@@ -48,12 +48,11 @@ function PageTitle({ crumb, title, sub }: { crumb: { label: string; to?: string 
   const { scrollYProgress } = useScroll({ target: sec, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 140]);
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const blur = useTransform(scrollYProgress, [0, 0.8], ["blur(0px)", "blur(8px)"]);
   return (
     <section ref={sec} className="frame pt-[136px] lg:pt-[92px]">
       <div className="relative flex min-h-[520px] flex-col items-center justify-center overflow-hidden px-6 text-center lg:min-h-[600px]">
         <WaveLines />
-        <motion.div className="relative flex flex-col items-center" style={{ y, opacity: fade, filter: blur }}>
+        <motion.div className="relative flex flex-col items-center" style={{ y, opacity: fade }}>
         <motion.nav aria-label="Breadcrumb" className="relative flex items-center gap-3" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
           <Link to="/" className="transition-colors hover:text-purple"><Roll text="Home" className="roll-plain" /></Link>
           {crumb.map((c) => (
@@ -127,7 +126,7 @@ function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-const formIn = { off: { opacity: 0, y: 24, filter: "blur(6px)" }, on: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease } } };
+const formIn = { off: { opacity: 0, y: 24 }, on: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } };
 
 /* ---------- Home ---------- */
 
@@ -186,10 +185,10 @@ export function WorkPage() {
                 <motion.div
                   key={p.slug}
                   layout
-                  initial={{ opacity: 0, y: 60, filter: "blur(10px)" }}
-                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={{ opacity: 0, y: 60 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
-                  exit={{ opacity: 0, scale: 0.94, filter: "blur(6px)" }}
+                  exit={{ opacity: 0, scale: 0.94 }}
                   transition={{ duration: 0.8, delay: (i % 2) * 0.1, ease }}
                 >
                   <ProjectCard p={p} />
@@ -542,10 +541,10 @@ export function BlogPage() {
                   key={p.slug}
                   layout
                   className={i === 0 ? "md:col-span-2" : ""}
-                  initial={{ opacity: 0, y: 60, filter: "blur(10px)" }}
-                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={{ opacity: 0, y: 60 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
-                  exit={{ opacity: 0, scale: 0.96, filter: "blur(6px)" }}
+                  exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.8, delay: i === 0 ? 0 : ((i - 1) % 2) * 0.1, ease }}
                 >
                   {i === 0 ? <PostCard post={p} /> : <PostTile post={p} />}
@@ -688,8 +687,8 @@ export function ContactPage() {
           <AnimatePresence mode="wait">
             <motion.p
               key={state}
-              initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               className={`text-center text-[15px] ${state === "error" ? "text-[#ff8f8f]" : state === "sent" ? "text-purple" : "text-muted"}`}
               aria-live="polite"

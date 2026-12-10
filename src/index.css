@@ -14,13 +14,14 @@
 :root {
   /* Dark (default) */
   --paper: #0d0d0d;
-  --paper-2: #131216;
-  --card: #17151b;
-  --ink: #ebe6f3;
-  --muted: #a8a0b8;
-  --line: rgb(255 255 255 / 0.12);
-  --wave: rgb(255 255 255 / 0.07);
-  --line-strong: rgb(255 255 255 / 0.14);
+  --paper-2: #121016;
+  --card: #16131b;
+  /* text and lines are tinted with the purple, like the template tints them with its accent */
+  --ink: #d4c8ee;
+  --muted: #a295bb;
+  --line: rgb(201 186 232 / 0.13);
+  --wave: rgb(201 186 232 / 0.08);
+  --line-strong: rgb(201 186 232 / 0.17);
   --logo-a: #9a9cff;
   --logo-b: #7b4ff0;
   /* The one accent: brand purple */
@@ -35,11 +36,11 @@
   --paper: #f6f4fa;
   --paper-2: #ece8f4;
   --card: #ffffff;
-  --ink: #1a1424;
-  --muted: #5f5870;
-  --line: rgb(26 20 36 / 0.12);
-  --wave: rgb(26 20 36 / 0.07);
-  --line-strong: rgb(26 20 36 / 0.16);
+  --ink: #26193e;
+  --muted: #6b5e82;
+  --line: rgb(38 25 62 / 0.13);
+  --wave: rgb(38 25 62 / 0.08);
+  --line-strong: rgb(38 25 62 / 0.17);
   --logo-a: #5f61db;
   --logo-b: #320d83;
   --purple: #6d28d9;
@@ -141,9 +142,9 @@
   .link-underline { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease-out-expo), color 0.3s; }
   .link-underline:hover { background-size: 100% 1px; }
   /* progressive blur at the screen edges */
-  .edge-blur { position: fixed; left: 0; right: 0; z-index: 30; pointer-events: none; height: 72px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .edge-blur { position: fixed; left: 0; right: 0; z-index: 30; pointer-events: none; height: 56px; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
   .edge-blur-top { top: 0; mask-image: linear-gradient(to bottom, #000 0%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%); }
-  .edge-blur-bottom { bottom: 0; height: 96px; mask-image: linear-gradient(to top, #000 0%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%); }
+  .edge-blur-bottom { bottom: 0; height: 64px; mask-image: linear-gradient(to top, #000 0%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%); }
   @media (prefers-reduced-transparency: reduce) { .edge-blur { display: none; } }
   /* toolkit: idle float, radar ripples around the logo, slow orbit */
   .tool-float { animation: tool-float 4.2s ease-in-out infinite; }

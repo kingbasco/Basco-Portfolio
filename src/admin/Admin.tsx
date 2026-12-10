@@ -42,8 +42,8 @@ function Toasts({ items, onClose }: { items: Toast[]; onClose: (id: number) => v
           <motion.div
             key={t.id}
             layout
-            initial={{ opacity: 0, y: 30, scale: 0.96, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 30, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
             className={`pointer-events-auto flex items-start gap-3 px-4 py-3.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] ${t.tone === "err" ? "bg-[#3a1418] text-[#ffd6d6]" : t.tone === "ok" ? "bg-purple text-purple-ink" : "bg-card text-ink"}`}
@@ -80,8 +80,8 @@ function Login({ setup, onIn }: { setup: Setup | null; onIn: () => void }) {
       <motion.form
         onSubmit={submit}
         className="relative w-full max-w-[440px] bg-paper-2/90 p-8 backdrop-blur-md md:p-10"
-        initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease }}
       >
         <BascoLogo className="h-7 w-auto" />
@@ -472,9 +472,9 @@ function Editor({ onSignOut, setup }: { onSignOut: () => void; setup: Setup | nu
           <AnimatePresence mode="wait">
             <motion.div
               key={`${active}-${item}`}
-              initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.5, ease }}
             >
               {active === "__setup" ? (
@@ -545,7 +545,7 @@ export default function Admin() {
             <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1.4, ease: "linear" }}><BascoIcon className="h-12 w-auto" /></motion.div>
           </motion.div>
         ) : state === "out" ? (
-          <motion.div key="o" exit={{ opacity: 0, filter: "blur(8px)" }}><Login setup={setup} onIn={() => setState("in")} /></motion.div>
+          <motion.div key="o" exit={{ opacity: 0 }}><Login setup={setup} onIn={() => setState("in")} /></motion.div>
         ) : (
           <motion.div key="i" initial={{ opacity: 0 }} animate={{ opacity: 1 }}><Editor onSignOut={signOut} setup={setup} /></motion.div>
         )}
