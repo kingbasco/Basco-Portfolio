@@ -1156,31 +1156,52 @@
       "note": "These are programme figures, not design performance metrics.",
       "gallery": [
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/hertisan/story-carousel.webp",
+          "alt": "Instagram carousel telling the story of Amaka and Sade, two artisans with the same skill and different results",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/hertisan/social-media-tips.webp",
+          "alt": "Flyer: 3 ways to show up on social media without feeling overwhelmed",
           "size": "half"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/hertisan/money-tips.webp",
+          "alt": "Flyer: 3 good reasons to spend your business money on personal expenses",
           "size": "half"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/hertisan/testimonials.webp",
+          "alt": "Testimonial flyers pairing Hertisan members’ photos with their own words",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/hertisan/cohort-2-launch.webp",
+          "alt": "Cohort 2 launch flyers: countdown, applications open and applications closed",
+          "size": "full"
+        },
+        {
+          "image": "projects/hertisan/returning-customers.webp",
+          "alt": "Flyer: 4 habits that turn first-time customers into regulars",
+          "size": "half"
+        },
+        {
+          "image": "projects/hertisan/behaviour-champion.webp",
+          "alt": "Hertisan Behaviour Champion flyer celebrating a member who put a lesson into practice",
+          "size": "half"
+        },
+        {
+          "image": "projects/hertisan/community-wins.webp",
+          "alt": "Monthly community wins: October and November round-ups and a member spotlight",
+          "size": "full"
+        },
+        {
+          "image": "projects/hertisan/slt-wrap.webp",
+          "alt": "SLT wrap-up, member spotlight and product showcase flyers",
           "size": "full"
         }
-      ]
+      ],
+      "cover": "projects/hertisan/cover.webp"
     },
     {
       "slug": "qnduit",
