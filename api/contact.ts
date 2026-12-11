@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import { clientIp, env, json, limited, sameOrigin } from "./_lib.js";
+import { contactEmailHtml } from "./_email.js";
 
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const clip = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -40,13 +40,7 @@ export async function POST(req: Request) {
     ["Sent from", source === "footer" ? "Footer email box" : "Contact page"],
   ].filter(([, v]) => v);
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${message}`;
-  const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;color:#1a1424">
-    <p style="margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6d28d9">New message from your portfolio</p>
-    <table style="border-collapse:collapse;margin:12px 0">${rows
-      .map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6b6478">${k}</td><td style="padding:4px 0"><strong>${esc(v)}</strong></td></tr>`)
-      .join("")}</table>
-    ${message ? `<div style="padding:16px;border-left:3px solid #6d28d9;background:#f6f4fa;white-space:pre-wrap">${esc(message)}</div>` : ""}
-    <p style="color:#6b6478;font-size:13px">Reply to this email to answer ${esc(name || email)} directly.</p></div>`;
+  const html = contactEmailHtml({ name, email, phone, message, source });
 
   const replyTo = name ? `${name.replace(/[<>"]/g, "")} <${email}>` : email;
   try {
