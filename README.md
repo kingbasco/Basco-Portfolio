@@ -51,9 +51,10 @@ Vercel environment variables (Project → Settings → Environment Variables):
 | --- | --- |
 | `ADMIN_PASSWORD` | Password for /admin |
 | `GITHUB_TOKEN` | Fine-grained GitHub token, this repo only, Contents: read and write |
-| `GMAIL_USER` | Gmail address that sends contact-form messages |
-| `GMAIL_APP_PASSWORD` | 16-character Gmail app password |
-| `CONTACT_TO` | Optional. Inbox for messages; defaults to `GMAIL_USER` |
+| `RESEND_API_KEY` | Resend API key; contact-form messages are sent through Resend |
+| `CONTACT_TO` | Inbox for messages |
+| `RESEND_FROM` | Optional. Sender once your domain is verified in Resend, e.g. `Portfolio <hello@cyriladesegha.com>` |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD` | Optional fallback when no Resend key is set |
 
 The Vercel project must be connected to this repo (Settings → Git) so each publish deploys automatically.
 

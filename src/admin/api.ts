@@ -15,7 +15,7 @@ async function call<T>(url: string, init: RequestInit = {}): Promise<Ok<T> | Err
   }
 }
 
-export type Setup = { password: boolean; github: boolean; email: boolean };
+export type Setup = { password: boolean; github: boolean; email: boolean; emailVia?: "resend" | "gmail" | null };
 
 export const api = {
   session: () => call<{ authed: boolean; setup: Setup }>("/api/session"),

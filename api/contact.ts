@@ -5,7 +5,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const clip = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Sends a site form straight to Basco's inbox through Gmail. */
+/** Sends a site form straight to Basco's inbox through Resend (or Gmail as a fallback). */
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return json({ error: "Not allowed." }, 403);
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
@@ -24,10 +24,13 @@ export async function POST(req: Request) {
   if (!EMAIL.test(email)) return json({ error: "Please enter a valid email address." }, 400);
   if (source === "contact" && (!name || !message)) return json({ error: "Please add your name and a message." }, 400);
 
+  // Resend is used when its key is set; Gmail stays as a fallback.
+  const resendKey = env("RESEND_API_KEY");
   const user = env("GMAIL_USER");
   const pass = env("GMAIL_APP_PASSWORD").replace(/\s+/g, "");
-  if (!user || !pass) return json({ error: "The contact form isn’t connected yet. Please email me directly for now." }, 503);
+  if (!resendKey && !(user && pass)) return json({ error: "The contact form isn’t connected yet. Please email me directly for now." }, 503);
   const to = env("CONTACT_TO") || user;
+  if (!to) return json({ error: "The contact form isn’t connected yet. Please email me directly for now." }, 503);
 
   const subject = source === "footer" ? `Portfolio: ${email} wants to talk` : `Portfolio message from ${name}`;
   const rows = [
@@ -45,9 +48,26 @@ export async function POST(req: Request) {
     ${message ? `<div style="padding:16px;border-left:3px solid #6d28d9;background:#f6f4fa;white-space:pre-wrap">${esc(message)}</div>` : ""}
     <p style="color:#6b6478;font-size:13px">Reply to this email to answer ${esc(name || email)} directly.</p></div>`;
 
+  const replyTo = name ? `${name.replace(/[<>"]/g, "")} <${email}>` : email;
   try {
-    const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass } });
-    await t.sendMail({ from: `"Portfolio" <${user}>`, to, replyTo: name ? `"${name.replace(/"/g, "")}" <${email}>` : email, subject, text, html });
+    if (resendKey) {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: env("RESEND_FROM") || "Portfolio <onboarding@resend.dev>",
+          to: to.split(",").map((x) => x.trim()).filter(Boolean),
+          reply_to: replyTo,
+          subject,
+          text,
+          html,
+        }),
+      });
+      if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    } else {
+      const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass } });
+      await t.sendMail({ from: `"Portfolio" <${user}>`, to, replyTo, subject, text, html });
+    }
     return json({ ok: true });
   } catch (e) {
     console.error("contact send failed", (e as Error).message);

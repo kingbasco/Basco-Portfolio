@@ -5,9 +5,12 @@
      GITHUB_TOKEN        fine-grained token with "Contents: read and write" on the repo
      GITHUB_REPO         optional, defaults to kingbasco/Basco-Portfolio
      GITHUB_BRANCH       optional, defaults to main
-     GMAIL_USER          Gmail address that sends contact-form emails
-     GMAIL_APP_PASSWORD  16-character Gmail app password
-     CONTACT_TO          optional inbox for messages, defaults to GMAIL_USER
+     RESEND_API_KEY      Resend API key; contact emails go through Resend when set
+     RESEND_FROM         optional sender, e.g. "Portfolio <hello@cyriladesegha.com>" once the domain is verified
+                         in Resend (defaults to onboarding@resend.dev, which only delivers to your Resend account email)
+     CONTACT_TO          inbox for messages (required with Resend)
+     GMAIL_USER          fallback: Gmail address that sends contact-form emails
+     GMAIL_APP_PASSWORD  fallback: 16-character Gmail app password
      VERCEL_DEPLOY_HOOK  optional deploy hook URL, called after each publish
 */
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";

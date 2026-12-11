@@ -7,7 +7,8 @@ export function GET(req: Request) {
     setup: {
       password: !!env("ADMIN_PASSWORD"),
       github: !!env("GITHUB_TOKEN"),
-      email: !!(env("GMAIL_USER") && env("GMAIL_APP_PASSWORD")),
+      email: !!(env("RESEND_API_KEY") && env("CONTACT_TO")) || !!(env("GMAIL_USER") && env("GMAIL_APP_PASSWORD")),
+      emailVia: env("RESEND_API_KEY") ? "resend" : env("GMAIL_USER") ? "gmail" : null,
     },
   });
 }

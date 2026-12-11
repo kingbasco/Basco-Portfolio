@@ -196,7 +196,7 @@ function SetupGuide({ setup }: { setup: Setup | null }) {
   const rows: [string, boolean | undefined, string][] = [
     ["Admin password", setup?.password, "ADMIN_PASSWORD"],
     ["Saving to GitHub", setup?.github, "GITHUB_TOKEN"],
-    ["Contact form email", setup?.email, "GMAIL_USER + GMAIL_APP_PASSWORD"],
+    ["Contact form email", setup?.email, setup?.emailVia === "gmail" ? "Sending through Gmail (fallback)" : "RESEND_API_KEY + CONTACT_TO"],
   ];
   return (
     <div className="grid gap-2">
