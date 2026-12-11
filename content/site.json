@@ -1042,13 +1042,17 @@
         "Design system"
       ],
       "role": "Product design, end to end in Figma",
-      "status": "Designed",
+      "status": "Live",
       "stack": [
         "Figma",
         "Prototyping",
         "Design system"
       ],
       "links": [
+        {
+          "label": "Visit vephlauni.com",
+          "url": "https://vephlauni.com"
+        },
         {
           "label": "View the Figma prototype",
           "url": "https://www.figma.com/proto/ZgZ5JLBluWreath45SWYDE/Vephla-Uni-Landing-Page-Revamp?node-id=12-3644"
