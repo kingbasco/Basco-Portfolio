@@ -243,6 +243,68 @@ function GalleryShot({ g, k, project }: { g: GalleryImage; k: number; project: P
   );
 }
 
+/* Figma embed URL for a prototype or design link, or null if it isn't a Figma link. */
+function figmaEmbed(link: string) {
+  try {
+    const u = new URL(link.trim());
+    if (!/(^|\.)figma\.com$/.test(u.hostname)) return null;
+    const m = u.pathname.match(/^\/(proto|design|file|board|slides)\/([^/]+)(\/[^/]+)?/);
+    if (!m) return null;
+    const e = new URL(`https://embed.figma.com/${m[1] === "file" ? "design" : m[1]}/${m[2]}${m[3] || ""}`);
+    const node = u.searchParams.get("node-id");
+    if (node) e.searchParams.set("node-id", node);
+    const start = u.searchParams.get("starting-point-node-id");
+    if (start) e.searchParams.set("starting-point-node-id", start);
+    e.searchParams.set("embed-host", "share");
+    if (m[1] === "proto") {
+      e.searchParams.set("hide-ui", "1");
+      e.searchParams.set("scaling", "scale-down-width");
+      e.searchParams.set("content-scaling", "fixed");
+    }
+    return e.toString();
+  } catch {
+    return null;
+  }
+}
+
+/* Interactive Figma prototype. Loads only when asked, so the page stays fast. */
+function PrototypeEmbed({ project }: { project: Project }) {
+  const [on, setOn] = useState(false);
+  const src = project.prototype ? figmaEmbed(project.prototype) : null;
+  if (!src) return null;
+  return (
+    <section className="frame">
+      <div className="rule px-4 py-4 md:px-8">
+        <Rise className="flex flex-wrap items-end justify-between gap-4 pb-4 pt-6">
+          <span>
+            <p className="font-display text-[13px] uppercase text-muted">Prototype</p>
+            <h2 className="h3 mt-2">Click through it yourself</h2>
+          </span>
+          <a href={project.prototype} target="_blank" rel="noreferrer" className="text-[15px] underline decoration-line-strong underline-offset-4 hover:text-purple">
+            Open in Figma ↗
+          </a>
+        </Rise>
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper-2 max-md:aspect-[4/5]">
+          {on ? (
+            <iframe src={src} title={`${project.title} prototype`} className="absolute inset-0 size-full border-0" allowFullScreen loading="lazy" />
+          ) : (
+            <button type="button" onClick={() => setOn(true)} className="group absolute inset-0 size-full cursor-pointer">
+              {project.cover ? (
+                <img src={asset(project.cover)} alt="" className="size-full object-cover opacity-25 transition duration-700 group-hover:scale-[1.02] group-hover:opacity-15" />
+              ) : (
+                <Poster title="" palette={project.palette} shape={project.shape} size="peek" />
+              )}
+              <span className="absolute inset-0 grid place-items-center">
+                <span className="btn btn-accent"><BtnInner>Load interactive prototype</BtnInner></span>
+              </span>
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function CaseStudyPage() {
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
@@ -330,6 +392,8 @@ export function CaseStudyPage() {
           </div>
         </section>
       )}
+
+      <PrototypeEmbed project={project} />
 
       <section className="frame">
         <div className="rule grid gap-4 px-4 py-4 md:grid-cols-2 md:px-8">

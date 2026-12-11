@@ -456,6 +456,7 @@ export const sections: Section[] = [
           { type: "image", key: "image", label: "Image" },
           { type: "text", key: "alt", label: "Describe the image (for screen readers)", wide: true },
         ], itemLabel: (v) => `${v.size === "half" ? "Half width" : "Full width"}${v.image ? "" : " (placeholder)"}`, newItem: () => ({ size: "full", image: "", alt: "" }) },
+        { type: "text", key: "prototype", label: "Figma prototype link (optional)", wide: true, help: "Paste a Figma prototype or design link to embed it after the images. In Figma, set Share to “Anyone with the link can view”, or visitors see a sign-in screen." },
         { type: "group", key: "quote", label: "Client quote (optional)", help: "Shown near the end of the case study. Leave the quote empty to hide it.", fields: [
           { type: "textarea", key: "text", label: "Quote", rows: 3 },
           { type: "group", key: "", columns: true, fields: [

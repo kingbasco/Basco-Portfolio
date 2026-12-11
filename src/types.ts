@@ -45,6 +45,8 @@ export interface Project {
   highlights: Highlight[];
   /** case study images, in order. Two "half" images in a row sit side by side. */
   gallery?: GalleryImage[];
+  /** optional Figma prototype or design link, embedded after the gallery */
+  prototype?: string;
   /** optional client quote shown near the end of the case study */
   quote?: { text: string; name: string; role: string; photo?: string };
   note?: string;

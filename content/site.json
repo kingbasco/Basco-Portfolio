@@ -1031,6 +1031,107 @@
       ]
     },
     {
+      "slug": "vephla-uni-revamp",
+      "category": "Product",
+      "title": "Vephla University Website Revamp",
+      "kind": "Education website",
+      "featured": true,
+      "disciplines": [
+        "UI design",
+        "UX",
+        "Design system"
+      ],
+      "role": "Product design, end to end in Figma",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Prototyping",
+        "Design system"
+      ],
+      "links": [
+        {
+          "label": "View the Figma prototype",
+          "url": "https://www.figma.com/proto/ZgZ5JLBluWreath45SWYDE/Vephla-Uni-Landing-Page-Revamp?node-id=12-3644"
+        }
+      ],
+      "palette": {
+        "bg": "#0E1424",
+        "ink": "#F2F4FA",
+        "accent": "#7C3AED"
+      },
+      "shape": "ring",
+      "cover": "projects/vephla-university/cover-dark-hero.webp",
+      "summary": "A full redesign of Vephla University’s website, in dark and light, from the landing page to every faculty and course.",
+      "overview": "I redesigned Vephla University’s website from the ground up: the landing page, seven faculty pages, around twenty nano-degree course pages, and the about, contact, FAQ, blog, scholarship, payment and help-centre pages. Every screen exists in a dark and a light theme, built on one style guide, component library and grid.",
+      "problem": "A prospective student arrives with one question: which course gets me into tech, and can I trust this school? The site has to answer that quickly, across many faculties and programmes, without turning into a wall of course cards.",
+      "decision": {
+        "title": "Lead with the career, then the course",
+        "text": "The hero names a career, not a catalogue. Courses are filtered by faculty right below it, each card shows level, duration, price and instalments at a glance, and the roadmap section shows the path from first module to job, step by step."
+      },
+      "did": [
+        "Designed the landing page, faculty pages, course pages and resource pages in dark and light.",
+        "Built the style guide, components and grid the whole site is assembled from.",
+        "Designed a course roadmap that shows each module, its length and the skills it teaches.",
+        "Prototyped the main journey in Figma, from landing page to course page."
+      ],
+      "highlights": [
+        {
+          "title": "Dark and light",
+          "text": "Every page has both themes, switched from the navigation bar."
+        },
+        {
+          "title": "Filterable courses",
+          "text": "Course cards filter by faculty and show level, duration, price and instalments."
+        },
+        {
+          "title": "Career roadmap",
+          "text": "Each programme is laid out as steps, with skills and outcomes for the path."
+        },
+        {
+          "title": "One system",
+          "text": "A shared style guide, component library and grid behind every screen."
+        }
+      ],
+      "gallery": [
+        {
+          "image": "projects/vephla-university/light-hero.webp",
+          "alt": "Landing page hero in light mode: Launch your career in product design",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university/roadmap-dark.webp",
+          "alt": "UI/UX design path card with duration, modules, job rate and the skills you gain",
+          "size": "half"
+        },
+        {
+          "image": "projects/vephla-university/course-card-light.webp",
+          "alt": "Course card for the Data Analytics nano-degree in light mode",
+          "size": "half"
+        },
+        {
+          "image": "projects/vephla-university/courses-dark.webp",
+          "alt": "Browse our top courses: course cards filtered by faculty, dark mode",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university/testimonials-dark.webp",
+          "alt": "What our students are saying: testimonial cards, dark mode",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university/faculties-light.webp",
+          "alt": "Browse by faculties: eight faculty tiles, light mode",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university/cta-dark.webp",
+          "alt": "Closing call to action: Your tech career starts right here",
+          "size": "full"
+        }
+      ],
+      "prototype": "https://www.figma.com/proto/ZgZ5JLBluWreath45SWYDE/Vephla-Uni-Landing-Page-Revamp?node-id=12-3644"
+    },
+    {
       "slug": "vephla-university",
       "category": "Branding",
       "title": "Vephla University",
