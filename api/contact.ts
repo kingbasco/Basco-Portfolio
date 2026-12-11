@@ -55,7 +55,7 @@ export async function POST(req: Request) {
         method: "POST",
         headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: env("RESEND_FROM") || "Portfolio <onboarding@resend.dev>",
+          from: senderFrom(env("RESEND_FROM")),
           to: to.split(",").map((x) => x.trim()).filter(Boolean),
           reply_to: replyTo,
           subject,
@@ -73,4 +73,10 @@ export async function POST(req: Request) {
     console.error("contact send failed", (e as Error).message);
     return json({ error: "Your message couldn’t be sent right now. Please try again, or email me directly." }, 502);
   }
+}
+
+/** Sender shown in the inbox. A bare address gets Basco's name in front of it. */
+function senderFrom(value: string) {
+  const v = value.trim() || "hello@cyriladesegha.com";
+  return v.includes("<") ? v : `Cyril Adesegha <${v}>`;
 }
