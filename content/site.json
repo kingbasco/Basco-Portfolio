@@ -635,31 +635,32 @@
       "note": "The paid-order rule is shown as a design requirement. Payment reconciliation was still being verified in production.",
       "gallery": [
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/daily-steeze/listing-wide.webp",
+          "alt": "Shop All page: every colourway gets its own card, with size, colour, price and availability filters",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/daily-steeze/product-half.webp",
+          "alt": "Product page opened on Chocolate, the colour the shopper clicked",
           "size": "half"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/daily-steeze/bag-half.webp",
+          "alt": "Shopping bag with a free-delivery progress bar and the chosen colour and size",
           "size": "half"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/daily-steeze/product-wide.webp",
+          "alt": "Quiet Orbit Sweatshirt in Chocolate with matching photos, colour swatches and size selection",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/daily-steeze/checkout-wide.webp",
+          "alt": "Guest checkout showing the order summary and shipping before payment",
           "size": "full"
         }
-      ]
+      ],
+      "cover": "projects/daily-steeze/home-wide.webp"
     },
     {
       "slug": "getmontra",
