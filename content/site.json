@@ -6,7 +6,7 @@
     "email": "adeseghacyril@gmail.com",
     "pageTitle": "Cyril Adesegha, designer & creative technologist",
     "resume": "Cyril-Adesegha-CV.pdf",
-    "portrait": "portrait.jpg",
+    "portrait": "uploads/2026/pp-f9049c.webp",
     "logo": "",
     "icon": "",
     "favicon": "",
@@ -1525,5 +1525,8 @@
         }
       ]
     }
-  ]
+  ],
+  "meta": {
+    "updatedAt": "2026-12-11T21:27:46.482Z"
+  }
 }
