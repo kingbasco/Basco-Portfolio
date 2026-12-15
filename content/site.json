@@ -79,6 +79,12 @@
       "role": "Product Designer",
       "status": "Available now",
       "aka": "aka Basco"
+    },
+    "playground": {
+      "enabled": true,
+      "note": "Everything here is live. Try it.",
+      "hold": "Hold to say hi",
+      "done": "Let’s talk"
     }
   },
   "clients": [

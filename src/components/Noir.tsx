@@ -37,6 +37,7 @@ import { SocialIcon, stepIcons, toolCatalog, type Tool } from "../catalog";
 import type { Reel } from "../types";
 import { Magnetic } from "./Cursor";
 import { Poster } from "./Poster";
+import { FieldCanvas, PlayFloat, PlayRow, defaultPlay, useThemeState, type Play } from "./HeroPlay";
 import { ReelFace } from "./Reels";
 import { onSoundChange, setSound, soundOn, tick } from "../lib/tick";
 import { sendMessage } from "../lib/contact";
@@ -108,19 +109,10 @@ export function SmartLink({ to, className, children }: { to: string; className?:
 
 /* ---------- theme toggle ---------- */
 
-type Theme = "dark" | "light";
 
 function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme as Theme) || "dark");
-  const flip = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    const root = document.documentElement;
-    root.classList.add("theme-fade");
-    root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch { /* storage unavailable */ }
-    setTheme(next);
-    window.setTimeout(() => root.classList.remove("theme-fade"), 450);
-  };
+  const [theme, setTheme] = useThemeState();
+  const flip = () => setTheme(theme === "dark" ? "light" : "dark");
   const toLight = theme === "dark";
   return (
     <button
@@ -203,12 +195,18 @@ export function NoirNav() {
 /* ---------- hero ---------- */
 
 
+const WAVE_GAP = [124, 104, 80, 64, 50];
 export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: () => void }) {
+  const area = useRef<HTMLElement>(null);
+  const [play, setPlay] = useState<Play>(defaultPlay);
+  const set = (p: Partial<Play>) => setPlay((v) => ({ ...v, ...p }));
+  const on = content.hero.playground?.enabled !== false;
   return (
-    <section id="top" className="frame relative overflow-hidden pt-[136px] lg:pt-[92px]">
-      <WaveLines />
+    <section ref={area} id="top" className="frame relative overflow-hidden pt-[136px] lg:pt-[92px]">
+      {play.mode === "lines" ? <WaveLines gapX={WAVE_GAP[play.density - 1]} strength={play.pull / 60} pulse={play.pulse} /> : <FieldCanvas play={play} />}
+      {on && ready && <PlayFloat play={play} set={set} area={area} />}
       <div className="band relative grid items-center gap-14 pb-24 pt-16 lg:min-h-[860px] lg:grid-cols-[1.15fr_0.85fr] lg:pt-0">
-        <div>
+        <div data-hero-copy>
           <h1 className="font-dot text-[clamp(52px,7vw,96px)] font-[600] leading-[1.05] tracking-[-0.01em] [font-variation-settings:'ROND'_100]">
             <span className="sr-only">{site.name} ({site.alias}), {site.title}. </span>
             {content.hero.lines.map((l, i) => (
@@ -255,6 +253,7 @@ export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: ()
                 </a>
               )}
             </div>
+            {on && <PlayRow play={play} set={set} area={area} />}
           </motion.div>
         </div>
         <Badge ready={ready} onPlay={onPlayReel} />
@@ -276,6 +275,7 @@ function Badge({ ready, onPlay }: { ready: boolean; onPlay: () => void }) {
   }, [mx]);
   return (
     <motion.div
+      data-hero-badge
       className="relative mx-auto w-full max-w-[400px] lg:-mt-24"
       style={{ rotate: rot, transformOrigin: "50% -120px" }}
       initial={{ y: -500 }}

@@ -181,6 +181,14 @@ export const sections: Section[] = [
           { type: "color", key: "color", label: "Colour" },
         ], itemLabel: (v) => v.initials || "Circle", newItem: () => ({ initials: "AB", color: "#6d28d9" }) },
       ] },
+      { type: "group", key: "playground", label: "Playground controls", help: "The small live cards around the hero (theme, background, pull, hold to confirm, density, gravity). On phones they sit in a row under the buttons.", fields: [
+        { type: "toggle", key: "enabled", label: "Show the playground" },
+        { type: "text", key: "note", label: "Hint line", wide: true },
+        { type: "group", key: "", columns: true, fields: [
+          { type: "text", key: "hold", label: "Hold button text" },
+          { type: "text", key: "done", label: "After holding" },
+        ] },
+      ] },
       { type: "group", key: "github", label: "GitHub link", columns: true, fields: [
         { type: "text", key: "handle", label: "Handle" },
         { type: "text", key: "label", label: "Small text" },

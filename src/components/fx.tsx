@@ -33,9 +33,15 @@ function perlin2(x: number, y: number) {
 type Pt = { x: number; y: number; wx: number; wy: number; cx: number; cy: number; vx: number; vy: number };
 
 /** Interactive wave lines. Fills its (relative) parent. */
-export function WaveLines({ gapX = 80, gapY = 16, className = "" }: { gapX?: number; gapY?: number; className?: string }) {
+export function WaveLines({ gapX = 80, gapY = 16, className = "", strength = 1, pulse }: { gapX?: number; gapY?: number; className?: string; strength?: number; pulse?: { n: number; x: number; y: number } }) {
   const host = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
+  const force = useRef(strength);
+  force.current = strength;
+  const pulses = useRef<{ x: number; y: number; t: number }[]>([]);
+  useEffect(() => {
+    if (pulse?.n) pulses.current.push({ x: pulse.x, y: pulse.y, t: performance.now() });
+  }, [pulse]);
 
   useEffect(() => {
     const el = host.current, s = svg.current;
@@ -71,6 +77,7 @@ export function WaveLines({ gapX = 80, gapY = 16, className = "" }: { gapX?: num
     };
 
     const step = (time: number) => {
+      if (pulses.current.length) pulses.current = pulses.current.filter((q) => time - q.t < 2400);
       // smooth the cursor and measure its speed
       mouse.sx += (mouse.x - mouse.sx) * 0.1;
       mouse.sy += (mouse.y - mouse.sy) * 0.1;
@@ -96,9 +103,15 @@ export function WaveLines({ gapX = 80, gapY = 16, className = "" }: { gapX?: num
             const l = Math.max(175, mouse.vs);
             if (dist < l) {
               const f = Math.cos(dist * 0.001) * (1 - dist / l);
-              p.vx += Math.cos(mouse.a) * f * l * mouse.vs * 0.00065;
-              p.vy += Math.sin(mouse.a) * f * l * mouse.vs * 0.00065;
+              p.vx += Math.cos(mouse.a) * f * l * mouse.vs * 0.00065 * force.current;
+              p.vy += Math.sin(mouse.a) * f * l * mouse.vs * 0.00065 * force.current;
             }
+          }
+          for (const q of pulses.current) {
+            const age = (time - q.t) / 1000, ring = age * 820;
+            const ex = p.x - q.x, ey = p.y - q.y, dd = Math.hypot(ex, ey) || 1;
+            const band = 1 - Math.min(1, Math.abs(dd - ring) / 60);
+            if (band > 0 && age < 2.4) { p.vx += (ex / dd) * band * 1.6; p.vy += (ey / dd) * band * 1.6; }
           }
           p.vx += -p.cx * 0.005;
           p.vy += -p.cy * 0.005;

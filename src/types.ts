@@ -149,6 +149,8 @@ export interface SiteContent {
     stat: { value: string; label: string; avatars: { initials: string; color: string }[] };
     github: { handle: string; label: string; url: string };
     badge: { name: string; role: string; status: string; aka: string };
+    /** floating controls around the hero */
+    playground?: { enabled: boolean; note: string; hold: string; done: string };
   };
   clients: string[];
   whatIDo: { title: string; pillars: Pillar[] };
