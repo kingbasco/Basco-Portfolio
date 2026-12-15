@@ -11,7 +11,27 @@
     "icon": "",
     "favicon": "",
     "showreel": "reels/showreel.mp4",
-    "since": 2016
+    "since": 2016,
+    "seo": {
+      "description": "Cyril Adesegha (Basco) is a product designer and creative technologist in Nigeria. UI/UX design, front-end development, branding and motion for teams worldwide.",
+      "image": "",
+      "locality": "Akure",
+      "country": "NG",
+      "knowsAbout": [
+        "Product design",
+        "UI/UX design",
+        "Front-end development",
+        "React",
+        "TypeScript",
+        "Branding",
+        "Motion design",
+        "Video editing",
+        "Design systems"
+      ],
+      "twitter": "",
+      "googleVerification": "",
+      "bingVerification": ""
+    }
   },
   "nav": {
     "cta": "Let’s talk"

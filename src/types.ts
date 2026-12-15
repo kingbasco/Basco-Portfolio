@@ -128,6 +128,17 @@ export interface SiteContent {
     favicon: string;
     showreel: string;
     since: number;
+    /** search engines and link previews */
+    seo?: {
+      description?: string;
+      image?: string;
+      locality?: string;
+      country?: string;
+      knowsAbout?: string[];
+      twitter?: string;
+      googleVerification?: string;
+      bingVerification?: string;
+    };
   };
   nav: { cta: string };
   hero: {

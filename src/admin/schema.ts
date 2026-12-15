@@ -93,6 +93,28 @@ export const sections: Section[] = [
     ],
   },
   {
+    id: "seo",
+    group: "Site",
+    title: "Search & sharing",
+    help: "How the site shows up on Google and when a link is shared. Each case study and blog post uses its own summary and cover automatically. Changes go live with the next publish.",
+    path: ["settings", "seo"],
+    route: "/",
+    fields: [
+      { type: "textarea", key: "description", label: "Site description", rows: 3, help: "The line under your name in Google results. About 150 characters works best." },
+      { type: "image", key: "image", label: "Share image (optional)", help: "Shown when the home page link is shared. 1200 × 630 px. Leave empty to use the built-in card with your photo." },
+      { type: "group", key: "", columns: true, fields: [
+        { type: "text", key: "locality", label: "City", help: "Helps people nearby find you." },
+        { type: "text", key: "country", label: "Country code", help: "Two letters, e.g. NG." },
+        { type: "text", key: "twitter", label: "X (Twitter) handle (optional)", help: "e.g. @kingbasco" },
+      ] },
+      { type: "list", key: "knowsAbout", label: "Skills search engines should link to you" },
+      { type: "group", key: "", columns: true, fields: [
+        { type: "text", key: "googleVerification", label: "Google Search Console code (optional)", help: "Only the content=\"…\" value from the HTML tag method." },
+        { type: "text", key: "bingVerification", label: "Bing Webmaster code (optional)" },
+      ] },
+    ],
+  },
+  {
     id: "nav",
     anchor: "footer",
     group: "Site",

@@ -35,10 +35,38 @@ const postCover = (post: Post) => {
   return { title: p.title, kind: p.kind, palette: p.palette, shape: p.shape, cover: post.cover || p.cover };
 };
 
-function useTitle(title: string) {
+/* Keeps the tab title, description, canonical link and share tags in step with the page.
+   The built HTML already has them for each URL (scripts/seo.mjs); this covers in-app navigation. */
+function setMeta(attr: "name" | "property", key: string, value: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.content = value;
+}
+function useTitle(title: string, description?: string) {
   useEffect(() => {
     document.title = title;
-  }, [title]);
+    setMeta("property", "og:title", title);
+    setMeta("name", "twitter:title", title);
+    const url = `https://www.cyriladesegha.com${location.pathname === "/" ? "/" : location.pathname.replace(/\/$/, "")}`;
+    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "canonical";
+      document.head.appendChild(link);
+    }
+    link.href = url;
+    setMeta("property", "og:url", url);
+    if (description) {
+      const d = description.replace(/\s+/g, " ").trim().slice(0, 158);
+      setMeta("name", "description", d);
+      setMeta("property", "og:description", d);
+      setMeta("name", "twitter:description", d);
+    }
+  }, [title, description]);
 }
 
 /* ---------- shared: page title with wave lines and breadcrumb ---------- */
@@ -132,7 +160,7 @@ const formIn = { off: { opacity: 0, y: 24 }, on: { opacity: 1, y: 0, transition:
 
 export function HomePage({ ready, onPlayReel, onPlay }: { ready: boolean; onPlayReel: () => void; onPlay: (r: Reel) => void }) {
   const navigate = useNavigate();
-  useTitle(site.pageTitle);
+  useTitle(site.pageTitle, site.seo?.description);
   return (
     <>
       <NoirHero ready={ready} onPlayReel={onPlayReel} />
@@ -308,7 +336,8 @@ function PrototypeEmbed({ project }: { project: Project }) {
 export function CaseStudyPage() {
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
-  useTitle(project ? `${project.title}, Cyril Adesegha` : "Project not found");
+  const longTitle = project ? `${project.title}: ${project.kind} case study, ${site.name}` : "";
+  useTitle(project ? (longTitle.length <= 65 ? longTitle : `${project.title}, ${site.name}`) : "Project not found", project?.summary);
   if (!project) return <NotFoundPage />;
 
   const others = projects.filter((p) => p.slug !== project.slug && p.featured).slice(0, 2);
@@ -625,7 +654,7 @@ export function BlogPage() {
 export function BlogPostPage() {
   const { slug } = useParams();
   const post = posts.find((p) => p.slug === slug);
-  useTitle(post ? `${post.title}, Cyril Adesegha` : "Post not found");
+  useTitle(post ? `${post.title}, Cyril Adesegha` : "Post not found", post?.intro);
   if (!post) return <NotFoundPage />;
   const cover = postCover(post);
   const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
@@ -705,7 +734,7 @@ export function ContactPage() {
   const [hp, setHp] = useState("");
   const shownAt = useRef(Date.now());
   const cp = content.pages.contact;
-  useTitle(`Contact, ${site.name}`);
+  useTitle(`Contact, ${site.name}`, content.pages.contact.intro);
   const field = (k: keyof typeof form) => ({
     id: `c-${k}`,
     value: form[k],
