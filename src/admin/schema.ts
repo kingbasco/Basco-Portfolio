@@ -181,7 +181,7 @@ export const sections: Section[] = [
           { type: "color", key: "color", label: "Colour" },
         ], itemLabel: (v) => v.initials || "Circle", newItem: () => ({ initials: "AB", color: "#6d28d9" }) },
       ] },
-      { type: "group", key: "playground", label: "Playground controls", help: "The small live cards around the hero (theme, background, pull, hold to confirm, density, gravity). On phones they sit in a row under the buttons.", fields: [
+      { type: "group", key: "playground", label: "Playground controls", help: "The small live cards beside the hero (theme, background, hold to confirm, gravity). Desktop only.", fields: [
         { type: "toggle", key: "enabled", label: "Show the playground" },
         { type: "text", key: "note", label: "Hint line", wide: true },
         { type: "group", key: "", columns: true, fields: [

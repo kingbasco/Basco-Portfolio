@@ -1,8 +1,8 @@
 /* Hero playground: small live controls that float around the hero and change it.
-   Theme switch, background style (lines, dots, mesh), pull strength, density, gravity and a
+   Theme switch, background style (lines, dots, mesh), gravity and a
    hold-to-confirm button that sends a pulse through the background. Cards can be dragged.
    Inspired by the floating control cards on uipeak.io, drawn in this site's own style. */
-import { DotsSixVerticalIcon, MinusIcon, PlusIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
+import { DotsSixVerticalIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link } from "react-router-dom";
@@ -249,28 +249,7 @@ function Segmented({ value, onChange, options, id }: { value: string; onChange: 
   );
 }
 
-function Range({ value, onChange, label }: { value: number; onChange: (v: number) => void; label: string }) {
-  return (
-    <label className="relative block h-6 w-full">
-      <span className="sr-only">{label}</span>
-      <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-ink/15" />
-      <span className="absolute left-0 top-1/2 h-[3px] -translate-y-1/2 bg-purple" style={{ width: `${value}%` }} />
-      <span className="pointer-events-none absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 bg-ink shadow-[0_0_0_4px_var(--paper)]" style={{ left: `${value}%` }} />
-      <input type="range" min={0} max={100} value={value} onChange={(e) => onChange(+e.target.value)}
-        className="absolute inset-0 w-full cursor-pointer opacity-0" />
-    </label>
-  );
-}
 
-function Stepper({ value, onChange, min, max, label }: { value: number; onChange: (v: number) => void; min: number; max: number; label: string }) {
-  return (
-    <div className="flex items-center justify-between bg-ink/[0.07]">
-      <button type="button" aria-label={`Less ${label}`} disabled={value <= min} onClick={() => onChange(value - 1)} className="grid size-9 place-items-center transition-colors hover:bg-ink hover:text-paper disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink"><MinusIcon size={14} /></button>
-      <motion.span key={value} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="font-display text-lg tabular-nums" aria-live="polite">{value}</motion.span>
-      <button type="button" aria-label={`More ${label}`} disabled={value >= max} onClick={() => onChange(value + 1)} className="grid size-9 place-items-center transition-colors hover:bg-ink hover:text-paper disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink"><PlusIcon size={14} /></button>
-    </div>
-  );
-}
 
 function HoldButton({ onDone, label, done }: { onDone: (el: HTMLElement) => void; label: string; done: string }) {
   const p = useMotionValue(0);
@@ -322,8 +301,8 @@ function PlayCard({ label, extra, children, area, gravity, index, style, tilt }:
     if (!card || !box) return;
     if (gravity) {
       const floor = box.clientHeight - 28 - card.offsetTop - card.offsetHeight;
-      const slot = Math.min(CARD_W + 14, (box.clientWidth - 48) / 6);
-      const sx = (box.clientWidth - slot * 6) / 2 + slot * index + (slot - CARD_W) / 2;
+      const slot = Math.min(CARD_W + 24, (box.clientWidth - 48) / 4);
+      const sx = (box.clientWidth - slot * 4) / 2 + slot * index + (slot - CARD_W) / 2;
       animate(x, sx - card.offsetLeft, { type: "spring", stiffness: 120, damping: 16, delay: index * 0.06 });
       animate(y, floor, { type: "spring", stiffness: 210, damping: 13, mass: 1.1, delay: index * 0.06 });
       animate(r, (index % 2 ? 1 : -1) * (3 + index * 1.3), { type: "spring", stiffness: 160, damping: 10, delay: index * 0.06 });
@@ -376,9 +355,7 @@ function useControls(play: Play, set: (p: Partial<Play>) => void, area: RefObjec
     mode: { label: "Background", body: (
       <Segmented id="mode" value={play.mode} onChange={(v) => set({ mode: v as FieldMode })} options={[["lines", "Lines"], ["dots", "Dots"], ["mesh", "Mesh"]]} />
     ) },
-    pull: { label: "Pull", extra: <span className="tabular-nums text-ink">{play.pull}</span>, body: <Range value={play.pull} onChange={(v) => set({ pull: v })} label="Pull strength" /> },
     hold: { label: "Hold to confirm", body: <HoldButton onDone={onHold} label={t?.hold || "Hold to say hi"} done={t?.done || "Let's talk"} /> },
-    density: { label: "Density", body: <Stepper value={play.density} onChange={(v) => set({ density: v })} min={1} max={5} label="dense" /> },
     gravity: { label: "Switch", body: (
       <div className="flex items-center justify-between"><span className="text-sm">Gravity</span><Switch on={play.gravity} onChange={(v) => set({ gravity: v })} label="Gravity" /></div>
     ) },
@@ -420,14 +397,10 @@ export function PlayFloat({ play, set, area }: { play: Play; set: (p: Partial<Pl
   }, [area]);
   const fits = gap && gap.w >= 196;
   const mid = (dx: number) => (gap ? `${gap.c - CARD_W / 2 + dx}px` : "50%");
-  const spots: [keyof typeof c, React.CSSProperties, number][] = [
-    ["theme", { left: mid(-6), top: "17%" }, -2],
-    ["mode", { left: mid(10), top: "33%" }, 1.5],
-    ["pull", { left: mid(-10), top: "49%" }, -1],
-    ["hold", { left: mid(8), top: "65%" }, 2],
-    ["density", { left: "5.5%", top: "86%" }, 1.5],
-    ["gravity", { left: mid(0), top: "84%" }, -2],
-  ];
+  // one tidy column in the gap, evenly spaced, no tilt
+  const order: (keyof typeof c)[] = ["theme", "mode", "hold", "gravity"];
+  const spots: [keyof typeof c, React.CSSProperties, number][] = order.map((k, i) => [k, { left: mid(0), top: `${18 + i * 17}%` }, 0]);
+
   if (!fits) return null;
   return (
     <div data-play-float className="pointer-events-none absolute inset-0 z-20 hidden lg:block">
@@ -438,41 +411,9 @@ export function PlayFloat({ play, set, area }: { play: Play; set: (p: Partial<Pl
           </PlayCard>
         </div>
       ))}
-      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }} className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[12px] text-muted">
+      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }} className="absolute text-[11.5px] text-muted" style={{ left: mid(0), top: "86%" }}>
         ✦ {content.hero.playground?.note || "Everything here is live. Try it."}
       </motion.p>
     </div>
   );
 }
-
-/** A scrolling row of the same controls under the hero copy on smaller screens. */
-export function PlayRow({ play, set, area }: { play: Play; set: (p: Partial<Play>) => void; area: RefObject<HTMLElement | null> }) {
-  const c = useControls(play, set, area);
-  // Shown only when the floating cards don't fit.
-  const [show, setShow] = useState(true);
-  useEffect(() => {
-    const box = area.current;
-    if (!box) return;
-    const check = () => setShow(!box.querySelector("[data-play-float]"));
-    check();
-    const mo = new MutationObserver(check);
-    mo.observe(box, { childList: true, subtree: true });
-    return () => mo.disconnect();
-  }, [area]);
-  if (!show) return null;
-  const keys: (keyof typeof c)[] = ["theme", "mode", "pull", "hold", "density"];
-  return (
-    <div data-play-row className="mt-12">
-      <p className="mb-3 text-[12px] text-muted">✦ {content.hero.playground?.note || "Everything here is live. Try it."}</p>
-      <div className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none]">
-        {keys.map((k) => (
-          <div key={k} className="w-[184px] shrink-0 snap-start bg-card p-3 shadow-[inset_0_0_0_1px_var(--line-strong)]">
-            <Head label={c[k].label} extra={"extra" in c[k] ? (c[k] as { extra: ReactNode }).extra : undefined} />
-            {c[k].body}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-

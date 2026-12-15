@@ -37,7 +37,7 @@ import { SocialIcon, stepIcons, toolCatalog, type Tool } from "../catalog";
 import type { Reel } from "../types";
 import { Magnetic } from "./Cursor";
 import { Poster } from "./Poster";
-import { FieldCanvas, PlayFloat, PlayRow, defaultPlay, useThemeState, type Play } from "./HeroPlay";
+import { FieldCanvas, PlayFloat, defaultPlay, useThemeState, type Play } from "./HeroPlay";
 import { ReelFace } from "./Reels";
 import { onSoundChange, setSound, soundOn, tick } from "../lib/tick";
 import { sendMessage } from "../lib/contact";
@@ -253,7 +253,6 @@ export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: ()
                 </a>
               )}
             </div>
-            {on && <PlayRow play={play} set={set} area={area} />}
           </motion.div>
         </div>
         <Badge ready={ready} onPlay={onPlayReel} />
