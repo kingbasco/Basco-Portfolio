@@ -35,7 +35,7 @@ type Pt = { x: number; y: number; wx: number; wy: number; cx: number; cy: number
 /** Interactive wave lines. Fills its (relative) parent. */
 export function WaveLines({ gapX = 80, gapY = 16, className = "", strength = 1, pulse }: { gapX?: number; gapY?: number; className?: string; strength?: number; pulse?: { n: number; x: number; y: number } }) {
   const host = useRef<HTMLDivElement>(null);
-  const svg = useRef<SVGSVGElement>(null);
+  const cv = useRef<HTMLCanvasElement>(null);
   const force = useRef(strength);
   force.current = strength;
   const pulses = useRef<{ x: number; y: number; t: number }[]>([]);
@@ -44,53 +44,54 @@ export function WaveLines({ gapX = 80, gapY = 16, className = "", strength = 1, 
   }, [pulse]);
 
   useEffect(() => {
-    const el = host.current, s = svg.current;
-    if (!el || !s) return;
+    const el = host.current, c = cv.current;
+    if (!el || !c) return;
+    const ctx = c.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lines: Pt[][] = [];
-    let paths: SVGPathElement[] = [];
-    let w = 0, h = 0, raf = 0, visible = true;
+    let fade: number[][] = [];
+    let w = 0, h = 0, dpr = 1, raf = 0, visible = true, last = 0;
+    let stroke = "rgb(201 186 232 / 0.17)";
     const mouse = { x: -10, y: 0, lx: 0, ly: 0, sx: 0, sy: 0, v: 0, vs: 0, a: 0, set: false };
+    const readColor = () => { stroke = getComputedStyle(document.documentElement).getPropertyValue("--line-strong").trim() || stroke; };
 
     const build = () => {
       const r = el.getBoundingClientRect();
-      w = r.width; h = r.height;
-      s.setAttribute("width", String(w));
-      s.setAttribute("height", String(h));
+      w = r.width; h = r.height; dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      c.style.width = w + "px"; c.style.height = h + "px";
       const cols = Math.ceil((w + 200) / gapX), rows = Math.ceil((h + 30) / gapY);
       const x0 = (w - gapX * cols) / 2, y0 = (h - gapY * rows) / 2;
-      lines = [];
+      lines = []; fade = [];
       for (let i = 0; i <= cols; i++) {
-        const col: Pt[] = [];
-        for (let j = 0; j <= rows; j++) col.push({ x: x0 + gapX * i, y: y0 + gapY * j, wx: 0, wy: 0, cx: 0, cy: 0, vx: 0, vy: 0 });
-        lines.push(col);
+        const col: Pt[] = [], f: number[] = [];
+        for (let j = 0; j <= rows; j++) {
+          const x = x0 + gapX * i, y = y0 + gapY * j;
+          col.push({ x, y, wx: 0, wy: 0, cx: 0, cy: 0, vx: 0, vy: 0 });
+          // same oval fade the old CSS mask gave, baked in once
+          const ex = (x - w / 2) / (w / 2), ey = (y - h / 2) / (h / 2);
+          const d = Math.hypot(ex, ey) / Math.SQRT2;
+          f.push(d < 0.45 ? 1 : Math.max(0, 1 - (d - 0.45) / 0.47));
+        }
+        lines.push(col); fade.push(f);
       }
-      s.innerHTML = "";
-      paths = lines.map(() => {
-        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        p.setAttribute("fill", "none");
-        p.setAttribute("stroke", "var(--line-strong)");
-        p.setAttribute("stroke-width", "1");
-        s.appendChild(p);
-        return p;
-      });
     };
 
-    const step = (time: number) => {
+    const step = (time: number, dt: number) => {
       if (pulses.current.length) pulses.current = pulses.current.filter((q) => time - q.t < 2400);
-      // smooth the cursor and measure its speed
-      mouse.sx += (mouse.x - mouse.sx) * 0.1;
-      mouse.sy += (mouse.y - mouse.sy) * 0.1;
+      const k = dt * 60; // keep the original per-frame tuning at any refresh rate
+      mouse.sx += (mouse.x - mouse.sx) * (1 - Math.pow(0.9, k));
+      mouse.sy += (mouse.y - mouse.sy) * (1 - Math.pow(0.9, k));
       const dx = mouse.x - mouse.lx, dy = mouse.y - mouse.ly;
       const d = Math.hypot(dx, dy);
       mouse.v = d;
-      mouse.vs += (d - mouse.vs) * 0.1;
+      mouse.vs += (d - mouse.vs) * (1 - Math.pow(0.9, k));
       mouse.vs = Math.min(100, mouse.vs);
       mouse.lx = mouse.x; mouse.ly = mouse.y;
       mouse.a = Math.atan2(dy, dx);
+      const damp = Math.pow(0.925, k);
 
       for (let i = 0; i < lines.length; i++) {
-        let d = "";
         const col = lines[i];
         for (let j = 0; j < col.length; j++) {
           const p = col[j];
@@ -99,34 +100,59 @@ export function WaveLines({ gapX = 80, gapY = 16, className = "", strength = 1, 
           p.wy = Math.sin(move) * 12;
           if (mouse.set) {
             const ddx = p.x - mouse.sx, ddy = p.y - mouse.sy;
-            const dist = Math.hypot(ddx, ddy);
             const l = Math.max(175, mouse.vs);
-            if (dist < l) {
+            if (ddx * ddx + ddy * ddy < l * l) {
+              const dist = Math.hypot(ddx, ddy);
               const f = Math.cos(dist * 0.001) * (1 - dist / l);
-              p.vx += Math.cos(mouse.a) * f * l * mouse.vs * 0.00065 * force.current;
-              p.vy += Math.sin(mouse.a) * f * l * mouse.vs * 0.00065 * force.current;
+              p.vx += Math.cos(mouse.a) * f * l * mouse.vs * 0.00065 * force.current * k;
+              p.vy += Math.sin(mouse.a) * f * l * mouse.vs * 0.00065 * force.current * k;
             }
           }
           for (const q of pulses.current) {
             const age = (time - q.t) / 1000, ring = age * 820;
             const ex = p.x - q.x, ey = p.y - q.y, dd = Math.hypot(ex, ey) || 1;
             const band = 1 - Math.min(1, Math.abs(dd - ring) / 60);
-            if (band > 0 && age < 2.4) { p.vx += (ex / dd) * band * 1.6; p.vy += (ey / dd) * band * 1.6; }
+            if (band > 0 && age < 2.4) { p.vx += (ex / dd) * band * 1.6 * k; p.vy += (ey / dd) * band * 1.6 * k; }
           }
-          p.vx += -p.cx * 0.005;
-          p.vy += -p.cy * 0.005;
-          p.vx *= 0.925; p.vy *= 0.925;
-          p.cx = Math.max(-100, Math.min(100, p.cx + p.vx * 2));
-          p.cy = Math.max(-100, Math.min(100, p.cy + p.vy * 2));
-          const x = p.x + p.wx + p.cx, y = p.y + p.wy + p.cy;
-          d += (j === 0 ? "M " : "L ") + x.toFixed(1) + " " + y.toFixed(1) + " ";
+          p.vx += -p.cx * 0.005 * k;
+          p.vy += -p.cy * 0.005 * k;
+          p.vx *= damp; p.vy *= damp;
+          p.cx = Math.max(-100, Math.min(100, p.cx + p.vx * 2 * k));
+          p.cy = Math.max(-100, Math.min(100, p.cy + p.vy * 2 * k));
         }
-        paths[i].setAttribute("d", d);
       }
     };
 
+    const draw = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = stroke;
+      // draw in four opacity bands so the edges fade without a CSS mask
+      for (const band of [0.25, 0.5, 0.75, 1]) {
+        ctx.globalAlpha = band;
+        ctx.beginPath();
+        for (let i = 0; i < lines.length; i++) {
+          const col = lines[i], f = fade[i];
+          let pen = false;
+          for (let j = 0; j < col.length; j++) {
+            const inBand = f[j] > band - 0.25 && f[j] <= band;
+            const nextIn = j + 1 < col.length && f[j + 1] > band - 0.25 && f[j + 1] <= band;
+            if (!inBand && !nextIn) { pen = false; continue; }
+            const p = col[j];
+            const x = p.x + p.wx + p.cx, y = p.y + p.wy + p.cy;
+            if (!pen) { ctx.moveTo(x, y); pen = true; } else ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    };
+
     const loop = (t: number) => {
-      if (visible) step(t);
+      const dt = Math.min(0.05, last ? (t - last) / 1000 : 1 / 60);
+      last = t;
+      if (visible) { step(t, dt); draw(); }
       raf = requestAnimationFrame(loop);
     };
 
@@ -137,19 +163,24 @@ export function WaveLines({ gapX = 80, gapY = 16, className = "", strength = 1, 
       if (!mouse.set) { mouse.sx = mouse.lx = mouse.x; mouse.sy = mouse.ly = mouse.y; mouse.set = true; }
     };
 
+    readColor();
     build();
-    step(0);
+    step(0, 1 / 60);
+    draw();
+    const mo = new MutationObserver(() => { readColor(); draw(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     if (!reduce) {
       raf = requestAnimationFrame(loop);
       window.addEventListener("pointermove", onMove, { passive: true });
     }
-    const ro = new ResizeObserver(() => { build(); step(performance.now()); });
+    const ro = new ResizeObserver(() => { build(); step(performance.now(), 1 / 60); draw(); });
     ro.observe(el);
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(el);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
+      mo.disconnect();
       ro.disconnect();
       io.disconnect();
     };
@@ -157,7 +188,7 @@ export function WaveLines({ gapX = 80, gapY = 16, className = "", strength = 1, 
 
   return (
     <div ref={host} className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      <svg ref={svg} className="absolute inset-0 block" style={{ maskImage: "radial-gradient(ellipse at center, black 45%, transparent 92%)", WebkitMaskImage: "radial-gradient(ellipse at center, black 45%, transparent 92%)" }} />
+      <canvas ref={cv} className="absolute inset-0 block" />
     </div>
   );
 }

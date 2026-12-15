@@ -49,51 +49,62 @@ export function FieldCanvas({ play }: { play: Play }) {
   const live = useRef(play);
   live.current = play;
   const pulses = useRef<{ x: number; y: number; t: number }[]>([]);
+  const wake = useRef<() => void>(() => {});
 
   useEffect(() => {
-    if (play.pulse.n) pulses.current.push({ x: play.pulse.x, y: play.pulse.y, t: performance.now() });
+    if (play.pulse.n) { pulses.current.push({ x: play.pulse.x, y: play.pulse.y, t: performance.now() }); wake.current(); }
   }, [play.pulse]);
+  useEffect(() => { wake.current(); }, [play.mode, play.density, play.pull]);
 
   useEffect(() => {
     const el = host.current, c = cv.current;
     if (!el || !c) return;
-    const ctx = c.getContext("2d")!;
+    const ctx = c.getContext("2d", { alpha: true })!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, dpr = 1, cols = 0, rows = 0, gap = 0, raf = 0, visible = true;
-    let px = new Float32Array(0), py = new Float32Array(0), dx = new Float32Array(0), dy = new Float32Array(0), vx = new Float32Array(0), vy = new Float32Array(0);
-    const m = { x: -9999, y: -9999, sx: -9999, sy: -9999, on: false };
-    let ink = "rgb(201 186 232 / 0.3)", accent = "#8b5cf6";
+    let w = 0, h = 0, dpr = 1, cols = 0, rows = 0, raf = 0, visible = true, running = false, last = 0, quiet = 0;
+    let px = new Float32Array(0), py = new Float32Array(0), dx = new Float32Array(0), dy = new Float32Array(0), vx = new Float32Array(0), vy = new Float32Array(0), fade = new Float32Array(0);
+    const m = { x: 0, y: 0, sx: 0, sy: 0, on: false, moved: 0 };
+    let ink = "#d4c8ee", accent = "#8b5cf6";
     const readColors = () => {
       const cs = getComputedStyle(document.documentElement);
-      ink = cs.getPropertyValue("--ink").trim() || "#d4c8ee";
-      accent = cs.getPropertyValue("--purple").trim() || "#8b5cf6";
+      ink = cs.getPropertyValue("--ink").trim() || ink;
+      accent = cs.getPropertyValue("--purple").trim() || accent;
+      draw();
     };
     const build = () => {
       const r = el.getBoundingClientRect();
-      w = r.width; h = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = r.width; h = r.height; dpr = Math.min(1.5, window.devicePixelRatio || 1);
       c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
       c.style.width = w + "px"; c.style.height = h + "px";
-      gap = SPACING[live.current.density - 1] ?? 30;
+      const gap = SPACING[live.current.density - 1] ?? 30;
       cols = Math.ceil(w / gap) + 2; rows = Math.ceil(h / gap) + 2;
       const n = cols * rows;
-      px = new Float32Array(n); py = new Float32Array(n); dx = new Float32Array(n); dy = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+      px = new Float32Array(n); py = new Float32Array(n); dx = new Float32Array(n); dy = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n); fade = new Float32Array(n);
       const ox = (w - (cols - 1) * gap) / 2, oy = (h - (rows - 1) * gap) / 2;
-      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const k = j * cols + i; px[k] = ox + i * gap; py[k] = oy + j * gap; }
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const k = j * cols + i; px[k] = ox + i * gap; py[k] = oy + j * gap;
+        // soft oval fade toward the edges, baked in once instead of a CSS mask
+        const ex = (px[k] - w / 2) / (w * 0.56), ey = (py[k] - h / 2) / (h * 0.6);
+        fade[k] = Math.max(0, Math.min(1, 1.25 - Math.hypot(ex, ey) * 1.1));
+      }
     };
     let lastDensity = live.current.density;
-    const frame = (t: number) => {
+
+    const simulate = (t: number, dt: number) => {
       const p = live.current;
-      if (p.density !== lastDensity) { lastDensity = p.density; build(); }
-      m.sx += (m.x - m.sx) * 0.18; m.sy += (m.y - m.sy) * 0.18;
+      // framerate-independent smoothing
+      const follow = 1 - Math.pow(0.0008, dt);
+      m.sx += (m.x - m.sx) * follow; m.sy += (m.y - m.sy) * follow;
       const R = 240, k = (p.pull / 100) * 0.42;
       pulses.current = pulses.current.filter((q) => t - q.t < 2400);
-      const n = px.length;
-      for (let i = 0; i < n; i++) {
+      const stiff = 1 - Math.pow(0.002, dt), damp = Math.pow(0.0009, dt);
+      let energy = 0;
+      for (let i = 0; i < px.length; i++) {
         let tx = 0, ty = 0;
         if (m.on) {
           const ex = m.sx - px[i], ey = m.sy - py[i];
-          const d = Math.hypot(ex, ey);
-          if (d < R) { const f = (1 - d / R) ** 2 * k; tx = ex * f; ty = ey * f; }
+          const d2 = ex * ex + ey * ey;
+          if (d2 < R * R) { const f = (1 - Math.sqrt(d2) / R) ** 2 * k; tx = ex * f; ty = ey * f; }
         }
         for (const q of pulses.current) {
           const age = (t - q.t) / 1000, ring = age * 820;
@@ -101,72 +112,114 @@ export function FieldCanvas({ play }: { play: Play }) {
           const band = 1 - Math.min(1, Math.abs(d - ring) / 70);
           if (band > 0) { const a = band * 26 * (1 - age / 2.4); tx += (ex / d) * a; ty += (ey / d) * a; }
         }
-        vx[i] += (tx - dx[i]) * 0.14; vy[i] += (ty - dy[i]) * 0.14;
-        vx[i] *= 0.72; vy[i] *= 0.72;
+        vx[i] = (vx[i] + (tx - dx[i]) * stiff) * damp;
+        vy[i] = (vy[i] + (ty - dy[i]) * stiff) * damp;
         dx[i] += vx[i]; dy[i] += vy[i];
+        energy += Math.abs(vx[i]) + Math.abs(vy[i]);
       }
+      return energy;
+    };
+
+    function draw() {
+      const p = live.current, n = px.length;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       if (p.mode === "dots") {
-        for (let i = 0; i < n; i++) {
-          const x = px[i] + dx[i], y = py[i] + dy[i];
-          const s = Math.min(1, Math.hypot(dx[i], dy[i]) / 18);
-          ctx.globalAlpha = 0.32 + s * 0.6;
-          ctx.fillStyle = s > 0.35 ? accent : ink;
-          const z = 1.9 + s * 1.8;
-          ctx.fillRect(x - z / 2, y - z / 2, z, z);
+        // two batched passes: resting dots, then the pulled ones in the accent colour
+        for (const pass of [0, 1]) {
+          ctx.fillStyle = pass ? accent : ink;
+          for (const band of [0.25, 0.5, 0.75, 1]) {
+            ctx.globalAlpha = (pass ? 0.95 : 0.36) * band;
+            ctx.beginPath();
+            for (let i = 0; i < n; i++) {
+              const f = fade[i];
+              if (f <= band - 0.25 || f > band) continue;
+              const s = Math.min(1, Math.hypot(dx[i], dy[i]) / 18);
+              if ((s > 0.35) !== !!pass) continue;
+              const z = 1.9 + s * 1.8;
+              ctx.rect(px[i] + dx[i] - z / 2, py[i] + dy[i] - z / 2, z, z);
+            }
+            ctx.fill();
+          }
         }
       } else {
         ctx.lineWidth = 1;
         ctx.strokeStyle = ink;
-        ctx.globalAlpha = 0.16;
-        ctx.beginPath();
-        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-          const a = j * cols + i, x = px[a] + dx[a], y = py[a] + dy[a];
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        for (const band of [0.33, 0.66, 1]) {
+          ctx.globalAlpha = 0.2 * band;
+          ctx.beginPath();
+          for (let j = 0; j < rows; j++) for (let i = 0; i < cols - 1; i++) {
+            const a = j * cols + i, b2 = a + 1;
+            const f = Math.min(fade[a], fade[b2]);
+            if (f <= band - 0.33 || f > band) continue;
+            ctx.moveTo(px[a] + dx[a], py[a] + dy[a]); ctx.lineTo(px[b2] + dx[b2], py[b2] + dy[b2]);
+          }
+          for (let i = 0; i < cols; i++) for (let j = 0; j < rows - 1; j++) {
+            const a = j * cols + i, b2 = a + cols;
+            const f = Math.min(fade[a], fade[b2]);
+            if (f <= band - 0.33 || f > band) continue;
+            ctx.moveTo(px[a] + dx[a], py[a] + dy[a]); ctx.lineTo(px[b2] + dx[b2], py[b2] + dy[b2]);
+          }
+          ctx.stroke();
         }
-        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-          const a = j * cols + i, x = px[a] + dx[a], y = py[a] + dy[a];
-          if (j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        // light up the crossings the cursor is pulling on
         ctx.fillStyle = accent;
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
         for (let i = 0; i < n; i++) {
-          const s = Math.min(1, Math.hypot(dx[i], dy[i]) / 22);
-          if (s < 0.25) continue;
-          ctx.globalAlpha = s * 0.9;
-          ctx.fillRect(px[i] + dx[i] - 1.5, py[i] + dy[i] - 1.5, 3, 3);
+          const s = Math.hypot(dx[i], dy[i]);
+          if (s < 6 || fade[i] < 0.2) continue;
+          const z = Math.min(3.2, 1.6 + s / 12);
+          ctx.rect(px[i] + dx[i] - z / 2, py[i] + dy[i] - z / 2, z, z);
         }
+        ctx.fill();
       }
       ctx.globalAlpha = 1;
+    }
+
+    const loop = (t: number) => {
+      const dt = Math.min(0.05, last ? (t - last) / 1000 : 1 / 60);
+      last = t;
+      if (live.current.density !== lastDensity) { lastDensity = live.current.density; build(); }
+      const energy = simulate(t, dt);
+      draw();
+      // sleep once everything has settled and nothing is moving
+      quiet = energy < 0.05 * Math.max(1, px.length / 400) && !pulses.current.length && t - m.moved > 400 ? quiet + 1 : 0;
+      if (!visible || quiet > 20) { running = false; last = 0; return; }
+      raf = requestAnimationFrame(loop);
     };
-    const loop = (t: number) => { if (visible) frame(t); raf = requestAnimationFrame(loop); };
+    const start = () => { if (!running && visible && !reduce) { running = true; quiet = 0; raf = requestAnimationFrame(loop); } };
+    wake.current = () => { if (reduce) { build(); draw(); } else start(); };
+
     const onMove = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
       m.x = e.clientX - r.left; m.y = e.clientY - r.top;
-      if (!m.on) { m.sx = m.x; m.sy = m.y; m.on = true; }
+      const inside = m.y > -80 && m.y < h + 80;
+      if (inside && !m.on) { m.sx = m.x; m.sy = m.y; }
+      m.on = inside;
+      m.moved = performance.now();
+      if (inside) start();
     };
-    const onLeave = () => { m.on = false; };
-    readColors(); build(); frame(performance.now());
+    const onLeave = () => { m.on = false; start(); };
+    build(); readColors();
     const mo = new MutationObserver(readColors);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const ro = new ResizeObserver(build); ro.observe(el);
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(el);
+    const ro = new ResizeObserver(() => { build(); draw(); });
+    ro.observe(el);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); });
+    io.observe(el);
     if (!reduce) {
-      raf = requestAnimationFrame(loop);
       window.addEventListener("pointermove", onMove, { passive: true });
-      document.addEventListener("pointerleave", onLeave);
+      document.documentElement.addEventListener("pointerleave", onLeave);
     }
     return () => {
       cancelAnimationFrame(raf); mo.disconnect(); ro.disconnect(); io.disconnect();
-      window.removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("pointermove", onMove); document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
   return (
     <div ref={host} className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <canvas ref={cv} className="absolute inset-0 block" style={{ maskImage: "radial-gradient(ellipse at center, black 40%, transparent 92%)", WebkitMaskImage: "radial-gradient(ellipse at center, black 40%, transparent 92%)" }} />
+      <canvas ref={cv} className="absolute inset-0 block" />
     </div>
   );
 }
@@ -184,10 +237,10 @@ function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
 
 function Segmented({ value, onChange, options, id }: { value: string; onChange: (v: string) => void; options: [string, string][]; id: string }) {
   return (
-    <div role="radiogroup" className="flex bg-ink/[0.07] p-1">
+    <div role="radiogroup" className="grid auto-cols-fr grid-flow-col bg-ink/[0.07] p-1">
       {options.map(([v, l]) => (
         <button key={v} type="button" role="radio" aria-checked={value === v} onClick={() => onChange(v)}
-          className={`relative px-3 py-1.5 text-[12px] uppercase tracking-[0.04em] transition-colors ${value === v ? "text-purple-ink" : "text-muted hover:text-ink"}`}>
+          className={`relative min-w-0 px-1 py-1.5 text-center text-[11px] uppercase tracking-[0.02em] transition-colors ${value === v ? "text-purple-ink" : "text-muted hover:text-ink"}`}>
           {value === v && <motion.span layoutId={`seg-${id}`} className="absolute inset-0 bg-purple" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
           <span className="relative">{l}</span>
         </button>
@@ -292,7 +345,7 @@ function PlayCard({ label, extra, children, area, gravity, index, style, tilt }:
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.6, delay: 0.9 + index * 0.08, ease }}
-      className="absolute z-20 w-[184px] cursor-grab bg-card/85 p-3 shadow-[inset_0_0_0_1px_var(--line-strong),0_24px_48px_-24px_rgb(0_0_0/0.45)] backdrop-blur-md"
+      className="absolute z-20 w-[184px] cursor-grab bg-card p-3 shadow-[inset_0_0_0_1px_var(--line-strong),0_24px_48px_-24px_rgb(0_0_0/0.45)] [will-change:transform]"
     >
       <Head label={label} extra={extra} />
       <div onPointerDown={(e) => e.stopPropagation()} className="cursor-auto">{children}</div>
@@ -413,7 +466,7 @@ export function PlayRow({ play, set, area }: { play: Play; set: (p: Partial<Play
       <p className="mb-3 text-[12px] text-muted">✦ {content.hero.playground?.note || "Everything here is live. Try it."}</p>
       <div className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none]">
         {keys.map((k) => (
-          <div key={k} className="w-[184px] shrink-0 snap-start bg-card/85 p-3 shadow-[inset_0_0_0_1px_var(--line-strong)]">
+          <div key={k} className="w-[184px] shrink-0 snap-start bg-card p-3 shadow-[inset_0_0_0_1px_var(--line-strong)]">
             <Head label={c[k].label} extra={"extra" in c[k] ? (c[k] as { extra: ReactNode }).extra : undefined} />
             {c[k].body}
           </div>
