@@ -1309,6 +1309,161 @@
       ]
     },
     {
+      "slug": "montraparse",
+      "category": "Product",
+      "title": "MontraParse",
+      "kind": "Bank statement parsing platform",
+      "featured": true,
+      "disciplines": [
+        "Product design",
+        "UI/UX",
+        "Design system",
+        "Responsive design"
+      ],
+      "role": "Product designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Web, tablet and mobile"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#FFD60E",
+        "ink": "#0E0D0C",
+        "accent": "#0E0D0C"
+      },
+      "shape": "bars",
+      "summary": "Turns Nigerian bank statements into clean, structured data for teams and developers.",
+      "overview": "MontraParse takes bank statements as PDF or CSV and turns them into structured transactions. I designed the whole product: the public website, sign in and account security, the user workspace for uploads, review, API keys, webhooks, billing and teams, and the admin portal. Every screen comes in web, tablet and mobile, built on one design system with a clickable prototype.",
+      "problem": "Bank statements come in many formats, and parsed numbers can't be trusted blindly. Teams need to see what was extracted and check it before it reaches their systems, and developers need a clean API.",
+      "decision": {
+        "title": "Review before anything is saved",
+        "text": "Extracted PDF transactions go to a review step where the user compares them with the original and confirms the balance before saving. The workspace makes this the main path, with plain states for loading, empty, errors and expired sessions so nothing happens silently."
+      },
+      "did": [
+        "Built the foundations and component library for the whole product.",
+        "Designed the public website: home, product, how it works, banks, pricing, developers, docs, FAQ, policies and status.",
+        "Designed sign in, sign up, recovery, email verification, invitations and account security.",
+        "Designed the workspace: overview, statements, CSV and PDF upload with review, API keys, webhooks, API playground, usage, billing, team and settings.",
+        "Designed the admin portal: clients, users, jobs, bank registry, validation, parser versions, billing and support.",
+        "Designed every screen for web, tablet and mobile, and wired an interactive prototype."
+      ],
+      "highlights": [
+        {
+          "title": "Full product",
+          "text": "Website, auth, workspace and admin portal."
+        },
+        {
+          "title": "Every state",
+          "text": "Loading, empty, error and expired session screens."
+        },
+        {
+          "title": "Three sizes",
+          "text": "Web, tablet and mobile for every flow."
+        }
+      ],
+      "note": "Shown from the Figma file with sample data. Pricing and features shown are design content, not a live offer.",
+      "cover": "projects/montraparse/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/montraparse/home-full.jpg",
+          "alt": "The full MontraParse homepage, from hero to footer",
+          "size": "page"
+        },
+        {
+          "image": "projects/montraparse/product-wide.webp",
+          "alt": "Product page: PDF and CSV extraction, bank identification and balance checks",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/pricing-wide.webp",
+          "alt": "Pricing page with Developer, Business and Enterprise plans",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/signin-wide.webp",
+          "alt": "Sign in",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/overview-wide.webp",
+          "alt": "Workspace overview with uploads, processing activity and quick upload",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/statements-wide.webp",
+          "alt": "Statements history",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/upload-wide.webp",
+          "alt": "Upload a statement as CSV or PDF",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/pdf-review-wide.webp",
+          "alt": "PDF review: check extracted transactions before saving",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/mobile-overview-half.webp",
+          "alt": "Workspace overview and upload on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/montraparse/mobile-review-half.webp",
+          "alt": "PDF review and usage analytics on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/montraparse/api-keys-wide.webp",
+          "alt": "API keys",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/playground-wide.webp",
+          "alt": "API playground with request and response",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/usage-wide.webp",
+          "alt": "Usage and analytics",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/team-wide.webp",
+          "alt": "Team members, invitations and roles",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/admin-overview-wide.webp",
+          "alt": "Admin portal: platform overview",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/admin-clients-wide.webp",
+          "alt": "Admin portal: API clients",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/admin-banks-wide.webp",
+          "alt": "Admin portal: bank registry",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/tablet-overview-half.webp",
+          "alt": "Workspace overview on tablet",
+          "size": "half"
+        },
+        {
+          "image": "projects/montraparse/admin-ticket-half.webp",
+          "alt": "Admin portal: support ticket details",
+          "size": "half"
+        }
+      ],
+      "prototype": "https://www.figma.com/proto/sUw1Iye3ZP7YH4006AslPE/MontraParse?node-id=88-33314&starting-point-node-id=88%3A33314"
+    },
+    {
       "slug": "qnduit",
       "category": "Product",
       "title": "Qnduit",
