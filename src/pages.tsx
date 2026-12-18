@@ -1,6 +1,7 @@
 /* Page-level routes, laid out like the Noirspace template:
    Home, Works, a page per project, About, Blog, a page per post, Contact. */
-import { ArrowUpRightIcon, CheckIcon, LinkSimpleIcon, AsteriskIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, CheckIcon, LinkSimpleIcon, AsteriskIcon, ArrowsOutIcon } from "@phosphor-icons/react";
+import { Lightbox, type LightboxItem } from "./components/Lightbox";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -247,7 +248,7 @@ function MetaCell({ label, children }: { label: string; children: ReactNode }) {
    With no image yet, a placeholder in the project's colours shows the size to upload. */
 const SHAPES: Project["shape"][] = ["circle", "half", "stripes", "stack", "ring", "bars", "split", "dots"];
 /* A whole-page screenshot in a browser window that scrolls on its own. */
-function PageShot({ g, k, project }: { g: GalleryImage; k: number; project: Project }) {
+function PageShot({ g, k, project, onOpen }: { g: GalleryImage; k: number; project: Project; onOpen?: () => void }) {
   const site = (project.links || []).find((l) => /^https?:/.test(l.url) && !/figma\.com/.test(l.url))?.url;
   const host = site ? new URL(site).host.replace(/^www\./, "") : project.title.toLowerCase().replace(/\s+/g, "") + ".com";
   const [hint, setHint] = useState(true);
@@ -283,7 +284,13 @@ function PageShot({ g, k, project }: { g: GalleryImage; k: number; project: Proj
           <i className="size-2.5 rounded-full bg-ink/20" /><i className="size-2.5 rounded-full bg-ink/20" /><i className="size-2.5 rounded-full bg-ink/20" />
         </span>
         <span className="min-w-0 flex-1 truncate bg-ink/[0.06] px-3 py-1 text-center text-[12px] text-muted">{host}</span>
-        <span className="hidden text-[11px] uppercase tracking-[0.06em] text-muted sm:block">Full page</span>
+        {g.image && onOpen ? (
+          <button type="button" onClick={onOpen} className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.06em] text-muted transition hover:text-purple">
+            <ArrowsOutIcon size={14} aria-hidden="true" /> <span className="hidden sm:inline">View full screen</span><span className="sm:hidden">Expand</span>
+          </button>
+        ) : (
+          <span className="hidden text-[11px] uppercase tracking-[0.06em] text-muted sm:block">Full page</span>
+        )}
       </div>
       <div
         data-lenis-prevent
@@ -293,7 +300,7 @@ function PageShot({ g, k, project }: { g: GalleryImage; k: number; project: Proj
         className="relative h-[min(82vh,900px)] overflow-y-auto overscroll-y-auto [scrollbar-width:thin] [-webkit-overflow-scrolling:touch] max-md:h-[70vh]"
       >
         {g.image ? (
-          <img src={asset(g.image)} alt={g.alt || `${project.title}: full page`} loading="lazy" decoding="async" className="block w-full" />
+          <img src={asset(g.image)} alt={g.alt || `${project.title}: full page`} loading="lazy" decoding="async" onClick={onOpen} className="block w-full cursor-zoom-in" />
         ) : (
           <div className="relative h-[1800px]">
             <Poster title="" palette={project.palette} shape={SHAPES[(SHAPES.indexOf(project.shape) + k + 1) % SHAPES.length]} size="peek" />
@@ -311,8 +318,8 @@ function PageShot({ g, k, project }: { g: GalleryImage; k: number; project: Proj
   );
 }
 
-function GalleryShot({ g, k, project }: { g: GalleryImage; k: number; project: Project }) {
-  if (g.size === "page") return <PageShot g={g} k={k} project={project} />;
+function GalleryShot({ g, k, project, onOpen }: { g: GalleryImage; k: number; project: Project; onOpen?: () => void }) {
+  if (g.size === "page") return <PageShot g={g} k={k} project={project} onOpen={onOpen} />;
   const full = g.size !== "half";
   const size = full ? "1890 × 1000" : "914 × 1000";
   return (
@@ -324,7 +331,12 @@ function GalleryShot({ g, k, project }: { g: GalleryImage; k: number; project: P
       transition={{ duration: 1.1, delay: full ? 0 : (k % 2) * 0.1, ease }}
     >
       {g.image ? (
-        <img src={asset(g.image)} alt={g.alt || `${project.title} image ${k + 1}`} loading="lazy" className="size-full object-cover transition-transform duration-[1400ms] ease-out-expo hover:scale-[1.03]" />
+        <button type="button" onClick={onOpen} aria-label={`View larger: ${g.alt || `${project.title} image ${k + 1}`}`} className="group block size-full cursor-zoom-in">
+          <img src={asset(g.image)} alt={g.alt || `${project.title} image ${k + 1}`} loading="lazy" className="size-full object-cover transition-transform duration-[1400ms] ease-out-expo group-hover:scale-[1.03]" />
+          <span className="pointer-events-none absolute right-3 top-3 grid size-10 place-items-center bg-ink/70 text-paper opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
+            <ArrowsOutIcon size={18} />
+          </span>
+        </button>
       ) : (
         <div className="relative size-full">
           <Poster title="" palette={project.palette} shape={SHAPES[(SHAPES.indexOf(project.shape) + k + 1) % SHAPES.length]} size="peek" />
@@ -404,10 +416,20 @@ export function CaseStudyPage() {
   const project = projects.find((p) => p.slug === slug);
   const longTitle = project ? `${project.title}: ${project.kind} case study, ${site.name}` : "";
   useTitle(project ? (longTitle.length <= 65 ? longTitle : `${project.title}, ${site.name}`) : "Project not found", project?.summary);
+  const [viewer, setViewer] = useState<number | null>(null);
+  useEffect(() => setViewer(null), [slug]);
   if (!project) return <NotFoundPage />;
 
   const others = projects.filter((p) => p.slug !== project.slug && p.featured).slice(0, 2);
   const site_ = project.links[0];
+  const shots: LightboxItem[] = [
+    ...(project.cover ? [{ src: asset(project.cover), alt: `${project.title} cover` }] : []),
+    ...(project.gallery || []).filter((g) => g.image).map((g, k) => ({ src: asset(g.image!), alt: g.alt || `${project.title} image ${k + 1}`, page: g.size === "page" })),
+  ];
+  const openShot = (src: string) => {
+    const i = shots.findIndex((x) => x.src === src);
+    if (i >= 0) setViewer(i);
+  };
 
   return (
     <article key={project.slug}>
@@ -462,7 +484,13 @@ export function CaseStudyPage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.2, ease }}
           >
-            <Poster title={project.title} kind={project.kind} palette={project.palette} shape={project.shape} cover={project.cover} size="hero" />
+            {project.cover ? (
+              <button type="button" onClick={() => openShot(asset(project.cover!))} aria-label={`View larger: ${project.title} cover`} className="block size-full cursor-zoom-in">
+                <Poster title={project.title} kind={project.kind} palette={project.palette} shape={project.shape} cover={project.cover} size="hero" />
+              </button>
+            ) : (
+              <Poster title={project.title} kind={project.kind} palette={project.palette} shape={project.shape} cover={project.cover} size="hero" />
+            )}
           </motion.div>
 
           <div className="py-16">
@@ -483,10 +511,14 @@ export function CaseStudyPage() {
       {project.gallery && project.gallery.length > 0 && (
         <section className="frame">
           <div className="rule grid gap-4 px-4 py-4 md:grid-cols-2 md:px-8">
-            {project.gallery.map((g, k) => <GalleryShot key={k} g={g} k={k} project={project} />)}
+            {project.gallery.map((g, k) => <GalleryShot key={k} g={g} k={k} project={project} onOpen={g.image ? () => openShot(asset(g.image!)) : undefined} />)}
           </div>
         </section>
       )}
+
+      <AnimatePresence>
+        {viewer !== null && <Lightbox items={shots} index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />}
+      </AnimatePresence>
 
       <PrototypeEmbed project={project} />
 
