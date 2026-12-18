@@ -2783,6 +2783,91 @@
       ]
     },
     {
+      "slug": "seedworld-spaces",
+      "category": "Branding",
+      "title": "Seedworld Twitter Spaces",
+      "kind": "Event social media graphics",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Graphic designer",
+      "status": "Published",
+      "stack": [
+        "Figma",
+        "X (Twitter)"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#2A1658",
+        "ink": "#F6F2FF",
+        "accent": "#F7D640"
+      },
+      "shape": "split",
+      "summary": "Announcement graphics for Seedworld's community Twitter Spaces on web3 gaming.",
+      "overview": "Seedworld hosts community Twitter Spaces about web3 gaming, content creation, jobs and personal brands. I designed the announcement posts for each space: the topic, date and time in UTC, the hosts and speakers with their avatars, and the whitelist giveaway.",
+      "problem": "Each space has a new topic and a different line-up, and the post needs to show who is speaking and when at a glance in a busy feed.",
+      "decision": {
+        "title": "Speakers as the hero",
+        "text": "Each speaker gets their own coloured panel with their avatar and handle, so the line-up reads instantly. The Seedworld logo, a bold yellow title, the date and time and the giveaway tag keep every post in the same family."
+      },
+      "did": [
+        "Designed announcement posts for six community Twitter Spaces.",
+        "Built a layout system for two to six speakers with avatars and handles.",
+        "Designed square and wide versions for different placements.",
+        "Added date, time and whitelist giveaway details to each post."
+      ],
+      "highlights": [
+        {
+          "title": "Six spaces",
+          "text": "Posts for each community space."
+        },
+        {
+          "title": "Speaker panels",
+          "text": "Two to six speakers, each with their own panel."
+        },
+        {
+          "title": "Square and wide",
+          "text": "Formats for posts and banners."
+        }
+      ],
+      "note": "Shown from the Figma file. Avatars and handles belong to the community members.",
+      "cover": "projects/seedworld-spaces/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/seedworld-spaces/web3-gaming-half.webp",
+          "alt": "Lets Talk Web3 Gaming space with four speakers",
+          "size": "half"
+        },
+        {
+          "image": "projects/seedworld-spaces/content-strategies-half.webp",
+          "alt": "Growth in Web3: Content Creation Strategies space",
+          "size": "half"
+        },
+        {
+          "image": "projects/seedworld-spaces/pudgies-wide.webp",
+          "alt": "Meeting the Pudgies space with six speakers",
+          "size": "full"
+        },
+        {
+          "image": "projects/seedworld-spaces/web3-jobs-half.webp",
+          "alt": "Navigating Web3 Jobs With Building Personal Brands space",
+          "size": "half"
+        },
+        {
+          "image": "projects/seedworld-spaces/whats-new-square-half.webp",
+          "alt": "What's New in the Web3 Gaming World space, square post",
+          "size": "half"
+        },
+        {
+          "image": "projects/seedworld-spaces/whats-new-wide.webp",
+          "alt": "What's New in the Web3 Gaming World space, wide banner",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "taskest",
       "category": "Product",
       "title": "Taskest Task Management Dashboard",
