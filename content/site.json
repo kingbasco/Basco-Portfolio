@@ -3685,6 +3685,95 @@
           "size": "full"
         }
       ]
+    },
+    {
+      "slug": "morent-car-rent",
+      "category": "Product",
+      "title": "Morent Car Rent (Design Study)",
+      "kind": "Car rental website and dashboard study",
+      "featured": false,
+      "disciplines": [
+        "UI study",
+        "Web design"
+      ],
+      "role": "Design study",
+      "status": "Study",
+      "stack": [
+        "Figma",
+        "Desktop and mobile"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#3563E9",
+        "ink": "#F4F7FF",
+        "accent": "#FFFFFF"
+      },
+      "shape": "bars",
+      "summary": "A study of Pickolab Studio's Morent car rental website and admin dashboard, from the Figma Community.",
+      "overview": "Morent is a car rental website and admin dashboard designed by Pickolab Studio and shared on the Figma Community. I studied it to learn how a rental flow is structured: home, browsing by category, car details, a multi-step payment and an admin dashboard, each on desktop and mobile.",
+      "problem": "Renting a car online means picking dates, places and a car, then paying, without getting lost between steps.",
+      "decision": {
+        "title": "What the study shows",
+        "text": "The pick-up and drop-off form stays close to the top on every page, so the booking is never far away. Payment is split into numbered steps with a rental summary that stays in view, and the admin dashboard puts the active rental and recent transactions side by side."
+      },
+      "did": [
+        "Studied the full rental flow: home, category, detail and payment.",
+        "Studied the admin dashboard layout.",
+        "Compared the desktop and mobile versions of each page."
+      ],
+      "highlights": [
+        {
+          "title": "Original design",
+          "text": "By Pickolab Studio, Figma Community."
+        },
+        {
+          "title": "Full flow",
+          "text": "Browse, choose, pay and manage."
+        },
+        {
+          "title": "Desktop and mobile",
+          "text": "Every page in both sizes."
+        }
+      ],
+      "note": "Original design by Pickolab Studio, shared on the Figma Community under its licence. Shown here as a study, not as my own design.",
+      "cover": "projects/morent-car-rent/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/morent-car-rent/home-full.jpg",
+          "alt": "Morent home page, from hero to footer",
+          "size": "page"
+        },
+        {
+          "image": "projects/morent-car-rent/category-full.jpg",
+          "alt": "Car category page with filters",
+          "size": "page"
+        },
+        {
+          "image": "projects/morent-car-rent/detail-full.jpg",
+          "alt": "Car detail page with gallery, reviews and related cars",
+          "size": "page"
+        },
+        {
+          "image": "projects/morent-car-rent/payment-full.jpg",
+          "alt": "Payment page with billing, rental and payment steps",
+          "size": "page"
+        },
+        {
+          "image": "projects/morent-car-rent/admin-wide.webp",
+          "alt": "Admin dashboard with rental details, top cars and recent transactions",
+          "size": "full"
+        },
+        {
+          "image": "projects/morent-car-rent/mobile-home-half.webp",
+          "alt": "Mobile home and car detail",
+          "size": "half"
+        },
+        {
+          "image": "projects/morent-car-rent/mobile-admin-half.webp",
+          "alt": "Mobile payment and admin dashboard",
+          "size": "half"
+        }
+      ]
     }
   ],
   "posts": [
