@@ -2058,6 +2058,127 @@
       ]
     },
     {
+      "slug": "pea-agency",
+      "category": "Product",
+      "title": "PEA Agency",
+      "kind": "Agency website",
+      "featured": true,
+      "disciplines": [
+        "Web design",
+        "UI design",
+        "Responsive design"
+      ],
+      "role": "Web designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Desktop and mobile"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#9E3424",
+        "ink": "#FCF6E2",
+        "accent": "#F07A2A"
+      },
+      "shape": "split",
+      "summary": "A website for an ecommerce marketing agency that builds, markets and supports online brands.",
+      "overview": "PEA is an ecommerce marketing agency. I designed its full website for desktop and mobile: home, about, services and a page per service, case studies, team, blog and contact. The site has to sell the agency's results and make it easy to get in touch.",
+      "problem": "Agency sites often say the same things. PEA needed to show proof quickly: results, brands it has worked with and real projects, with a clear way to start a conversation from every page.",
+      "decision": {
+        "title": "Lead with results, end every page with a next step",
+        "text": "The homepage puts the promise and the numbers first, then the brands and services. Every page closes with a call to action, so visitors always know how to get in touch."
+      },
+      "did": [
+        "Designed 12 desktop pages: home, about, services, a single service, case studies, a case study, case study details, team, a team member, blog, an article and contact.",
+        "Designed the matching mobile pages with a compact menu.",
+        "Built a warm rust-and-cream visual style with orange accents.",
+        "Designed case study layouts that cover the brief, the hard parts and the results."
+      ],
+      "highlights": [
+        {
+          "title": "Results first",
+          "text": "Revenue figures and partner brands near the top."
+        },
+        {
+          "title": "Desktop and mobile",
+          "text": "Every main page designed for both."
+        },
+        {
+          "title": "Case studies",
+          "text": "Brief, challenges and results in one place."
+        }
+      ],
+      "note": "Shown from the Figma file. Some text is still placeholder copy.",
+      "cover": "projects/pea-agency/mobile-home-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/pea-agency/home-full.jpg",
+          "alt": "The full PEA homepage",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/about-full.jpg",
+          "alt": "The full About page",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/services-full.jpg",
+          "alt": "The full Services page",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/service-single-full.jpg",
+          "alt": "A single service page: SEO",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/mobile-pages-wide.webp",
+          "alt": "Case studies, team, blog and contact on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/pea-agency/case-studies-full.jpg",
+          "alt": "The case studies page",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/case-study-full.jpg",
+          "alt": "A single case study page",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/case-study-details-full.jpg",
+          "alt": "A detailed case study with brief, challenges and results",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/team-full.jpg",
+          "alt": "The team page with open positions",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/team-member-full.jpg",
+          "alt": "A team member profile",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/blog-full.jpg",
+          "alt": "The blog page",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/article-full.jpg",
+          "alt": "A blog article",
+          "size": "page"
+        },
+        {
+          "image": "projects/pea-agency/contact-full.jpg",
+          "alt": "The contact page with a form and map",
+          "size": "page"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
