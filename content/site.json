@@ -2179,6 +2179,143 @@
       ]
     },
     {
+      "slug": "ksu-lms",
+      "category": "Product",
+      "title": "KSU Learning Management System",
+      "kind": "Learning management system",
+      "featured": true,
+      "disciplines": [
+        "Product design",
+        "UI/UX",
+        "Responsive design"
+      ],
+      "role": "Product designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Desktop and mobile"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#126E3E",
+        "ink": "#F2FBF5",
+        "accent": "#1F55E0"
+      },
+      "shape": "bars",
+      "summary": "One place for students, lecturers and admins to run courses, assignments and grades.",
+      "overview": "The KSU Learning Management System brings a university's courses online. Students join courses, watch lessons, submit assignments and message lecturers. Lecturers keep a gradebook. Admins see revenue, ratings, students and top courses. Every screen is designed for desktop and mobile.",
+      "problem": "Students, lecturers and admins all need different things from the same system. Without care, one dashboard ends up cluttered for everyone.",
+      "decision": {
+        "title": "A dashboard for each role",
+        "text": "Students see their running courses and activity first. Lecturers land on the gradebook. Admins get totals and top courses. The navigation stays the same, so moving between roles never feels like a different product."
+      },
+      "did": [
+        "Designed sign in, sign up, password reset and email verification.",
+        "Designed the student dashboard with running courses, activity, lecturers and a schedule.",
+        "Designed course discovery and course pages with video lessons, modules, assignments and resources.",
+        "Designed the lecturer gradebook and the admin analytics dashboard.",
+        "Designed messages and notifications, and every screen for mobile."
+      ],
+      "highlights": [
+        {
+          "title": "Three roles",
+          "text": "Students, lecturers and admins each get their own view."
+        },
+        {
+          "title": "Desktop and mobile",
+          "text": "Every flow works on a phone."
+        },
+        {
+          "title": "Course pages",
+          "text": "Video, modules, assignments and resources in one place."
+        }
+      ],
+      "note": "Shown from the Figma file with sample content.",
+      "cover": "projects/ksu-lms/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/ksu-lms/signin-wide.webp",
+          "alt": "Sign in on desktop",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/student-dashboard-wide.webp",
+          "alt": "Student dashboard: running courses, activity, lecturers and schedule",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/mobile-start-wide.webp",
+          "alt": "Sign in, student dashboard and menu on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/explore-courses-wide.webp",
+          "alt": "Explore courses with search and filters",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/course-about-full.jpg",
+          "alt": "A course page: video, description and modules, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/ksu-lms/mobile-courses-wide.webp",
+          "alt": "Explore courses, a course page, joining a course and assignments on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/course-assignment-full.jpg",
+          "alt": "Course assignments with submission, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/ksu-lms/course-tools-full.jpg",
+          "alt": "Course resources and related courses, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/ksu-lms/gradebook-wide.webp",
+          "alt": "Lecturer gradebook for a course",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/mobile-gradebook-half.webp",
+          "alt": "Lecturer gradebook on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/ksu-lms/mobile-admin-half.webp",
+          "alt": "Admin dashboard on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/ksu-lms/admin-analytics-full.jpg",
+          "alt": "Admin analytics dashboard: revenue, ratings, students and top courses, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/ksu-lms/messages-wide.webp",
+          "alt": "Messages between students and lecturers",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/notifications-wide.webp",
+          "alt": "Notifications",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/mobile-messages-wide.webp",
+          "alt": "Messages, a conversation and notifications on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/create-account-wide.webp",
+          "alt": "Create an account on desktop",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
