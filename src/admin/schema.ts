@@ -482,7 +482,7 @@ export const sections: Section[] = [
           { type: "image", key: "image", label: "Screenshot (optional)" },
         ], itemLabel: (v) => v.title || "Highlight", newItem: () => ({ title: "", text: "" }) },
         { type: "repeat", key: "gallery", label: "Case study images", help: "Shown after “What I did”, in this order. Full width: 1890 × 1000 px. Half width (two side by side): 914 × 1000 px. Empty slots show a placeholder with the size; delete a slot to hide it.", fields: [
-          { type: "select", key: "size", label: "Width", options: ["full", "half"] },
+          { type: "select", key: "size", label: "Width", options: ["full", "half", "page"], help: "page = a full-length screenshot of a whole page (e.g. a landing page), shown in a browser window visitors scroll inside. Upload it 2560 px wide, any height." },
           { type: "image", key: "image", label: "Image" },
           { type: "text", key: "alt", label: "Describe the image (for screen readers)", wide: true },
         ], itemLabel: (v) => `${v.size === "half" ? "Half width" : "Full width"}${v.image ? "" : " (placeholder)"}`, newItem: () => ({ size: "full", image: "", alt: "" }) },

@@ -199,5 +199,6 @@ export interface GalleryImage {
   /** uploaded path or link; empty shows a placeholder at the right size */
   image?: string;
   alt?: string;
-  size: "full" | "half";
+  /** full and half are fixed crops; page shows a whole page screenshot you scroll inside */
+  size: "full" | "half" | "page";
 }

@@ -246,7 +246,52 @@ function MetaCell({ label, children }: { label: string; children: ReactNode }) {
 /* One case-study image. Full images span the row (1890 × 1000), halves sit two to a row (914 × 1000).
    With no image yet, a placeholder in the project's colours shows the size to upload. */
 const SHAPES: Project["shape"][] = ["circle", "half", "stripes", "stack", "ring", "bars", "split", "dots"];
+/* A whole-page screenshot in a browser window that scrolls on its own. */
+function PageShot({ g, k, project }: { g: GalleryImage; k: number; project: Project }) {
+  const site = (project.links || []).find((l) => /^https?:/.test(l.url) && !/figma\.com/.test(l.url))?.url;
+  const host = site ? new URL(site).host.replace(/^www\./, "") : project.title.toLowerCase().replace(/\s+/g, "") + ".com";
+  const [hint, setHint] = useState(true);
+  return (
+    <motion.figure
+      className="relative overflow-hidden bg-paper-2 shadow-[inset_0_0_0_1px_var(--line)] md:col-span-2"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 1.1, ease }}
+    >
+      <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <i className="size-2.5 rounded-full bg-ink/20" /><i className="size-2.5 rounded-full bg-ink/20" /><i className="size-2.5 rounded-full bg-ink/20" />
+        </span>
+        <span className="min-w-0 flex-1 truncate bg-ink/[0.06] px-3 py-1 text-center text-[12px] text-muted">{host}</span>
+        <span className="hidden text-[11px] uppercase tracking-[0.06em] text-muted sm:block">Full page</span>
+      </div>
+      <div
+        data-lenis-prevent
+        onScroll={() => hint && setHint(false)}
+        className="relative h-[min(82vh,900px)] overflow-y-auto overscroll-contain [scrollbar-width:thin] max-md:h-[70vh]"
+      >
+        {g.image ? (
+          <img src={asset(g.image)} alt={g.alt || `${project.title}: full page`} loading="lazy" decoding="async" className="block w-full" />
+        ) : (
+          <div className="relative h-[1800px]">
+            <Poster title="" palette={project.palette} shape={SHAPES[(SHAPES.indexOf(project.shape) + k + 1) % SHAPES.length]} size="peek" />
+            <span className="absolute left-4 top-4 bg-paper/80 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-ink backdrop-blur-sm">Full-page placeholder · 2560 px wide</span>
+          </div>
+        )}
+      </div>
+      <motion.span
+        animate={{ opacity: hint ? 1 : 0, y: hint ? 0 : 8 }}
+        className="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 bg-ink px-4 py-2 text-[12px] uppercase tracking-[0.06em] text-paper shadow-lg"
+      >
+        Scroll inside to see the whole page
+      </motion.span>
+    </motion.figure>
+  );
+}
+
 function GalleryShot({ g, k, project }: { g: GalleryImage; k: number; project: Project }) {
+  if (g.size === "page") return <PageShot g={g} k={k} project={project} />;
   const full = g.size !== "half";
   const size = full ? "1890 × 1000" : "914 × 1000";
   return (

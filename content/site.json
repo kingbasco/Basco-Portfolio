@@ -661,6 +661,11 @@
       "note": "The paid-order rule is shown as a design requirement. Payment reconciliation was still being verified in production.",
       "gallery": [
         {
+          "image": "projects/daily-steeze/home-full.jpg",
+          "alt": "The full Daily Steeze home page, from hero to footer",
+          "size": "page"
+        },
+        {
           "image": "projects/daily-steeze/listing-wide.webp",
           "alt": "Shop All page: every colourway gets its own card, with size, colour, price and availability filters",
           "size": "full"
@@ -1124,6 +1129,11 @@
       ],
       "gallery": [
         {
+          "image": "projects/vephla-university/landing-dark-full.jpg",
+          "alt": "The full Vephla University landing page in dark mode, from hero to footer",
+          "size": "page"
+        },
+        {
           "image": "projects/vephla-university/light-hero.webp",
           "alt": "Landing page hero in light mode: Launch your career in product design",
           "size": "full"
@@ -1157,6 +1167,11 @@
           "image": "projects/vephla-university/cta-dark.webp",
           "alt": "Closing call to action: Your tech career starts right here",
           "size": "full"
+        },
+        {
+          "image": "projects/vephla-university/landing-light-full.jpg",
+          "alt": "The full Vephla University landing page in light mode, from hero to footer",
+          "size": "page"
         }
       ],
       "prototype": "https://www.figma.com/proto/ZgZ5JLBluWreath45SWYDE/Vephla-Uni-Landing-Page-Revamp?node-id=12-3644"
