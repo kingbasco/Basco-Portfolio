@@ -2826,6 +2826,91 @@
       ]
     },
     {
+      "slug": "idealya",
+      "category": "Product",
+      "title": "Idealya Fitness Dashboard",
+      "kind": "Gym and fitness dashboard",
+      "featured": false,
+      "disciplines": [
+        "UI design",
+        "Dashboard design"
+      ],
+      "role": "UI designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Desktop web"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#D3F371",
+        "ink": "#111111",
+        "accent": "#111111"
+      },
+      "shape": "circle",
+      "summary": "A gym and fitness dashboard that shows today's workouts, results and schedule at a glance.",
+      "overview": "Idealya is a health dashboard for gym members. It shows daily workouts to start, today's calories, steps and water, weekly activity, workout videos and the day's agenda. It comes in light and dark mode.",
+      "problem": "Fitness apps often bury the next workout under stats. Members want to know what to do now and how they're doing, without digging.",
+      "decision": {
+        "title": "Start a workout first, stats second",
+        "text": "Daily workouts sit at the top with a Start button on each, then today's results, then the weekly charts. The agenda on the right shows what's next, and the lime accent marks the main action on every card."
+      },
+      "did": [
+        "Designed the daily workout cards and today's results.",
+        "Designed the weekly activity bar chart and workout split pie chart.",
+        "Designed the profile panel with workout videos and the day's agenda.",
+        "Designed the full dashboard in light and dark mode."
+      ],
+      "highlights": [
+        {
+          "title": "Light and dark",
+          "text": "The whole dashboard in both modes."
+        },
+        {
+          "title": "Action first",
+          "text": "A Start button on every workout."
+        },
+        {
+          "title": "Day at a glance",
+          "text": "Results, charts and agenda on one screen."
+        }
+      ],
+      "note": "Shown from the Figma file with sample content.",
+      "cover": "projects/idealya/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/idealya/light-wide.webp",
+          "alt": "Light mode dashboard: daily workouts, results, activity and agenda",
+          "size": "full"
+        },
+        {
+          "image": "projects/idealya/dark-wide.webp",
+          "alt": "Dark mode dashboard",
+          "size": "full"
+        },
+        {
+          "image": "projects/idealya/workouts-half.webp",
+          "alt": "Daily workouts and today's results",
+          "size": "half"
+        },
+        {
+          "image": "projects/idealya/activity-half.webp",
+          "alt": "Weekly activity charts in dark mode",
+          "size": "half"
+        },
+        {
+          "image": "projects/idealya/presentation-half.webp",
+          "alt": "Light and dark modes side by side",
+          "size": "half"
+        },
+        {
+          "image": "projects/idealya/agenda-half.webp",
+          "alt": "Profile, workout videos and the day's agenda",
+          "size": "half"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
