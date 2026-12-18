@@ -2648,6 +2648,141 @@
       ]
     },
     {
+      "slug": "gamer-benefits",
+      "category": "Branding",
+      "title": "E-Constellation Gamer Benefits",
+      "kind": "Community social media graphics",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Graphic designer",
+      "status": "Published",
+      "stack": [
+        "Figma",
+        "X and Discord"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#14295A",
+        "ink": "#F2F5FF",
+        "accent": "#E3C27A"
+      },
+      "shape": "stack",
+      "summary": "Recurring social graphics for E-Constellation, a gaming community: benefits, event recaps and partner collabs.",
+      "overview": "E-Constellation is a gaming community that runs streams, playtests and game nights with partner games. I designed its recurring social graphics: Gamer Benefits banners showing partner games, Event Recaps, Gamer of the Week, collaboration banners and partnership announcements.",
+      "problem": "The community posts every week with new partners and events. Each post needs to be quick to make and still look like part of the same series.",
+      "decision": {
+        "title": "One night-sea scene for every post",
+        "text": "Every banner sits on the same moonlit sea with the ship and the gold compass logo. Partner logos, event lists and member photos drop into fixed layouts, so a new post takes minutes and the feed always looks like E-Constellation."
+      },
+      "did": [
+        "Designed Gamer Benefits banners for each round of partner games.",
+        "Designed Event Recap banners listing streams, playtests and game nights.",
+        "Designed Gamer of the Week posts.",
+        "Designed collaboration banners and partnership announcements with partner games."
+      ],
+      "highlights": [
+        {
+          "title": "Weekly series",
+          "text": "Templates for benefits, recaps and features."
+        },
+        {
+          "title": "Partner collabs",
+          "text": "Banners for each partner game."
+        },
+        {
+          "title": "One scene",
+          "text": "The same night sea keeps the feed consistent."
+        }
+      ],
+      "note": "Shown from the Figma file. Partner names and logos belong to their owners.",
+      "cover": "projects/gamer-benefits/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/gamer-benefits/1-4-wide.webp",
+          "alt": "Gamer Benefits banner: Golden Tides, Palio, Overtrip, Blocklords and Xociety",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/22-3-wide.webp",
+          "alt": "Event Recap: Twitch streams, playtests and game night",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/collabs-1-half.webp",
+          "alt": "Collaboration banners with Mon Protocol and Blocklords",
+          "size": "half"
+        },
+        {
+          "image": "projects/gamer-benefits/collabs-2-half.webp",
+          "alt": "Collaboration banners with XBorg and the Qorpo World game tournament",
+          "size": "half"
+        },
+        {
+          "image": "projects/gamer-benefits/105-116-wide.webp",
+          "alt": "Gamer Benefits banner with Palio AI, Pirate Nation, Xociety and GetBlock Games",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/211-83-wide.webp",
+          "alt": "Events Recap with streams, playtests, an AMA and community game nights",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/collabs-3-half.webp",
+          "alt": "Collaboration with Playember and a partnership announcement",
+          "size": "half"
+        },
+        {
+          "image": "projects/gamer-benefits/collabs-4-half.webp",
+          "alt": "Partnership announcement and Xociety collaboration banner",
+          "size": "half"
+        },
+        {
+          "image": "projects/gamer-benefits/52-2-wide.webp",
+          "alt": "Gamer of the Week",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/241-2-wide.webp",
+          "alt": "Events Recap February",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/179-69-wide.webp",
+          "alt": "Gamer Benefits banner with Metados, XBorg, Mon Protocol and Synergy Land",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/90-95-wide.webp",
+          "alt": "Event Recap with Twitch streams and playtests",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/241-90-wide.webp",
+          "alt": "Gamer Benefits banner with Xociety, Playaria, Blast Runners and Tatsumeeko",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/45-2-wide.webp",
+          "alt": "Event Recap",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/179-117-wide.webp",
+          "alt": "Event Recap",
+          "size": "full"
+        },
+        {
+          "image": "projects/gamer-benefits/67-2-wide.webp",
+          "alt": "Event Recap with whitelist and airdrop rewards",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "taskest",
       "category": "Product",
       "title": "Taskest Task Management Dashboard",
