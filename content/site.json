@@ -1936,6 +1936,128 @@
       ]
     },
     {
+      "slug": "solstice",
+      "category": "Branding",
+      "title": "Solstice",
+      "kind": "Social media graphics and web design",
+      "featured": true,
+      "disciplines": [
+        "Social media design",
+        "Illustration",
+        "Web design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Figma",
+        "Illustration",
+        "X/Twitter"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#F08A3C",
+        "ink": "#141414",
+        "accent": "#8FB6E0"
+      },
+      "shape": "circle",
+      "summary": "Graphics that explain stablecoin yield on Solana in plain words and simple line drawings.",
+      "overview": "Solstice builds USX, a yield-bearing stablecoin on Solana. I designed the graphics for its threads and posts on X, plus a homepage design. Each graphic turns one idea, such as delta-neutral yield or funding rates, into a short headline and a simple line illustration.",
+      "problem": "Crypto yield is hard to explain and easy to distrust. Most graphics in the space are loud, full of charts and jargon, and say little.",
+      "decision": {
+        "title": "One idea, one drawing, one warm gradient",
+        "text": "Every graphic carries a single headline and a thin black line illustration on the same orange-to-blue gradient. The consistency makes each thread recognisable as Solstice before anyone reads the words."
+      },
+      "did": [
+        "Designed header graphics for Solstice threads and posts on X.",
+        "Drew line illustrations that explain each concept: scales for delta-neutral, gears for the funding rate engine, orbits for yield.",
+        "Kept one gradient, one type style and one illustration style across every post.",
+        "Designed the Solstice homepage."
+      ],
+      "highlights": [
+        {
+          "title": "Plain words",
+          "text": "Short headlines instead of crypto jargon."
+        },
+        {
+          "title": "Line illustrations",
+          "text": "A simple drawing explains each idea."
+        },
+        {
+          "title": "Instantly recognisable",
+          "text": "The same gradient and style on every post."
+        }
+      ],
+      "note": "Shown from the Figma file. Yield figures are from the original posts and are not financial advice.",
+      "cover": "projects/solstice/missing-yield-layer-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/solstice/home-full.jpg",
+          "alt": "The full Solstice homepage design",
+          "size": "page"
+        },
+        {
+          "image": "projects/solstice/delta-neutral-yield-wide.webp",
+          "alt": "Delta-neutral yield: institutional grade, always available",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/yield-21-wide.webp",
+          "alt": "Yield: 21.5%, with a performance chart and disclaimer",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/what-delta-neutral-means-wide.webp",
+          "alt": "What delta-neutral actually means",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/funding-rate-engine-wide.webp",
+          "alt": "The funding rate engine",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/swiss-infrastructure-wide.webp",
+          "alt": "Swiss infrastructure",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/capital-efficiency-wide.webp",
+          "alt": "Capital efficiency with Solana and USX, explained as a diagram",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/stability-productivity-wide.webp",
+          "alt": "Stability and productivity for your dollars",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/treat-yield-like-partner-wide.webp",
+          "alt": "Treat yield like your partner",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/fast-cheap-permissionless-wide.webp",
+          "alt": "Fast. Cheap. Permissionless.",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/yield-while-you-sleep-wide.webp",
+          "alt": "Get yield while you sleep",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/you-deserve-to-know-wide.webp",
+          "alt": "You deserve to know: banks are not your friend",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/more-than-meets-the-eye-wide.webp",
+          "alt": "More than meets the eye: track record cannot be faked",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
