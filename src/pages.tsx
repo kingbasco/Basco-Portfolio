@@ -251,6 +251,25 @@ function PageShot({ g, k, project }: { g: GalleryImage; k: number; project: Proj
   const site = (project.links || []).find((l) => /^https?:/.test(l.url) && !/figma\.com/.test(l.url))?.url;
   const host = site ? new URL(site).host.replace(/^www\./, "") : project.title.toLowerCase().replace(/\s+/g, "") + ".com";
   const [hint, setHint] = useState(true);
+  // When the inner page reaches its top or bottom mid-swipe, keep the same swipe
+  // moving the whole page. A swipe that starts at the edge is chained natively.
+  const touch = useRef<{ y: number; latched: boolean } | null>(null);
+  const atEdge = (el: HTMLElement, down: boolean) =>
+    down ? el.scrollTop + el.clientHeight >= el.scrollHeight - 1 : el.scrollTop <= 0;
+  function chainStart(e: import("react").TouchEvent<HTMLDivElement>) {
+    const el = e.currentTarget;
+    const canScroll = el.scrollHeight > el.clientHeight + 1 && !atEdge(el, true) && !atEdge(el, false);
+    touch.current = { y: e.touches[0].clientY, latched: canScroll };
+  }
+  function chainMove(e: import("react").TouchEvent<HTMLDivElement>) {
+    const t = touch.current;
+    if (!t) return;
+    const y = e.touches[0].clientY;
+    const dy = t.y - y;
+    t.y = y;
+    if (!t.latched || dy === 0) return;
+    if (atEdge(e.currentTarget, dy > 0)) window.scrollBy(0, dy);
+  }
   return (
     <motion.figure
       className="relative overflow-hidden bg-paper-2 shadow-[inset_0_0_0_1px_var(--line)] md:col-span-2"
@@ -269,7 +288,9 @@ function PageShot({ g, k, project }: { g: GalleryImage; k: number; project: Proj
       <div
         data-lenis-prevent
         onScroll={() => hint && setHint(false)}
-        className="relative h-[min(82vh,900px)] overflow-y-auto overscroll-contain [scrollbar-width:thin] max-md:h-[70vh]"
+        onTouchStart={(e) => chainStart(e)}
+        onTouchMove={(e) => chainMove(e)}
+        className="relative h-[min(82vh,900px)] overflow-y-auto overscroll-y-auto [scrollbar-width:thin] [-webkit-overflow-scrolling:touch] max-md:h-[70vh]"
       >
         {g.image ? (
           <img src={asset(g.image)} alt={g.alt || `${project.title}: full page`} loading="lazy" decoding="async" className="block w-full" />

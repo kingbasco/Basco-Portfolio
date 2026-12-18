@@ -697,7 +697,7 @@
       "slug": "getmontra",
       "category": "Product",
       "title": "GetMontra",
-      "kind": "Personal finance",
+      "kind": "Website and web app",
       "featured": true,
       "disciplines": [
         "Product design",
@@ -724,18 +724,19 @@
         "accent": "#B4E94C"
       },
       "shape": "bars",
-      "summary": "A money workspace that turns bank data into calm, readable decisions.",
-      "overview": "GetMontra helps people understand and manage their money in one connected workspace, from transactions and bills to forecasting and a safe-to-spend figure.",
+      "summary": "A money workspace that turns bank data into calm, readable decisions, on the web.",
+      "overview": "GetMontra is the public website and the signed-in web app for Montra. The website explains the product, the plans and the Money Notes blog. The app brings transactions, budgets, goals, reports, forecasting and Montra AI into one workspace.",
       "problem": "Finance products pile up numbers. The hard part is structure: what someone needs to see first, and how a dozen connected features stay understandable together.",
       "decision": {
         "title": "One question per screen",
         "text": "Each area answers one question. What came in? What is due? What can I spend? Bills, recurring payments and the money calendar all feed the same safe-to-spend number instead of competing for attention."
       },
       "did": [
-        "Structured the product: dashboard, transactions, statements and bank connections, net worth, recurring payments, bills, money calendar, forecasting, budgets, goals, reports and Montra AI.",
-        "Designed dense dashboards and the transaction experience.",
-        "Turned requirements into reusable interface patterns.",
-        "Built with AI-assisted workflows: email and Google sign-in, protected pages, profile uploads and statement import."
+        "Designed the public website: home, features, pricing, about, contact, changelog, legal pages and the Money Notes blog.",
+        "Structured the web app: dashboard, transactions, statements and bank connections, net worth, recurring payments, bills, money calendar, forecasting, budgets, goals, reports and Montra AI.",
+        "Designed every plan state: Free, Plus and Pro, with clear upgrade prompts instead of dead ends.",
+        "Built Montra AI so changes it suggests are reviewed before anything is saved.",
+        "Built it with AI-assisted workflows: email and Google sign-in, protected pages and statement import."
       ],
       "highlights": [
         {
@@ -759,46 +760,198 @@
           "text": "Ask about your own money in plain language."
         }
       ],
-      "note": "Statement import, test payment plans and parts of the AI integration ran in a test environment. The landing page is rendered from the live code. Dashboard screens are from the Figma design with sample data.",
+      "note": "Screens are from the GetMontra Figma file with sample data. The live site may differ slightly.",
       "gallery": [
         {
-          "image": "projects/getmontra/landing-live-full.jpg",
-          "alt": "The live Montra landing page, from hero to footer",
+          "image": "projects/getmontra/home-full.jpg",
+          "alt": "The full GetMontra homepage, from hero to footer",
           "size": "page"
         },
         {
-          "image": "projects/getmontra/mobile-light-half.webp",
-          "alt": "Montra dashboard on mobile, light theme",
-          "size": "half"
+          "image": "projects/getmontra/features-full.jpg",
+          "alt": "The full Features page",
+          "size": "page"
         },
         {
-          "image": "projects/getmontra/mobile-dark-half.webp",
-          "alt": "Montra dashboard on mobile, dark theme",
-          "size": "half"
+          "image": "projects/getmontra/pricing-full.jpg",
+          "alt": "The full Pricing page with Free, Plus and Pro",
+          "size": "page"
         },
         {
-          "image": "projects/getmontra/ai-wide.webp",
-          "alt": "Montra AI: conversations, a plain-language prompt box and quick prompts for spending, budgets and goals",
+          "image": "projects/getmontra/transactions-wide.webp",
+          "alt": "Transactions with search, filters, export and recurring entries",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/budgets-wide.webp",
+          "alt": "Monthly budgets by category with progress against the limit",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/goals-wide.webp",
+          "alt": "Savings goals with progress, targets and quick contributions",
           "size": "full"
         },
         {
           "image": "projects/getmontra/reports-wide.webp",
-          "alt": "Reports: monthly income, expenses, net savings, daily cash flow and expense mix",
+          "alt": "Monthly report: income, expenses, net savings, daily cash flow and expense mix",
           "size": "full"
+        },
+        {
+          "image": "projects/getmontra/ai-report-wide.webp",
+          "alt": "Montra AI answering a spending question with a monthly breakdown",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/ai-review-wide.webp",
+          "alt": "Montra AI proposing an expense for review before it is saved",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/networth-wide.webp",
+          "alt": "Net worth with assets, liabilities and connected accounts",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/blog-full.jpg",
+          "alt": "Money Notes, the GetMontra blog",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra/article-full.jpg",
+          "alt": "A Money Notes article page",
+          "size": "page"
         },
         {
           "image": "projects/getmontra/calendar-wide.webp",
-          "alt": "Money Calendar: expected income and expenses by day, with the upcoming schedule",
+          "alt": "Money Calendar: scheduled income, expenses and next money dates",
           "size": "full"
         },
         {
-          "image": "projects/getmontra/dashboard-dark-wide.webp",
-          "alt": "Montra dashboard in dark mode",
+          "image": "projects/getmontra/forecast-wide.webp",
+          "alt": "Cash-flow forecast with the projected balance path",
           "size": "full"
+        },
+        {
+          "image": "projects/getmontra/safe-wide.webp",
+          "alt": "Safe to Spend: the amount left after bills, recurring payments and a cushion",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/rules-wide.webp",
+          "alt": "Smart Rules that sort transactions automatically",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/banks-wide.webp",
+          "alt": "Bank connections and transactions awaiting review",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/signin-wide.webp",
+          "alt": "Sign in to the Montra workspace",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/about-full.jpg",
+          "alt": "The full About page",
+          "size": "page"
         }
       ],
       "cover": "projects/getmontra/dashboard-wide.webp",
-      "prototype": "https://www.figma.com/proto/NdeWzYbOtXwoM8AcqMbBPZ/Montra?node-id=115-1096&starting-point-node-id=115%3A1096"
+      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=272-46626&starting-point-node-id=272%3A46626"
+    },
+    {
+      "category": "Product",
+      "featured": false,
+      "links": [
+        {
+          "label": "Visit getmontra.dev",
+          "url": "https://getmontra.dev"
+        }
+      ],
+      "status": "In development",
+      "slug": "getmontra-mobile",
+      "title": "GetMontra Mobile Web",
+      "kind": "Responsive website and web app",
+      "disciplines": [
+        "Responsive design",
+        "UI/UX"
+      ],
+      "role": "Responsive layouts for phone and tablet",
+      "stack": [
+        "React",
+        "Tailwind CSS",
+        "Responsive design"
+      ],
+      "palette": {
+        "bg": "#1745E0",
+        "ink": "#EEF3FF",
+        "accent": "#B4E94C"
+      },
+      "shape": "split",
+      "summary": "The same Montra website and workspace, reworked for phones and tablets.",
+      "overview": "Most people check their money on a phone. GetMontra Mobile Web is every public page and every workspace screen redesigned for 390 and 834 pixel screens, with a menu, stacked cards and thumb-friendly actions.",
+      "problem": "A desktop dashboard with a sidebar and four columns of numbers cannot just shrink. On a phone it becomes tiny text and sideways scrolling.",
+      "decision": {
+        "title": "One column, one thing at a time",
+        "text": "On phones the sidebar becomes a menu, stat cards stack into a single column and tables become lists. The order follows what people check first: balance, then spending, then plans."
+      },
+      "did": [
+        "Redesigned the public website for phone and tablet: home, features, pricing, Money Notes and articles.",
+        "Rebuilt the workspace screens as single-column layouts: dashboard, transactions, budgets, reports, money calendar, net worth, forecast and safe to spend.",
+        "Designed Montra AI for small screens, including reviewing a change before saving it.",
+        "Checked every screen at 360, 390, 640, 834 and 1024 pixels."
+      ],
+      "highlights": [
+        {
+          "title": "Menu instead of sidebar",
+          "text": "Every page stays reachable without a cramped side panel."
+        },
+        {
+          "title": "Stacked stat cards",
+          "text": "Big numbers stay readable on a small screen."
+        },
+        {
+          "title": "Tablet layouts",
+          "text": "Two columns where there is room for them."
+        }
+      ],
+      "note": "Screens are from the GetMontra Figma file with sample data.",
+      "cover": "projects/getmontra-mobile/cover-wide.webp",
+      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=272-138270&starting-point-node-id=272%3A138270",
+      "gallery": [
+        {
+          "image": "projects/getmontra-mobile/website-wide.webp",
+          "alt": "Home, Features, Pricing and Money Notes on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-mobile/start-wide.webp",
+          "alt": "An article, sign in, the dashboard and transactions on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-mobile/ai-half.webp",
+          "alt": "Montra AI on mobile: empty state and a spending answer",
+          "size": "half"
+        },
+        {
+          "image": "projects/getmontra-mobile/planning-half.webp",
+          "alt": "Cash-flow forecast and Safe to Spend on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/getmontra-mobile/money-wide.webp",
+          "alt": "Budgets, reports, Money Calendar and net worth on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-mobile/tablet-wide.webp",
+          "alt": "Home, dashboard preview and Money Notes on tablet",
+          "size": "full"
+        }
+      ]
     },
     {
       "slug": "montra-app",
@@ -895,6 +1048,273 @@
           "image": "projects/montra-app/dark-wide.webp",
           "alt": "The app in dark mode: dashboard, transactions, budgets and reports",
           "size": "full"
+        }
+      ]
+    },
+    {
+      "category": "Product",
+      "featured": false,
+      "links": [
+        {
+          "label": "Visit getmontra.dev",
+          "url": "https://getmontra.dev"
+        }
+      ],
+      "status": "In development",
+      "slug": "getmontra-admin",
+      "title": "GetMontra Admin",
+      "kind": "Admin dashboard",
+      "disciplines": [
+        "Product design",
+        "Dashboard design",
+        "UI/UX"
+      ],
+      "role": "Admin product design",
+      "stack": [
+        "React",
+        "Supabase",
+        "Role-based access"
+      ],
+      "palette": {
+        "bg": "#0E1A3D",
+        "ink": "#E8EEFF",
+        "accent": "#B4E94C"
+      },
+      "shape": "dots",
+      "summary": "The control room behind Montra: users, billing, AI spend, support and system health.",
+      "overview": "GetMontra Admin is a separate, restricted workspace for the people who run Montra. It covers customers and billing, AI usage limits, product flags, email templates, support tickets, security and audit logs.",
+      "problem": "Running a finance product means acting on sensitive data. Admins need to see problems fast, but every action has to be limited by role and recorded.",
+      "decision": {
+        "title": "Start with what needs attention",
+        "text": "The Command Center opens on items that need action, such as failed imports, payment issues and open tickets, before any charts. Each admin only sees the areas their role allows, and every action lands in the audit log."
+      },
+      "did": [
+        "Designed the Command Center, search and analytics with an activation funnel.",
+        "Designed customer list and customer details with account, subscription and internal notes.",
+        "Designed billing, AI spend control, product control with feature flags, automation and Email Studio.",
+        "Designed operations, maintenance, security, audit logs, admin team and the support desk.",
+        "Designed role-based navigation so each admin only sees what they are allowed to use."
+      ],
+      "highlights": [
+        {
+          "title": "Command Center",
+          "text": "Attention items first, charts second."
+        },
+        {
+          "title": "AI spend control",
+          "text": "Provider limits and usage in one place."
+        },
+        {
+          "title": "Audit logs",
+          "text": "Every admin action is recorded."
+        },
+        {
+          "title": "Role-based access",
+          "text": "Admins only see their own areas."
+        }
+      ],
+      "note": "Screens are from the GetMontra Figma file with sample data. Nothing shown is a real customer.",
+      "cover": "projects/getmontra-admin/command-wide.webp",
+      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=214-55265&starting-point-node-id=214%3A55265",
+      "gallery": [
+        {
+          "image": "projects/getmontra-admin/analytics-wide.webp",
+          "alt": "Admin analytics with the activation funnel",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/ai-spend-wide.webp",
+          "alt": "AI usage and spend control with provider limits",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/users-wide.webp",
+          "alt": "User list with plan, status and verification",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/customer-wide.webp",
+          "alt": "A customer profile with account, subscription and internal notes",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/billing-wide.webp",
+          "alt": "Billing: revenue, payments and plan control",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/product-full.jpg",
+          "alt": "Product Control: beta access and feature flags, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-admin/email-full.jpg",
+          "alt": "Email Studio: delivery activity and editable templates, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-admin/maintenance-wide.webp",
+          "alt": "Maintenance: app cache, database health and diagnostics",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/operations-wide.webp",
+          "alt": "Operations: failed imports, sync errors and background jobs",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/ticket-wide.webp",
+          "alt": "Support desk with a customer ticket thread",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/security-wide.webp",
+          "alt": "Security events",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/audit-wide.webp",
+          "alt": "Audit log of admin actions",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/signin-wide.webp",
+          "alt": "Sign in to the Montra workspace",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/mobile-command-half.webp",
+          "alt": "Command Center on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/getmontra-admin/mobile-analytics-half.webp",
+          "alt": "Analytics on mobile",
+          "size": "half"
+        }
+      ]
+    },
+    {
+      "category": "Product",
+      "featured": false,
+      "links": [
+        {
+          "label": "Visit getmontra.dev",
+          "url": "https://getmontra.dev"
+        }
+      ],
+      "status": "In development",
+      "slug": "getmontra-studio",
+      "title": "GetMontra Content Studio",
+      "kind": "Content management system",
+      "disciplines": [
+        "Product design",
+        "CMS design",
+        "UI/UX"
+      ],
+      "role": "Content Studio design",
+      "stack": [
+        "React",
+        "Supabase",
+        "Rich text editing"
+      ],
+      "palette": {
+        "bg": "#1745E0",
+        "ink": "#EEF3FF",
+        "accent": "#B4E94C"
+      },
+      "shape": "stripes",
+      "summary": "A simple editor for the Montra website and the Money Notes blog, no developer needed.",
+      "overview": "Content Studio lets the team edit the GetMontra website and publish Money Notes articles without touching code. Every section of the landing page, every website page and every article has a form, a live preview and a publish button.",
+      "problem": "Website copy and blog posts change often. Waiting for a developer to change a headline slows marketing down, and editing raw code risks breaking the site.",
+      "decision": {
+        "title": "Edit by section, see it before it goes live",
+        "text": "The landing page is split into its real sections: hero, capabilities, features, how it works, pricing and FAQs. Each one has its own short form, and a preview shows the change on desktop and mobile before publishing."
+      },
+      "did": [
+        "Designed the Studio overview with publishing stats and recent articles.",
+        "Designed the Money Notes library, new article flow, article editor, preview and delete confirmation.",
+        "Designed a section-by-section landing page editor: hero, capabilities, features, how it works, pricing and FAQs.",
+        "Designed editors for the pricing, features, about, contact, changelog and legal pages.",
+        "Added a mobile website preview so edits are checked on small screens before publishing."
+      ],
+      "highlights": [
+        {
+          "title": "Section editor",
+          "text": "Each part of the homepage has its own short form."
+        },
+        {
+          "title": "Live preview",
+          "text": "See desktop and mobile before publishing."
+        },
+        {
+          "title": "Money Notes",
+          "text": "Write, preview and publish articles."
+        }
+      ],
+      "note": "Screens are from the GetMontra Figma file with sample content.",
+      "cover": "projects/getmontra-studio/overview-wide.webp",
+      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=214-61084&starting-point-node-id=214%3A61084",
+      "gallery": [
+        {
+          "image": "projects/getmontra-studio/library-full.jpg",
+          "alt": "Money Notes article library, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-studio/edit-article-full.jpg",
+          "alt": "Article editor with live preview, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-studio/preview-wide.webp",
+          "alt": "Previewing an article before publishing",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-studio/new-article-full.jpg",
+          "alt": "Creating a new article, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-studio/hero-editor-full.jpg",
+          "alt": "Landing page editor: hero section, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-studio/features-wide.webp",
+          "alt": "Landing page editor: features section",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-studio/faqs-wide.webp",
+          "alt": "Landing page editor: FAQs",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-studio/pricing-wide.webp",
+          "alt": "Website pages editor: pricing page",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-studio/mobile-preview-full.jpg",
+          "alt": "Checking the homepage in the mobile preview",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-studio/signin-wide.webp",
+          "alt": "Sign in to the Montra workspace",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-studio/mobile-overview-half.webp",
+          "alt": "Content Studio overview on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/getmontra-studio/mobile-library-half.webp",
+          "alt": "Money Notes library on mobile",
+          "size": "half"
         }
       ]
     },
