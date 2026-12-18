@@ -2316,6 +2316,183 @@
       ]
     },
     {
+      "slug": "devfest-akure-24",
+      "category": "Branding",
+      "title": "DevFest Akure 2024",
+      "kind": "Event social media graphics",
+      "featured": true,
+      "disciplines": [
+        "Graphic design",
+        "Social media design",
+        "Event branding"
+      ],
+      "role": "Graphic designer",
+      "status": "Published",
+      "stack": [
+        "Figma",
+        "Instagram and X"
+      ],
+      "links": [
+        {
+          "label": "GDG Akure",
+          "url": "https://linktr.ee/gdg_akure"
+        }
+      ],
+      "palette": {
+        "bg": "#FBE8B4",
+        "ink": "#1F1F1F",
+        "accent": "#34A853"
+      },
+      "shape": "dots",
+      "summary": "The social media campaign for GDG Akure's DevFest 2024, from the call for speakers to D-Day.",
+      "overview": "DevFest Akure 2024 is the yearly developer festival run by Google Developer Group Akure. I designed the posts that carried the event online: calls for speakers and sponsors, ticket sales and discounts, the venue and date, speaker sessions, a countdown and the tickets themselves.",
+      "problem": "An event campaign runs for months and needs dozens of posts. Each one has a different job, but the feed has to read as one event.",
+      "decision": {
+        "title": "One playful system for every post",
+        "text": "I built the campaign on the DevFest brackets, Google's four colours and a warm yellow base. Rounded panels, puzzle shapes and arrows repeat across every post, so a new announcement looks like part of the same event straight away."
+      },
+      "did": [
+        "Designed calls for speakers and sponsors.",
+        "Designed ticket sales posts, discount offers, the sold out post and the Regular and Prime Pass tickets.",
+        "Designed the new date, venue announcement and venue guide posts.",
+        "Designed speaker session posts for the Pre-DevFest series, the AMA and the panel.",
+        "Designed the countdown, the D-Day post, a reel cover and an attendee photo frame."
+      ],
+      "highlights": [
+        {
+          "title": "Full campaign",
+          "text": "Posts for every stage, from speakers to D-Day."
+        },
+        {
+          "title": "Tickets",
+          "text": "Regular and Prime Pass tickets in the same style."
+        },
+        {
+          "title": "One system",
+          "text": "Shared shapes and colours keep the feed consistent."
+        }
+      ],
+      "note": "Shown from the Figma file.",
+      "cover": "projects/devfest-akure/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/devfest-akure/tickets-wide.webp",
+          "alt": "Regular Pass and Prime Pass ticket designs",
+          "size": "full"
+        },
+        {
+          "image": "projects/devfest-akure/189-2-half.webp",
+          "alt": "Grab your tickets",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/20-5-half.webp",
+          "alt": "Early bird tickets, save 15% on checkout",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/61-2-half.webp",
+          "alt": "Get 30% off ticket sales with a discount code",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/305-45-half.webp",
+          "alt": "Prime Pass sold out",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/47-21-half.webp",
+          "alt": "Sponsor a ticket for a techie",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/4-70-half.webp",
+          "alt": "Call for sponsors",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/63-21-half.webp",
+          "alt": "Donate a gadget to empower a techie",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/276-132-half.webp",
+          "alt": "Sponsored by Friends of GDG, 80% off regular pass",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/69-2-half.webp",
+          "alt": "New event date, Saturday 14th December",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/83-2-half.webp",
+          "alt": "Venue announcement, OSDPC Multipurpose Event Center",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/91-2-half.webp",
+          "alt": "Sneak peek into DevFest 2024 live session on X",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/99-11-half.webp",
+          "alt": "AMA session with the speakers",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/291-2-half.webp",
+          "alt": "Pre-DevFest series: ticket sponsorship",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/282-2-half.webp",
+          "alt": "Pre-DevFest series: building ethical AI-driven apps with Flutter",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/349-2-half.webp",
+          "alt": "Panel session: thriving in the age of AI",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/317-5-half.webp",
+          "alt": "Countdown: 9 days to go",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/337-2-half.webp",
+          "alt": "Countdown: 4 days to go",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/337-158-half.webp",
+          "alt": "D-Day post",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/342-2-half.webp",
+          "alt": "Venue guide",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/344-103-half.webp",
+          "alt": "Venue guide with directions to the event center",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/99-81-half.webp",
+          "alt": "I will be attending DevFest 2024 photo frame",
+          "size": "half"
+        },
+        {
+          "image": "projects/devfest-akure/234-2-half.webp",
+          "alt": "Grab your tickets reel cover",
+          "size": "half"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
