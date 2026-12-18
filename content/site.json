@@ -3334,6 +3334,128 @@
       ]
     },
     {
+      "slug": "vephla-group",
+      "category": "Product",
+      "title": "Vephla Group Website",
+      "kind": "Corporate website",
+      "featured": true,
+      "disciplines": [
+        "Web design",
+        "UI design",
+        "Responsive design"
+      ],
+      "role": "Lead designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Desktop, tablet and mobile"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#141416",
+        "ink": "#F5F5F5",
+        "accent": "#E23A3A"
+      },
+      "shape": "circle",
+      "summary": "The group website for Vephla, bringing its energy, tech education, print and media businesses under one brand.",
+      "overview": "Vephla Group runs businesses across energy, technology education, print and media. I designed the group website: the homepage, about page, solutions menu, a page for each business (Vephla Energy, Vephla University, Lurner, PrintMLX and VCNX), careers, contact, the Vephla Daily blog and its articles, plus terms and privacy. Every page comes in desktop, tablet and mobile.",
+      "problem": "Each Vephla business had its own look and audience. Visitors needed to understand the group as one company and still find the business they came for quickly.",
+      "decision": {
+        "title": "One dark system, a hero per business",
+        "text": "Every page shares the same dark base, red accent, navigation and footer, so it always reads as Vephla. Each business gets its own glossy 3D hero object and headline, which tells the visitor where they are at a glance. A solutions menu in the header links every business from any page."
+      },
+      "did": [
+        "Designed the homepage, about page and solutions menu.",
+        "Designed pages for Vephla Energy, Vephla University, Lurner, PrintMLX and VCNX.",
+        "Designed careers, contact, terms and privacy pages.",
+        "Designed the Vephla Daily blog home and article pages.",
+        "Designed every page for desktop, tablet and mobile and built the component library."
+      ],
+      "highlights": [
+        {
+          "title": "One group",
+          "text": "Five businesses under one brand."
+        },
+        {
+          "title": "Hero per business",
+          "text": "A 3D object and headline for each."
+        },
+        {
+          "title": "Three sizes",
+          "text": "Desktop, tablet and mobile for every page."
+        }
+      ],
+      "note": "Shown from the Figma file.",
+      "cover": "projects/vephla-group/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/vephla-group/home-full.jpg",
+          "alt": "The full Vephla Group homepage, from hero to footer",
+          "size": "page"
+        },
+        {
+          "image": "projects/vephla-group/solutions-wide.webp",
+          "alt": "Solutions menu open over the homepage hero",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group/energy-wide.webp",
+          "alt": "Vephla Energy page hero",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group/uni-wide.webp",
+          "alt": "Vephla University page hero",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group/mobile-half.webp",
+          "alt": "Homepage on mobile: hero and why choose Vephla",
+          "size": "half"
+        },
+        {
+          "image": "projects/vephla-group/tablet-half.webp",
+          "alt": "Homepage on tablet",
+          "size": "half"
+        },
+        {
+          "image": "projects/vephla-group/lurner-wide.webp",
+          "alt": "Lurner page hero",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group/printmlx-wide.webp",
+          "alt": "PrintMLX page hero",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group/vcnx-wide.webp",
+          "alt": "VCNX page hero",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group/about-full.jpg",
+          "alt": "About Vephla Group page with branches and partners",
+          "size": "page"
+        },
+        {
+          "image": "projects/vephla-group/daily-full.jpg",
+          "alt": "Vephla Daily blog home",
+          "size": "page"
+        },
+        {
+          "image": "projects/vephla-group/desktop2-full.jpg",
+          "alt": "Vephla Daily article page",
+          "size": "page"
+        },
+        {
+          "image": "projects/vephla-group/contact-wide.webp",
+          "alt": "Contact page with enquiry form",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
