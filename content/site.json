@@ -762,7 +762,7 @@
       "note": "Statement import, test payment plans and parts of the AI integration ran in a test environment. The landing page is rendered from the live code. Dashboard screens are from the Figma design with sample data.",
       "gallery": [
         {
-          "image": "projects/getmontra/landing-full.jpg",
+          "image": "projects/getmontra/landing-live-full.jpg",
           "alt": "The live Montra landing page, from hero to footer",
           "size": "page"
         },
