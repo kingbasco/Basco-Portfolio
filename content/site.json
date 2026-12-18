@@ -759,11 +759,11 @@
           "text": "Ask about your own money in plain language."
         }
       ],
-      "note": "Statement import, test payment plans and parts of the AI integration ran in a test environment. The public site may differ. Screens are shown from the Figma design with sample data.",
+      "note": "Statement import, test payment plans and parts of the AI integration ran in a test environment. The landing page is rendered from the live code. Dashboard screens are from the Figma design with sample data.",
       "gallery": [
         {
           "image": "projects/getmontra/landing-full.jpg",
-          "alt": "The full Montra landing page, from hero to footer",
+          "alt": "The live Montra landing page, from hero to footer",
           "size": "page"
         },
         {
@@ -797,7 +797,106 @@
           "size": "full"
         }
       ],
-      "cover": "projects/getmontra/dashboard-wide.webp"
+      "cover": "projects/getmontra/dashboard-wide.webp",
+      "prototype": "https://www.figma.com/proto/NdeWzYbOtXwoM8AcqMbBPZ/Montra?node-id=115-1096&starting-point-node-id=115%3A1096"
+    },
+    {
+      "slug": "montra-app",
+      "category": "Product",
+      "title": "Montra for Android",
+      "kind": "Mobile app",
+      "featured": true,
+      "disciplines": [
+        "Mobile product design",
+        "UI/UX",
+        "AI-assisted build"
+      ],
+      "role": "Mobile design and React Native build",
+      "status": "In testing",
+      "stack": [
+        "React Native",
+        "Expo",
+        "Supabase",
+        "Android"
+      ],
+      "links": [
+        {
+          "label": "Visit getmontra.dev",
+          "url": "https://getmontra.dev"
+        }
+      ],
+      "palette": {
+        "bg": "#1745E0",
+        "ink": "#EEF3FF",
+        "accent": "#B4E94C"
+      },
+      "shape": "stack",
+      "summary": "The Montra workspace rebuilt for Android, so your money is one tap away.",
+      "overview": "Montra for Android brings the dashboard, transactions, budgets, goals, reports and Montra AI to the phone, with the same look as the web workspace and a passcode lock on every open.",
+      "problem": "A dense finance dashboard does not shrink onto a phone. Fifteen features had to stay reachable with one thumb, without turning the app into a maze of menus.",
+      "decision": {
+        "title": "Four tabs, one AI button, everything else one tap away",
+        "text": "The bottom bar keeps the four daily tools: dashboard, transactions, budgets and goals. Montra AI gets its own button. Every other feature lives in a single All features sheet, so nothing is more than two taps deep."
+      },
+      "did": [
+        "Designed the mobile navigation: four daily tabs, a dedicated Montra AI button and an All features sheet.",
+        "Rebuilt the web workspace screens natively in light and dark: dashboard, transactions, budgets, goals, reports, forecast, money calendar and safe to spend.",
+        "Added a six-digit passcode lock and email or Google sign-in.",
+        "Built Montra AI on mobile with voice input, attachments and spending summaries inside the chat.",
+        "Shipped over-the-air updates and Android push notifications."
+      ],
+      "highlights": [
+        {
+          "title": "Passcode lock",
+          "text": "Your money stays private on a shared phone."
+        },
+        {
+          "title": "Montra AI on the go",
+          "text": "Ask in plain language, by text or voice."
+        },
+        {
+          "title": "All features sheet",
+          "text": "Fifteen tools, two taps from anywhere."
+        },
+        {
+          "title": "Light and dark",
+          "text": "Follows your phone, or switch in one tap."
+        }
+      ],
+      "note": "Screens are rendered from the app's own code with sample data. Nothing shown is a real account.",
+      "cover": "projects/montra-app/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/montra-app/everyday-wide.webp",
+          "alt": "Dashboard, transactions, budgets and goals on Android",
+          "size": "full"
+        },
+        {
+          "image": "projects/montra-app/signin-half.webp",
+          "alt": "Sign-in screen and six-digit passcode setup",
+          "size": "half"
+        },
+        {
+          "image": "projects/montra-app/features-half.webp",
+          "alt": "The All features sheet and Safe to Spend",
+          "size": "half"
+        },
+        {
+          "image": "projects/montra-app/ai-wide.webp",
+          "alt": "Montra AI on mobile: prompts, a spending answer and the dark theme",
+          "size": "full"
+        },
+        {
+          "image": "projects/montra-app/insights-wide.webp",
+          "alt": "Money movement, reports, cash-flow forecast and spending insights",
+          "size": "full"
+        },
+        {
+          "image": "projects/montra-app/dark-wide.webp",
+          "alt": "The app in dark mode: dashboard, transactions, budgets and reports",
+          "size": "full"
+        }
+      ]
     },
     {
       "slug": "apply-flow",
