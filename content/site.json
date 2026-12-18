@@ -2911,6 +2911,103 @@
       ]
     },
     {
+      "slug": "emmy-portfolio",
+      "category": "Product",
+      "title": "Emmy Portfolio Website",
+      "kind": "Developer portfolio website",
+      "featured": false,
+      "disciplines": [
+        "Web design",
+        "UI design",
+        "Responsive design"
+      ],
+      "role": "Web designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Desktop and mobile"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#6C4BEF",
+        "ink": "#F4F1FF",
+        "accent": "#2FC1E8"
+      },
+      "shape": "ring",
+      "summary": "A portfolio website for Emmanuel Fagbemi, a front-end developer, designed for desktop and mobile.",
+      "overview": "Emmy is a personal portfolio website for front-end developer Emmanuel Fagbemi. It introduces him and his tech stack, tells his story, shows selected projects, shares client testimonials and ends with a clear call to get in touch. The design includes a colour palette, type scale and components, with full desktop and mobile layouts.",
+      "problem": "A developer portfolio has a few seconds to show who the person is, what they build with and proof of their work, before a recruiter or client moves on.",
+      "decision": {
+        "title": "Show the stack and the work early",
+        "text": "The hero puts his name, role and a tech stack card side by side with a CV download. Projects follow straight after his story, and testimonials with key numbers back them up before the contact card."
+      },
+      "did": [
+        "Designed the hero with the tech stack card and CV download.",
+        "Designed the story, projects and testimonials sections.",
+        "Designed the clients strip, the get in touch card and the footer.",
+        "Designed the full mobile layout and navigation menu.",
+        "Set up the colour palette, type scale and components."
+      ],
+      "highlights": [
+        {
+          "title": "Desktop and mobile",
+          "text": "Full layouts for both, with a mobile menu."
+        },
+        {
+          "title": "Proof early",
+          "text": "Stack, projects and testimonials up front."
+        },
+        {
+          "title": "Design system",
+          "text": "Colours, type scale and components."
+        }
+      ],
+      "note": "Shown from the Figma file. Some copy is placeholder.",
+      "cover": "projects/emmy-portfolio/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/emmy-portfolio/home-full.jpg",
+          "alt": "The full Emmy portfolio homepage, from hero to footer",
+          "size": "page"
+        },
+        {
+          "image": "projects/emmy-portfolio/hero-wide.webp",
+          "alt": "Hero with introduction, tech stack card and CV download",
+          "size": "full"
+        },
+        {
+          "image": "projects/emmy-portfolio/story-wide.webp",
+          "alt": "About section with portrait and story",
+          "size": "full"
+        },
+        {
+          "image": "projects/emmy-portfolio/projects-wide.webp",
+          "alt": "Project cards for PowerPlug, Karria and PowerPlug App",
+          "size": "full"
+        },
+        {
+          "image": "projects/emmy-portfolio/testimonials-wide.webp",
+          "alt": "Client testimonials and key numbers",
+          "size": "full"
+        },
+        {
+          "image": "projects/emmy-portfolio/mobile-hero-half.webp",
+          "alt": "Mobile hero and the open navigation menu",
+          "size": "half"
+        },
+        {
+          "image": "projects/emmy-portfolio/mobile-projects-half.webp",
+          "alt": "Mobile projects and testimonials",
+          "size": "half"
+        },
+        {
+          "image": "projects/emmy-portfolio/contact-wide.webp",
+          "alt": "Clients, the get in touch card and footer",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
