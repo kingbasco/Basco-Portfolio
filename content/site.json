@@ -859,34 +859,45 @@
           "text": "A coordinator view with locked, approved templates."
         }
       ],
-      "note": "Birthday Studio and the champion email flow are shown as design examples.",
+      "note": "Birthday Studio and the champion email flow are shown as design examples. Dashboard screens are shown with sample data, not real applicants.",
       "gallery": [
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/apply-flow/landing-full.jpg",
+          "alt": "The full Apply Flow landing page, from hero to footer",
+          "size": "page"
+        },
+        {
+          "image": "projects/apply-flow/screening-dark-wide.webp",
+          "alt": "Application screening in dark mode",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/apply-flow/screening-half.webp",
+          "alt": "Application screening for one programme: eligibility, AI screening and decision for each applicant",
           "size": "half"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/apply-flow/leaderboard-half.webp",
+          "alt": "Programme leaderboard with gold, silver and bronze ranks and group labels",
           "size": "half"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/apply-flow/analytics-wide.webp",
+          "alt": "Programme intelligence: enrolment, engagement, attendance and assignment scores, with top performers",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/apply-flow/leaderboard-wide.webp",
+          "alt": "Leaderboard combining assignment, attendance and bonus points, ready to export",
+          "size": "full"
+        },
+        {
+          "image": "projects/apply-flow/overview-wide.webp",
+          "alt": "Programme settings: details, participant ID format and the public application link",
           "size": "full"
         }
-      ]
+      ],
+      "cover": "projects/apply-flow/dash-wide.webp"
     },
     {
       "slug": "creator-os",
