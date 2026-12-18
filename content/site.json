@@ -2493,6 +2493,87 @@
       ]
     },
     {
+      "slug": "taskest",
+      "category": "Product",
+      "title": "Taskest Task Management Dashboard",
+      "kind": "Dashboard UI kit",
+      "featured": false,
+      "disciplines": [
+        "UI design",
+        "Dashboard design"
+      ],
+      "role": "UI designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Desktop web"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#3F72F0",
+        "ink": "#F5F8FF",
+        "accent": "#FFC93C"
+      },
+      "shape": "stack",
+      "summary": "A project dashboard where a team sees ongoing work, deadlines and activity on one screen.",
+      "overview": "Taskest is a task management dashboard for small teams. The project screen shows ongoing tasks with their progress, a performance chart for the week, today's tasks, upcoming deadlines and recent activity from teammates.",
+      "problem": "Project tools often split progress, deadlines and team activity across separate pages. Leads waste time clicking around to see where a project stands.",
+      "decision": {
+        "title": "Everything for one project on one screen",
+        "text": "The centre column holds the project and its ongoing tasks. The right column keeps upcoming deadlines and recent activity in view. Project colours in the sidebar carry through to the timeline, so each project is easy to spot."
+      },
+      "did": [
+        "Designed the project overview with tabs for overview, backlog, ongoing and complete.",
+        "Designed task cards with progress, team members, comments and attachments.",
+        "Designed the weekly performance chart and the today task list.",
+        "Designed the upcoming task timeline and the recent activity feed.",
+        "Designed the sidebar with navigation and colour-coded projects."
+      ],
+      "highlights": [
+        {
+          "title": "One screen",
+          "text": "Progress, deadlines and activity side by side."
+        },
+        {
+          "title": "Task cards",
+          "text": "Progress, people, comments and files at a glance."
+        },
+        {
+          "title": "Colour-coded projects",
+          "text": "Project colours carry into the timeline."
+        }
+      ],
+      "note": "Shown from the Figma file with sample content.",
+      "cover": "projects/taskest/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/taskest/project-wide.webp",
+          "alt": "Project view for Travel App Mobile v1 with ongoing tasks, performance and today's tasks",
+          "size": "full"
+        },
+        {
+          "image": "projects/taskest/cards-wide.webp",
+          "alt": "Ongoing task cards with progress, team and comments",
+          "size": "full"
+        },
+        {
+          "image": "projects/taskest/performance-half.webp",
+          "alt": "Weekly performance chart",
+          "size": "half"
+        },
+        {
+          "image": "projects/taskest/today-half.webp",
+          "alt": "Today task list",
+          "size": "half"
+        },
+        {
+          "image": "projects/taskest/panels-wide.webp",
+          "alt": "Sidebar navigation, upcoming task timeline and recent activity",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
