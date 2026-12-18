@@ -3008,6 +3008,112 @@
       ]
     },
     {
+      "slug": "mobile-ui-kit",
+      "category": "Product",
+      "title": "Mobile Apps Prototyping Kit",
+      "kind": "Mobile UI kit",
+      "featured": false,
+      "disciplines": [
+        "UI design",
+        "Design system",
+        "Mobile design"
+      ],
+      "role": "UI designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "iOS screens"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#1A6EF5",
+        "ink": "#F3F7FF",
+        "accent": "#FFFFFF"
+      },
+      "shape": "stack",
+      "summary": "A mobile UI kit with 40+ components and ready-made templates for quick app prototypes.",
+      "overview": "The Mobile Apps Prototyping Kit helps designers prototype an app fast. It has more than 40 customisable components and templates for common mobile patterns: e-commerce, map, chat, events, onboarding, login, subscription plans, settings, search and filter, empty states and feedback.",
+      "problem": "At the start of every app project, designers rebuild the same basic screens and components before they can test an idea.",
+      "decision": {
+        "title": "Neutral blocks you can drop in and edit",
+        "text": "Every component is a simple, neutral block with properties for what to show, so it fits any idea. The templates combine them into common flows, so a first prototype can be pieced together in minutes."
+      },
+      "did": [
+        "Built more than 40 customisable components with properties.",
+        "Designed templates for e-commerce, map, chat, events and onboarding.",
+        "Designed login, subscription plans, settings, search and filter, empty state and feedback templates.",
+        "Set up the colour and text styles behind the kit."
+      ],
+      "highlights": [
+        {
+          "title": "40+ components",
+          "text": "Customisable with properties."
+        },
+        {
+          "title": "11 templates",
+          "text": "Common mobile app patterns ready to edit."
+        },
+        {
+          "title": "Fast prototypes",
+          "text": "Piece together a first prototype in minutes."
+        }
+      ],
+      "note": "Shown from the Figma file. Screens use placeholder images and sample content.",
+      "cover": "projects/mobile-ui-kit/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/mobile-ui-kit/ecommerce-wide.webp",
+          "alt": "E-commerce template: home, product, bag and checkout",
+          "size": "full"
+        },
+        {
+          "image": "projects/mobile-ui-kit/map-half.webp",
+          "alt": "Map template with listing details",
+          "size": "half"
+        },
+        {
+          "image": "projects/mobile-ui-kit/onboarding-half.webp",
+          "alt": "Onboarding template",
+          "size": "half"
+        },
+        {
+          "image": "projects/mobile-ui-kit/chat-wide.webp",
+          "alt": "Chat template: chat list and conversation",
+          "size": "full"
+        },
+        {
+          "image": "projects/mobile-ui-kit/login-wide.webp",
+          "alt": "Login template: sign in, sign up, confirmation code and log out",
+          "size": "full"
+        },
+        {
+          "image": "projects/mobile-ui-kit/events-half.webp",
+          "alt": "Events template",
+          "size": "half"
+        },
+        {
+          "image": "projects/mobile-ui-kit/settings-half.webp",
+          "alt": "Settings template",
+          "size": "half"
+        },
+        {
+          "image": "projects/mobile-ui-kit/search-wide.webp",
+          "alt": "Search and filter template",
+          "size": "full"
+        },
+        {
+          "image": "projects/mobile-ui-kit/subscription-half.webp",
+          "alt": "Subscription plans template",
+          "size": "half"
+        },
+        {
+          "image": "projects/mobile-ui-kit/feedback-half.webp",
+          "alt": "Feedback template",
+          "size": "half"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
