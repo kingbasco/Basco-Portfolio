@@ -1793,6 +1793,149 @@
       ]
     },
     {
+      "slug": "zent-brand",
+      "category": "Branding",
+      "title": "Zent Brand Guidelines",
+      "kind": "Brand guidelines",
+      "featured": true,
+      "disciplines": [
+        "Brand identity",
+        "Guidelines",
+        "Print design"
+      ],
+      "role": "Brand designer",
+      "status": "Delivered",
+      "stack": [
+        "Figma",
+        "Poppins",
+        "Proxima Nova"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0E0E11",
+        "ink": "#F4F5FA",
+        "accent": "#4A5CFF"
+      },
+      "shape": "stack",
+      "summary": "A brand guide for Zent, a commerce brand built to sell everywhere, anywhere.",
+      "overview": "Zent needed one place that shows how the brand should look everywhere it appears. The guide covers the story behind Zent, the logo and its variants, the app icon, brand colors, typography and real-world mockups such as ID cards and business cards.",
+      "problem": "Without clear rules, a young brand drifts: the logo gets stretched, the blue changes from screen to screen and every new file looks a little different.",
+      "decision": {
+        "title": "Two colors, one shape",
+        "text": "The identity rests on black and one electric blue, and on a shopping-bag mark that also works alone as the app icon. Fewer pieces make the brand easy to apply correctly."
+      },
+      "did": [
+        "Designed the Zent logo and its variants for white, black and blue backgrounds.",
+        "Designed the app icon in three colorways.",
+        "Set the brand colors with tints and shades for interfaces and print.",
+        "Chose the type system: Poppins for the web and mobile apps, Proxima Nova for the website.",
+        "Built a 16-page guidelines deck and mockups for ID cards and business cards."
+      ],
+      "highlights": [
+        {
+          "title": "Shopping-bag mark",
+          "text": "Works as the logo symbol and as the app icon."
+        },
+        {
+          "title": "Black and electric blue",
+          "text": "A short palette that is hard to get wrong."
+        },
+        {
+          "title": "Ready for print",
+          "text": "ID cards and business cards in the same system."
+        }
+      ],
+      "note": "Shown from the Figma file. The person on the ID cards is a sample photo.",
+      "cover": "projects/zent/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent/contents-wide.webp",
+          "alt": "Contents page",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/about-wide.webp",
+          "alt": "Section 01: About Zent",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/about-intro-wide.webp",
+          "alt": "What to know about Zent",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/mission-vision-wide.webp",
+          "alt": "Mission and vision",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/logo-wide.webp",
+          "alt": "Section 02: Logo",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/logo-variants-wide.webp",
+          "alt": "Logo variants on white, black and blue",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/logos-wide.webp",
+          "alt": "The Zent logo in white, blue and black",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/app-icon-wide.webp",
+          "alt": "Section 03: App icon",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/app-icon-set-wide.webp",
+          "alt": "App icon in white, black and blue",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/brand-color-wide.webp",
+          "alt": "Section 04: Brand color",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/color-palette-wide.webp",
+          "alt": "Primary colors with tints and shades",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/typography-wide.webp",
+          "alt": "Section 05: Typography",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/type-specimen-wide.webp",
+          "alt": "Poppins for the apps, Proxima Nova for the website",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/mockup-wide.webp",
+          "alt": "Section 06: Mockup",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/mockups-wide.webp",
+          "alt": "Business card and ID card mockups",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/stationery-wide.webp",
+          "alt": "ID cards and business card",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent/thank-you-wide.webp",
+          "alt": "Closing slide",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
