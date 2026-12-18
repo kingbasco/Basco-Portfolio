@@ -1309,6 +1309,185 @@
       ]
     },
     {
+      "slug": "qnduit",
+      "category": "Product",
+      "title": "Qnduit",
+      "kind": "Job marketplace",
+      "featured": true,
+      "disciplines": [
+        "UX research",
+        "Product design",
+        "UI design"
+      ],
+      "role": "Research, UX and UI design",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Survey of 185",
+        "Prototype"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0B1530",
+        "ink": "#EAF0FF",
+        "accent": "#FFC83D"
+      },
+      "shape": "bars",
+      "summary": "A job marketplace where talent gets seen and employers hire faster, shaped by 185 survey responses.",
+      "overview": "Qnduit connects skilled people with teams that are hiring. It started as research: 185 responses on where job seekers get stuck. That research shaped the product: a public website, separate dashboards for talent and employers, job search, messaging and interviews, an admin panel and QnduitAI, which rewrites a CV for a specific role.",
+      "problem": "Job seekers send the same CV everywhere and hear nothing back. Employers wade through applications that don't fit. There were many feature ideas and no evidence about which mattered most.",
+      "decision": {
+        "title": "Let research rank the roadmap",
+        "text": "Survey demand and written feedback decided what came first: getting seen by employers and tailoring a CV to each role. That is why the homepage leads with talent profiles and QnduitAI gets its own page."
+      },
+      "did": [
+        "Analysed 185 survey responses: segments, pain points, feature demand and willingness to pay.",
+        "Designed the public website: home, For Talent, For Employers, pricing, how it works, about, contact, blog and legal pages.",
+        "Designed separate sign-up and onboarding for talent and employers, including skills and resume upload.",
+        "Designed the employer dashboard: post jobs, review applicants, schedule interviews, message talent and manage plans.",
+        "Designed the talent dashboard: applied and saved jobs, profile, resumes, alerts and messages.",
+        "Designed QnduitAI CV Rewrite for desktop and mobile, and the admin panel."
+      ],
+      "highlights": [
+        {
+          "title": "Two sides, one product",
+          "text": "Talent and employers get their own path from sign-up to dashboard."
+        },
+        {
+          "title": "QnduitAI",
+          "text": "Upload a CV and a job description; get a tailored CV to review."
+        },
+        {
+          "title": "Research first",
+          "text": "185 responses decided what to build first."
+        },
+        {
+          "title": "Clickable prototype",
+          "text": "The whole website can be tried in Figma."
+        }
+      ],
+      "note": "Design and research work, shown from the Figma file with sample content. Names and photos are placeholders.",
+      "gallery": [
+        {
+          "image": "projects/qnduit/home-full.jpg",
+          "alt": "The full Qnduit homepage, from hero to footer",
+          "size": "page"
+        },
+        {
+          "image": "projects/qnduit/candidate-dashboard-wide.webp",
+          "alt": "Talent dashboard: applied jobs, profile views and notifications",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/jobs-wide.webp",
+          "alt": "Job search with filters for category, type, salary and experience",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/job-detail-wide.webp",
+          "alt": "A job listing with the full description and company details",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/employer-signup-half.webp",
+          "alt": "Employer sign up",
+          "size": "half"
+        },
+        {
+          "image": "projects/qnduit/talent-skills-half.webp",
+          "alt": "Talent onboarding: upload a resume and add skills",
+          "size": "half"
+        },
+        {
+          "image": "projects/qnduit/for-talent-full.jpg",
+          "alt": "The full For Talent page",
+          "size": "page"
+        },
+        {
+          "image": "projects/qnduit/post-job-wide.webp",
+          "alt": "Posting a new job",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/applicants-wide.webp",
+          "alt": "Reviewing applicants for a job",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/messages-wide.webp",
+          "alt": "Messages between employers and talent",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/meetings-wide.webp",
+          "alt": "Scheduled interviews and meetings",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/for-employers-full.jpg",
+          "alt": "The full For Employers page",
+          "size": "page"
+        },
+        {
+          "image": "projects/qnduit/candidate-profile-wide.webp",
+          "alt": "A talent profile as employers see it",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/packages-wide.webp",
+          "alt": "Employer plans: Bronze, Silver and Platinum",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/qnduit-ai-full.jpg",
+          "alt": "QnduitAI: rewrite a CV for a specific role, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/qnduit/qnduit-ai-mobile-wide.webp",
+          "alt": "QnduitAI CV Rewrite on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/pricing-full.jpg",
+          "alt": "The full Pricing page for employers and talent",
+          "size": "page"
+        },
+        {
+          "image": "projects/qnduit/admin-dashboard-wide.webp",
+          "alt": "Admin dashboard: jobs, employers, reviews and notifications",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/admin-users-wide.webp",
+          "alt": "Admin: subscriptions and plans",
+          "size": "full"
+        },
+        {
+          "image": "projects/qnduit/how-it-works-full.jpg",
+          "alt": "The full How It Works page",
+          "size": "page"
+        },
+        {
+          "image": "projects/qnduit/blog-full.jpg",
+          "alt": "The Qnduit blog",
+          "size": "page"
+        },
+        {
+          "image": "projects/qnduit/article-full.jpg",
+          "alt": "A blog article page",
+          "size": "page"
+        },
+        {
+          "image": "projects/qnduit/about-full.jpg",
+          "alt": "The full About page",
+          "size": "page"
+        }
+      ],
+      "prototype": "https://www.figma.com/proto/WYxxB8qhuJaOox2EZlFIW5/Qnduit?node-id=142-2158&starting-point-node-id=142%3A2158",
+      "cover": "projects/qnduit/employer-dashboard-wide.webp"
+    },
+    {
       "slug": "apply-flow",
       "category": "Product",
       "title": "Apply Flow",
@@ -1900,77 +2079,6 @@
         }
       ],
       "cover": "projects/hertisan/cover.webp"
-    },
-    {
-      "slug": "qnduit",
-      "category": "Research",
-      "title": "Qnduit",
-      "kind": "Product research",
-      "featured": false,
-      "disciplines": [
-        "Product strategy",
-        "UX research"
-      ],
-      "role": "Research and product direction",
-      "status": "Research",
-      "stack": [
-        "Survey of 185",
-        "Synthesis"
-      ],
-      "links": [],
-      "palette": {
-        "bg": "#1238A8",
-        "ink": "#E9F0FF",
-        "accent": "#7FB2FF"
-      },
-      "shape": "bars",
-      "summary": "185 survey responses turned into a clear view of where job seekers get stuck.",
-      "overview": "Qnduit is a career technology concept explored through research. The study gathered 185 responses on job search friction, user segments, feature demand, willingness to pay and recurring themes.",
-      "problem": "Plenty of feature ideas (CV tailoring, cover letters, interview prep, tracking) and no evidence about which mattered most.",
-      "decision": {
-        "title": "Let research rank the roadmap",
-        "text": "Demand data and written feedback were combined into product recommendations, so features were ranked by real friction rather than by what was easiest to build."
-      },
-      "did": [
-        "Analysed survey data and written feedback.",
-        "Identified user segments and pain points.",
-        "Assessed feature demand and willingness to pay.",
-        "Turned findings into product recommendations."
-      ],
-      "highlights": [
-        {
-          "title": "Areas explored",
-          "text": "CV tailoring, cover letters, interview prep, application tracking, portfolio pages, employer matching and skills gaps."
-        }
-      ],
-      "note": "Research and strategy work. It does not claim the full product was built.",
-      "gallery": [
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        }
-      ]
     },
     {
       "slug": "vephla-report-agent",
