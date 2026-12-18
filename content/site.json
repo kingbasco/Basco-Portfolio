@@ -1181,16 +1181,6 @@
           "image": "projects/getmontra-admin/signin-wide.webp",
           "alt": "Sign in to the Montra workspace",
           "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/mobile-command-half.webp",
-          "alt": "Command Center on mobile",
-          "size": "half"
-        },
-        {
-          "image": "projects/getmontra-admin/mobile-analytics-half.webp",
-          "alt": "Analytics on mobile",
-          "size": "half"
         }
       ]
     },
@@ -2257,6 +2247,6 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-11T21:27:46.482Z"
+    "updatedAt": "2026-12-18T08:39:19.508Z"
   }
 }
