@@ -2574,6 +2574,103 @@
       ]
     },
     {
+      "slug": "grasy",
+      "category": "Product",
+      "title": "Grasy Digital Marketing Agency",
+      "kind": "Agency landing page",
+      "featured": true,
+      "disciplines": [
+        "Web design",
+        "Landing page",
+        "UI design"
+      ],
+      "role": "Web designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Desktop web"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#1F3D2B",
+        "ink": "#F3F9EC",
+        "accent": "#C6F432"
+      },
+      "shape": "half",
+      "summary": "A landing page for a digital marketing agency that leads with results.",
+      "overview": "Grasy is a landing page for a digital marketing agency. It covers the agency's offer, why clients choose it, its results, services, team and a newsletter sign up, ending in a full footer.",
+      "problem": "Marketing agencies all promise growth. Visitors need proof and a clear offer within a few seconds, or they leave.",
+      "decision": {
+        "title": "Put the proof up front",
+        "text": "The hero carries a client rating card and growth numbers next to the headline, so proof sits beside the promise. A deep green and lime palette gives the agency a fresh, confident look that stands apart from the usual blue."
+      },
+      "did": [
+        "Designed the hero with the headline, calls to action, a rating card and growth stats.",
+        "Designed the partner logos, about and features sections.",
+        "Designed the achievement stats and the services section with an accordion.",
+        "Designed the team section, newsletter sign up and footer.",
+        "Presented the page in a laptop mockup."
+      ],
+      "highlights": [
+        {
+          "title": "Proof first",
+          "text": "Ratings and numbers sit beside the headline."
+        },
+        {
+          "title": "Full page",
+          "text": "Nine sections, from hero to footer."
+        },
+        {
+          "title": "Fresh palette",
+          "text": "Deep green and lime instead of agency blue."
+        }
+      ],
+      "note": "Shown from the Figma file with placeholder copy and sample numbers.",
+      "cover": "projects/grasy/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/grasy/home-full.jpg",
+          "alt": "The full Grasy landing page, from hero to footer",
+          "size": "page"
+        },
+        {
+          "image": "projects/grasy/hero-wide.webp",
+          "alt": "Hero with headline, client rating card and growth stats",
+          "size": "full"
+        },
+        {
+          "image": "projects/grasy/about-wide.webp",
+          "alt": "About section with three reasons to choose the agency",
+          "size": "full"
+        },
+        {
+          "image": "projects/grasy/features-wide.webp",
+          "alt": "What makes the agency stand out",
+          "size": "full"
+        },
+        {
+          "image": "projects/grasy/results-wide.webp",
+          "alt": "Achievement stats",
+          "size": "full"
+        },
+        {
+          "image": "projects/grasy/services-wide.webp",
+          "alt": "Services with strategy highlights and an accordion of SEO services",
+          "size": "full"
+        },
+        {
+          "image": "projects/grasy/team-wide.webp",
+          "alt": "Team members with roles and social links",
+          "size": "full"
+        },
+        {
+          "image": "projects/grasy/newsletter-wide.webp",
+          "alt": "Newsletter sign up and footer",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "vephla-uni-revamp",
       "category": "Product",
       "title": "Vephla University Website Revamp",
