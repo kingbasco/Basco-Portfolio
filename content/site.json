@@ -719,9 +719,9 @@
         }
       ],
       "palette": {
-        "bg": "#0F1A14",
-        "ink": "#E6F5EA",
-        "accent": "#B9F27C"
+        "bg": "#10204F",
+        "ink": "#E8EEFF",
+        "accent": "#B4E94C"
       },
       "shape": "bars",
       "summary": "A money workspace that turns bank data into calm, readable decisions.",
@@ -759,34 +759,45 @@
           "text": "Ask about your own money in plain language."
         }
       ],
-      "note": "Statement import, test payment plans and parts of the AI integration ran in a test environment. The public site may differ.",
+      "note": "Statement import, test payment plans and parts of the AI integration ran in a test environment. The public site may differ. Screens are shown from the Figma design with sample data.",
       "gallery": [
         {
-          "image": "",
-          "alt": "",
-          "size": "full"
+          "image": "projects/getmontra/landing-full.jpg",
+          "alt": "The full Montra landing page, from hero to footer",
+          "size": "page"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/getmontra/mobile-light-half.webp",
+          "alt": "Montra dashboard on mobile, light theme",
           "size": "half"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/getmontra/mobile-dark-half.webp",
+          "alt": "Montra dashboard on mobile, dark theme",
           "size": "half"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/getmontra/ai-wide.webp",
+          "alt": "Montra AI: conversations, a plain-language prompt box and quick prompts for spending, budgets and goals",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/getmontra/reports-wide.webp",
+          "alt": "Reports: monthly income, expenses, net savings, daily cash flow and expense mix",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/calendar-wide.webp",
+          "alt": "Money Calendar: expected income and expenses by day, with the upcoming schedule",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra/dashboard-dark-wide.webp",
+          "alt": "Montra dashboard in dark mode",
           "size": "full"
         }
-      ]
+      ],
+      "cover": "projects/getmontra/dashboard-wide.webp"
     },
     {
       "slug": "apply-flow",
