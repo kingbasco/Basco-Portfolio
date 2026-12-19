@@ -4,7 +4,7 @@ import { ArrowUpRightIcon, CheckIcon, LinkSimpleIcon, AsteriskIcon, ArrowsOutIco
 import { Lightbox, type LightboxItem } from "./components/Lightbox";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { BtnInner, Roll, WaveLines } from "./components/fx";
 import { Poster } from "./components/Poster";
 import {
@@ -195,37 +195,80 @@ function BlogTeaser() {
 
 /* ---------- Works ---------- */
 
-const categories = ["All", "Product", "Ecommerce", "Branding", "Motion", "Research"] as const;
-type Cat = (typeof categories)[number];
+const trackSlug: Record<Project["category"], string> = { "Product design": "product-design", "Web development": "web-development", "Branding & graphics": "branding" };
+const fallbackTracks: { category: Project["category"]; title: string; text: string }[] = [
+  { category: "Product design", title: "Product & UI design", text: "" },
+  { category: "Web development", title: "Web development", text: "" },
+  { category: "Branding & graphics", title: "Branding & graphics", text: "" },
+];
+
+function WorkGrid({ list }: { list: Project[] }) {
+  return (
+    <motion.div layout className="grid gap-8 md:grid-cols-2">
+      <AnimatePresence mode="popLayout">
+        {list.map((p, i) => (
+          <motion.div
+            key={p.slug}
+            layout
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            exit={{ opacity: 0, scale: 0.94 }}
+            transition={{ duration: 0.8, delay: (i % 2) * 0.1, ease }}
+          >
+            <ProjectCard p={p} />
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
+function TrackHead({ title, text, count }: { title: string; text?: string; count: number }) {
+  return (
+    <div className="mb-10 max-w-[65ch]">
+      <h2 className="h2">
+        {title} <span className="align-super font-display text-base font-medium text-muted">{count}</span>
+      </h2>
+      {text && <p className="mt-4 text-muted">{text}</p>}
+    </div>
+  );
+}
 
 export function WorkPage() {
-  const [cat, setCat] = useState<Cat>("All");
-  useTitle(`Works, ${site.name}`);
-  const list = projects.filter((p) => cat === "All" || p.category === cat);
+  const tracks = (content.pages.work.tracks?.length ? content.pages.work.tracks : fallbackTracks).filter((t) => projects.some((p) => p.category === t.category));
+  const [params, setParams] = useSearchParams();
+  const active = tracks.find((t) => trackSlug[t.category] === params.get("group"));
+  const label = (t: (typeof tracks)[number]) => `${t.title} (${projects.filter((p) => p.category === t.category).length})`;
+  const options = [`All (${projects.length})`, ...tracks.map(label)];
+  const value = active ? label(active) : options[0];
+  const pick = (o: string) => {
+    const t = tracks.find((x) => label(x) === o);
+    setParams(t ? { group: trackSlug[t.category] } : {}, { replace: true });
+  };
+  useTitle(active ? `${active.title} Works, ${site.name}` : `Works, ${site.name}`);
   return (
     <>
       <PageTitle crumb={[{ label: "Works" }]} title={content.pages.work.title} />
       <section className="frame">
         <div className="rule band py-[60px]">
-          <Filters options={[...categories]} value={cat} onChange={setCat} />
-          <motion.div layout className="mt-8 grid gap-8 md:grid-cols-2">
-            <AnimatePresence mode="popLayout">
-              {list.map((p, i) => (
-                <motion.div
-                  key={p.slug}
-                  layout
-                  initial={{ opacity: 0, y: 60 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.8, delay: (i % 2) * 0.1, ease }}
-                >
-                  <ProjectCard p={p} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-          {list.length === 0 && <p className="mt-10 text-muted">Nothing in this category yet.</p>}
+          <Filters options={options} value={value} onChange={pick} />
+          {active ? (
+            <div className="mt-14">
+              <TrackHead title={active.title} text={active.text} count={projects.filter((p) => p.category === active.category).length} />
+              <WorkGrid list={projects.filter((p) => p.category === active.category)} />
+            </div>
+          ) : (
+            tracks.map((t) => {
+              const list = projects.filter((p) => p.category === t.category);
+              return (
+                <div key={t.category} id={trackSlug[t.category]} className="mt-20 scroll-mt-28 first-of-type:mt-14">
+                  <TrackHead title={t.title} text={t.text} count={list.length} />
+                  <WorkGrid list={list} />
+                </div>
+              );
+            })
+          )}
         </div>
       </section>
     </>

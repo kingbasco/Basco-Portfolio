@@ -24,7 +24,7 @@ export interface ProjectLink {
 export interface Project {
   slug: string;
   /** used by the filter on the Work page */
-  category: "Product" | "Ecommerce" | "Branding" | "Motion" | "Research";
+  category: "Product design" | "Web development" | "Branding & graphics";
   title: string;
   kind: string;
   featured: boolean;
@@ -185,7 +185,7 @@ export interface SiteContent {
   };
   social: { label: string; url: string; icon: string }[];
   pages: {
-    work: { title: string };
+    work: { title: string; tracks?: { category: Project["category"]; title: string; text: string }[] };
     about: { title: string; paragraphs: string[]; resume: string; contact: string; badge: string };
     blog: { title: string };
     contact: { title: string; intro: string; button: string; sent: string; hellos: string[] };

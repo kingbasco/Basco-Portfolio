@@ -527,7 +527,24 @@
   ],
   "pages": {
     "work": {
-      "title": "Works Crafted with Purpose"
+      "title": "Works Crafted with Purpose",
+      "tracks": [
+        {
+          "category": "Product design",
+          "title": "Product & UI design",
+          "text": "Apps, dashboards and websites designed in Figma, from research and flows to finished screens and prototypes."
+        },
+        {
+          "category": "Web development",
+          "title": "Web development",
+          "text": "Products I designed and built in code, live on the web with real users."
+        },
+        {
+          "category": "Branding & graphics",
+          "title": "Branding & graphics",
+          "text": "Brand identities, guidelines, campaigns and social media graphics."
+        }
+      ]
     },
     "about": {
       "title": "Hi, I’m Cyril. Most people call me Basco.",
@@ -593,7 +610,7 @@
   "projects": [
     {
       "slug": "daily-steeze",
-      "category": "Ecommerce",
+      "category": "Web development",
       "title": "Daily Steeze",
       "kind": "Fashion ecommerce",
       "featured": true,
@@ -695,7 +712,7 @@
     },
     {
       "slug": "getmontra",
-      "category": "Product",
+      "category": "Web development",
       "title": "GetMontra",
       "kind": "Website and web app",
       "featured": true,
@@ -862,7 +879,7 @@
       "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=272-46626&starting-point-node-id=272%3A46626"
     },
     {
-      "category": "Product",
+      "category": "Web development",
       "featured": false,
       "links": [
         {
@@ -955,7 +972,7 @@
     },
     {
       "slug": "montra-app",
-      "category": "Product",
+      "category": "Web development",
       "title": "Montra for Android",
       "kind": "Mobile app",
       "featured": true,
@@ -1052,7 +1069,7 @@
       ]
     },
     {
-      "category": "Product",
+      "category": "Web development",
       "featured": false,
       "links": [
         {
@@ -1185,7 +1202,7 @@
       ]
     },
     {
-      "category": "Product",
+      "category": "Web development",
       "featured": false,
       "links": [
         {
@@ -1310,7 +1327,7 @@
     },
     {
       "slug": "montraparse",
-      "category": "Product",
+      "category": "Product design",
       "title": "MontraParse",
       "kind": "Bank statement parsing platform",
       "featured": true,
@@ -1465,7 +1482,7 @@
     },
     {
       "slug": "qnduit",
-      "category": "Product",
+      "category": "Product design",
       "title": "Qnduit",
       "kind": "Job marketplace",
       "featured": true,
@@ -1644,7 +1661,7 @@
     },
     {
       "slug": "apply-flow",
-      "category": "Product",
+      "category": "Web development",
       "title": "Apply Flow",
       "kind": "Education platform",
       "featured": true,
@@ -1776,7 +1793,7 @@
     },
     {
       "slug": "creator-os",
-      "category": "Motion",
+      "category": "Web development",
       "title": "Creator OS",
       "kind": "Video system",
       "featured": true,
@@ -1865,7 +1882,7 @@
     },
     {
       "slug": "innovborders",
-      "category": "Branding",
+      "category": "Branding & graphics",
       "title": "InnovBorders",
       "kind": "Brand campaigns",
       "featured": true,
@@ -1949,7 +1966,7 @@
     },
     {
       "slug": "zent-brand",
-      "category": "Branding",
+      "category": "Branding & graphics",
       "title": "Zent Brand Guidelines",
       "kind": "Brand guidelines",
       "featured": true,
@@ -2092,7 +2109,7 @@
     },
     {
       "slug": "solstice",
-      "category": "Branding",
+      "category": "Branding & graphics",
       "title": "Solstice",
       "kind": "Social media graphics and web design",
       "featured": true,
@@ -2214,7 +2231,7 @@
     },
     {
       "slug": "pea-agency",
-      "category": "Product",
+      "category": "Product design",
       "title": "PEA Agency",
       "kind": "Agency website",
       "featured": true,
@@ -2335,7 +2352,7 @@
     },
     {
       "slug": "ksu-lms",
-      "category": "Product",
+      "category": "Product design",
       "title": "KSU Learning Management System",
       "kind": "Learning management system",
       "featured": true,
@@ -2472,7 +2489,7 @@
     },
     {
       "slug": "devfest-akure-24",
-      "category": "Branding",
+      "category": "Branding & graphics",
       "title": "DevFest Akure 2024",
       "kind": "Event social media graphics",
       "featured": true,
@@ -2649,7 +2666,7 @@
     },
     {
       "slug": "gamer-benefits",
-      "category": "Branding",
+      "category": "Branding & graphics",
       "title": "E-Constellation Gamer Benefits",
       "kind": "Community social media graphics",
       "featured": false,
@@ -2784,7 +2801,7 @@
     },
     {
       "slug": "seedworld-spaces",
-      "category": "Branding",
+      "category": "Branding & graphics",
       "title": "Seedworld Twitter Spaces",
       "kind": "Event social media graphics",
       "featured": false,
@@ -2869,7 +2886,7 @@
     },
     {
       "slug": "taskest",
-      "category": "Product",
+      "category": "Product design",
       "title": "Taskest Task Management Dashboard",
       "kind": "Dashboard UI kit",
       "featured": false,
@@ -2950,7 +2967,7 @@
     },
     {
       "slug": "grasy",
-      "category": "Product",
+      "category": "Product design",
       "title": "Grasy Digital Marketing Agency",
       "kind": "Agency landing page",
       "featured": true,
@@ -3047,7 +3064,7 @@
     },
     {
       "slug": "idealya",
-      "category": "Product",
+      "category": "Product design",
       "title": "Idealya Fitness Dashboard",
       "kind": "Gym and fitness dashboard",
       "featured": false,
@@ -3132,7 +3149,7 @@
     },
     {
       "slug": "emmy-portfolio",
-      "category": "Product",
+      "category": "Product design",
       "title": "Emmy Portfolio Website",
       "kind": "Developer portfolio website",
       "featured": false,
@@ -3229,7 +3246,7 @@
     },
     {
       "slug": "mobile-ui-kit",
-      "category": "Product",
+      "category": "Product design",
       "title": "Mobile Apps Prototyping Kit",
       "kind": "Mobile UI kit",
       "featured": false,
@@ -3335,7 +3352,7 @@
     },
     {
       "slug": "vephla-group",
-      "category": "Product",
+      "category": "Product design",
       "title": "Vephla Group Website",
       "kind": "Corporate website",
       "featured": true,
@@ -3457,7 +3474,7 @@
     },
     {
       "slug": "vephla-uni-revamp",
-      "category": "Product",
+      "category": "Product design",
       "title": "Vephla University Website Revamp",
       "kind": "Education website",
       "featured": true,
@@ -3572,7 +3589,7 @@
     },
     {
       "slug": "vephla-university",
-      "category": "Branding",
+      "category": "Branding & graphics",
       "title": "Vephla University",
       "kind": "Education comms",
       "featured": true,
@@ -3652,7 +3669,7 @@
     },
     {
       "slug": "hertisan",
-      "category": "Product",
+      "category": "Product design",
       "title": "EC Africa / HERTISAN",
       "kind": "Community programmes",
       "featured": false,
@@ -3745,7 +3762,7 @@
     },
     {
       "slug": "career-move-strategy",
-      "category": "Branding",
+      "category": "Branding & graphics",
       "title": "Career Move Strategy",
       "kind": "Brand identity",
       "featured": false,
@@ -3810,7 +3827,7 @@
     },
     {
       "slug": "morent-car-rent",
-      "category": "Product",
+      "category": "Product design",
       "title": "Morent Car Rent (Design Study)",
       "kind": "Car rental website and dashboard study",
       "featured": false,
