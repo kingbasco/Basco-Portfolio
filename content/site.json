@@ -876,7 +876,8 @@
         }
       ],
       "cover": "projects/getmontra/dashboard-wide.webp",
-      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=272-46626&starting-point-node-id=272%3A46626"
+      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=272-46626&starting-point-node-id=272%3A46626",
+      "family": "GetMontra"
     },
     {
       "category": "Web development",
@@ -968,7 +969,8 @@
           "alt": "Home, dashboard preview and Money Notes on tablet",
           "size": "full"
         }
-      ]
+      ],
+      "family": "GetMontra"
     },
     {
       "slug": "montra-app",
@@ -1066,7 +1068,8 @@
           "alt": "The app in dark mode: dashboard, transactions, budgets and reports",
           "size": "full"
         }
-      ]
+      ],
+      "family": "GetMontra"
     },
     {
       "category": "Web development",
@@ -1199,7 +1202,8 @@
           "alt": "Sign in to the Montra workspace",
           "size": "full"
         }
-      ]
+      ],
+      "family": "GetMontra"
     },
     {
       "category": "Web development",
@@ -1323,7 +1327,8 @@
           "alt": "Money Notes library on mobile",
           "size": "half"
         }
-      ]
+      ],
+      "family": "GetMontra"
     },
     {
       "slug": "montraparse",

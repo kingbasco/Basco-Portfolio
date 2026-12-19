@@ -27,6 +27,7 @@ import { Centred, DotTitle, Stagger } from "./components/Motion";
 import { sendMessage } from "./lib/contact";
 import { asset, content, posts, projects, site } from "./content";
 import type { GalleryImage, Post, Project, Reel } from "./types";
+import { collapse, familyOf, nextWorks } from "./lib/family";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 /* A post's cover: its own image, or the poster of the project it is linked to. */
@@ -148,7 +149,7 @@ function ProjectCard({ p }: { p: Project }) {
       </div>
       <div className="flex items-center justify-between gap-4 pt-6">
         <h3 className="h3 transition-colors duration-500 group-hover:text-purple-ink">{p.title}</h3>
-        <p className="shrink-0 font-display text-sm font-medium transition-colors duration-500 group-hover:text-purple-ink">/ {p.category}</p>
+        <p className="shrink-0 text-right font-display text-sm font-medium transition-colors duration-500 group-hover:text-purple-ink">/ {p.category}{p.family && familyOf(p).length > 1 && <span className="block">{familyOf(p).length} parts</span>}</p>
       </div>
     </Link>
     </Centred>
@@ -239,8 +240,9 @@ export function WorkPage() {
   const tracks = (content.pages.work.tracks?.length ? content.pages.work.tracks : fallbackTracks).filter((t) => projects.some((p) => p.category === t.category));
   const [params, setParams] = useSearchParams();
   const active = tracks.find((t) => trackSlug[t.category] === params.get("group"));
-  const label = (t: (typeof tracks)[number]) => `${t.title} (${projects.filter((p) => p.category === t.category).length})`;
-  const options = [`All (${projects.length})`, ...tracks.map(label)];
+  const shown = collapse(projects);
+  const label = (t: (typeof tracks)[number]) => `${t.title} (${shown.filter((p) => p.category === t.category).length})`;
+  const options = [`All (${shown.length})`, ...tracks.map(label)];
   const value = active ? label(active) : options[0];
   const pick = (o: string) => {
     const t = tracks.find((x) => label(x) === o);
@@ -255,12 +257,12 @@ export function WorkPage() {
           <Filters options={options} value={value} onChange={pick} />
           {active ? (
             <div className="mt-14">
-              <TrackHead title={active.title} text={active.text} count={projects.filter((p) => p.category === active.category).length} />
-              <WorkGrid list={projects.filter((p) => p.category === active.category)} />
+              <TrackHead title={active.title} text={active.text} count={shown.filter((p) => p.category === active.category).length} />
+              <WorkGrid list={shown.filter((p) => p.category === active.category)} />
             </div>
           ) : (
             tracks.map((t) => {
-              const list = projects.filter((p) => p.category === t.category);
+              const list = shown.filter((p) => p.category === t.category);
               return (
                 <div key={t.category} id={trackSlug[t.category]} className="mt-20 scroll-mt-28 first-of-type:mt-14">
                   <TrackHead title={t.title} text={t.text} count={list.length} />
@@ -463,7 +465,8 @@ export function CaseStudyPage() {
   useEffect(() => setViewer(null), [slug]);
   if (!project) return <NotFoundPage />;
 
-  const others = projects.filter((p) => p.slug !== project.slug && p.featured).slice(0, 2);
+  const others = nextWorks(project);
+  const series = familyOf(project);
   const site_ = project.links[0];
   const shots: LightboxItem[] = [
     ...(project.cover ? [{ src: asset(project.cover), alt: `${project.title} cover` }] : []),
@@ -611,10 +614,38 @@ export function CaseStudyPage() {
         </div>
       </section>
 
+      {series.length > 1 && (
+        <section className="frame">
+          <div className="rule px-4 py-[72px] md:px-8">
+            <h2 className="h3 mb-8">More of {project.family}</h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {series.map((s) => {
+                const here = s.slug === project.slug;
+                return (
+                  <Link
+                    key={s.slug}
+                    to={`/work/${s.slug}`}
+                    aria-current={here ? "page" : undefined}
+                    className={`group block p-3 transition-colors duration-300 ${here ? "bg-purple text-purple-ink" : "bg-paper-2 hover:bg-card"}`}
+                  >
+                    <div className="aspect-[1.89] overflow-hidden">
+                      <Poster title={s.title} kind={s.kind} palette={s.palette} shape={s.shape} cover={s.cover} />
+                    </div>
+                    <p className="mt-3 font-display text-[15px] font-medium leading-snug">{s.title.replace(new RegExp(`^${project.family}\\s*`, "i"), "") || s.title}</p>
+                    <p className={`text-[13px] ${here ? "" : "text-muted"}`}>{here ? "You are here" : s.kind}</p>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="frame">
         <div className="rule px-4 py-[84px] md:px-8">
-          <div className="mb-10 flex justify-end">
-            <Link to="/work" className="link-arrow"><span>All Work</span><span><ArrowUpRightIcon size={18} aria-hidden="true" /></span></Link>
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
+            <h2 className="h3">More work</h2>
+            <Link to={`/work?group=${({ "Product design": "product-design", "Web development": "web-development", "Branding & graphics": "branding" } as const)[project.category]}`} className="link-arrow"><span>All {project.category} work</span><span><ArrowUpRightIcon size={18} aria-hidden="true" /></span></Link>
           </div>
           <div className="grid gap-8 md:grid-cols-2">{others.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
         </div>

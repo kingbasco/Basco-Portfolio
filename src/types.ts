@@ -50,6 +50,8 @@ export interface Project {
   /** optional client quote shown near the end of the case study */
   quote?: { text: string; name: string; role: string; photo?: string };
   note?: string;
+  /** series name; works with the same name show as one card on the Works page */
+  family?: string;
 }
 
 export interface Reel {
