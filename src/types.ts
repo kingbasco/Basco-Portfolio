@@ -45,6 +45,8 @@ export interface Project {
   highlights: Highlight[];
   /** case study images, in order. Two "half" images in a row sit side by side. */
   gallery?: GalleryImage[];
+  /** optional videos shown as a grid of players after the gallery */
+  videos?: { src: string; poster?: string; title: string; label?: string }[];
   /** optional Figma prototype or design link, embedded after the gallery */
   prototype?: string;
   /** optional client quote shown near the end of the case study */

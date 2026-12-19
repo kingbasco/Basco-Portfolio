@@ -407,7 +407,9 @@
           "bg": "#1B1030",
           "ink": "#F3EEFF",
           "accent": "#FF8A3D"
-        }
+        },
+        "video": "projects/creator-os/v09.mp4",
+        "poster": "projects/creator-os/v09-poster.webp"
       },
       {
         "title": "Advocacy & training",
@@ -1821,23 +1823,23 @@
         }
       ],
       "palette": {
-        "bg": "#1B1030",
-        "ink": "#F3EEFF",
-        "accent": "#FF8A3D"
+        "bg": "#E4E4F6",
+        "ink": "#1B1B3A",
+        "accent": "#5B5BD6"
       },
       "shape": "split",
-      "summary": "Video built like software: animated components, composed scene by scene.",
-      "overview": "Creator OS is a production system built on React and Remotion. It brings reusable animated components, scene-based composition, rendering and voice pipelines into one repeatable way of making videos.",
+      "summary": "Video built like software: a 12-episode series of motion explainers rendered from React.",
+      "overview": "Creator OS is a production system built on React and Remotion. It brings reusable animated components, scene-based composition, rendering and voice pipelines into one repeatable way of making videos. I used it to make a 12-episode series of 60 to 90 second vertical explainers on vibe coding and AI coding tools, planned in a content calendar and rendered in 4K.",
       "problem": "Every new video started from an empty timeline. Good motion ideas were rebuilt from scratch instead of reused.",
       "decision": {
         "title": "Scenes are components",
         "text": "A video is a sequence of scenes, and each scene is built from components with props. Change the copy or the brand colour, render again, and the motion stays consistent."
       },
       "did": [
-        "Built reusable animated components for titles, captions and product shots.",
-        "Structured videos as scene-based compositions.",
-        "Set up rendering and voice pipelines.",
-        "Rendered a multi-scene vertical video to prove the workflow."
+        "Built reusable animated components for titles, captions, diagrams and UI shots.",
+        "Structured each episode as a scene-based composition from a script and motion brief.",
+        "Set up rendering, voice timing and delivery to Google Drive.",
+        "Produced a 12-episode series of vertical explainers rendered in 4K."
       ],
       "highlights": [
         {
@@ -1859,31 +1861,56 @@
       ],
       "gallery": [
         {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
+          "image": "projects/creator-os/episodes-wide.webp",
+          "alt": "Frames from four Creator OS episodes",
           "size": "full"
         }
-      ]
+      ],
+      "videos": [
+        {
+          "src": "projects/creator-os/v01.mp4",
+          "poster": "projects/creator-os/v01-poster.webp",
+          "title": "Vibe Coding Isn’t Magic: Here’s What You’re Actually Doing",
+          "label": "Episode 1"
+        },
+        {
+          "src": "projects/creator-os/v07.mp4",
+          "poster": "projects/creator-os/v07-poster.webp",
+          "title": "What Should AI Do, and What Should You Still Review?",
+          "label": "Episode 7"
+        },
+        {
+          "src": "projects/creator-os/v08.mp4",
+          "poster": "projects/creator-os/v08-poster.webp",
+          "title": "Supabase for Vibe Coders: Database, Auth and Storage in One Flow",
+          "label": "Episode 8"
+        },
+        {
+          "src": "projects/creator-os/v09.mp4",
+          "poster": "projects/creator-os/v09-poster.webp",
+          "title": "Row Level Security: The Setting That Protects Your Users’ Data",
+          "label": "Episode 9"
+        },
+        {
+          "src": "projects/creator-os/v10.mp4",
+          "poster": "projects/creator-os/v10-poster.webp",
+          "title": "One Agent or Many? How Multi-Agent Coding Actually Works",
+          "label": "Episode 10"
+        },
+        {
+          "src": "projects/creator-os/v11.mp4",
+          "poster": "projects/creator-os/v11-poster.webp",
+          "title": "Plan, Code, Test, Review: A Better Vibe-Coding Loop",
+          "label": "Episode 11"
+        },
+        {
+          "src": "projects/creator-os/v12.mp4",
+          "poster": "projects/creator-os/v12-poster.webp",
+          "title": "Coding Tools Are Becoming Agents, Not Autocomplete",
+          "label": "Episode 12"
+        }
+      ],
+      "cover": "projects/creator-os/cover-wide.webp"
     },
     {
       "slug": "innovborders",

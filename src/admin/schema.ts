@@ -487,6 +487,12 @@ export const sections: Section[] = [
           { type: "image", key: "image", label: "Image" },
           { type: "text", key: "alt", label: "Describe the image (for screen readers)", wide: true },
         ], itemLabel: (v) => `${v.size === "half" ? "Half width" : "Full width"}${v.image ? "" : " (placeholder)"}`, newItem: () => ({ size: "full", image: "", alt: "" }) },
+        { type: "repeat", key: "videos", label: "Videos (optional)", help: "Shown as players after the images. MP4, about 3–10 MB each works best.", fields: [
+          { type: "text", key: "title", label: "Title" },
+          { type: "text", key: "label", label: "Small label", help: "e.g. Episode 7" },
+          { type: "media", key: "src", label: "Video file" },
+          { type: "image", key: "poster", label: "Still shown before it plays" },
+        ], itemLabel: (v) => v.title || "Video", newItem: () => ({ title: "", label: "", src: "", poster: "" }) },
         { type: "text", key: "prototype", label: "Figma prototype link (optional)", wide: true, help: "Paste a Figma prototype or design link to embed it after the images. In Figma, set Share to “Anyone with the link can view”, or visitors see a sign-in screen." },
         { type: "group", key: "quote", label: "Client quote (optional)", help: "Shown near the end of the case study. Leave the quote empty to hide it.", fields: [
           { type: "textarea", key: "text", label: "Quote", rows: 3 },

@@ -419,6 +419,42 @@ function figmaEmbed(link: string) {
 }
 
 /* Interactive Figma prototype. Loads only when asked, so the page stays fast. */
+function VideoGrid({ project }: { project: Project }) {
+  const vids = (project.videos || []).filter((v) => v.src);
+  const box = useRef<HTMLDivElement>(null);
+  if (!vids.length) return null;
+  const only = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    box.current?.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause(); });
+  };
+  return (
+    <section className="frame">
+      <div className="rule px-4 py-[72px] md:px-8">
+        <h2 className="h3 mb-8">Watch the videos</h2>
+        <div ref={box} className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+          {vids.map((v) => (
+            <figure key={v.src} className="bg-paper-2 p-3">
+              <video
+                src={asset(v.src)}
+                poster={v.poster ? asset(v.poster) : undefined}
+                controls
+                playsInline
+                preload="none"
+                onPlay={only}
+                className="aspect-[9/16] w-full bg-ink/5 object-cover"
+                aria-label={v.title}
+              />
+              <figcaption className="pt-3">
+                {v.label && <span className="block text-[13px] text-muted">{v.label}</span>}
+                <span className="block font-display text-[15px] font-medium leading-snug">{v.title}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function PrototypeEmbed({ project }: { project: Project }) {
   const [on, setOn] = useState(false);
   const src = project.prototype ? figmaEmbed(project.prototype) : null;
@@ -565,6 +601,8 @@ export function CaseStudyPage() {
       <AnimatePresence>
         {viewer !== null && <Lightbox items={shots} index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />}
       </AnimatePresence>
+
+      <VideoGrid project={project} />
 
       <PrototypeEmbed project={project} />
 
