@@ -611,108 +611,6 @@
   },
   "projects": [
     {
-      "slug": "daily-steeze",
-      "category": "Web development",
-      "title": "Daily Steeze",
-      "kind": "Fashion ecommerce",
-      "featured": true,
-      "disciplines": [
-        "Product design",
-        "Ecommerce UX",
-        "Front-end"
-      ],
-      "role": "Storefront, staff tools and implementation",
-      "status": "Live",
-      "stack": [
-        "Next.js",
-        "Supabase",
-        "Vercel",
-        "Resend",
-        "Stripe"
-      ],
-      "links": [
-        {
-          "label": "Visit dailysteeze.com",
-          "url": "https://dailysteeze.com"
-        }
-      ],
-      "palette": {
-        "bg": "#4A2C1D",
-        "ink": "#F3E7D6",
-        "accent": "#2F6B45"
-      },
-      "shape": "stack",
-      "summary": "A fashion store built around how people spot a shirt: by its colour first.",
-      "overview": "Daily Steeze is a fashion store designed to present products clearly and keep the shopping journey short. I worked on both sides of the screen: the shopper choosing a shirt, and the team keeping its sizes in stock.",
-      "problem": "A shopper might recognise a shirt by its colour before they know its name. Hiding colours in a dropdown makes people hunt for the thing they already noticed.",
-      "decision": {
-        "title": "Colour comes first",
-        "text": "One homepage card per design, a separate card for every colourway in the shop, and a product page that opens on the colour you clicked with matching photos. That colour stays with you from the listing, through size selection, into the bag."
-      },
-      "did": [
-        "Structured discovery, categories, product pages, variants, cart and checkout.",
-        "Designed the staff side after checkout: size-level stock, shipment tracking and customer emails.",
-        "Made guest checkout show delivery totals before payment.",
-        "Turned the brand (cream, chocolate brown, a green footer, a white logo on brown) into a calm storefront."
-      ],
-      "highlights": [
-        {
-          "title": "Colourway cards",
-          "text": "Every colour gets its own card, so browsing matches how people look."
-        },
-        {
-          "title": "Opens on your colour",
-          "text": "Photos and selection stay in the colour you clicked."
-        },
-        {
-          "title": "Size-level stock",
-          "text": "Staff manage inventory per size, not per product."
-        },
-        {
-          "title": "Totals before payment",
-          "text": "Guests see delivery costs before they reach Stripe."
-        },
-        {
-          "title": "Paid-order rule",
-          "text": "A successful Stripe payment marks an order as paid, separate from the later bank payout."
-        }
-      ],
-      "note": "The paid-order rule is shown as a design requirement. Payment reconciliation was still being verified in production.",
-      "gallery": [
-        {
-          "image": "projects/daily-steeze/home-full.jpg",
-          "alt": "The full Daily Steeze home page, from hero to footer",
-          "size": "page"
-        },
-        {
-          "image": "projects/daily-steeze/listing-wide.webp",
-          "alt": "Shop All page: every colourway gets its own card, with size, colour, price and availability filters",
-          "size": "full"
-        },
-        {
-          "image": "projects/daily-steeze/product-half.webp",
-          "alt": "Product page opened on Chocolate, the colour the shopper clicked",
-          "size": "half"
-        },
-        {
-          "image": "projects/daily-steeze/bag-half.webp",
-          "alt": "Shopping bag with a free-delivery progress bar and the chosen colour and size",
-          "size": "half"
-        },
-        {
-          "image": "projects/daily-steeze/product-wide.webp",
-          "alt": "Quiet Orbit Sweatshirt in Chocolate with matching photos, colour swatches and size selection",
-          "size": "full"
-        },
-        {
-          "image": "projects/daily-steeze/checkout-wide.webp",
-          "alt": "Guest checkout showing the order summary and shipping before payment",
-          "size": "full"
-        }
-      ],
-      "cover": "projects/daily-steeze/home-wide.webp"
-    },
-    {
       "slug": "getmontra",
       "category": "Web development",
       "title": "GetMontra",
@@ -882,610 +780,312 @@
       "family": "GetMontra"
     },
     {
-      "category": "Web development",
-      "featured": false,
-      "links": [
-        {
-          "label": "Visit getmontra.dev",
-          "url": "https://getmontra.dev"
-        }
-      ],
-      "status": "In development",
-      "slug": "getmontra-mobile",
-      "title": "GetMontra Mobile Web",
-      "kind": "Responsive website and web app",
-      "disciplines": [
-        "Responsive design",
-        "UI/UX"
-      ],
-      "role": "Responsive layouts for phone and tablet",
-      "stack": [
-        "React",
-        "Tailwind CSS",
-        "Responsive design"
-      ],
-      "palette": {
-        "bg": "#1745E0",
-        "ink": "#EEF3FF",
-        "accent": "#B4E94C"
-      },
-      "shape": "split",
-      "summary": "The same Montra website and workspace, reworked for phones and tablets.",
-      "overview": "Most people check their money on a phone. GetMontra Mobile Web is every public page and every workspace screen redesigned for 390 and 834 pixel screens, with a menu, stacked cards and thumb-friendly actions.",
-      "problem": "A desktop dashboard with a sidebar and four columns of numbers cannot just shrink. On a phone it becomes tiny text and sideways scrolling.",
-      "decision": {
-        "title": "One column, one thing at a time",
-        "text": "On phones the sidebar becomes a menu, stat cards stack into a single column and tables become lists. The order follows what people check first: balance, then spending, then plans."
-      },
-      "did": [
-        "Redesigned the public website for phone and tablet: home, features, pricing, Money Notes and articles.",
-        "Rebuilt the workspace screens as single-column layouts: dashboard, transactions, budgets, reports, money calendar, net worth, forecast and safe to spend.",
-        "Designed Montra AI for small screens, including reviewing a change before saving it.",
-        "Checked every screen at 360, 390, 640, 834 and 1024 pixels."
-      ],
-      "highlights": [
-        {
-          "title": "Menu instead of sidebar",
-          "text": "Every page stays reachable without a cramped side panel."
-        },
-        {
-          "title": "Stacked stat cards",
-          "text": "Big numbers stay readable on a small screen."
-        },
-        {
-          "title": "Tablet layouts",
-          "text": "Two columns where there is room for them."
-        }
-      ],
-      "note": "Screens are from the GetMontra Figma file with sample data.",
-      "cover": "projects/getmontra-mobile/cover-wide.webp",
-      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=272-138270&starting-point-node-id=272%3A138270",
-      "gallery": [
-        {
-          "image": "projects/getmontra-mobile/website-wide.webp",
-          "alt": "Home, Features, Pricing and Money Notes on mobile",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-mobile/start-wide.webp",
-          "alt": "An article, sign in, the dashboard and transactions on mobile",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-mobile/ai-half.webp",
-          "alt": "Montra AI on mobile: empty state and a spending answer",
-          "size": "half"
-        },
-        {
-          "image": "projects/getmontra-mobile/planning-half.webp",
-          "alt": "Cash-flow forecast and Safe to Spend on mobile",
-          "size": "half"
-        },
-        {
-          "image": "projects/getmontra-mobile/money-wide.webp",
-          "alt": "Budgets, reports, Money Calendar and net worth on mobile",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-mobile/tablet-wide.webp",
-          "alt": "Home, dashboard preview and Money Notes on tablet",
-          "size": "full"
-        }
-      ],
-      "family": "GetMontra"
-    },
-    {
-      "slug": "montra-app",
-      "category": "Web development",
-      "title": "Montra for Android",
-      "kind": "Mobile app",
-      "featured": true,
-      "disciplines": [
-        "Mobile product design",
-        "UI/UX",
-        "AI-assisted build"
-      ],
-      "role": "Mobile design and React Native build",
-      "status": "In testing",
-      "stack": [
-        "React Native",
-        "Expo",
-        "Supabase",
-        "Android"
-      ],
-      "links": [
-        {
-          "label": "Visit getmontra.dev",
-          "url": "https://getmontra.dev"
-        }
-      ],
-      "palette": {
-        "bg": "#1745E0",
-        "ink": "#EEF3FF",
-        "accent": "#B4E94C"
-      },
-      "shape": "stack",
-      "summary": "The Montra workspace rebuilt for Android, so your money is one tap away.",
-      "overview": "Montra for Android brings the dashboard, transactions, budgets, goals, reports and Montra AI to the phone, with the same look as the web workspace and a passcode lock on every open.",
-      "problem": "A dense finance dashboard does not shrink onto a phone. Fifteen features had to stay reachable with one thumb, without turning the app into a maze of menus.",
-      "decision": {
-        "title": "Four tabs, one AI button, everything else one tap away",
-        "text": "The bottom bar keeps the four daily tools: dashboard, transactions, budgets and goals. Montra AI gets its own button. Every other feature lives in a single All features sheet, so nothing is more than two taps deep."
-      },
-      "did": [
-        "Designed the mobile navigation: four daily tabs, a dedicated Montra AI button and an All features sheet.",
-        "Rebuilt the web workspace screens natively in light and dark: dashboard, transactions, budgets, goals, reports, forecast, money calendar and safe to spend.",
-        "Added a six-digit passcode lock and email or Google sign-in.",
-        "Built Montra AI on mobile with voice input, attachments and spending summaries inside the chat.",
-        "Shipped over-the-air updates and Android push notifications."
-      ],
-      "highlights": [
-        {
-          "title": "Passcode lock",
-          "text": "Your money stays private on a shared phone."
-        },
-        {
-          "title": "Montra AI on the go",
-          "text": "Ask in plain language, by text or voice."
-        },
-        {
-          "title": "All features sheet",
-          "text": "Fifteen tools, two taps from anywhere."
-        },
-        {
-          "title": "Light and dark",
-          "text": "Follows your phone, or switch in one tap."
-        }
-      ],
-      "note": "Screens are rendered from the app's own code with sample data. Nothing shown is a real account.",
-      "cover": "projects/montra-app/cover-wide.webp",
-      "gallery": [
-        {
-          "image": "projects/montra-app/everyday-wide.webp",
-          "alt": "Dashboard, transactions, budgets and goals on Android",
-          "size": "full"
-        },
-        {
-          "image": "projects/montra-app/signin-half.webp",
-          "alt": "Sign-in screen and six-digit passcode setup",
-          "size": "half"
-        },
-        {
-          "image": "projects/montra-app/features-half.webp",
-          "alt": "The All features sheet and Safe to Spend",
-          "size": "half"
-        },
-        {
-          "image": "projects/montra-app/ai-wide.webp",
-          "alt": "Montra AI on mobile: prompts, a spending answer and the dark theme",
-          "size": "full"
-        },
-        {
-          "image": "projects/montra-app/insights-wide.webp",
-          "alt": "Money movement, reports, cash-flow forecast and spending insights",
-          "size": "full"
-        },
-        {
-          "image": "projects/montra-app/dark-wide.webp",
-          "alt": "The app in dark mode: dashboard, transactions, budgets and reports",
-          "size": "full"
-        }
-      ],
-      "family": "GetMontra"
-    },
-    {
-      "category": "Web development",
-      "featured": false,
-      "links": [
-        {
-          "label": "Visit getmontra.dev",
-          "url": "https://getmontra.dev"
-        }
-      ],
-      "status": "In development",
-      "slug": "getmontra-admin",
-      "title": "GetMontra Admin",
-      "kind": "Admin dashboard",
-      "disciplines": [
-        "Product design",
-        "Dashboard design",
-        "UI/UX"
-      ],
-      "role": "Admin product design",
-      "stack": [
-        "React",
-        "Supabase",
-        "Role-based access"
-      ],
-      "palette": {
-        "bg": "#0E1A3D",
-        "ink": "#E8EEFF",
-        "accent": "#B4E94C"
-      },
-      "shape": "dots",
-      "summary": "The control room behind Montra: users, billing, AI spend, support and system health.",
-      "overview": "GetMontra Admin is a separate, restricted workspace for the people who run Montra. It covers customers and billing, AI usage limits, product flags, email templates, support tickets, security and audit logs.",
-      "problem": "Running a finance product means acting on sensitive data. Admins need to see problems fast, but every action has to be limited by role and recorded.",
-      "decision": {
-        "title": "Start with what needs attention",
-        "text": "The Command Center opens on items that need action, such as failed imports, payment issues and open tickets, before any charts. Each admin only sees the areas their role allows, and every action lands in the audit log."
-      },
-      "did": [
-        "Designed the Command Center, search and analytics with an activation funnel.",
-        "Designed customer list and customer details with account, subscription and internal notes.",
-        "Designed billing, AI spend control, product control with feature flags, automation and Email Studio.",
-        "Designed operations, maintenance, security, audit logs, admin team and the support desk.",
-        "Designed role-based navigation so each admin only sees what they are allowed to use."
-      ],
-      "highlights": [
-        {
-          "title": "Command Center",
-          "text": "Attention items first, charts second."
-        },
-        {
-          "title": "AI spend control",
-          "text": "Provider limits and usage in one place."
-        },
-        {
-          "title": "Audit logs",
-          "text": "Every admin action is recorded."
-        },
-        {
-          "title": "Role-based access",
-          "text": "Admins only see their own areas."
-        }
-      ],
-      "note": "Screens are from the GetMontra Figma file with sample data. Nothing shown is a real customer.",
-      "cover": "projects/getmontra-admin/command-wide.webp",
-      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=214-55265&starting-point-node-id=214%3A55265",
-      "gallery": [
-        {
-          "image": "projects/getmontra-admin/analytics-wide.webp",
-          "alt": "Admin analytics with the activation funnel",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/ai-spend-wide.webp",
-          "alt": "AI usage and spend control with provider limits",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/users-wide.webp",
-          "alt": "User list with plan, status and verification",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/customer-wide.webp",
-          "alt": "A customer profile with account, subscription and internal notes",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/billing-wide.webp",
-          "alt": "Billing: revenue, payments and plan control",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/product-full.jpg",
-          "alt": "Product Control: beta access and feature flags, full page",
-          "size": "page"
-        },
-        {
-          "image": "projects/getmontra-admin/email-full.jpg",
-          "alt": "Email Studio: delivery activity and editable templates, full page",
-          "size": "page"
-        },
-        {
-          "image": "projects/getmontra-admin/maintenance-wide.webp",
-          "alt": "Maintenance: app cache, database health and diagnostics",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/operations-wide.webp",
-          "alt": "Operations: failed imports, sync errors and background jobs",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/ticket-wide.webp",
-          "alt": "Support desk with a customer ticket thread",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/security-wide.webp",
-          "alt": "Security events",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/audit-wide.webp",
-          "alt": "Audit log of admin actions",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-admin/signin-wide.webp",
-          "alt": "Sign in to the Montra workspace",
-          "size": "full"
-        }
-      ],
-      "family": "GetMontra"
-    },
-    {
-      "category": "Web development",
-      "featured": false,
-      "links": [
-        {
-          "label": "Visit getmontra.dev",
-          "url": "https://getmontra.dev"
-        }
-      ],
-      "status": "In development",
-      "slug": "getmontra-studio",
-      "title": "GetMontra Content Studio",
-      "kind": "Content management system",
-      "disciplines": [
-        "Product design",
-        "CMS design",
-        "UI/UX"
-      ],
-      "role": "Content Studio design",
-      "stack": [
-        "React",
-        "Supabase",
-        "Rich text editing"
-      ],
-      "palette": {
-        "bg": "#1745E0",
-        "ink": "#EEF3FF",
-        "accent": "#B4E94C"
-      },
-      "shape": "stripes",
-      "summary": "A simple editor for the Montra website and the Money Notes blog, no developer needed.",
-      "overview": "Content Studio lets the team edit the GetMontra website and publish Money Notes articles without touching code. Every section of the landing page, every website page and every article has a form, a live preview and a publish button.",
-      "problem": "Website copy and blog posts change often. Waiting for a developer to change a headline slows marketing down, and editing raw code risks breaking the site.",
-      "decision": {
-        "title": "Edit by section, see it before it goes live",
-        "text": "The landing page is split into its real sections: hero, capabilities, features, how it works, pricing and FAQs. Each one has its own short form, and a preview shows the change on desktop and mobile before publishing."
-      },
-      "did": [
-        "Designed the Studio overview with publishing stats and recent articles.",
-        "Designed the Money Notes library, new article flow, article editor, preview and delete confirmation.",
-        "Designed a section-by-section landing page editor: hero, capabilities, features, how it works, pricing and FAQs.",
-        "Designed editors for the pricing, features, about, contact, changelog and legal pages.",
-        "Added a mobile website preview so edits are checked on small screens before publishing."
-      ],
-      "highlights": [
-        {
-          "title": "Section editor",
-          "text": "Each part of the homepage has its own short form."
-        },
-        {
-          "title": "Live preview",
-          "text": "See desktop and mobile before publishing."
-        },
-        {
-          "title": "Money Notes",
-          "text": "Write, preview and publish articles."
-        }
-      ],
-      "note": "Screens are from the GetMontra Figma file with sample content.",
-      "cover": "projects/getmontra-studio/overview-wide.webp",
-      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=214-61084&starting-point-node-id=214%3A61084",
-      "gallery": [
-        {
-          "image": "projects/getmontra-studio/library-full.jpg",
-          "alt": "Money Notes article library, full page",
-          "size": "page"
-        },
-        {
-          "image": "projects/getmontra-studio/edit-article-full.jpg",
-          "alt": "Article editor with live preview, full page",
-          "size": "page"
-        },
-        {
-          "image": "projects/getmontra-studio/preview-wide.webp",
-          "alt": "Previewing an article before publishing",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-studio/new-article-full.jpg",
-          "alt": "Creating a new article, full page",
-          "size": "page"
-        },
-        {
-          "image": "projects/getmontra-studio/hero-editor-full.jpg",
-          "alt": "Landing page editor: hero section, full page",
-          "size": "page"
-        },
-        {
-          "image": "projects/getmontra-studio/features-wide.webp",
-          "alt": "Landing page editor: features section",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-studio/faqs-wide.webp",
-          "alt": "Landing page editor: FAQs",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-studio/pricing-wide.webp",
-          "alt": "Website pages editor: pricing page",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-studio/mobile-preview-full.jpg",
-          "alt": "Checking the homepage in the mobile preview",
-          "size": "page"
-        },
-        {
-          "image": "projects/getmontra-studio/signin-wide.webp",
-          "alt": "Sign in to the Montra workspace",
-          "size": "full"
-        },
-        {
-          "image": "projects/getmontra-studio/mobile-overview-half.webp",
-          "alt": "Content Studio overview on mobile",
-          "size": "half"
-        },
-        {
-          "image": "projects/getmontra-studio/mobile-library-half.webp",
-          "alt": "Money Notes library on mobile",
-          "size": "half"
-        }
-      ],
-      "family": "GetMontra"
-    },
-    {
-      "slug": "montraparse",
+      "slug": "vephla-group",
       "category": "Product design",
-      "title": "MontraParse",
-      "kind": "Bank statement parsing platform",
+      "title": "Vephla Group Website",
+      "kind": "Corporate website",
       "featured": true,
       "disciplines": [
-        "Product design",
-        "UI/UX",
-        "Design system",
+        "Web design",
+        "UI design",
         "Responsive design"
       ],
-      "role": "Product designer",
+      "role": "Lead designer",
       "status": "Designed",
       "stack": [
         "Figma",
-        "Web, tablet and mobile"
+        "Desktop, tablet and mobile"
       ],
       "links": [],
       "palette": {
-        "bg": "#FFD60E",
-        "ink": "#0E0D0C",
-        "accent": "#0E0D0C"
+        "bg": "#141416",
+        "ink": "#F5F5F5",
+        "accent": "#E23A3A"
       },
-      "shape": "bars",
-      "summary": "Turns Nigerian bank statements into clean, structured data for teams and developers.",
-      "overview": "MontraParse takes bank statements as PDF or CSV and turns them into structured transactions. I designed the whole product: the public website, sign in and account security, the user workspace for uploads, review, API keys, webhooks, billing and teams, and the admin portal. Every screen comes in web, tablet and mobile, built on one design system with a clickable prototype.",
-      "problem": "Bank statements come in many formats, and parsed numbers can't be trusted blindly. Teams need to see what was extracted and check it before it reaches their systems, and developers need a clean API.",
+      "shape": "circle",
+      "summary": "The group website for Vephla, bringing its energy, tech education, print and media businesses under one brand.",
+      "overview": "Vephla Group runs businesses across energy, technology education, print and media. I designed the group website: the homepage, about page, solutions menu, a page for each business (Vephla Energy, Vephla University, Lurner, PrintMLX and VCNX), careers, contact, the Vephla Daily blog and its articles, plus terms and privacy. Every page comes in desktop, tablet and mobile.",
+      "problem": "Each Vephla business had its own look and audience. Visitors needed to understand the group as one company and still find the business they came for quickly.",
       "decision": {
-        "title": "Review before anything is saved",
-        "text": "Extracted PDF transactions go to a review step where the user compares them with the original and confirms the balance before saving. The workspace makes this the main path, with plain states for loading, empty, errors and expired sessions so nothing happens silently."
+        "title": "One dark system, a hero per business",
+        "text": "Every page shares the same dark base, red accent, navigation and footer, so it always reads as Vephla. Each business gets its own glossy 3D hero object and headline, which tells the visitor where they are at a glance. A solutions menu in the header links every business from any page."
       },
       "did": [
-        "Built the foundations and component library for the whole product.",
-        "Designed the public website: home, product, how it works, banks, pricing, developers, docs, FAQ, policies and status.",
-        "Designed sign in, sign up, recovery, email verification, invitations and account security.",
-        "Designed the workspace: overview, statements, CSV and PDF upload with review, API keys, webhooks, API playground, usage, billing, team and settings.",
-        "Designed the admin portal: clients, users, jobs, bank registry, validation, parser versions, billing and support.",
-        "Designed every screen for web, tablet and mobile, and wired an interactive prototype."
+        "Designed the homepage, about page and solutions menu.",
+        "Designed pages for Vephla Energy, Vephla University, Lurner, PrintMLX and VCNX.",
+        "Designed careers, contact, terms and privacy pages.",
+        "Designed the Vephla Daily blog home and article pages.",
+        "Designed every page for desktop, tablet and mobile and built the component library."
       ],
       "highlights": [
         {
-          "title": "Full product",
-          "text": "Website, auth, workspace and admin portal."
+          "title": "One group",
+          "text": "Five businesses under one brand."
         },
         {
-          "title": "Every state",
-          "text": "Loading, empty, error and expired session screens."
+          "title": "Hero per business",
+          "text": "A 3D object and headline for each."
         },
         {
           "title": "Three sizes",
-          "text": "Web, tablet and mobile for every flow."
+          "text": "Desktop, tablet and mobile for every page."
         }
       ],
-      "note": "Shown from the Figma file with sample data. Pricing and features shown are design content, not a live offer.",
-      "cover": "projects/montraparse/cover-wide.webp",
+      "note": "Shown from the Figma file.",
+      "cover": "projects/vephla-group/cover-wide.webp",
       "gallery": [
         {
-          "image": "projects/montraparse/home-full.jpg",
-          "alt": "The full MontraParse homepage, from hero to footer",
+          "image": "projects/vephla-group/home-full.jpg",
+          "alt": "The full Vephla Group homepage, from hero to footer",
           "size": "page"
         },
         {
-          "image": "projects/montraparse/product-wide.webp",
-          "alt": "Product page: PDF and CSV extraction, bank identification and balance checks",
+          "image": "projects/vephla-group/solutions-wide.webp",
+          "alt": "Solutions menu open over the homepage hero",
           "size": "full"
         },
         {
-          "image": "projects/montraparse/pricing-wide.webp",
-          "alt": "Pricing page with Developer, Business and Enterprise plans",
+          "image": "projects/vephla-group/energy-wide.webp",
+          "alt": "Vephla Energy page hero",
           "size": "full"
         },
         {
-          "image": "projects/montraparse/signin-wide.webp",
-          "alt": "Sign in",
+          "image": "projects/vephla-group/uni-wide.webp",
+          "alt": "Vephla University page hero",
           "size": "full"
         },
         {
-          "image": "projects/montraparse/overview-wide.webp",
-          "alt": "Workspace overview with uploads, processing activity and quick upload",
-          "size": "full"
-        },
-        {
-          "image": "projects/montraparse/statements-wide.webp",
-          "alt": "Statements history",
-          "size": "full"
-        },
-        {
-          "image": "projects/montraparse/upload-wide.webp",
-          "alt": "Upload a statement as CSV or PDF",
-          "size": "full"
-        },
-        {
-          "image": "projects/montraparse/pdf-review-wide.webp",
-          "alt": "PDF review: check extracted transactions before saving",
-          "size": "full"
-        },
-        {
-          "image": "projects/montraparse/mobile-overview-half.webp",
-          "alt": "Workspace overview and upload on mobile",
+          "image": "projects/vephla-group/mobile-half.webp",
+          "alt": "Homepage on mobile: hero and why choose Vephla",
           "size": "half"
         },
         {
-          "image": "projects/montraparse/mobile-review-half.webp",
-          "alt": "PDF review and usage analytics on mobile",
+          "image": "projects/vephla-group/tablet-half.webp",
+          "alt": "Homepage on tablet",
           "size": "half"
         },
         {
-          "image": "projects/montraparse/api-keys-wide.webp",
-          "alt": "API keys",
+          "image": "projects/vephla-group/lurner-wide.webp",
+          "alt": "Lurner page hero",
           "size": "full"
         },
         {
-          "image": "projects/montraparse/playground-wide.webp",
-          "alt": "API playground with request and response",
+          "image": "projects/vephla-group/printmlx-wide.webp",
+          "alt": "PrintMLX page hero",
           "size": "full"
         },
         {
-          "image": "projects/montraparse/usage-wide.webp",
-          "alt": "Usage and analytics",
+          "image": "projects/vephla-group/vcnx-wide.webp",
+          "alt": "VCNX page hero",
           "size": "full"
         },
         {
-          "image": "projects/montraparse/team-wide.webp",
-          "alt": "Team members, invitations and roles",
+          "image": "projects/vephla-group/about-full.jpg",
+          "alt": "About Vephla Group page with branches and partners",
+          "size": "page"
+        },
+        {
+          "image": "projects/vephla-group/daily-full.jpg",
+          "alt": "Vephla Daily blog home",
+          "size": "page"
+        },
+        {
+          "image": "projects/vephla-group/desktop2-full.jpg",
+          "alt": "Vephla Daily article page",
+          "size": "page"
+        },
+        {
+          "image": "projects/vephla-group/contact-wide.webp",
+          "alt": "Contact page with enquiry form",
           "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "innovborders",
+      "category": "Branding & graphics",
+      "title": "InnovBorders",
+      "kind": "Brand campaigns",
+      "featured": true,
+      "disciplines": [
+        "Graphic design",
+        "Branding",
+        "Motion"
+      ],
+      "role": "Campaign design, editorial content and motion",
+      "status": "Client work",
+      "stack": [
+        "Social",
+        "Decks",
+        "Reels"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#47126B",
+        "ink": "#FFF4E0",
+        "accent": "#FCA311"
+      },
+      "shape": "circle",
+      "summary": "One bold identity kept consistent across flyers, decks, carousels and reels.",
+      "overview": "Brand-led communication for InnovBorders: social graphics, programme and campaign materials, presentations, moodboards, editorial carousels and motion for Instagram, all inside an established deep purple and gold identity.",
+      "problem": "A campaign lives in a dozen formats. Without care, a deck, a story and a reel start to look like three different brands.",
+      "decision": {
+        "title": "A reel that reads like a page",
+        "text": "For an editorial vertical reel I used cream and deep purple, highlighted type, large quotation marks, a waveform and timed captions, so it reads like an editorial page that moves."
+      },
+      "did": [
+        "Designed social flyers and programme materials.",
+        "Created presentations, moodboards and editorial carousels.",
+        "Edited and animated Instagram content.",
+        "Kept every format inside the identity: #47126B, #FCA311 and lavender."
+      ],
+      "highlights": [
+        {
+          "title": "Social flyers",
+          "text": "Programme and campaign announcements."
         },
         {
-          "image": "projects/montraparse/admin-overview-wide.webp",
-          "alt": "Admin portal: platform overview",
-          "size": "full"
+          "title": "Editorial carousels",
+          "text": "Information turned into swipeable stories."
         },
         {
-          "image": "projects/montraparse/admin-clients-wide.webp",
-          "alt": "Admin portal: API clients",
-          "size": "full"
+          "title": "Decks and moodboards",
+          "text": "Presentations and visual research."
         },
         {
-          "image": "projects/montraparse/admin-banks-wide.webp",
-          "alt": "Admin portal: bank registry",
-          "size": "full"
-        },
-        {
-          "image": "projects/montraparse/tablet-overview-half.webp",
-          "alt": "Workspace overview on tablet",
-          "size": "half"
-        },
-        {
-          "image": "projects/montraparse/admin-ticket-half.webp",
-          "alt": "Admin portal: support ticket details",
-          "size": "half"
+          "title": "Vertical reel",
+          "text": "Highlighted type, waveform and timed captions."
         }
       ],
-      "prototype": "https://www.figma.com/proto/sUw1Iye3ZP7YH4006AslPE/MontraParse?node-id=88-33314&starting-point-node-id=88%3A33314"
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "daily-steeze",
+      "category": "Web development",
+      "title": "Daily Steeze",
+      "kind": "Fashion ecommerce",
+      "featured": true,
+      "disciplines": [
+        "Product design",
+        "Ecommerce UX",
+        "Front-end"
+      ],
+      "role": "Storefront, staff tools and implementation",
+      "status": "Live",
+      "stack": [
+        "Next.js",
+        "Supabase",
+        "Vercel",
+        "Resend",
+        "Stripe"
+      ],
+      "links": [
+        {
+          "label": "Visit dailysteeze.com",
+          "url": "https://dailysteeze.com"
+        }
+      ],
+      "palette": {
+        "bg": "#4A2C1D",
+        "ink": "#F3E7D6",
+        "accent": "#2F6B45"
+      },
+      "shape": "stack",
+      "summary": "A fashion store built around how people spot a shirt: by its colour first.",
+      "overview": "Daily Steeze is a fashion store designed to present products clearly and keep the shopping journey short. I worked on both sides of the screen: the shopper choosing a shirt, and the team keeping its sizes in stock.",
+      "problem": "A shopper might recognise a shirt by its colour before they know its name. Hiding colours in a dropdown makes people hunt for the thing they already noticed.",
+      "decision": {
+        "title": "Colour comes first",
+        "text": "One homepage card per design, a separate card for every colourway in the shop, and a product page that opens on the colour you clicked with matching photos. That colour stays with you from the listing, through size selection, into the bag."
+      },
+      "did": [
+        "Structured discovery, categories, product pages, variants, cart and checkout.",
+        "Designed the staff side after checkout: size-level stock, shipment tracking and customer emails.",
+        "Made guest checkout show delivery totals before payment.",
+        "Turned the brand (cream, chocolate brown, a green footer, a white logo on brown) into a calm storefront."
+      ],
+      "highlights": [
+        {
+          "title": "Colourway cards",
+          "text": "Every colour gets its own card, so browsing matches how people look."
+        },
+        {
+          "title": "Opens on your colour",
+          "text": "Photos and selection stay in the colour you clicked."
+        },
+        {
+          "title": "Size-level stock",
+          "text": "Staff manage inventory per size, not per product."
+        },
+        {
+          "title": "Totals before payment",
+          "text": "Guests see delivery costs before they reach Stripe."
+        },
+        {
+          "title": "Paid-order rule",
+          "text": "A successful Stripe payment marks an order as paid, separate from the later bank payout."
+        }
+      ],
+      "note": "The paid-order rule is shown as a design requirement. Payment reconciliation was still being verified in production.",
+      "gallery": [
+        {
+          "image": "projects/daily-steeze/home-full.jpg",
+          "alt": "The full Daily Steeze home page, from hero to footer",
+          "size": "page"
+        },
+        {
+          "image": "projects/daily-steeze/listing-wide.webp",
+          "alt": "Shop All page: every colourway gets its own card, with size, colour, price and availability filters",
+          "size": "full"
+        },
+        {
+          "image": "projects/daily-steeze/product-half.webp",
+          "alt": "Product page opened on Chocolate, the colour the shopper clicked",
+          "size": "half"
+        },
+        {
+          "image": "projects/daily-steeze/bag-half.webp",
+          "alt": "Shopping bag with a free-delivery progress bar and the chosen colour and size",
+          "size": "half"
+        },
+        {
+          "image": "projects/daily-steeze/product-wide.webp",
+          "alt": "Quiet Orbit Sweatshirt in Chocolate with matching photos, colour swatches and size selection",
+          "size": "full"
+        },
+        {
+          "image": "projects/daily-steeze/checkout-wide.webp",
+          "alt": "Guest checkout showing the order summary and shipping before payment",
+          "size": "full"
+        }
+      ],
+      "cover": "projects/daily-steeze/home-wide.webp"
     },
     {
       "slug": "qnduit",
@@ -1667,336 +1267,6 @@
       "cover": "projects/qnduit/employer-dashboard-wide.webp"
     },
     {
-      "slug": "apply-flow",
-      "category": "Web development",
-      "title": "Apply Flow",
-      "kind": "Education platform",
-      "featured": true,
-      "disciplines": [
-        "Product design",
-        "Front-end",
-        "AI-assisted build"
-      ],
-      "role": "Product design and front-end for EC Africa",
-      "status": "Live",
-      "stack": [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Supabase",
-        "Vercel"
-      ],
-      "links": [
-        {
-          "label": "Open the app",
-          "url": "https://apply-flow-one.vercel.app"
-        },
-        {
-          "label": "Code on GitHub",
-          "url": "https://github.com/kingbasco/Apply-Flow"
-        }
-      ],
-      "palette": {
-        "bg": "#DCCFFB",
-        "ink": "#1E0B3B",
-        "accent": "#6A2BE0"
-      },
-      "shape": "ring",
-      "summary": "One platform for learners, staff and admins, each seeing only what they need.",
-      "overview": "Apply Flow runs programme workflows at Emerging Communities (EC Africa): applications, action sprints, submissions, grading and recognition. I designed it for three groups at once: participants, programme staff and administrators.",
-      "problem": "A learner submitting an assignment and the staff member reviewing it need very different screens, yet they work on the same thing. Programme data was spread across several tools.",
-      "decision": {
-        "title": "Design by role, not by page",
-        "text": "The Birthday Studio brief shows the idea. A coordinator sees members celebrating this month with a flyer download beside each name. They sign in with their member login and use approved templates they cannot edit."
-      },
-      "did": [
-        "Designed the application, assignment submission, grading and performance tracking flows.",
-        "Brought attendance, group comparisons and certificates into staff dashboards.",
-        "Set up role-based access for members, coordinators and admins.",
-        "Built the interface as reusable React components.",
-        "Designed the Community Management side for HERTISAN: member directory, enrollment, analytics, and the Behavior Champion and birthday studios."
-      ],
-      "highlights": [
-        {
-          "title": "Applications",
-          "text": "From applying to being inside the programme."
-        },
-        {
-          "title": "Sprints and submissions",
-          "text": "Multi-step participant workflows."
-        },
-        {
-          "title": "Grading",
-          "text": "Staff review in the same flow as the learner."
-        },
-        {
-          "title": "Certificates",
-          "text": "Including flyers emailed to approved champions."
-        },
-        {
-          "title": "Birthday Studio",
-          "text": "A coordinator view with locked, approved templates."
-        }
-      ],
-      "note": "Birthday Studio and the champion email flow are shown as design examples. Dashboard screens are shown with sample data, not real applicants.",
-      "gallery": [
-        {
-          "image": "projects/apply-flow/landing-full.jpg",
-          "alt": "The full Apply Flow landing page, from hero to footer",
-          "size": "page"
-        },
-        {
-          "image": "projects/apply-flow/screening-half.webp",
-          "alt": "Application screening for one programme: eligibility, AI screening and decision for each applicant",
-          "size": "half"
-        },
-        {
-          "image": "projects/apply-flow/leaderboard-half.webp",
-          "alt": "Programme leaderboard with gold, silver and bronze ranks and group labels",
-          "size": "half"
-        },
-        {
-          "image": "projects/apply-flow/analytics-wide.webp",
-          "alt": "Programme intelligence: enrolment, engagement, attendance and assignment scores, with top performers",
-          "size": "full"
-        },
-        {
-          "image": "projects/apply-flow/leaderboard-wide.webp",
-          "alt": "Leaderboard combining assignment, attendance and bonus points, ready to export",
-          "size": "full"
-        },
-        {
-          "image": "projects/apply-flow/overview-wide.webp",
-          "alt": "Programme settings: details, participant ID format and the public application link",
-          "size": "full"
-        },
-        {
-          "image": "projects/apply-flow/community-overview-wide.webp",
-          "alt": "Community Management overview for HERTISAN: active members, pending applications, evidence to review and published episodes",
-          "size": "full"
-        },
-        {
-          "image": "projects/apply-flow/community-champion-half.webp",
-          "alt": "Behavior Champion Studio: the official recognition flyer, filled from the member’s profile",
-          "size": "half"
-        },
-        {
-          "image": "projects/apply-flow/community-birthdays-half.webp",
-          "alt": "Celebrations and Birthday Studio: opted-in birthdays for the next 45 days",
-          "size": "half"
-        },
-        {
-          "image": "projects/apply-flow/community-members-wide.webp",
-          "alt": "Member directory with status counts, search, filters and export",
-          "size": "full"
-        },
-        {
-          "image": "projects/apply-flow/community-analytics-wide.webp",
-          "alt": "Community analytics: memberships, sprint participants, verified completions, awards and enterprise support",
-          "size": "full"
-        }
-      ],
-      "cover": "projects/apply-flow/dash-wide.webp"
-    },
-    {
-      "slug": "creator-os",
-      "category": "Web development",
-      "title": "Creator OS",
-      "kind": "Video system",
-      "featured": true,
-      "disciplines": [
-        "Motion design",
-        "Front-end",
-        "Creative tech"
-      ],
-      "role": "Design and build",
-      "status": "Personal project",
-      "stack": [
-        "React",
-        "Remotion",
-        "Voice pipeline"
-      ],
-      "links": [
-        {
-          "label": "Code on GitHub",
-          "url": "https://github.com/kingbasco/Creator-OS"
-        }
-      ],
-      "palette": {
-        "bg": "#E4E4F6",
-        "ink": "#1B1B3A",
-        "accent": "#5B5BD6"
-      },
-      "shape": "split",
-      "summary": "Video built like software: a 12-episode series of motion explainers rendered from React.",
-      "overview": "Creator OS is a production system built on React and Remotion. It brings reusable animated components, scene-based composition, rendering and voice pipelines into one repeatable way of making videos. I used it to make a 12-episode series of 60 to 90 second vertical explainers on vibe coding and AI coding tools, planned in a content calendar and rendered in 4K.",
-      "problem": "Every new video started from an empty timeline. Good motion ideas were rebuilt from scratch instead of reused.",
-      "decision": {
-        "title": "Scenes are components",
-        "text": "A video is a sequence of scenes, and each scene is built from components with props. Change the copy or the brand colour, render again, and the motion stays consistent."
-      },
-      "did": [
-        "Built reusable animated components for titles, captions, diagrams and UI shots.",
-        "Structured each episode as a scene-based composition from a script and motion brief.",
-        "Set up rendering, voice timing and delivery to Google Drive.",
-        "Produced a 12-episode series of vertical explainers rendered in 4K."
-      ],
-      "highlights": [
-        {
-          "title": "Motion components",
-          "text": "Titles, captions and UI shots as building blocks."
-        },
-        {
-          "title": "Scene composition",
-          "text": "Planned like a storyboard, built like an app."
-        },
-        {
-          "title": "Render pipeline",
-          "text": "From code to a finished file."
-        },
-        {
-          "title": "Voice pipeline",
-          "text": "Voiceover generated and synced to scenes."
-        }
-      ],
-      "gallery": [
-        {
-          "image": "projects/creator-os/episodes-wide.webp",
-          "alt": "Frames from four Creator OS episodes",
-          "size": "full"
-        }
-      ],
-      "videos": [
-        {
-          "src": "projects/creator-os/v01.mp4",
-          "poster": "projects/creator-os/v01-poster.webp",
-          "title": "Vibe Coding Isn’t Magic: Here’s What You’re Actually Doing",
-          "label": "Episode 1"
-        },
-        {
-          "src": "projects/creator-os/v07.mp4",
-          "poster": "projects/creator-os/v07-poster.webp",
-          "title": "What Should AI Do, and What Should You Still Review?",
-          "label": "Episode 7"
-        },
-        {
-          "src": "projects/creator-os/v08.mp4",
-          "poster": "projects/creator-os/v08-poster.webp",
-          "title": "Supabase for Vibe Coders: Database, Auth and Storage in One Flow",
-          "label": "Episode 8"
-        },
-        {
-          "src": "projects/creator-os/v09.mp4",
-          "poster": "projects/creator-os/v09-poster.webp",
-          "title": "Row Level Security: The Setting That Protects Your Users’ Data",
-          "label": "Episode 9"
-        },
-        {
-          "src": "projects/creator-os/v10.mp4",
-          "poster": "projects/creator-os/v10-poster.webp",
-          "title": "One Agent or Many? How Multi-Agent Coding Actually Works",
-          "label": "Episode 10"
-        },
-        {
-          "src": "projects/creator-os/v11.mp4",
-          "poster": "projects/creator-os/v11-poster.webp",
-          "title": "Plan, Code, Test, Review: A Better Vibe-Coding Loop",
-          "label": "Episode 11"
-        },
-        {
-          "src": "projects/creator-os/v12.mp4",
-          "poster": "projects/creator-os/v12-poster.webp",
-          "title": "Coding Tools Are Becoming Agents, Not Autocomplete",
-          "label": "Episode 12"
-        }
-      ],
-      "cover": "projects/creator-os/cover-wide.webp"
-    },
-    {
-      "slug": "innovborders",
-      "category": "Branding & graphics",
-      "title": "InnovBorders",
-      "kind": "Brand campaigns",
-      "featured": true,
-      "disciplines": [
-        "Graphic design",
-        "Branding",
-        "Motion"
-      ],
-      "role": "Campaign design, editorial content and motion",
-      "status": "Client work",
-      "stack": [
-        "Social",
-        "Decks",
-        "Reels"
-      ],
-      "links": [],
-      "palette": {
-        "bg": "#47126B",
-        "ink": "#FFF4E0",
-        "accent": "#FCA311"
-      },
-      "shape": "circle",
-      "summary": "One bold identity kept consistent across flyers, decks, carousels and reels.",
-      "overview": "Brand-led communication for InnovBorders: social graphics, programme and campaign materials, presentations, moodboards, editorial carousels and motion for Instagram, all inside an established deep purple and gold identity.",
-      "problem": "A campaign lives in a dozen formats. Without care, a deck, a story and a reel start to look like three different brands.",
-      "decision": {
-        "title": "A reel that reads like a page",
-        "text": "For an editorial vertical reel I used cream and deep purple, highlighted type, large quotation marks, a waveform and timed captions, so it reads like an editorial page that moves."
-      },
-      "did": [
-        "Designed social flyers and programme materials.",
-        "Created presentations, moodboards and editorial carousels.",
-        "Edited and animated Instagram content.",
-        "Kept every format inside the identity: #47126B, #FCA311 and lavender."
-      ],
-      "highlights": [
-        {
-          "title": "Social flyers",
-          "text": "Programme and campaign announcements."
-        },
-        {
-          "title": "Editorial carousels",
-          "text": "Information turned into swipeable stories."
-        },
-        {
-          "title": "Decks and moodboards",
-          "text": "Presentations and visual research."
-        },
-        {
-          "title": "Vertical reel",
-          "text": "Highlighted type, waveform and timed captions."
-        }
-      ],
-      "gallery": [
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        }
-      ]
-    },
-    {
       "slug": "zent-brand",
       "category": "Branding & graphics",
       "title": "Zent Brand Guidelines",
@@ -2140,126 +1410,103 @@
       ]
     },
     {
-      "slug": "solstice",
-      "category": "Branding & graphics",
-      "title": "Solstice",
-      "kind": "Social media graphics and web design",
+      "slug": "montra-app",
+      "category": "Web development",
+      "title": "Montra for Android",
+      "kind": "Mobile app",
       "featured": true,
       "disciplines": [
-        "Social media design",
-        "Illustration",
-        "Web design"
+        "Mobile product design",
+        "UI/UX",
+        "AI-assisted build"
       ],
-      "role": "Graphic designer",
-      "status": "Delivered",
+      "role": "Mobile design and React Native build",
+      "status": "In testing",
       "stack": [
-        "Figma",
-        "Illustration",
-        "X/Twitter"
+        "React Native",
+        "Expo",
+        "Supabase",
+        "Android"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": "Visit getmontra.dev",
+          "url": "https://getmontra.dev"
+        }
+      ],
       "palette": {
-        "bg": "#F08A3C",
-        "ink": "#141414",
-        "accent": "#8FB6E0"
+        "bg": "#1745E0",
+        "ink": "#EEF3FF",
+        "accent": "#B4E94C"
       },
-      "shape": "circle",
-      "summary": "Graphics that explain stablecoin yield on Solana in plain words and simple line drawings.",
-      "overview": "Solstice builds USX, a yield-bearing stablecoin on Solana. I designed the graphics for its threads and posts on X, plus a homepage design. Each graphic turns one idea, such as delta-neutral yield or funding rates, into a short headline and a simple line illustration.",
-      "problem": "Crypto yield is hard to explain and easy to distrust. Most graphics in the space are loud, full of charts and jargon, and say little.",
+      "shape": "stack",
+      "summary": "The Montra workspace rebuilt for Android, so your money is one tap away.",
+      "overview": "Montra for Android brings the dashboard, transactions, budgets, goals, reports and Montra AI to the phone, with the same look as the web workspace and a passcode lock on every open.",
+      "problem": "A dense finance dashboard does not shrink onto a phone. Fifteen features had to stay reachable with one thumb, without turning the app into a maze of menus.",
       "decision": {
-        "title": "One idea, one drawing, one warm gradient",
-        "text": "Every graphic carries a single headline and a thin black line illustration on the same orange-to-blue gradient. The consistency makes each thread recognisable as Solstice before anyone reads the words."
+        "title": "Four tabs, one AI button, everything else one tap away",
+        "text": "The bottom bar keeps the four daily tools: dashboard, transactions, budgets and goals. Montra AI gets its own button. Every other feature lives in a single All features sheet, so nothing is more than two taps deep."
       },
       "did": [
-        "Designed header graphics for Solstice threads and posts on X.",
-        "Drew line illustrations that explain each concept: scales for delta-neutral, gears for the funding rate engine, orbits for yield.",
-        "Kept one gradient, one type style and one illustration style across every post.",
-        "Designed the Solstice homepage."
+        "Designed the mobile navigation: four daily tabs, a dedicated Montra AI button and an All features sheet.",
+        "Rebuilt the web workspace screens natively in light and dark: dashboard, transactions, budgets, goals, reports, forecast, money calendar and safe to spend.",
+        "Added a six-digit passcode lock and email or Google sign-in.",
+        "Built Montra AI on mobile with voice input, attachments and spending summaries inside the chat.",
+        "Shipped over-the-air updates and Android push notifications."
       ],
       "highlights": [
         {
-          "title": "Plain words",
-          "text": "Short headlines instead of crypto jargon."
+          "title": "Passcode lock",
+          "text": "Your money stays private on a shared phone."
         },
         {
-          "title": "Line illustrations",
-          "text": "A simple drawing explains each idea."
+          "title": "Montra AI on the go",
+          "text": "Ask in plain language, by text or voice."
         },
         {
-          "title": "Instantly recognisable",
-          "text": "The same gradient and style on every post."
+          "title": "All features sheet",
+          "text": "Fifteen tools, two taps from anywhere."
+        },
+        {
+          "title": "Light and dark",
+          "text": "Follows your phone, or switch in one tap."
         }
       ],
-      "note": "Shown from the Figma file. Yield figures are from the original posts and are not financial advice.",
-      "cover": "projects/solstice/missing-yield-layer-wide.webp",
+      "note": "Screens are rendered from the app's own code with sample data. Nothing shown is a real account.",
+      "cover": "projects/montra-app/cover-wide.webp",
       "gallery": [
         {
-          "image": "projects/solstice/home-full.jpg",
-          "alt": "The full Solstice homepage design",
-          "size": "page"
-        },
-        {
-          "image": "projects/solstice/delta-neutral-yield-wide.webp",
-          "alt": "Delta-neutral yield: institutional grade, always available",
+          "image": "projects/montra-app/everyday-wide.webp",
+          "alt": "Dashboard, transactions, budgets and goals on Android",
           "size": "full"
         },
         {
-          "image": "projects/solstice/yield-21-wide.webp",
-          "alt": "Yield: 21.5%, with a performance chart and disclaimer",
+          "image": "projects/montra-app/signin-half.webp",
+          "alt": "Sign-in screen and six-digit passcode setup",
+          "size": "half"
+        },
+        {
+          "image": "projects/montra-app/features-half.webp",
+          "alt": "The All features sheet and Safe to Spend",
+          "size": "half"
+        },
+        {
+          "image": "projects/montra-app/ai-wide.webp",
+          "alt": "Montra AI on mobile: prompts, a spending answer and the dark theme",
           "size": "full"
         },
         {
-          "image": "projects/solstice/what-delta-neutral-means-wide.webp",
-          "alt": "What delta-neutral actually means",
+          "image": "projects/montra-app/insights-wide.webp",
+          "alt": "Money movement, reports, cash-flow forecast and spending insights",
           "size": "full"
         },
         {
-          "image": "projects/solstice/funding-rate-engine-wide.webp",
-          "alt": "The funding rate engine",
-          "size": "full"
-        },
-        {
-          "image": "projects/solstice/swiss-infrastructure-wide.webp",
-          "alt": "Swiss infrastructure",
-          "size": "full"
-        },
-        {
-          "image": "projects/solstice/capital-efficiency-wide.webp",
-          "alt": "Capital efficiency with Solana and USX, explained as a diagram",
-          "size": "full"
-        },
-        {
-          "image": "projects/solstice/stability-productivity-wide.webp",
-          "alt": "Stability and productivity for your dollars",
-          "size": "full"
-        },
-        {
-          "image": "projects/solstice/treat-yield-like-partner-wide.webp",
-          "alt": "Treat yield like your partner",
-          "size": "full"
-        },
-        {
-          "image": "projects/solstice/fast-cheap-permissionless-wide.webp",
-          "alt": "Fast. Cheap. Permissionless.",
-          "size": "full"
-        },
-        {
-          "image": "projects/solstice/yield-while-you-sleep-wide.webp",
-          "alt": "Get yield while you sleep",
-          "size": "full"
-        },
-        {
-          "image": "projects/solstice/you-deserve-to-know-wide.webp",
-          "alt": "You deserve to know: banks are not your friend",
-          "size": "full"
-        },
-        {
-          "image": "projects/solstice/more-than-meets-the-eye-wide.webp",
-          "alt": "More than meets the eye: track record cannot be faked",
+          "image": "projects/montra-app/dark-wide.webp",
+          "alt": "The app in dark mode: dashboard, transactions, budgets and reports",
           "size": "full"
         }
-      ]
+      ],
+      "family": "GetMontra"
     },
     {
       "slug": "pea-agency",
@@ -2383,141 +1630,413 @@
       ]
     },
     {
-      "slug": "ksu-lms",
+      "slug": "solstice",
+      "category": "Branding & graphics",
+      "title": "Solstice",
+      "kind": "Social media graphics and web design",
+      "featured": true,
+      "disciplines": [
+        "Social media design",
+        "Illustration",
+        "Web design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Figma",
+        "Illustration",
+        "X/Twitter"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#F08A3C",
+        "ink": "#141414",
+        "accent": "#8FB6E0"
+      },
+      "shape": "circle",
+      "summary": "Graphics that explain stablecoin yield on Solana in plain words and simple line drawings.",
+      "overview": "Solstice builds USX, a yield-bearing stablecoin on Solana. I designed the graphics for its threads and posts on X, plus a homepage design. Each graphic turns one idea, such as delta-neutral yield or funding rates, into a short headline and a simple line illustration.",
+      "problem": "Crypto yield is hard to explain and easy to distrust. Most graphics in the space are loud, full of charts and jargon, and say little.",
+      "decision": {
+        "title": "One idea, one drawing, one warm gradient",
+        "text": "Every graphic carries a single headline and a thin black line illustration on the same orange-to-blue gradient. The consistency makes each thread recognisable as Solstice before anyone reads the words."
+      },
+      "did": [
+        "Designed header graphics for Solstice threads and posts on X.",
+        "Drew line illustrations that explain each concept: scales for delta-neutral, gears for the funding rate engine, orbits for yield.",
+        "Kept one gradient, one type style and one illustration style across every post.",
+        "Designed the Solstice homepage."
+      ],
+      "highlights": [
+        {
+          "title": "Plain words",
+          "text": "Short headlines instead of crypto jargon."
+        },
+        {
+          "title": "Line illustrations",
+          "text": "A simple drawing explains each idea."
+        },
+        {
+          "title": "Instantly recognisable",
+          "text": "The same gradient and style on every post."
+        }
+      ],
+      "note": "Shown from the Figma file. Yield figures are from the original posts and are not financial advice.",
+      "cover": "projects/solstice/missing-yield-layer-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/solstice/home-full.jpg",
+          "alt": "The full Solstice homepage design",
+          "size": "page"
+        },
+        {
+          "image": "projects/solstice/delta-neutral-yield-wide.webp",
+          "alt": "Delta-neutral yield: institutional grade, always available",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/yield-21-wide.webp",
+          "alt": "Yield: 21.5%, with a performance chart and disclaimer",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/what-delta-neutral-means-wide.webp",
+          "alt": "What delta-neutral actually means",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/funding-rate-engine-wide.webp",
+          "alt": "The funding rate engine",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/swiss-infrastructure-wide.webp",
+          "alt": "Swiss infrastructure",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/capital-efficiency-wide.webp",
+          "alt": "Capital efficiency with Solana and USX, explained as a diagram",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/stability-productivity-wide.webp",
+          "alt": "Stability and productivity for your dollars",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/treat-yield-like-partner-wide.webp",
+          "alt": "Treat yield like your partner",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/fast-cheap-permissionless-wide.webp",
+          "alt": "Fast. Cheap. Permissionless.",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/yield-while-you-sleep-wide.webp",
+          "alt": "Get yield while you sleep",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/you-deserve-to-know-wide.webp",
+          "alt": "You deserve to know: banks are not your friend",
+          "size": "full"
+        },
+        {
+          "image": "projects/solstice/more-than-meets-the-eye-wide.webp",
+          "alt": "More than meets the eye: track record cannot be faked",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "apply-flow",
+      "category": "Web development",
+      "title": "Apply Flow",
+      "kind": "Education platform",
+      "featured": true,
+      "disciplines": [
+        "Product design",
+        "Front-end",
+        "AI-assisted build"
+      ],
+      "role": "Product design and front-end for EC Africa",
+      "status": "Live",
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Supabase",
+        "Vercel"
+      ],
+      "links": [
+        {
+          "label": "Open the app",
+          "url": "https://apply-flow-one.vercel.app"
+        },
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/kingbasco/Apply-Flow"
+        }
+      ],
+      "palette": {
+        "bg": "#DCCFFB",
+        "ink": "#1E0B3B",
+        "accent": "#6A2BE0"
+      },
+      "shape": "ring",
+      "summary": "One platform for learners, staff and admins, each seeing only what they need.",
+      "overview": "Apply Flow runs programme workflows at Emerging Communities (EC Africa): applications, action sprints, submissions, grading and recognition. I designed it for three groups at once: participants, programme staff and administrators.",
+      "problem": "A learner submitting an assignment and the staff member reviewing it need very different screens, yet they work on the same thing. Programme data was spread across several tools.",
+      "decision": {
+        "title": "Design by role, not by page",
+        "text": "The Birthday Studio brief shows the idea. A coordinator sees members celebrating this month with a flyer download beside each name. They sign in with their member login and use approved templates they cannot edit."
+      },
+      "did": [
+        "Designed the application, assignment submission, grading and performance tracking flows.",
+        "Brought attendance, group comparisons and certificates into staff dashboards.",
+        "Set up role-based access for members, coordinators and admins.",
+        "Built the interface as reusable React components.",
+        "Designed the Community Management side for HERTISAN: member directory, enrollment, analytics, and the Behavior Champion and birthday studios."
+      ],
+      "highlights": [
+        {
+          "title": "Applications",
+          "text": "From applying to being inside the programme."
+        },
+        {
+          "title": "Sprints and submissions",
+          "text": "Multi-step participant workflows."
+        },
+        {
+          "title": "Grading",
+          "text": "Staff review in the same flow as the learner."
+        },
+        {
+          "title": "Certificates",
+          "text": "Including flyers emailed to approved champions."
+        },
+        {
+          "title": "Birthday Studio",
+          "text": "A coordinator view with locked, approved templates."
+        }
+      ],
+      "note": "Birthday Studio and the champion email flow are shown as design examples. Dashboard screens are shown with sample data, not real applicants.",
+      "gallery": [
+        {
+          "image": "projects/apply-flow/landing-full.jpg",
+          "alt": "The full Apply Flow landing page, from hero to footer",
+          "size": "page"
+        },
+        {
+          "image": "projects/apply-flow/screening-half.webp",
+          "alt": "Application screening for one programme: eligibility, AI screening and decision for each applicant",
+          "size": "half"
+        },
+        {
+          "image": "projects/apply-flow/leaderboard-half.webp",
+          "alt": "Programme leaderboard with gold, silver and bronze ranks and group labels",
+          "size": "half"
+        },
+        {
+          "image": "projects/apply-flow/analytics-wide.webp",
+          "alt": "Programme intelligence: enrolment, engagement, attendance and assignment scores, with top performers",
+          "size": "full"
+        },
+        {
+          "image": "projects/apply-flow/leaderboard-wide.webp",
+          "alt": "Leaderboard combining assignment, attendance and bonus points, ready to export",
+          "size": "full"
+        },
+        {
+          "image": "projects/apply-flow/overview-wide.webp",
+          "alt": "Programme settings: details, participant ID format and the public application link",
+          "size": "full"
+        },
+        {
+          "image": "projects/apply-flow/community-overview-wide.webp",
+          "alt": "Community Management overview for HERTISAN: active members, pending applications, evidence to review and published episodes",
+          "size": "full"
+        },
+        {
+          "image": "projects/apply-flow/community-champion-half.webp",
+          "alt": "Behavior Champion Studio: the official recognition flyer, filled from the member’s profile",
+          "size": "half"
+        },
+        {
+          "image": "projects/apply-flow/community-birthdays-half.webp",
+          "alt": "Celebrations and Birthday Studio: opted-in birthdays for the next 45 days",
+          "size": "half"
+        },
+        {
+          "image": "projects/apply-flow/community-members-wide.webp",
+          "alt": "Member directory with status counts, search, filters and export",
+          "size": "full"
+        },
+        {
+          "image": "projects/apply-flow/community-analytics-wide.webp",
+          "alt": "Community analytics: memberships, sprint participants, verified completions, awards and enterprise support",
+          "size": "full"
+        }
+      ],
+      "cover": "projects/apply-flow/dash-wide.webp"
+    },
+    {
+      "slug": "montraparse",
       "category": "Product design",
-      "title": "KSU Learning Management System",
-      "kind": "Learning management system",
+      "title": "MontraParse",
+      "kind": "Bank statement parsing platform",
       "featured": true,
       "disciplines": [
         "Product design",
         "UI/UX",
+        "Design system",
         "Responsive design"
       ],
       "role": "Product designer",
       "status": "Designed",
       "stack": [
         "Figma",
-        "Desktop and mobile"
+        "Web, tablet and mobile"
       ],
       "links": [],
       "palette": {
-        "bg": "#126E3E",
-        "ink": "#F2FBF5",
-        "accent": "#1F55E0"
+        "bg": "#FFD60E",
+        "ink": "#0E0D0C",
+        "accent": "#0E0D0C"
       },
       "shape": "bars",
-      "summary": "One place for students, lecturers and admins to run courses, assignments and grades.",
-      "overview": "The KSU Learning Management System brings a university's courses online. Students join courses, watch lessons, submit assignments and message lecturers. Lecturers keep a gradebook. Admins see revenue, ratings, students and top courses. Every screen is designed for desktop and mobile.",
-      "problem": "Students, lecturers and admins all need different things from the same system. Without care, one dashboard ends up cluttered for everyone.",
+      "summary": "Turns Nigerian bank statements into clean, structured data for teams and developers.",
+      "overview": "MontraParse takes bank statements as PDF or CSV and turns them into structured transactions. I designed the whole product: the public website, sign in and account security, the user workspace for uploads, review, API keys, webhooks, billing and teams, and the admin portal. Every screen comes in web, tablet and mobile, built on one design system with a clickable prototype.",
+      "problem": "Bank statements come in many formats, and parsed numbers can't be trusted blindly. Teams need to see what was extracted and check it before it reaches their systems, and developers need a clean API.",
       "decision": {
-        "title": "A dashboard for each role",
-        "text": "Students see their running courses and activity first. Lecturers land on the gradebook. Admins get totals and top courses. The navigation stays the same, so moving between roles never feels like a different product."
+        "title": "Review before anything is saved",
+        "text": "Extracted PDF transactions go to a review step where the user compares them with the original and confirms the balance before saving. The workspace makes this the main path, with plain states for loading, empty, errors and expired sessions so nothing happens silently."
       },
       "did": [
-        "Designed sign in, sign up, password reset and email verification.",
-        "Designed the student dashboard with running courses, activity, lecturers and a schedule.",
-        "Designed course discovery and course pages with video lessons, modules, assignments and resources.",
-        "Designed the lecturer gradebook and the admin analytics dashboard.",
-        "Designed messages and notifications, and every screen for mobile."
+        "Built the foundations and component library for the whole product.",
+        "Designed the public website: home, product, how it works, banks, pricing, developers, docs, FAQ, policies and status.",
+        "Designed sign in, sign up, recovery, email verification, invitations and account security.",
+        "Designed the workspace: overview, statements, CSV and PDF upload with review, API keys, webhooks, API playground, usage, billing, team and settings.",
+        "Designed the admin portal: clients, users, jobs, bank registry, validation, parser versions, billing and support.",
+        "Designed every screen for web, tablet and mobile, and wired an interactive prototype."
       ],
       "highlights": [
         {
-          "title": "Three roles",
-          "text": "Students, lecturers and admins each get their own view."
+          "title": "Full product",
+          "text": "Website, auth, workspace and admin portal."
         },
         {
-          "title": "Desktop and mobile",
-          "text": "Every flow works on a phone."
+          "title": "Every state",
+          "text": "Loading, empty, error and expired session screens."
         },
         {
-          "title": "Course pages",
-          "text": "Video, modules, assignments and resources in one place."
+          "title": "Three sizes",
+          "text": "Web, tablet and mobile for every flow."
         }
       ],
-      "note": "Shown from the Figma file with sample content.",
-      "cover": "projects/ksu-lms/cover-wide.webp",
+      "note": "Shown from the Figma file with sample data. Pricing and features shown are design content, not a live offer.",
+      "cover": "projects/montraparse/cover-wide.webp",
       "gallery": [
         {
-          "image": "projects/ksu-lms/signin-wide.webp",
-          "alt": "Sign in on desktop",
-          "size": "full"
-        },
-        {
-          "image": "projects/ksu-lms/student-dashboard-wide.webp",
-          "alt": "Student dashboard: running courses, activity, lecturers and schedule",
-          "size": "full"
-        },
-        {
-          "image": "projects/ksu-lms/mobile-start-wide.webp",
-          "alt": "Sign in, student dashboard and menu on mobile",
-          "size": "full"
-        },
-        {
-          "image": "projects/ksu-lms/explore-courses-wide.webp",
-          "alt": "Explore courses with search and filters",
-          "size": "full"
-        },
-        {
-          "image": "projects/ksu-lms/course-about-full.jpg",
-          "alt": "A course page: video, description and modules, full page",
+          "image": "projects/montraparse/home-full.jpg",
+          "alt": "The full MontraParse homepage, from hero to footer",
           "size": "page"
         },
         {
-          "image": "projects/ksu-lms/mobile-courses-wide.webp",
-          "alt": "Explore courses, a course page, joining a course and assignments on mobile",
+          "image": "projects/montraparse/product-wide.webp",
+          "alt": "Product page: PDF and CSV extraction, bank identification and balance checks",
           "size": "full"
         },
         {
-          "image": "projects/ksu-lms/course-assignment-full.jpg",
-          "alt": "Course assignments with submission, full page",
-          "size": "page"
-        },
-        {
-          "image": "projects/ksu-lms/course-tools-full.jpg",
-          "alt": "Course resources and related courses, full page",
-          "size": "page"
-        },
-        {
-          "image": "projects/ksu-lms/gradebook-wide.webp",
-          "alt": "Lecturer gradebook for a course",
+          "image": "projects/montraparse/pricing-wide.webp",
+          "alt": "Pricing page with Developer, Business and Enterprise plans",
           "size": "full"
         },
         {
-          "image": "projects/ksu-lms/mobile-gradebook-half.webp",
-          "alt": "Lecturer gradebook on mobile",
+          "image": "projects/montraparse/signin-wide.webp",
+          "alt": "Sign in",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/overview-wide.webp",
+          "alt": "Workspace overview with uploads, processing activity and quick upload",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/statements-wide.webp",
+          "alt": "Statements history",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/upload-wide.webp",
+          "alt": "Upload a statement as CSV or PDF",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/pdf-review-wide.webp",
+          "alt": "PDF review: check extracted transactions before saving",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/mobile-overview-half.webp",
+          "alt": "Workspace overview and upload on mobile",
           "size": "half"
         },
         {
-          "image": "projects/ksu-lms/mobile-admin-half.webp",
-          "alt": "Admin dashboard on mobile",
+          "image": "projects/montraparse/mobile-review-half.webp",
+          "alt": "PDF review and usage analytics on mobile",
           "size": "half"
         },
         {
-          "image": "projects/ksu-lms/admin-analytics-full.jpg",
-          "alt": "Admin analytics dashboard: revenue, ratings, students and top courses, full page",
-          "size": "page"
-        },
-        {
-          "image": "projects/ksu-lms/messages-wide.webp",
-          "alt": "Messages between students and lecturers",
+          "image": "projects/montraparse/api-keys-wide.webp",
+          "alt": "API keys",
           "size": "full"
         },
         {
-          "image": "projects/ksu-lms/notifications-wide.webp",
-          "alt": "Notifications",
+          "image": "projects/montraparse/playground-wide.webp",
+          "alt": "API playground with request and response",
           "size": "full"
         },
         {
-          "image": "projects/ksu-lms/mobile-messages-wide.webp",
-          "alt": "Messages, a conversation and notifications on mobile",
+          "image": "projects/montraparse/usage-wide.webp",
+          "alt": "Usage and analytics",
           "size": "full"
         },
         {
-          "image": "projects/ksu-lms/create-account-wide.webp",
-          "alt": "Create an account on desktop",
+          "image": "projects/montraparse/team-wide.webp",
+          "alt": "Team members, invitations and roles",
           "size": "full"
+        },
+        {
+          "image": "projects/montraparse/admin-overview-wide.webp",
+          "alt": "Admin portal: platform overview",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/admin-clients-wide.webp",
+          "alt": "Admin portal: API clients",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/admin-banks-wide.webp",
+          "alt": "Admin portal: bank registry",
+          "size": "full"
+        },
+        {
+          "image": "projects/montraparse/tablet-overview-half.webp",
+          "alt": "Workspace overview on tablet",
+          "size": "half"
+        },
+        {
+          "image": "projects/montraparse/admin-ticket-half.webp",
+          "alt": "Admin portal: support ticket details",
+          "size": "half"
         }
-      ]
+      ],
+      "prototype": "https://www.figma.com/proto/sUw1Iye3ZP7YH4006AslPE/MontraParse?node-id=88-33314&starting-point-node-id=88%3A33314"
     },
     {
       "slug": "devfest-akure-24",
@@ -2697,6 +2216,236 @@
       ]
     },
     {
+      "category": "Web development",
+      "featured": false,
+      "links": [
+        {
+          "label": "Visit getmontra.dev",
+          "url": "https://getmontra.dev"
+        }
+      ],
+      "status": "In development",
+      "slug": "getmontra-mobile",
+      "title": "GetMontra Mobile Web",
+      "kind": "Responsive website and web app",
+      "disciplines": [
+        "Responsive design",
+        "UI/UX"
+      ],
+      "role": "Responsive layouts for phone and tablet",
+      "stack": [
+        "React",
+        "Tailwind CSS",
+        "Responsive design"
+      ],
+      "palette": {
+        "bg": "#1745E0",
+        "ink": "#EEF3FF",
+        "accent": "#B4E94C"
+      },
+      "shape": "split",
+      "summary": "The same Montra website and workspace, reworked for phones and tablets.",
+      "overview": "Most people check their money on a phone. GetMontra Mobile Web is every public page and every workspace screen redesigned for 390 and 834 pixel screens, with a menu, stacked cards and thumb-friendly actions.",
+      "problem": "A desktop dashboard with a sidebar and four columns of numbers cannot just shrink. On a phone it becomes tiny text and sideways scrolling.",
+      "decision": {
+        "title": "One column, one thing at a time",
+        "text": "On phones the sidebar becomes a menu, stat cards stack into a single column and tables become lists. The order follows what people check first: balance, then spending, then plans."
+      },
+      "did": [
+        "Redesigned the public website for phone and tablet: home, features, pricing, Money Notes and articles.",
+        "Rebuilt the workspace screens as single-column layouts: dashboard, transactions, budgets, reports, money calendar, net worth, forecast and safe to spend.",
+        "Designed Montra AI for small screens, including reviewing a change before saving it.",
+        "Checked every screen at 360, 390, 640, 834 and 1024 pixels."
+      ],
+      "highlights": [
+        {
+          "title": "Menu instead of sidebar",
+          "text": "Every page stays reachable without a cramped side panel."
+        },
+        {
+          "title": "Stacked stat cards",
+          "text": "Big numbers stay readable on a small screen."
+        },
+        {
+          "title": "Tablet layouts",
+          "text": "Two columns where there is room for them."
+        }
+      ],
+      "note": "Screens are from the GetMontra Figma file with sample data.",
+      "cover": "projects/getmontra-mobile/cover-wide.webp",
+      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=272-138270&starting-point-node-id=272%3A138270",
+      "gallery": [
+        {
+          "image": "projects/getmontra-mobile/website-wide.webp",
+          "alt": "Home, Features, Pricing and Money Notes on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-mobile/start-wide.webp",
+          "alt": "An article, sign in, the dashboard and transactions on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-mobile/ai-half.webp",
+          "alt": "Montra AI on mobile: empty state and a spending answer",
+          "size": "half"
+        },
+        {
+          "image": "projects/getmontra-mobile/planning-half.webp",
+          "alt": "Cash-flow forecast and Safe to Spend on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/getmontra-mobile/money-wide.webp",
+          "alt": "Budgets, reports, Money Calendar and net worth on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-mobile/tablet-wide.webp",
+          "alt": "Home, dashboard preview and Money Notes on tablet",
+          "size": "full"
+        }
+      ],
+      "family": "GetMontra"
+    },
+    {
+      "slug": "ksu-lms",
+      "category": "Product design",
+      "title": "KSU Learning Management System",
+      "kind": "Learning management system",
+      "featured": true,
+      "disciplines": [
+        "Product design",
+        "UI/UX",
+        "Responsive design"
+      ],
+      "role": "Product designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Desktop and mobile"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#126E3E",
+        "ink": "#F2FBF5",
+        "accent": "#1F55E0"
+      },
+      "shape": "bars",
+      "summary": "One place for students, lecturers and admins to run courses, assignments and grades.",
+      "overview": "The KSU Learning Management System brings a university's courses online. Students join courses, watch lessons, submit assignments and message lecturers. Lecturers keep a gradebook. Admins see revenue, ratings, students and top courses. Every screen is designed for desktop and mobile.",
+      "problem": "Students, lecturers and admins all need different things from the same system. Without care, one dashboard ends up cluttered for everyone.",
+      "decision": {
+        "title": "A dashboard for each role",
+        "text": "Students see their running courses and activity first. Lecturers land on the gradebook. Admins get totals and top courses. The navigation stays the same, so moving between roles never feels like a different product."
+      },
+      "did": [
+        "Designed sign in, sign up, password reset and email verification.",
+        "Designed the student dashboard with running courses, activity, lecturers and a schedule.",
+        "Designed course discovery and course pages with video lessons, modules, assignments and resources.",
+        "Designed the lecturer gradebook and the admin analytics dashboard.",
+        "Designed messages and notifications, and every screen for mobile."
+      ],
+      "highlights": [
+        {
+          "title": "Three roles",
+          "text": "Students, lecturers and admins each get their own view."
+        },
+        {
+          "title": "Desktop and mobile",
+          "text": "Every flow works on a phone."
+        },
+        {
+          "title": "Course pages",
+          "text": "Video, modules, assignments and resources in one place."
+        }
+      ],
+      "note": "Shown from the Figma file with sample content.",
+      "cover": "projects/ksu-lms/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/ksu-lms/signin-wide.webp",
+          "alt": "Sign in on desktop",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/student-dashboard-wide.webp",
+          "alt": "Student dashboard: running courses, activity, lecturers and schedule",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/mobile-start-wide.webp",
+          "alt": "Sign in, student dashboard and menu on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/explore-courses-wide.webp",
+          "alt": "Explore courses with search and filters",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/course-about-full.jpg",
+          "alt": "A course page: video, description and modules, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/ksu-lms/mobile-courses-wide.webp",
+          "alt": "Explore courses, a course page, joining a course and assignments on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/course-assignment-full.jpg",
+          "alt": "Course assignments with submission, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/ksu-lms/course-tools-full.jpg",
+          "alt": "Course resources and related courses, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/ksu-lms/gradebook-wide.webp",
+          "alt": "Lecturer gradebook for a course",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/mobile-gradebook-half.webp",
+          "alt": "Lecturer gradebook on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/ksu-lms/mobile-admin-half.webp",
+          "alt": "Admin dashboard on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/ksu-lms/admin-analytics-full.jpg",
+          "alt": "Admin analytics dashboard: revenue, ratings, students and top courses, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/ksu-lms/messages-wide.webp",
+          "alt": "Messages between students and lecturers",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/notifications-wide.webp",
+          "alt": "Notifications",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/mobile-messages-wide.webp",
+          "alt": "Messages, a conversation and notifications on mobile",
+          "size": "full"
+        },
+        {
+          "image": "projects/ksu-lms/create-account-wide.webp",
+          "alt": "Create an account on desktop",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "gamer-benefits",
       "category": "Branding & graphics",
       "title": "E-Constellation Gamer Benefits",
@@ -2832,6 +2581,201 @@
       ]
     },
     {
+      "slug": "creator-os",
+      "category": "Web development",
+      "title": "Creator OS",
+      "kind": "Video system",
+      "featured": true,
+      "disciplines": [
+        "Motion design",
+        "Front-end",
+        "Creative tech"
+      ],
+      "role": "Design and build",
+      "status": "Personal project",
+      "stack": [
+        "React",
+        "Remotion",
+        "Voice pipeline"
+      ],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/kingbasco/Creator-OS"
+        }
+      ],
+      "palette": {
+        "bg": "#E4E4F6",
+        "ink": "#1B1B3A",
+        "accent": "#5B5BD6"
+      },
+      "shape": "split",
+      "summary": "Video built like software: a 12-episode series of motion explainers rendered from React.",
+      "overview": "Creator OS is a production system built on React and Remotion. It brings reusable animated components, scene-based composition, rendering and voice pipelines into one repeatable way of making videos. I used it to make a 12-episode series of 60 to 90 second vertical explainers on vibe coding and AI coding tools, planned in a content calendar and rendered in 4K.",
+      "problem": "Every new video started from an empty timeline. Good motion ideas were rebuilt from scratch instead of reused.",
+      "decision": {
+        "title": "Scenes are components",
+        "text": "A video is a sequence of scenes, and each scene is built from components with props. Change the copy or the brand colour, render again, and the motion stays consistent."
+      },
+      "did": [
+        "Built reusable animated components for titles, captions, diagrams and UI shots.",
+        "Structured each episode as a scene-based composition from a script and motion brief.",
+        "Set up rendering, voice timing and delivery to Google Drive.",
+        "Produced a 12-episode series of vertical explainers rendered in 4K."
+      ],
+      "highlights": [
+        {
+          "title": "Motion components",
+          "text": "Titles, captions and UI shots as building blocks."
+        },
+        {
+          "title": "Scene composition",
+          "text": "Planned like a storyboard, built like an app."
+        },
+        {
+          "title": "Render pipeline",
+          "text": "From code to a finished file."
+        },
+        {
+          "title": "Voice pipeline",
+          "text": "Voiceover generated and synced to scenes."
+        }
+      ],
+      "gallery": [
+        {
+          "image": "projects/creator-os/episodes-wide.webp",
+          "alt": "Frames from four Creator OS episodes",
+          "size": "full"
+        }
+      ],
+      "videos": [
+        {
+          "src": "projects/creator-os/v01.mp4",
+          "poster": "projects/creator-os/v01-poster.webp",
+          "title": "Vibe Coding Isn’t Magic: Here’s What You’re Actually Doing",
+          "label": "Episode 1"
+        },
+        {
+          "src": "projects/creator-os/v07.mp4",
+          "poster": "projects/creator-os/v07-poster.webp",
+          "title": "What Should AI Do, and What Should You Still Review?",
+          "label": "Episode 7"
+        },
+        {
+          "src": "projects/creator-os/v08.mp4",
+          "poster": "projects/creator-os/v08-poster.webp",
+          "title": "Supabase for Vibe Coders: Database, Auth and Storage in One Flow",
+          "label": "Episode 8"
+        },
+        {
+          "src": "projects/creator-os/v09.mp4",
+          "poster": "projects/creator-os/v09-poster.webp",
+          "title": "Row Level Security: The Setting That Protects Your Users’ Data",
+          "label": "Episode 9"
+        },
+        {
+          "src": "projects/creator-os/v10.mp4",
+          "poster": "projects/creator-os/v10-poster.webp",
+          "title": "One Agent or Many? How Multi-Agent Coding Actually Works",
+          "label": "Episode 10"
+        },
+        {
+          "src": "projects/creator-os/v11.mp4",
+          "poster": "projects/creator-os/v11-poster.webp",
+          "title": "Plan, Code, Test, Review: A Better Vibe-Coding Loop",
+          "label": "Episode 11"
+        },
+        {
+          "src": "projects/creator-os/v12.mp4",
+          "poster": "projects/creator-os/v12-poster.webp",
+          "title": "Coding Tools Are Becoming Agents, Not Autocomplete",
+          "label": "Episode 12"
+        }
+      ],
+      "cover": "projects/creator-os/cover-wide.webp"
+    },
+    {
+      "slug": "taskest",
+      "category": "Product design",
+      "title": "Taskest Task Management Dashboard",
+      "kind": "Dashboard UI kit",
+      "featured": false,
+      "disciplines": [
+        "UI design",
+        "Dashboard design"
+      ],
+      "role": "UI designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Desktop web"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#3F72F0",
+        "ink": "#F5F8FF",
+        "accent": "#FFC93C"
+      },
+      "shape": "stack",
+      "summary": "A project dashboard where a team sees ongoing work, deadlines and activity on one screen.",
+      "overview": "Taskest is a task management dashboard for small teams. The project screen shows ongoing tasks with their progress, a performance chart for the week, today's tasks, upcoming deadlines and recent activity from teammates.",
+      "problem": "Project tools often split progress, deadlines and team activity across separate pages. Leads waste time clicking around to see where a project stands.",
+      "decision": {
+        "title": "Everything for one project on one screen",
+        "text": "The centre column holds the project and its ongoing tasks. The right column keeps upcoming deadlines and recent activity in view. Project colours in the sidebar carry through to the timeline, so each project is easy to spot."
+      },
+      "did": [
+        "Designed the project overview with tabs for overview, backlog, ongoing and complete.",
+        "Designed task cards with progress, team members, comments and attachments.",
+        "Designed the weekly performance chart and the today task list.",
+        "Designed the upcoming task timeline and the recent activity feed.",
+        "Designed the sidebar with navigation and colour-coded projects."
+      ],
+      "highlights": [
+        {
+          "title": "One screen",
+          "text": "Progress, deadlines and activity side by side."
+        },
+        {
+          "title": "Task cards",
+          "text": "Progress, people, comments and files at a glance."
+        },
+        {
+          "title": "Colour-coded projects",
+          "text": "Project colours carry into the timeline."
+        }
+      ],
+      "note": "Shown from the Figma file with sample content.",
+      "cover": "projects/taskest/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/taskest/project-wide.webp",
+          "alt": "Project view for Travel App Mobile v1 with ongoing tasks, performance and today's tasks",
+          "size": "full"
+        },
+        {
+          "image": "projects/taskest/cards-wide.webp",
+          "alt": "Ongoing task cards with progress, team and comments",
+          "size": "full"
+        },
+        {
+          "image": "projects/taskest/performance-half.webp",
+          "alt": "Weekly performance chart",
+          "size": "half"
+        },
+        {
+          "image": "projects/taskest/today-half.webp",
+          "alt": "Today task list",
+          "size": "half"
+        },
+        {
+          "image": "projects/taskest/panels-wide.webp",
+          "alt": "Sidebar navigation, upcoming task timeline and recent activity",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "seedworld-spaces",
       "category": "Branding & graphics",
       "title": "Seedworld Twitter Spaces",
@@ -2917,85 +2861,138 @@
       ]
     },
     {
-      "slug": "taskest",
-      "category": "Product design",
-      "title": "Taskest Task Management Dashboard",
-      "kind": "Dashboard UI kit",
+      "category": "Web development",
       "featured": false,
+      "links": [
+        {
+          "label": "Visit getmontra.dev",
+          "url": "https://getmontra.dev"
+        }
+      ],
+      "status": "In development",
+      "slug": "getmontra-admin",
+      "title": "GetMontra Admin",
+      "kind": "Admin dashboard",
       "disciplines": [
-        "UI design",
-        "Dashboard design"
+        "Product design",
+        "Dashboard design",
+        "UI/UX"
       ],
-      "role": "UI designer",
-      "status": "Designed",
+      "role": "Admin product design",
       "stack": [
-        "Figma",
-        "Desktop web"
+        "React",
+        "Supabase",
+        "Role-based access"
       ],
-      "links": [],
       "palette": {
-        "bg": "#3F72F0",
-        "ink": "#F5F8FF",
-        "accent": "#FFC93C"
+        "bg": "#0E1A3D",
+        "ink": "#E8EEFF",
+        "accent": "#B4E94C"
       },
-      "shape": "stack",
-      "summary": "A project dashboard where a team sees ongoing work, deadlines and activity on one screen.",
-      "overview": "Taskest is a task management dashboard for small teams. The project screen shows ongoing tasks with their progress, a performance chart for the week, today's tasks, upcoming deadlines and recent activity from teammates.",
-      "problem": "Project tools often split progress, deadlines and team activity across separate pages. Leads waste time clicking around to see where a project stands.",
+      "shape": "dots",
+      "summary": "The control room behind Montra: users, billing, AI spend, support and system health.",
+      "overview": "GetMontra Admin is a separate, restricted workspace for the people who run Montra. It covers customers and billing, AI usage limits, product flags, email templates, support tickets, security and audit logs.",
+      "problem": "Running a finance product means acting on sensitive data. Admins need to see problems fast, but every action has to be limited by role and recorded.",
       "decision": {
-        "title": "Everything for one project on one screen",
-        "text": "The centre column holds the project and its ongoing tasks. The right column keeps upcoming deadlines and recent activity in view. Project colours in the sidebar carry through to the timeline, so each project is easy to spot."
+        "title": "Start with what needs attention",
+        "text": "The Command Center opens on items that need action, such as failed imports, payment issues and open tickets, before any charts. Each admin only sees the areas their role allows, and every action lands in the audit log."
       },
       "did": [
-        "Designed the project overview with tabs for overview, backlog, ongoing and complete.",
-        "Designed task cards with progress, team members, comments and attachments.",
-        "Designed the weekly performance chart and the today task list.",
-        "Designed the upcoming task timeline and the recent activity feed.",
-        "Designed the sidebar with navigation and colour-coded projects."
+        "Designed the Command Center, search and analytics with an activation funnel.",
+        "Designed customer list and customer details with account, subscription and internal notes.",
+        "Designed billing, AI spend control, product control with feature flags, automation and Email Studio.",
+        "Designed operations, maintenance, security, audit logs, admin team and the support desk.",
+        "Designed role-based navigation so each admin only sees what they are allowed to use."
       ],
       "highlights": [
         {
-          "title": "One screen",
-          "text": "Progress, deadlines and activity side by side."
+          "title": "Command Center",
+          "text": "Attention items first, charts second."
         },
         {
-          "title": "Task cards",
-          "text": "Progress, people, comments and files at a glance."
+          "title": "AI spend control",
+          "text": "Provider limits and usage in one place."
         },
         {
-          "title": "Colour-coded projects",
-          "text": "Project colours carry into the timeline."
+          "title": "Audit logs",
+          "text": "Every admin action is recorded."
+        },
+        {
+          "title": "Role-based access",
+          "text": "Admins only see their own areas."
         }
       ],
-      "note": "Shown from the Figma file with sample content.",
-      "cover": "projects/taskest/cover-wide.webp",
+      "note": "Screens are from the GetMontra Figma file with sample data. Nothing shown is a real customer.",
+      "cover": "projects/getmontra-admin/command-wide.webp",
+      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=214-55265&starting-point-node-id=214%3A55265",
       "gallery": [
         {
-          "image": "projects/taskest/project-wide.webp",
-          "alt": "Project view for Travel App Mobile v1 with ongoing tasks, performance and today's tasks",
+          "image": "projects/getmontra-admin/analytics-wide.webp",
+          "alt": "Admin analytics with the activation funnel",
           "size": "full"
         },
         {
-          "image": "projects/taskest/cards-wide.webp",
-          "alt": "Ongoing task cards with progress, team and comments",
+          "image": "projects/getmontra-admin/ai-spend-wide.webp",
+          "alt": "AI usage and spend control with provider limits",
           "size": "full"
         },
         {
-          "image": "projects/taskest/performance-half.webp",
-          "alt": "Weekly performance chart",
-          "size": "half"
+          "image": "projects/getmontra-admin/users-wide.webp",
+          "alt": "User list with plan, status and verification",
+          "size": "full"
         },
         {
-          "image": "projects/taskest/today-half.webp",
-          "alt": "Today task list",
-          "size": "half"
+          "image": "projects/getmontra-admin/customer-wide.webp",
+          "alt": "A customer profile with account, subscription and internal notes",
+          "size": "full"
         },
         {
-          "image": "projects/taskest/panels-wide.webp",
-          "alt": "Sidebar navigation, upcoming task timeline and recent activity",
+          "image": "projects/getmontra-admin/billing-wide.webp",
+          "alt": "Billing: revenue, payments and plan control",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/product-full.jpg",
+          "alt": "Product Control: beta access and feature flags, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-admin/email-full.jpg",
+          "alt": "Email Studio: delivery activity and editable templates, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-admin/maintenance-wide.webp",
+          "alt": "Maintenance: app cache, database health and diagnostics",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/operations-wide.webp",
+          "alt": "Operations: failed imports, sync errors and background jobs",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/ticket-wide.webp",
+          "alt": "Support desk with a customer ticket thread",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/security-wide.webp",
+          "alt": "Security events",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/audit-wide.webp",
+          "alt": "Audit log of admin actions",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-admin/signin-wide.webp",
+          "alt": "Sign in to the Montra workspace",
           "size": "full"
         }
-      ]
+      ],
+      "family": "GetMontra"
     },
     {
       "slug": "grasy",
@@ -3095,6 +3092,211 @@
       ]
     },
     {
+      "slug": "vephla-university",
+      "category": "Branding & graphics",
+      "title": "Vephla University",
+      "kind": "Education comms",
+      "featured": true,
+      "disciplines": [
+        "Graphic design",
+        "Creative direction",
+        "Content"
+      ],
+      "role": "Director of Design & Media",
+      "status": "Ongoing",
+      "stack": [
+        "Campaigns",
+        "Presentations",
+        "Media"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#101B35",
+        "ink": "#F2F4FA",
+        "accent": "#E5383B"
+      },
+      "shape": "stripes",
+      "summary": "Scholarship campaigns and department materials that speak in one voice.",
+      "overview": "As Director of Design & Media at Vephla Group, I lead design and media across departments: scholarship campaigns, presentations, design documentation, educational materials and digital communication.",
+      "problem": "Many departments share one brand. Each team needs material quickly, and consistency slips when everyone designs alone.",
+      "decision": {
+        "title": "A shared system teams lean on",
+        "text": "Deep navy (#101B35) anchors everything, and the logo's red is used sparingly. Reusable layouts for campaigns, decks and documents let departments move fast without drifting off-brand."
+      },
+      "did": [
+        "Lead designers and media staff across departments.",
+        "Map learner journeys and review prototypes with stakeholders.",
+        "Work with developers on reusable components.",
+        "Produce media for online programmes and events."
+      ],
+      "highlights": [
+        {
+          "title": "Scholarship campaigns",
+          "text": "Promotional materials across social and web."
+        },
+        {
+          "title": "Decks and reports",
+          "text": "Institutional presentations and documentation."
+        },
+        {
+          "title": "Department materials",
+          "text": "Educational content for programmes."
+        }
+      ],
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "category": "Web development",
+      "featured": false,
+      "links": [
+        {
+          "label": "Visit getmontra.dev",
+          "url": "https://getmontra.dev"
+        }
+      ],
+      "status": "In development",
+      "slug": "getmontra-studio",
+      "title": "GetMontra Content Studio",
+      "kind": "Content management system",
+      "disciplines": [
+        "Product design",
+        "CMS design",
+        "UI/UX"
+      ],
+      "role": "Content Studio design",
+      "stack": [
+        "React",
+        "Supabase",
+        "Rich text editing"
+      ],
+      "palette": {
+        "bg": "#1745E0",
+        "ink": "#EEF3FF",
+        "accent": "#B4E94C"
+      },
+      "shape": "stripes",
+      "summary": "A simple editor for the Montra website and the Money Notes blog, no developer needed.",
+      "overview": "Content Studio lets the team edit the GetMontra website and publish Money Notes articles without touching code. Every section of the landing page, every website page and every article has a form, a live preview and a publish button.",
+      "problem": "Website copy and blog posts change often. Waiting for a developer to change a headline slows marketing down, and editing raw code risks breaking the site.",
+      "decision": {
+        "title": "Edit by section, see it before it goes live",
+        "text": "The landing page is split into its real sections: hero, capabilities, features, how it works, pricing and FAQs. Each one has its own short form, and a preview shows the change on desktop and mobile before publishing."
+      },
+      "did": [
+        "Designed the Studio overview with publishing stats and recent articles.",
+        "Designed the Money Notes library, new article flow, article editor, preview and delete confirmation.",
+        "Designed a section-by-section landing page editor: hero, capabilities, features, how it works, pricing and FAQs.",
+        "Designed editors for the pricing, features, about, contact, changelog and legal pages.",
+        "Added a mobile website preview so edits are checked on small screens before publishing."
+      ],
+      "highlights": [
+        {
+          "title": "Section editor",
+          "text": "Each part of the homepage has its own short form."
+        },
+        {
+          "title": "Live preview",
+          "text": "See desktop and mobile before publishing."
+        },
+        {
+          "title": "Money Notes",
+          "text": "Write, preview and publish articles."
+        }
+      ],
+      "note": "Screens are from the GetMontra Figma file with sample content.",
+      "cover": "projects/getmontra-studio/overview-wide.webp",
+      "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=214-61084&starting-point-node-id=214%3A61084",
+      "gallery": [
+        {
+          "image": "projects/getmontra-studio/library-full.jpg",
+          "alt": "Money Notes article library, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-studio/edit-article-full.jpg",
+          "alt": "Article editor with live preview, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-studio/preview-wide.webp",
+          "alt": "Previewing an article before publishing",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-studio/new-article-full.jpg",
+          "alt": "Creating a new article, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-studio/hero-editor-full.jpg",
+          "alt": "Landing page editor: hero section, full page",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-studio/features-wide.webp",
+          "alt": "Landing page editor: features section",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-studio/faqs-wide.webp",
+          "alt": "Landing page editor: FAQs",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-studio/pricing-wide.webp",
+          "alt": "Website pages editor: pricing page",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-studio/mobile-preview-full.jpg",
+          "alt": "Checking the homepage in the mobile preview",
+          "size": "page"
+        },
+        {
+          "image": "projects/getmontra-studio/signin-wide.webp",
+          "alt": "Sign in to the Montra workspace",
+          "size": "full"
+        },
+        {
+          "image": "projects/getmontra-studio/mobile-overview-half.webp",
+          "alt": "Content Studio overview on mobile",
+          "size": "half"
+        },
+        {
+          "image": "projects/getmontra-studio/mobile-library-half.webp",
+          "alt": "Money Notes library on mobile",
+          "size": "half"
+        }
+      ],
+      "family": "GetMontra"
+    },
+    {
       "slug": "idealya",
       "category": "Product design",
       "title": "Idealya Fitness Dashboard",
@@ -3176,6 +3378,71 @@
           "image": "projects/idealya/agenda-half.webp",
           "alt": "Profile, workout videos and the day's agenda",
           "size": "half"
+        }
+      ]
+    },
+    {
+      "slug": "career-move-strategy",
+      "category": "Branding & graphics",
+      "title": "Career Move Strategy",
+      "kind": "Brand identity",
+      "featured": false,
+      "disciplines": [
+        "Brand identity",
+        "Art direction"
+      ],
+      "role": "Identity study",
+      "status": "In progress",
+      "stack": [
+        "Identity",
+        "Social",
+        "Brand deck"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0E6E6A",
+        "ink": "#F4FBFA",
+        "accent": "#E63946"
+      },
+      "shape": "circle",
+      "summary": "Helping a buyer tell, before any sales call, whether the service is for them.",
+      "overview": "The brief asked how a buyer could recognise whether a service fits before speaking to sales. The identity pairs teal layouts with red, black, striped and halftone circles.",
+      "problem": "Buyers waste time on calls for services that were never right for them.",
+      "decision": {
+        "title": "For me, or not for me",
+        "text": "A flat interface with two choices. The layout gives “For me” more visual weight to show the intended reading. That is an art direction choice, not measured customer behaviour."
+      },
+      "did": [
+        "Explored the decision graphic.",
+        "Built the identity study.",
+        "Applied it to social posts and a long brand presentation."
+      ],
+      "highlights": [],
+      "gallery": [
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "half"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
+        },
+        {
+          "image": "",
+          "alt": "",
+          "size": "full"
         }
       ]
     },
@@ -3383,128 +3650,6 @@
       ]
     },
     {
-      "slug": "vephla-group",
-      "category": "Product design",
-      "title": "Vephla Group Website",
-      "kind": "Corporate website",
-      "featured": true,
-      "disciplines": [
-        "Web design",
-        "UI design",
-        "Responsive design"
-      ],
-      "role": "Lead designer",
-      "status": "Designed",
-      "stack": [
-        "Figma",
-        "Desktop, tablet and mobile"
-      ],
-      "links": [],
-      "palette": {
-        "bg": "#141416",
-        "ink": "#F5F5F5",
-        "accent": "#E23A3A"
-      },
-      "shape": "circle",
-      "summary": "The group website for Vephla, bringing its energy, tech education, print and media businesses under one brand.",
-      "overview": "Vephla Group runs businesses across energy, technology education, print and media. I designed the group website: the homepage, about page, solutions menu, a page for each business (Vephla Energy, Vephla University, Lurner, PrintMLX and VCNX), careers, contact, the Vephla Daily blog and its articles, plus terms and privacy. Every page comes in desktop, tablet and mobile.",
-      "problem": "Each Vephla business had its own look and audience. Visitors needed to understand the group as one company and still find the business they came for quickly.",
-      "decision": {
-        "title": "One dark system, a hero per business",
-        "text": "Every page shares the same dark base, red accent, navigation and footer, so it always reads as Vephla. Each business gets its own glossy 3D hero object and headline, which tells the visitor where they are at a glance. A solutions menu in the header links every business from any page."
-      },
-      "did": [
-        "Designed the homepage, about page and solutions menu.",
-        "Designed pages for Vephla Energy, Vephla University, Lurner, PrintMLX and VCNX.",
-        "Designed careers, contact, terms and privacy pages.",
-        "Designed the Vephla Daily blog home and article pages.",
-        "Designed every page for desktop, tablet and mobile and built the component library."
-      ],
-      "highlights": [
-        {
-          "title": "One group",
-          "text": "Five businesses under one brand."
-        },
-        {
-          "title": "Hero per business",
-          "text": "A 3D object and headline for each."
-        },
-        {
-          "title": "Three sizes",
-          "text": "Desktop, tablet and mobile for every page."
-        }
-      ],
-      "note": "Shown from the Figma file.",
-      "cover": "projects/vephla-group/cover-wide.webp",
-      "gallery": [
-        {
-          "image": "projects/vephla-group/home-full.jpg",
-          "alt": "The full Vephla Group homepage, from hero to footer",
-          "size": "page"
-        },
-        {
-          "image": "projects/vephla-group/solutions-wide.webp",
-          "alt": "Solutions menu open over the homepage hero",
-          "size": "full"
-        },
-        {
-          "image": "projects/vephla-group/energy-wide.webp",
-          "alt": "Vephla Energy page hero",
-          "size": "full"
-        },
-        {
-          "image": "projects/vephla-group/uni-wide.webp",
-          "alt": "Vephla University page hero",
-          "size": "full"
-        },
-        {
-          "image": "projects/vephla-group/mobile-half.webp",
-          "alt": "Homepage on mobile: hero and why choose Vephla",
-          "size": "half"
-        },
-        {
-          "image": "projects/vephla-group/tablet-half.webp",
-          "alt": "Homepage on tablet",
-          "size": "half"
-        },
-        {
-          "image": "projects/vephla-group/lurner-wide.webp",
-          "alt": "Lurner page hero",
-          "size": "full"
-        },
-        {
-          "image": "projects/vephla-group/printmlx-wide.webp",
-          "alt": "PrintMLX page hero",
-          "size": "full"
-        },
-        {
-          "image": "projects/vephla-group/vcnx-wide.webp",
-          "alt": "VCNX page hero",
-          "size": "full"
-        },
-        {
-          "image": "projects/vephla-group/about-full.jpg",
-          "alt": "About Vephla Group page with branches and partners",
-          "size": "page"
-        },
-        {
-          "image": "projects/vephla-group/daily-full.jpg",
-          "alt": "Vephla Daily blog home",
-          "size": "page"
-        },
-        {
-          "image": "projects/vephla-group/desktop2-full.jpg",
-          "alt": "Vephla Daily article page",
-          "size": "page"
-        },
-        {
-          "image": "projects/vephla-group/contact-wide.webp",
-          "alt": "Contact page with enquiry form",
-          "size": "full"
-        }
-      ]
-    },
-    {
       "slug": "vephla-uni-revamp",
       "category": "Product design",
       "title": "Vephla University Website Revamp",
@@ -3620,86 +3765,6 @@
       "prototype": "https://www.figma.com/proto/ZgZ5JLBluWreath45SWYDE/Vephla-Uni-Landing-Page-Revamp?node-id=12-3644"
     },
     {
-      "slug": "vephla-university",
-      "category": "Branding & graphics",
-      "title": "Vephla University",
-      "kind": "Education comms",
-      "featured": true,
-      "disciplines": [
-        "Graphic design",
-        "Creative direction",
-        "Content"
-      ],
-      "role": "Director of Design & Media",
-      "status": "Ongoing",
-      "stack": [
-        "Campaigns",
-        "Presentations",
-        "Media"
-      ],
-      "links": [],
-      "palette": {
-        "bg": "#101B35",
-        "ink": "#F2F4FA",
-        "accent": "#E5383B"
-      },
-      "shape": "stripes",
-      "summary": "Scholarship campaigns and department materials that speak in one voice.",
-      "overview": "As Director of Design & Media at Vephla Group, I lead design and media across departments: scholarship campaigns, presentations, design documentation, educational materials and digital communication.",
-      "problem": "Many departments share one brand. Each team needs material quickly, and consistency slips when everyone designs alone.",
-      "decision": {
-        "title": "A shared system teams lean on",
-        "text": "Deep navy (#101B35) anchors everything, and the logo's red is used sparingly. Reusable layouts for campaigns, decks and documents let departments move fast without drifting off-brand."
-      },
-      "did": [
-        "Lead designers and media staff across departments.",
-        "Map learner journeys and review prototypes with stakeholders.",
-        "Work with developers on reusable components.",
-        "Produce media for online programmes and events."
-      ],
-      "highlights": [
-        {
-          "title": "Scholarship campaigns",
-          "text": "Promotional materials across social and web."
-        },
-        {
-          "title": "Decks and reports",
-          "text": "Institutional presentations and documentation."
-        },
-        {
-          "title": "Department materials",
-          "text": "Educational content for programmes."
-        }
-      ],
-      "gallery": [
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        }
-      ]
-    },
-    {
       "slug": "hertisan",
       "category": "Product design",
       "title": "EC Africa / HERTISAN",
@@ -3791,71 +3856,6 @@
         }
       ],
       "cover": "projects/hertisan/cover.webp"
-    },
-    {
-      "slug": "career-move-strategy",
-      "category": "Branding & graphics",
-      "title": "Career Move Strategy",
-      "kind": "Brand identity",
-      "featured": false,
-      "disciplines": [
-        "Brand identity",
-        "Art direction"
-      ],
-      "role": "Identity study",
-      "status": "In progress",
-      "stack": [
-        "Identity",
-        "Social",
-        "Brand deck"
-      ],
-      "links": [],
-      "palette": {
-        "bg": "#0E6E6A",
-        "ink": "#F4FBFA",
-        "accent": "#E63946"
-      },
-      "shape": "circle",
-      "summary": "Helping a buyer tell, before any sales call, whether the service is for them.",
-      "overview": "The brief asked how a buyer could recognise whether a service fits before speaking to sales. The identity pairs teal layouts with red, black, striped and halftone circles.",
-      "problem": "Buyers waste time on calls for services that were never right for them.",
-      "decision": {
-        "title": "For me, or not for me",
-        "text": "A flat interface with two choices. The layout gives “For me” more visual weight to show the intended reading. That is an art direction choice, not measured customer behaviour."
-      },
-      "did": [
-        "Explored the decision graphic.",
-        "Built the identity study.",
-        "Applied it to social posts and a long brand presentation."
-      ],
-      "highlights": [],
-      "gallery": [
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        }
-      ]
     },
     {
       "slug": "morent-car-rent",

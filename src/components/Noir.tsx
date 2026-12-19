@@ -42,7 +42,6 @@ import { ReelFace } from "./Reels";
 import { onSoundChange, setSound, soundOn, tick } from "../lib/tick";
 import { sendMessage } from "../lib/contact";
 import { Centred, useCentered } from "./Motion";
-import { collapse } from "../lib/family";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -363,8 +362,8 @@ export function NoirWork({
   title?: string;
   link?: { label: string; href: string };
 }) {
-  const featured = collapse(projects.filter((p) => p.featured)).slice(0, limit);
-  const more = collapse(projects.filter((p) => !p.featured));
+  const featured = projects.filter((p) => p.featured).slice(0, limit);
+  const more = projects.filter((p) => !p.featured);
   return (
     <section id="work" className="frame">
       <div className="rule band py-[120px]">

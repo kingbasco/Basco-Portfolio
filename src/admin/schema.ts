@@ -459,7 +459,7 @@ export const sections: Section[] = [
           { type: "text", key: "role", label: "Your role" },
         ] },
         { type: "toggle", key: "featured", label: "Featured on the home page" },
-        { type: "text", key: "family", label: "Part of a series", help: "Give works of the same product the same name, e.g. GetMontra. The Works page then shows the first one as a single card, and each case study links to the others." },
+        { type: "text", key: "family", label: "Part of a series", help: "Give works of the same product the same name, e.g. GetMontra. Each case study then links to the others in the series." },
         { type: "textarea", key: "summary", label: "One-line summary", rows: 2 },
         { type: "image", key: "cover", label: "Cover image", help: "Used on cards and at the top of the case study. Best size 1890 × 1000 px (cards crop the centre). Without one, a poster is drawn in the colours below." },
         palette,

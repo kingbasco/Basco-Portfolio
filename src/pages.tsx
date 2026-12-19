@@ -27,7 +27,7 @@ import { Centred, DotTitle, Stagger } from "./components/Motion";
 import { sendMessage } from "./lib/contact";
 import { asset, content, posts, projects, site } from "./content";
 import type { GalleryImage, Post, Project, Reel } from "./types";
-import { collapse, familyOf, nextWorks } from "./lib/family";
+import { familyOf, nextWorks } from "./lib/family";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 /* A post's cover: its own image, or the poster of the project it is linked to. */
@@ -149,7 +149,7 @@ function ProjectCard({ p }: { p: Project }) {
       </div>
       <div className="flex items-center justify-between gap-4 pt-6">
         <h3 className="h3 transition-colors duration-500 group-hover:text-purple-ink">{p.title}</h3>
-        <p className="shrink-0 text-right font-display text-sm font-medium transition-colors duration-500 group-hover:text-purple-ink">/ {p.category}{p.family && familyOf(p).length > 1 && <span className="block">{familyOf(p).length} parts</span>}</p>
+        <p className="shrink-0 text-right font-display text-sm font-medium transition-colors duration-500 group-hover:text-purple-ink">/ {p.category}</p>
       </div>
     </Link>
     </Centred>
@@ -240,7 +240,7 @@ export function WorkPage() {
   const tracks = (content.pages.work.tracks?.length ? content.pages.work.tracks : fallbackTracks).filter((t) => projects.some((p) => p.category === t.category));
   const [params, setParams] = useSearchParams();
   const active = tracks.find((t) => trackSlug[t.category] === params.get("group"));
-  const shown = collapse(projects);
+  const shown = projects;
   const label = (t: (typeof tracks)[number]) => `${t.title} (${shown.filter((p) => p.category === t.category).length})`;
   const options = [`All (${shown.length})`, ...tracks.map(label)];
   const value = active ? label(active) : options[0];
