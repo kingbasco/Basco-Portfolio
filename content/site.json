@@ -1264,6 +1264,88 @@
       ]
     },
     {
+      "slug": "thrive-innovation-garden",
+      "category": "Branding & graphics",
+      "title": "Thrive Innovation Garden Foundation Brand Identity",
+      "kind": "Logo and brand guidelines",
+      "featured": false,
+      "disciplines": [
+        "Logo design",
+        "Brand identity",
+        "Brand guidelines"
+      ],
+      "role": "Brand designer",
+      "status": "Delivered",
+      "stack": [
+        "Brand guidelines",
+        "9 pages"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#006838",
+        "ink": "#FFFFFF",
+        "accent": "#000000"
+      },
+      "shape": "bars",
+      "summary": "The logo and identity for Thrive Innovation Garden Foundation: a sprouting seed mark, dark green, the Diggit typeface and a 9-page guideline.",
+      "overview": "A brand identity guideline for Thrive Innovation Garden Foundation. The mark is a seed sprouting two leaves, set beside or above the foundation's name. The guideline shows the primary logo, the mark on its own, the logo on black and dark green, horizontal and vertical arrangements, the Diggit typeface, a three-colour palette with RGB, CMYK and hex values, and the identity on a 'Paving your path to thrive in tech' poster, letterhead and business cards.",
+      "problem": "A foundation helping people thrive in tech needed a mark that felt hopeful and grounded, and that worked as well on a small badge as on a full letterhead.",
+      "decision": {
+        "title": "Plant the idea",
+        "text": "The name speaks of a garden, so the mark is a seed just breaking into leaf: growth from a small start, which is what the foundation does for ideas and people. One dark green with black and white keeps it simple to reproduce anywhere."
+      },
+      "did": [
+        "Designed the sprouting-seed mark and wordmark.",
+        "Built horizontal, vertical and mark-only versions.",
+        "Set the colour palette and the Diggit typeface.",
+        "Mocked up the identity on a poster, letterhead and business cards.",
+        "Put together the 9-page guideline."
+      ],
+      "highlights": [
+        {
+          "title": "Seed mark",
+          "text": "Growth from a small start."
+        },
+        {
+          "title": "Three colours",
+          "text": "#006838, white and black."
+        },
+        {
+          "title": "Three lockups",
+          "text": "Horizontal, vertical, mark only."
+        }
+      ],
+      "note": "Delivered as a 9-page brand identity guideline.",
+      "cover": "projects/thrive-innovation-garden/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/thrive-innovation-garden/row-1.webp",
+          "alt": "Cover and the primary logo",
+          "size": "full"
+        },
+        {
+          "image": "projects/thrive-innovation-garden/row-2.webp",
+          "alt": "The mark on its own, and the logo on black and dark green",
+          "size": "full"
+        },
+        {
+          "image": "projects/thrive-innovation-garden/row-3.webp",
+          "alt": "Horizontal and vertical arrangements, and the Diggit typeface",
+          "size": "full"
+        },
+        {
+          "image": "projects/thrive-innovation-garden/row-4.webp",
+          "alt": "Colour palette: dark green #006838, white and black, and the logo on a poster",
+          "size": "full"
+        },
+        {
+          "image": "projects/thrive-innovation-garden/row-5.webp",
+          "alt": "Letterhead and business cards",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "daily-steeze",
       "category": "Web development",
       "title": "Daily Steeze",
