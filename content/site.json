@@ -3426,6 +3426,179 @@
           "label": "Philanthropist creators, No. 1",
           "square": true
         }
+      ],
+      "family": "Bring It On"
+    },
+    {
+      "slug": "bring-it-on-tag-that-friend",
+      "category": "Branding & graphics",
+      "family": "Bring It On",
+      "title": "Bring It On: Tag That Friend",
+      "kind": "Social media video",
+      "featured": false,
+      "disciplines": [
+        "Video editing",
+        "Motion graphics",
+        "Social media design"
+      ],
+      "role": "Video editor",
+      "status": "Published",
+      "stack": [
+        "Instagram Reels and Stories",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#E85C14",
+        "ink": "#FFFFFF",
+        "accent": "#F7D84A"
+      },
+      "shape": "bars",
+      "summary": "A short engagement video for Bring It On that asks viewers to tag the friend whose chats must never leak.",
+      "overview": "A 28-second vertical clip for Bring It On. The prompt 'Tag that friend of yours that your chats with them must never leak' types on over a torn-paper header while a phone chat plays below, closing on the show's colour bar.",
+      "problem": "The post had one job: get people to tag a friend in the comments, so the prompt had to land before anyone scrolled away.",
+      "decision": {
+        "title": "Prompt first, footage second",
+        "text": "The line writes itself on in the first seconds and stays pinned at the top, so the chat footage underneath only sets the mood and never competes with the question."
+      },
+      "did": [
+        "Edited the phone chat footage to a 28-second loop.",
+        "Animated the prompt text on the torn-paper header.",
+        "Added the Bring It On logo and colour bar."
+      ],
+      "highlights": [
+        {
+          "title": "Built to be tagged",
+          "text": "The prompt stays on screen."
+        },
+        {
+          "title": "Sound off",
+          "text": "Reads without audio."
+        }
+      ],
+      "note": "Published on the client's social media.",
+      "cover": "projects/bring-it-on-tag-that-friend/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/bring-it-on-tag-that-friend/video.mp4",
+          "poster": "projects/bring-it-on-tag-that-friend/poster.jpg",
+          "title": "Tag that friend"
+        }
+      ]
+    },
+    {
+      "slug": "mama-afrika-montage",
+      "category": "Branding & graphics",
+      "title": "Mama Afrika Product Montage",
+      "kind": "Social media video",
+      "featured": false,
+      "disciplines": [
+        "Video editing",
+        "Motion graphics",
+        "Social media design"
+      ],
+      "role": "Video editor",
+      "status": "Published",
+      "stack": [
+        "Instagram Reels and Stories",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#181412",
+        "ink": "#FFFFFF",
+        "accent": "#E23B2E"
+      },
+      "shape": "bars",
+      "summary": "A fast product montage for Mama Afrika, showing its groceries, hair and beauty stock in one minute.",
+      "overview": "A 52-second vertical montage for Mama Afrika, a store selling African groceries, hair and beauty products. It cuts between peppers, plantains, cassava, chikwangue, bread, braiding hair and lotions, using split screens and repeating grids to show how much the shelves hold.",
+      "problem": "The store stocks hundreds of items across very different categories. A single product shot could not show that range.",
+      "decision": {
+        "title": "Show the range with grids",
+        "text": "I cut on the beat and multiplied shots into grids and split screens, so one clip can show food, hair and beauty side by side and the variety reads at a glance."
+      },
+      "did": [
+        "Edited the product footage into a 52-second montage.",
+        "Built grid and split-screen sequences.",
+        "Mixed the music and exported for Reels and Stories."
+      ],
+      "highlights": [
+        {
+          "title": "Hundreds of items",
+          "text": "Food, hair and beauty in one clip."
+        },
+        {
+          "title": "Grid cuts",
+          "text": "Variety at a glance."
+        }
+      ],
+      "note": "Published on the client's social media.",
+      "cover": "projects/mama-afrika-montage/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/mama-afrika-montage/video.mp4",
+          "poster": "projects/mama-afrika-montage/poster.jpg",
+          "title": "Product montage"
+        }
+      ]
+    },
+    {
+      "slug": "betaminds-africa-promo",
+      "category": "Branding & graphics",
+      "title": "Betaminds Africa Promo",
+      "kind": "Motion graphics for social media",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing",
+        "Social media design"
+      ],
+      "role": "Motion designer",
+      "status": "Published",
+      "stack": [
+        "Instagram Reels and Stories",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#1BA8E6",
+        "ink": "#FFFFFF",
+        "accent": "#F7931E"
+      },
+      "shape": "bars",
+      "summary": "A 44-second motion promo for Betaminds Africa, a digital marketing agency.",
+      "overview": "A vertical motion graphic for Betaminds Africa. It opens on 'Do you want to promote your business digitally?', moves to 'We maximize your business potential' with the agency's four services, and ends on a 'Contact us today' card with the phone number, website and social handles.",
+      "problem": "The agency needed one short video that asks the question, lists what it does and tells people how to reach it.",
+      "decision": {
+        "title": "Three scenes, one message each",
+        "text": "I split the promo into a question, an answer and a contact card, and carried the Betaminds blue, green and orange blocks through every transition so the scenes feel like one piece."
+      },
+      "did": [
+        "Animated the three scenes in Betaminds colours.",
+        "Set the service list and contact card.",
+        "Added 3D social media imagery and edited to music."
+      ],
+      "highlights": [
+        {
+          "title": "Question, answer, contact",
+          "text": "A clear three-step story."
+        },
+        {
+          "title": "Brand blocks",
+          "text": "Colour shapes tie the scenes."
+        }
+      ],
+      "note": "Published on the client's social media.",
+      "cover": "projects/betaminds-africa-promo/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/betaminds-africa-promo/video.mp4",
+          "poster": "projects/betaminds-africa-promo/poster.jpg",
+          "title": "Promo"
+        }
       ]
     },
     {
@@ -3807,6 +3980,64 @@
           "image": "projects/six-eleven-concierge/row-5.webp",
           "alt": "Single posts: airport transfer and apartment booking",
           "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "six-eleven-rentals-story",
+      "category": "Branding & graphics",
+      "family": "Six-Eleven",
+      "title": "Six-Eleven Rentals Story Ad",
+      "kind": "Instagram story video",
+      "featured": false,
+      "disciplines": [
+        "Video editing",
+        "Motion graphics",
+        "Social media design"
+      ],
+      "role": "Designer and video editor",
+      "status": "Published",
+      "stack": [
+        "Instagram Reels and Stories",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#5C0A06",
+        "ink": "#FFFFFF",
+        "accent": "#F8C9A8"
+      },
+      "shape": "bars",
+      "summary": "A one-minute story ad for Six-Eleven Rentals that puts a luxury SUV and the booking details on one screen.",
+      "overview": "A vertical story for Six-Eleven Rentals built around a single car photo: the white Prado sits in a frame on brand maroon, with a 'Rent and drive luxury cars' tag, the 'Need to rent a car?' question, and the website and phone numbers underneath.",
+      "problem": "Stories are watched for a second or two, so the car, the offer and the way to book had to be readable at once and stay on screen long enough to act on.",
+      "decision": {
+        "title": "One screen, held long",
+        "text": "Instead of cutting between shots, I kept one composition for the whole story so viewers can screenshot it or tap through at any point and still get the car, the offer and the contact details."
+      },
+      "did": [
+        "Designed the story layout in the Six-Eleven maroon and peach.",
+        "Placed the car photo, offer tag and booking details.",
+        "Animated the frame in and exported for Instagram Stories."
+      ],
+      "highlights": [
+        {
+          "title": "Story format",
+          "text": "9:16, made to sit on screen."
+        },
+        {
+          "title": "Everything visible",
+          "text": "Car, offer and contacts together."
+        }
+      ],
+      "note": "Published on the client's social media.",
+      "cover": "projects/six-eleven-rentals-story/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/six-eleven-rentals-story/video.mp4",
+          "poster": "projects/six-eleven-rentals-story/poster.jpg",
+          "title": "Need to rent a car?"
         }
       ]
     },
