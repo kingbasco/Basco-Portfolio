@@ -1096,6 +1096,93 @@
       ]
     },
     {
+      "slug": "fraven-technologies",
+      "category": "Branding & graphics",
+      "title": "Fraven Technologies Brand Guidelines",
+      "kind": "Rebrand and brand guidelines",
+      "featured": false,
+      "disciplines": [
+        "Logo design",
+        "Brand identity",
+        "Brand guidelines"
+      ],
+      "role": "Brand designer",
+      "status": "Delivered",
+      "stack": [
+        "Brand guidelines",
+        "12 pages"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#F42E00",
+        "ink": "#FFFFFF",
+        "accent": "#2B1015"
+      },
+      "shape": "bars",
+      "summary": "A rebrand for Fraven Technologies Inc: a forward-chevron logo, a red and near-black palette, General Sans type and a 12-page guideline.",
+      "overview": "Fraven Technologies Inc, the organisation behind initiatives like ATH and the Young Programmers Club, had outgrown an identity built around its work in Africa and needed one that matched its global plans. The 12-page guideline covers the reasons for the rebrand, the primary logo and its variants, the logo concept and clear space, the four-colour palette with RGB and CMYK values, colour tints, the General Sans type system, and the identity in use.",
+      "problem": "The old identity tied the organisation to its first programmes. The new one had to feel bigger and more global while staying simple enough for a tech community to use everywhere.",
+      "decision": {
+        "title": "Always moving forward",
+        "text": "The mark is a double chevron built on a grid, pointing forward to say progress and momentum. A bold red carries the energy, a dark maroon and black ground it, and one typeface, General Sans, handles both headlines and body text."
+      },
+      "did": [
+        "Designed the double-chevron logo and its variants.",
+        "Set the four-colour palette and tint scales.",
+        "Chose General Sans and set the type styles.",
+        "Wrote and designed the 12-page brand guideline.",
+        "Mocked up the identity on phones, cards and stationery."
+      ],
+      "highlights": [
+        {
+          "title": "Chevron mark",
+          "text": "Built on a grid, pointing forward."
+        },
+        {
+          "title": "Red and maroon",
+          "text": "#F42E00 and #2B1015."
+        },
+        {
+          "title": "One typeface",
+          "text": "General Sans throughout."
+        }
+      ],
+      "note": "Delivered as a 12-page brand guideline.",
+      "cover": "projects/fraven-technologies/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/fraven-technologies/row-1.webp",
+          "alt": "Cover and table of contents",
+          "size": "full"
+        },
+        {
+          "image": "projects/fraven-technologies/row-2.webp",
+          "alt": "About the rebrand, and the primary logo",
+          "size": "full"
+        },
+        {
+          "image": "projects/fraven-technologies/row-3.webp",
+          "alt": "Logo variants on white, red and black, and the logo concept",
+          "size": "full"
+        },
+        {
+          "image": "projects/fraven-technologies/row-4.webp",
+          "alt": "Clear space, and the brand palette: red #F42E00, black, dark maroon #2B1015 and white",
+          "size": "full"
+        },
+        {
+          "image": "projects/fraven-technologies/row-5.webp",
+          "alt": "Colour tints, and the General Sans headline and body styles",
+          "size": "full"
+        },
+        {
+          "image": "projects/fraven-technologies/row-6.webp",
+          "alt": "Type specimens, and the identity in use on phones, cards and stationery",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "daily-steeze",
       "category": "Web development",
       "title": "Daily Steeze",
