@@ -2581,6 +2581,101 @@
       ]
     },
     {
+      "slug": "ec-meet-our-fellows",
+      "category": "Branding & graphics",
+      "title": "Meet Our Fellows: EC Africa x IBM SkillsBuild",
+      "kind": "Social media campaign",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram and X"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#103A20",
+        "ink": "#F4F8F2",
+        "accent": "#F5B21B"
+      },
+      "shape": "stack",
+      "summary": "A monthly series of fellow spotlights for Emerging Communities' IBM SkillsBuild training.",
+      "overview": "Meet Our Fellows is a social media series for Emerging Communities (EC Africa). Each month it introduces the fellows who completed IBM SkillsBuild courses, with a front page for the month's group and a spotlight post for each fellow: their course, state, why they joined and how the training went.",
+      "problem": "Fellows' stories are the best proof the programme works, but long quotes on social media are easy to scroll past, and each month brings a new group to feature.",
+      "decision": {
+        "title": "A graduation scene that frames every story",
+        "text": "Every post uses the same green backdrop with a graduation cap, gold tassel and a bold vertical Meet Our Fellows title, so the series is instantly recognisable. Each fellow gets a colour-coded name block next to their photo, and the front page combines the month's group into one mosaic."
+      },
+      "did": [
+        "Designed monthly front pages that bring each cohort together in one mosaic.",
+        "Designed spotlight posts for each fellow with photo, course, state and their own words.",
+        "Built a reusable template so new fellows can be added each month.",
+        "Kept every post in Emerging Communities' brand."
+      ],
+      "highlights": [
+        {
+          "title": "Monthly series",
+          "text": "March and April cohorts so far."
+        },
+        {
+          "title": "Real stories",
+          "text": "Each fellow in their own words."
+        },
+        {
+          "title": "Reusable template",
+          "text": "New fellows drop straight in."
+        }
+      ],
+      "note": "Published on Emerging Communities' social media channels.",
+      "cover": "projects/ec-meet-our-fellows/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/ec-meet-our-fellows/march2-half.webp",
+          "alt": "Fellow spotlight: Esther Oluwadamilola Ajayi-Olomo, Project Management Fundamentals",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-meet-our-fellows/march3-half.webp",
+          "alt": "Fellow spotlight: Bello Aishat Omolola",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-meet-our-fellows/april1-half.webp",
+          "alt": "Fellow spotlight: Lawal Khadijat, Digital and Social Media Marketing",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-meet-our-fellows/april2-half.webp",
+          "alt": "Fellow spotlight: Rose Egbe, Digital and Social Media Marketing",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-meet-our-fellows/april3-half.webp",
+          "alt": "Fellow spotlight: Precious Theresa Thomas, Project Management Fundamentals",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-meet-our-fellows/april4-half.webp",
+          "alt": "Fellow spotlight: Olusola Beecroft, Digital and Social Media Marketing",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-meet-our-fellows/april5-half.webp",
+          "alt": "Fellow spotlight: Aminat Oluwaseun, Entrepreneurship",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-meet-our-fellows/april6-half.webp",
+          "alt": "Fellow spotlight: Adeshina Anifat, AI Literacy",
+          "size": "half"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
