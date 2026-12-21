@@ -922,7 +922,7 @@
     {
       "slug": "innovborders",
       "category": "Branding & graphics",
-      "title": "InnovBorders",
+      "title": "InnovBorders Social Media Campaigns",
       "kind": "Brand campaigns",
       "featured": true,
       "disciplines": [
@@ -944,65 +944,58 @@
         "accent": "#FCA311"
       },
       "shape": "circle",
-      "summary": "One bold identity kept consistent across flyers, decks, carousels and reels.",
-      "overview": "Brand-led communication for InnovBorders: social graphics, programme and campaign materials, presentations, moodboards, editorial carousels and motion for Instagram, all inside an established deep purple and gold identity.",
+      "summary": "Social media campaigns for InnovBorders: the $100 Challenge, a TEDxAkure ticket giveaway, a fundraiser, a volunteer call, the website launch and awareness days, all in one purple and gold system.",
+      "overview": "Campaign posts for InnovBorders across Instagram, X, LinkedIn and Facebook: the $100 Challenge launch and its calendar, the website launch, a TEDxAkure ticket giveaway and its winners, a fundraiser to send the artist Inioluwa Aderibigbe to the Nafasi Art Space residency in Tanzania, a call for a volunteer graphic designer and video editor, and posts for World Youth Skills Day and Independence Day. Every post shares the same grid background, lavender headlines, yellow highlight boxes and patterned social footer.",
       "problem": "A campaign lives in a dozen formats. Without care, a deck, a story and a reel start to look like three different brands.",
       "decision": {
         "title": "A reel that reads like a page",
         "text": "For an editorial vertical reel I used cream and deep purple, highlighted type, large quotation marks, a waveform and timed captions, so it reads like an editorial page that moves."
       },
       "did": [
-        "Designed social flyers and programme materials.",
-        "Created presentations, moodboards and editorial carousels.",
-        "Edited and animated Instagram content.",
+        "Designed launch, giveaway, fundraising, recruitment and awareness-day posts.",
+        "Designed the $100 Challenge launch post and calendar.",
+        "Designed the website launch post with device mock-ups.",
+        "Built a shared post template: grid background, lavender headlines, yellow highlight boxes and a patterned footer.",
         "Kept every format inside the identity: #47126B, #FCA311 and lavender."
       ],
       "highlights": [
         {
-          "title": "Social flyers",
-          "text": "Programme and campaign announcements."
+          "title": "One template",
+          "text": "Grid, lavender type and a patterned footer."
         },
         {
-          "title": "Editorial carousels",
-          "text": "Information turned into swipeable stories."
+          "title": "Many campaigns",
+          "text": "Challenges, giveaways, fundraising, hiring."
         },
         {
-          "title": "Decks and moodboards",
-          "text": "Presentations and visual research."
-        },
-        {
-          "title": "Vertical reel",
-          "text": "Highlighted type, waveform and timed captions."
+          "title": "Cross-platform",
+          "text": "Instagram, X, LinkedIn and Facebook."
         }
       ],
       "gallery": [
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/innovborders/row-1.webp",
+          "alt": "$100 Challenge launch, the challenge calendar, and the website launch post",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
+          "image": "projects/innovborders/row-2.webp",
+          "alt": "TEDxAkure ticket giveaway and winners posts",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/innovborders/row-3.webp",
+          "alt": "Fundraising posts for Inioluwa's art residency in Tanzania (account details blurred here)",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders/row-4.webp",
+          "alt": "Volunteer call for a graphic designer and video editor, World Youth Skills Day and Independence Day posts",
           "size": "full"
         }
       ],
-      "family": "InnovBorders"
+      "family": "InnovBorders",
+      "cover": "projects/innovborders/cover-wide.webp"
     },
     {
       "slug": "innovborders-logo",
@@ -1296,6 +1289,77 @@
         {
           "image": "projects/innovborders-moonshot-2025-recap/row-3.webp",
           "alt": "Takeaways on IP and governance, and the closing slide",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "innovborders-hackathon-application-tips",
+      "category": "Branding & graphics",
+      "family": "InnovBorders",
+      "title": "InnovBorders: How to Ace Your Hackathon Application",
+      "kind": "Instagram carousel",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Instagram carousel",
+        "4:5 slides"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#47126B",
+        "ink": "#FFFFFF",
+        "accent": "#F0B6FF"
+      },
+      "shape": "bars",
+      "summary": "An 8-slide InnovBorders carousel with a checklist for hackathon applications: six tips, a photo cover and a call to apply.",
+      "overview": "A how-to carousel for young builders applying to hackathons. A photo cover with a purple fade opens the set. Six text slides follow, one tip each: read the hackathon details, align your idea with the focus areas, study past winners, know your unique edge, practise your pitch and research your judges. The last slide points to hackathons readers can apply for now.",
+      "problem": "Six tips with lists and questions had to stay readable on a phone, slide after slide, without feeling like a wall of text.",
+      "decision": {
+        "title": "One tip per slide",
+        "text": "Each slide holds one tip under a lavender gradient headline on the purple grid, with short lines and bullets underneath. The layout never changes, so readers only have to read the words."
+      },
+      "did": [
+        "Designed the photo cover with a purple fade.",
+        "Designed six tip slides on a shared template.",
+        "Designed the closing slide with a 3D arrow pointing to the next slides.",
+        "Kept the logo, grid and social footer the same on every slide."
+      ],
+      "highlights": [
+        {
+          "title": "Eight slides",
+          "text": "Cover, six tips and a call to apply."
+        },
+        {
+          "title": "One template",
+          "text": "Gradient headline, grid and footer."
+        },
+        {
+          "title": "Phone-first",
+          "text": "Short lines that read at a glance."
+        }
+      ],
+      "note": "Published on InnovBorders' social media.",
+      "cover": "projects/innovborders-hackathon-application-tips/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/innovborders-hackathon-application-tips/row-1.webp",
+          "alt": "Cover and tips 1 and 2: read about the hackathon and align your idea",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-hackathon-application-tips/row-2.webp",
+          "alt": "Tips 3 to 5: study past winners, know your edge and practise your pitch",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-hackathon-application-tips/row-3.webp",
+          "alt": "Tip 6, research your judges, and the call to apply",
           "size": "full"
         }
       ]
