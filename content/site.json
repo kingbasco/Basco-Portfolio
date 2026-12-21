@@ -2865,6 +2865,78 @@
           "alt": "Closing call to action to register through the Instagram bio link",
           "size": "half"
         }
+      ],
+      "family": "IBM SkillsBuild"
+    },
+    {
+      "slug": "ec-skillsbuild-rra",
+      "category": "Branding & graphics",
+      "family": "IBM SkillsBuild",
+      "title": "SkillsBuild Partnership Launch and Course Flyers",
+      "kind": "Social media campaign",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram, Facebook and X"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0E3A18",
+        "ink": "#F2F7EF",
+        "accent": "#F7AE1B"
+      },
+      "shape": "bars",
+      "summary": "Launch posts and course flyers for Emerging Communities' SkillsBuild programme with IAVE and Re-Skilling Revolution Africa in Lagos and Kaduna.",
+      "overview": "Emerging Communities partnered with IAVE and Re-Skilling Revolution Africa (RRA) to train 6,000 youths across Lagos and Kaduna on IBM SkillsBuild. I designed the launch: partnership announcements, state-specific registration posts for Lagos and Kaduna, and course flyers for AI, cybersecurity and digital marketing.",
+      "problem": "Several partners, two states and many courses had to fit into posts that still read in a second and push people to one action: register.",
+      "decision": {
+        "title": "Same system, different jobs",
+        "text": "Announcement posts keep the green EC background with landmark imagery from Lagos and Kaduna, so each state sees itself. Course flyers switch to lighter layouts led by one course name and real learners, with start date, mode and fee in small tiles and the registration links boxed at the bottom."
+      },
+      "did": [
+        "Designed partnership announcement posts with all partner logos.",
+        "Designed registration posts for Lagos and Kaduna with links and QR codes.",
+        "Designed course flyers for AI, cybersecurity and digital marketing.",
+        "Designed a zero-cost certification flyer listing all available courses."
+      ],
+      "highlights": [
+        {
+          "title": "6,000 youths",
+          "text": "The training goal across Lagos and Kaduna."
+        },
+        {
+          "title": "Two states",
+          "text": "Local landmarks and separate links for each."
+        },
+        {
+          "title": "Course by course",
+          "text": "A flyer for each in-demand skill."
+        }
+      ],
+      "note": "Published on Emerging Communities' social media channels.",
+      "cover": "projects/ec-skillsbuild-rra/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/ec-skillsbuild-rra/flyers-wide.webp",
+          "alt": "Course flyers: tech skills at zero cost, cybersecurity and digital marketing",
+          "size": "full"
+        },
+        {
+          "image": "projects/ec-skillsbuild-rra/post-5-half.webp",
+          "alt": "Lagos registration flyer for youths aged 18 to 35",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-skillsbuild-rra/post-8-half.webp",
+          "alt": "Kaduna announcement: training 3,000 youths, with registration link and QR code",
+          "size": "half"
+        }
       ]
     },
     {
