@@ -1641,6 +1641,112 @@
           "alt": "International Youth Day 2025 banner",
           "size": "full"
         }
+      ],
+      "family": "Future Pathways"
+    },
+    {
+      "slug": "future-pathways-development-initiative",
+      "category": "Branding & graphics",
+      "family": "Future Pathways",
+      "title": "Future Pathways Development Initiative Brand Guidelines",
+      "kind": "Logo, brand identity and guidelines",
+      "featured": false,
+      "disciplines": [
+        "Logo design",
+        "Brand identity",
+        "Brand guidelines"
+      ],
+      "role": "Brand designer",
+      "status": "Delivered",
+      "stack": [
+        "Logo",
+        "Brand guidelines",
+        "Stationery"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#028226",
+        "ink": "#FFFFFF",
+        "accent": "#FFC300"
+      },
+      "shape": "bars",
+      "summary": "The identity and brand guidelines for Future Pathways Development Initiative: a logo of a curved path rising into a yellow block, a green and yellow palette, DM Sans type, a pattern, stationery and digital use.",
+      "overview": "Future Pathways Development Initiative helps young people and communities move toward better futures, and it organises the Policy Conference for Youth. I designed its logo and the brand guidelines: brand personality and tone of voice, the primary logo and brandmark, how the logo is built and its safe zone, image mood, DM Sans as the typeface, the colour palette, a pattern made from the brandmark, and stationery, ID cards, apparel and app screens.",
+      "problem": "A young development organisation needed a mark that reads as progress and structure at once, and rules simple enough for partners and volunteers to apply on their own.",
+      "decision": {
+        "title": "A road that turns into a path",
+        "text": "A green curve rises into a solid yellow block, so the mark shows moving from potential to purpose. The curve's height sets the safe zone, and the brandmark repeats into a pattern that fills cards, apparel and screens."
+      },
+      "did": [
+        "Designed the logo, brandmark and logo construction.",
+        "Set the safe zone rules from the curve's height.",
+        "Defined brand personality and tone of voice.",
+        "Chose DM Sans and set the type scale.",
+        "Built the colour palette: green #028226, light green #69FF8C, yellow #FFC300 and near-black #231F20.",
+        "Designed a brand pattern and applied it to stationery, ID cards, apparel and app screens."
+      ],
+      "highlights": [
+        {
+          "title": "Path to purpose",
+          "text": "A curve that rises into a block."
+        },
+        {
+          "title": "Built-in pattern",
+          "text": "The brandmark tiles into a texture."
+        },
+        {
+          "title": "Ready for partners",
+          "text": "Clear rules for logo, colour and voice."
+        }
+      ],
+      "note": "Delivered for Future Pathways Development Initiative.",
+      "cover": "projects/future-pathways-development-initiative/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/future-pathways-development-initiative/row-1.webp",
+          "alt": "Cover spread",
+          "size": "full"
+        },
+        {
+          "image": "projects/future-pathways-development-initiative/row-2.webp",
+          "alt": "Founder's message and company purpose",
+          "size": "full"
+        },
+        {
+          "image": "projects/future-pathways-development-initiative/row-3.webp",
+          "alt": "Brand personality",
+          "size": "full"
+        },
+        {
+          "image": "projects/future-pathways-development-initiative/row-4.webp",
+          "alt": "Primary logo and brandmark",
+          "size": "full"
+        },
+        {
+          "image": "projects/future-pathways-development-initiative/row-5.webp",
+          "alt": "Logo construction and safe zone",
+          "size": "full"
+        },
+        {
+          "image": "projects/future-pathways-development-initiative/row-6.webp",
+          "alt": "Brand imagery and tone of voice",
+          "size": "full"
+        },
+        {
+          "image": "projects/future-pathways-development-initiative/row-7.webp",
+          "alt": "Typeface: DM Sans",
+          "size": "full"
+        },
+        {
+          "image": "projects/future-pathways-development-initiative/row-8.webp",
+          "alt": "Colour palette",
+          "size": "full"
+        },
+        {
+          "image": "projects/future-pathways-development-initiative/row-9.webp",
+          "alt": "Brand pattern, stationery and digital",
+          "size": "full"
+        }
       ]
     },
     {
