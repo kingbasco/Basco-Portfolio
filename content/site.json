@@ -4070,6 +4070,99 @@
       ]
     },
     {
+      "slug": "six-eleven-boat-cruise",
+      "category": "Branding & graphics",
+      "family": "Six-Eleven",
+      "title": "Six-Eleven Boat Cruise Guide, Price Lists and Promos",
+      "kind": "Social media carousel, price lists and posts",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design",
+        "Print design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram",
+        "A4 print"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#5C0A06",
+        "ink": "#FFFFFF",
+        "accent": "#F8C9A8"
+      },
+      "shape": "bars",
+      "summary": "A boat cruise packing carousel, chauffeur price lists in print and social formats, and promos for Six-Eleven Concierge Services.",
+      "overview": "This set covers three jobs. A seven-slide carousel tells groups what to pack for a day on a boat cruise and closes on a booking card. A family of price lists sets out chauffeur-driven rates for the Toyota Prado and Land Cruiser, each made as an A4 sheet and a 4:5 social post, with a standard list and two agent lists. Single posts promote corporate transport, wedding entrances, boat rental, airport pick-up and travel bookings.",
+      "problem": "Rates had to be easy to compare across two cars and several price tiers, both in print and on a phone, while the promos kept selling the experience.",
+      "decision": {
+        "title": "Same table, two moods",
+        "text": "Every price list uses the same table, so the tiers compare line for line. The A4 sheets are light peach with maroon bars for print. The social versions are dark maroon with a script title and a faded SUV, so they read as premium in the feed."
+      },
+      "did": [
+        "Designed the boat cruise packing carousel.",
+        "Designed standard and agent price lists as A4 sheets and 4:5 posts.",
+        "Designed promos for corporate transport, weddings, boat rental and airport pick-up.",
+        "Designed engagement posts for travel and dream destinations."
+      ],
+      "highlights": [
+        {
+          "title": "Price list family",
+          "text": "Three tiers, print and social."
+        },
+        {
+          "title": "Packing guide",
+          "text": "Seven-slide boat cruise carousel."
+        },
+        {
+          "title": "Wide service range",
+          "text": "Cars, boats, airport and travel."
+        }
+      ],
+      "note": "Published on Six-Eleven Concierge Services' social media and shared as print price lists.",
+      "cover": "projects/six-eleven-boat-cruise/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/six-eleven-boat-cruise/row-1.webp",
+          "alt": "Boat cruise packing carousel: cover, sunscreen, and hats and sunglasses",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-boat-cruise/row-2.webp",
+          "alt": "Boat cruise packing carousel: snacks and beverages, towels and swimwear, and portable charger",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-boat-cruise/row-3.webp",
+          "alt": "Boat rental posts: the carousel's booking back cover and the unforgettable adventure promo",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-boat-cruise/row-4.webp",
+          "alt": "Price lists, A4 print versions: standard rates and two agent rate sheets",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-boat-cruise/row-5.webp",
+          "alt": "Price lists, 4:5 social versions in dark maroon",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-boat-cruise/row-6.webp",
+          "alt": "Car rental posts: corporate transportation and wedding entrance",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-boat-cruise/row-7.webp",
+          "alt": "Single posts: explore the world, dream vacation poll and airport pick-up",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "six-eleven-rentals-story",
       "category": "Branding & graphics",
       "family": "Six-Eleven",
