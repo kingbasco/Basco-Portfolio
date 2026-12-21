@@ -1001,6 +1001,98 @@
           "alt": "",
           "size": "full"
         }
+      ],
+      "family": "InnovBorders"
+    },
+    {
+      "slug": "innovborders-logo",
+      "category": "Branding & graphics",
+      "family": "InnovBorders",
+      "title": "InnovBorders Logo and Brand Identity",
+      "kind": "Logo and brand identity",
+      "featured": false,
+      "disciplines": [
+        "Logo design",
+        "Brand identity"
+      ],
+      "role": "Brand designer",
+      "status": "Delivered",
+      "stack": [
+        "Logo presentation",
+        "Mock-ups"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#47126B",
+        "ink": "#FFFFFF",
+        "accent": "#FCA311"
+      },
+      "shape": "bars",
+      "summary": "The logo and core identity for InnovBorders: a bridge mark, purple and yellow, Bricolage Grotesque, usage rules and merchandise mock-ups.",
+      "overview": "A logo presentation for InnovBorders, a consultancy that connects talent with opportunity. The mark is a bridge drawn as three arcs over a stacked wordmark, built on a construction grid. The presentation covers what the bridge and its interwoven lines mean, the purple and yellow palette, the Bricolage Grotesque typeface, colour variants, incorrect uses, and mock-ups on caps, a pen, business cards, hoodies and stationery.",
+      "problem": "The name is about crossing borders, and the mark had to say that simply enough to work small on a pen and large on a hoodie.",
+      "decision": {
+        "title": "A bridge, not a globe",
+        "text": "Instead of the usual globe or arrows, the mark is a bridge: arcs that lift from the wordmark, standing for the gap between talent and opportunity that InnovBorders closes. Purple carries the ambition and yellow the optimism, and the stacked wordmark keeps the logo compact."
+      },
+      "did": [
+        "Designed the bridge mark and stacked wordmark on a construction grid.",
+        "Set the colour palette and typeface.",
+        "Defined colour variants and incorrect uses.",
+        "Mocked up the identity on caps, a pen, business cards, hoodies and stationery."
+      ],
+      "highlights": [
+        {
+          "title": "Bridge mark",
+          "text": "Talent to opportunity."
+        },
+        {
+          "title": "Usage rules",
+          "text": "Variants and incorrect uses."
+        },
+        {
+          "title": "Merchandise",
+          "text": "Caps, hoodies and stationery."
+        }
+      ],
+      "note": "This identity carries through the InnovBorders campaign work.",
+      "cover": "projects/innovborders-logo/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/innovborders-logo/row-1.webp",
+          "alt": "Logo construction grid and the final InnovBorders logo",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-logo/row-2.webp",
+          "alt": "The bridge icon and what it stands for, and the colour palette: purple #47126B and yellow #FCA311",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-logo/row-3.webp",
+          "alt": "Typography in Bricolage Grotesque, and the logo on white and on purple",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-logo/row-4.webp",
+          "alt": "Colour variants and incorrect uses of the logo",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-logo/row-5.webp",
+          "alt": "Caps with the logo",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-logo/row-6.webp",
+          "alt": "Pen and business cards",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-logo/row-7.webp",
+          "alt": "Hoodies and stationery",
+          "size": "full"
+        }
       ]
     },
     {
