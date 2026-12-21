@@ -1365,6 +1365,78 @@
       ]
     },
     {
+      "slug": "innovborders-propaganda-carousel",
+      "category": "Branding & graphics",
+      "family": "InnovBorders",
+      "title": "InnovBorders: Propaganda We Are Not Falling For",
+      "kind": "Instagram carousel",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Graphic design",
+        "Typography"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Instagram carousel",
+        "4:5 slides"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#47126B",
+        "ink": "#FFFFFF",
+        "accent": "#FCA311"
+      },
+      "shape": "bars",
+      "summary": "A 9-slide InnovBorders carousel that takes on four myths about talent, ecosystems and opportunity, each set as a bold poster and answered on the next slide.",
+      "overview": "InnovBorders calls itself a connector of talent, ecosystems and opportunities, and this carousel pushes back on four common beliefs in its space: that bigger communities mean stronger ecosystems, that top African talent always wants to leave, that good ideas get adopted straight away, and that opportunity is just an online form. The cover is a type-led poster with a cut-out portrait. Each myth gets a full-bleed photo with heavy condensed type, and the answer follows on a calmer slide with purple highlights.",
+      "problem": "Readers had to tell a myth from an answer at a glance, without labels getting in the way.",
+      "decision": {
+        "title": "Loud myth, calm answer",
+        "text": "Each myth is a poster: heavy uppercase type in purple, orange or yellow over a photo. Each answer uses sentence case with key words in purple. The change in voice does the labelling, so no slide needs to say \"myth\" or \"fact\"."
+      },
+      "did": [
+        "Designed the type-led cover with a cut-out portrait.",
+        "Designed four myth posters with photo and display type.",
+        "Designed four answer slides with purple highlights.",
+        "Chose photos and an illustration that act out each idea."
+      ],
+      "highlights": [
+        {
+          "title": "Nine slides",
+          "text": "A cover and four myth and answer pairs."
+        },
+        {
+          "title": "Type as image",
+          "text": "Display type does the shouting."
+        },
+        {
+          "title": "Two voices",
+          "text": "Bold myths, calm answers."
+        }
+      ],
+      "note": "Published on InnovBorders' social media.",
+      "cover": "projects/innovborders-propaganda-carousel/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/innovborders-propaganda-carousel/row-1.webp",
+          "alt": "Cover, then the first myth and its answer: bigger communities and stronger ecosystems",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-propaganda-carousel/row-2.webp",
+          "alt": "Talent leaving Africa, and good ideas being adopted straight away",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-propaganda-carousel/row-3.webp",
+          "alt": "The answer on adoption, then online applications and how doors really open",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
