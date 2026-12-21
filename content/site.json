@@ -1348,8 +1348,8 @@
     {
       "slug": "dee-shade-apartment",
       "category": "Branding & graphics",
-      "title": "Dee-Shade Apartment Brand and Launch Campaign",
-      "kind": "Logo, print and launch campaign",
+      "title": "Dee-Shade Apartment Brand Identity and Launch",
+      "kind": "Logo, stationery, signage, uniforms and launch campaign",
       "featured": false,
       "disciplines": [
         "Logo design",
@@ -1371,8 +1371,8 @@
         "accent": "#00D68A"
       },
       "shape": "bars",
-      "summary": "The logo, print materials and launch campaign for Dee-Shade Apartment, a serviced apartment in Akure: flyers, banners, a billboard, home rules and an 8-day countdown.",
-      "overview": "Dee-Shade Apartment is a set of serviced apartments in Alagbaka GRA, Akure. I designed the identity and everything it needed to open: a DSA monogram whose last letter is a house, A4 and A5 flyers listing the rooms and facilities, a home rules sheet for guests, a large banner, a billboard and a roll-up banner, all sharing the same contact block with a QR code to the location. On social media, a grand opening teaser led into a daily countdown from 8 days to 1, followed by new month posts.",
+      "summary": "The full identity for Dee-Shade Apartment, a serviced apartment in Akure: logo, stationery, flyers, banners, a billboard, room signs, staff uniforms and an 8-day launch countdown.",
+      "overview": "Dee-Shade Apartment is a set of serviced apartments in Alagbaka GRA, Akure. I designed the identity and everything it needed to open: a DSA monogram whose last letter is a house; a letterhead, invoice and cash receipt; A4 and A5 flyers listing the rooms and facilities; a home rules sheet; three roll-up banners, a large banner and a billboard; WiFi and no-smoking signs for the rooms; and white and green staff polos, including Security shirts. On social media, a grand opening teaser led into a daily countdown from 8 days to 1, followed by new month and holiday posts.",
       "problem": "A new apartment had to look established from opening day, and every piece, from billboard to guest rules, had to make booking easy: address, phone, socials and a map link every time.",
       "decision": {
         "title": "A monogram that ends in a roof",
@@ -1380,10 +1380,11 @@
       },
       "did": [
         "Designed the DSA monogram and wordmark.",
-        "Designed A4 and A5 flyers, a large banner, a billboard and a roll-up banner.",
-        "Designed the home rules sheet for guests.",
-        "Designed the grand opening teaser and an 8-day launch countdown.",
-        "Designed new month and facilities posts."
+        "Designed the letterhead, invoice and cash receipt.",
+        "Designed A4 and A5 flyers, three roll-up banners, a large banner and a billboard.",
+        "Designed the home rules sheet and in-room WiFi and no-smoking signs.",
+        "Designed white and green staff polos, including Security shirts.",
+        "Designed the grand opening teaser, an 8-day launch countdown, and new month and holiday posts."
       ],
       "highlights": [
         {
@@ -1391,8 +1392,8 @@
           "text": "The A is the roof."
         },
         {
-          "title": "Print to billboard",
-          "text": "Flyers, banners and a billboard."
+          "title": "Everything to open",
+          "text": "Stationery, signs, uniforms and print."
         },
         {
           "title": "8-day countdown",
@@ -1409,37 +1410,72 @@
         },
         {
           "image": "projects/dee-shade-apartment/row-2.webp",
-          "alt": "A4 flyer front with rooms and facilities, and the back with the home rules",
+          "alt": "Letterhead and invoice",
           "size": "full"
         },
         {
           "image": "projects/dee-shade-apartment/row-3.webp",
-          "alt": "A5 flyer and roll-up banner",
+          "alt": "Cash receipt",
           "size": "full"
         },
         {
           "image": "projects/dee-shade-apartment/row-4.webp",
-          "alt": "Large banner",
+          "alt": "A4 flyer front with rooms and facilities, and the back with the home rules",
           "size": "full"
         },
         {
           "image": "projects/dee-shade-apartment/row-5.webp",
-          "alt": "Billboard",
+          "alt": "A5 flyer and three roll-up banners",
           "size": "full"
         },
         {
           "image": "projects/dee-shade-apartment/row-6.webp",
-          "alt": "Launch countdown posts: 8 to 5 days to go",
+          "alt": "Large banner",
           "size": "full"
         },
         {
           "image": "projects/dee-shade-apartment/row-7.webp",
-          "alt": "Launch countdown posts: 4 to 1 day to go",
+          "alt": "Billboard",
           "size": "full"
         },
         {
           "image": "projects/dee-shade-apartment/row-8.webp",
+          "alt": "Room signs: WiFi connection (password and QR code blurred here) and no smoking",
+          "size": "full"
+        },
+        {
+          "image": "projects/dee-shade-apartment/row-9.webp",
+          "alt": "Staff polo shirts, front and back, with the Security print",
+          "size": "full"
+        },
+        {
+          "image": "projects/dee-shade-apartment/row-10.webp",
+          "alt": "White and green polo shirts",
+          "size": "full"
+        },
+        {
+          "image": "projects/dee-shade-apartment/row-11.webp",
+          "alt": "Polo shirt colour combinations",
+          "size": "full"
+        },
+        {
+          "image": "projects/dee-shade-apartment/row-12.webp",
+          "alt": "Launch countdown posts: 8 to 5 days to go",
+          "size": "full"
+        },
+        {
+          "image": "projects/dee-shade-apartment/row-13.webp",
+          "alt": "Launch countdown posts: 4 to 1 day to go",
+          "size": "full"
+        },
+        {
+          "image": "projects/dee-shade-apartment/row-14.webp",
           "alt": "Grand opening teaser, and the November and December new month posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/dee-shade-apartment/row-15.webp",
+          "alt": "Christmas and New Year posts",
           "size": "full"
         }
       ]
