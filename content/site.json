@@ -1183,6 +1183,87 @@
       ]
     },
     {
+      "slug": "chuuse-social",
+      "category": "Branding & graphics",
+      "title": "Chuuse Social Media",
+      "kind": "Social media design",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram",
+        "4:5"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#4D1AAA",
+        "ink": "#FFFFFF",
+        "accent": "#9ADB86"
+      },
+      "shape": "bars",
+      "summary": "Mentorship posts, a carousel and seasonal greetings for Chuuse, a platform that connects professionals with mentors.",
+      "overview": "A run of posts for Chuuse that sell one idea: guidance beats guesswork. A two-slide carousel explains why professionals need guidance rather than more information. Single posts list what a mentor helps you do, why people feel stuck in January and how to take a career from 0 to 100, each ending on trychuuse.com. Seasonal posts cover new months, Christmas, Boxing Day and New Year 2026, and still tie back to the mentorship message.",
+      "problem": "Mentorship is abstract and easy to scroll past. The feed had to make the benefit concrete and keep sending people to the website, even in holiday posts.",
+      "decision": {
+        "title": "Purple for the brand, green for the point",
+        "text": "Chuuse purple carries the headlines and backgrounds, and a soft green pill or panel always holds the key message or the list, so the eye lands on the takeaway. Holiday posts switch to richer 3D scenes but end on a short line about guidance."
+      },
+      "did": [
+        "Designed the guidance carousel.",
+        "Designed mentorship posts with lists and calls to action.",
+        "Designed new month and holiday greetings.",
+        "Kept the Chuuse purple and green across every post."
+      ],
+      "highlights": [
+        {
+          "title": "One message",
+          "text": "Guidance over guesswork."
+        },
+        {
+          "title": "Green callouts",
+          "text": "The takeaway always stands out."
+        },
+        {
+          "title": "Seasonal posts",
+          "text": "On-message even on holidays."
+        }
+      ],
+      "note": "Published on Chuuse's social media.",
+      "cover": "projects/chuuse-social/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/chuuse-social/row-1.webp",
+          "alt": "Carousel: why you need guidance, not more information",
+          "size": "full"
+        },
+        {
+          "image": "projects/chuuse-social/row-2.webp",
+          "alt": "Mentorship posts on light lilac with green callouts",
+          "size": "full"
+        },
+        {
+          "image": "projects/chuuse-social/row-3.webp",
+          "alt": "Mentorship posts on Chuuse purple",
+          "size": "full"
+        },
+        {
+          "image": "projects/chuuse-social/row-4.webp",
+          "alt": "New month posts for November and December",
+          "size": "full"
+        },
+        {
+          "image": "projects/chuuse-social/row-5.webp",
+          "alt": "Holiday posts: Christmas, Boxing Day and New Year 2026",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "daily-steeze",
       "category": "Web development",
       "title": "Daily Steeze",
