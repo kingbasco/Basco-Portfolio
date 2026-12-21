@@ -4045,6 +4045,93 @@
       ]
     },
     {
+      "slug": "six-eleven-logo",
+      "category": "Branding & graphics",
+      "family": "Six-Eleven",
+      "title": "Six-Eleven Concierge Services Logo",
+      "kind": "Logo and brand identity",
+      "featured": false,
+      "disciplines": [
+        "Logo design",
+        "Brand identity"
+      ],
+      "role": "Brand designer",
+      "status": "Delivered",
+      "stack": [
+        "Logo presentation",
+        "12 pages"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#530101",
+        "ink": "#FFFFFF",
+        "accent": "#FACBAE"
+      },
+      "shape": "bars",
+      "summary": "The logo and core identity for Six-Eleven Concierge Services: a speed-line mark, stacked and horizontal lockups, typography and colours.",
+      "overview": "A 12-page logo presentation for Six-Eleven Concierge Services. The mark is three tapered lines that read as motion, a nod to the cars and boats the company rents. It works alone, above the wordmark in a stacked lockup, or trailing it in a horizontal lockup, each shown on very dark red and on very soft red. The presentation closes with the typeface, Lemon Milk in Regular and Light, and the three-colour palette with hex, RGB and CMYK values.",
+      "problem": "The brand had grown from car rentals into a concierge service covering cars, boats and apartments, and it needed a mark that felt premium and suggested movement without showing any one vehicle.",
+      "decision": {
+        "title": "Motion without a vehicle",
+        "text": "Instead of a car or a boat, the mark uses three speed lines of different lengths, so it fits every service. A deep red and a warm peach keep the brand feeling upscale, and the same lines carry into the social posts as frame corners and background motion."
+      },
+      "did": [
+        "Designed the speed-line mark.",
+        "Built stacked and horizontal lockups with the wordmark.",
+        "Tested every version on the dark red and soft red brand colours.",
+        "Set the typography and colour palette with hex, RGB and CMYK values.",
+        "Put together the 12-page logo presentation."
+      ],
+      "highlights": [
+        {
+          "title": "Speed-line mark",
+          "text": "Movement for every service."
+        },
+        {
+          "title": "Two lockups",
+          "text": "Stacked and horizontal."
+        },
+        {
+          "title": "Two colours",
+          "text": "#530101 and #FACBAE."
+        }
+      ],
+      "note": "This identity carries through all the Six-Eleven social media work.",
+      "cover": "projects/six-eleven-logo/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/six-eleven-logo/row-1.webp",
+          "alt": "The Six-Eleven mark: three tapered speed lines, on maroon and on peach",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-logo/row-2.webp",
+          "alt": "Stacked logo with the mark above the wordmark, on maroon and on peach",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-logo/row-3.webp",
+          "alt": "Horizontal logo with the mark trailing the wordmark, on maroon and on peach",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-logo/row-4.webp",
+          "alt": "Stacked logo with speed-line motion graphics",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-logo/row-5.webp",
+          "alt": "Horizontal logo with speed-line motion graphics",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-logo/row-6.webp",
+          "alt": "Typography in Lemon Milk Regular and Light, and the colour palette: very dark red, very soft red and white",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "six-eleven-rentals",
       "category": "Branding & graphics",
       "title": "Six-Eleven Rentals Social Media",
