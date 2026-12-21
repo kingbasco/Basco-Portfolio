@@ -3520,6 +3520,88 @@
           "alt": "Business card mockups",
           "size": "full"
         }
+      ],
+      "family": "Nourish Med Pro"
+    },
+    {
+      "slug": "nourish-med-pro-motion",
+      "category": "Branding & graphics",
+      "family": "Nourish Med Pro",
+      "title": "Nourish Med Pro Motion Posts",
+      "kind": "Motion graphics for social media",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing",
+        "Social media design"
+      ],
+      "role": "Motion designer",
+      "status": "Published",
+      "stack": [
+        "Instagram Reels and Stories",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#000085",
+        "ink": "#FFFFFF",
+        "accent": "#03FFB7"
+      },
+      "shape": "bars",
+      "summary": "Short animated health posts for Nourish Med Pro, built on the brand identity I designed.",
+      "overview": "After designing the Nourish Med Pro identity, I carried it into motion. These short vertical videos animate health tips and service messages, like keeping your heart healthy and Nourish Med Pro's 24/7 live chat, using the brand's deep blue, mint and stethoscope pattern.",
+      "problem": "Health advice is easy to scroll past. The posts needed to stop the thumb, deliver a tip in seconds and still look unmistakably like Nourish Med Pro.",
+      "decision": {
+        "title": "Reveal one line at a time",
+        "text": "Each video builds its message line by line so viewers read as it plays, instead of facing a wall of text. Brand colours, the badge and the stethoscope wave pattern stay on screen throughout, so every clip reads as Nourish Med Pro even without sound."
+      },
+      "did": [
+        "Animated health tip and service videos in 9:16 for Reels and Stories.",
+        "Built line-by-line text reveals and icon animation.",
+        "Applied the brand palette, badge and stethoscope pattern in motion."
+      ],
+      "highlights": [
+        {
+          "title": "10 to 17 seconds",
+          "text": "Short enough to watch to the end."
+        },
+        {
+          "title": "Brand in motion",
+          "text": "The identity system, animated."
+        },
+        {
+          "title": "Sound optional",
+          "text": "Every message reads on mute."
+        }
+      ],
+      "note": "Published on Nourish Med Pro's social media.",
+      "cover": "projects/nourish-med-pro-motion/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/nourish-med-pro-motion/stills-wide.webp",
+          "alt": "Stills: heart health tips and the 24/7 live chat message",
+          "size": "full"
+        }
+      ],
+      "videos": [
+        {
+          "src": "projects/nourish-med-pro-motion/heart-health.mp4",
+          "poster": "projects/nourish-med-pro-motion/heart-health-poster.jpg",
+          "title": "Keep your heart strong",
+          "label": "Health tip"
+        },
+        {
+          "src": "projects/nourish-med-pro-motion/live-chat.mp4",
+          "poster": "projects/nourish-med-pro-motion/live-chat-poster.jpg",
+          "title": "Your health doesn't take a break",
+          "label": "24/7 live chat"
+        },
+        {
+          "src": "projects/nourish-med-pro-motion/live-chat-blue.mp4",
+          "poster": "projects/nourish-med-pro-motion/live-chat-blue-poster.jpg",
+          "title": "Your health doesn't take a break (blue)",
+          "label": "24/7 live chat"
+        }
       ]
     },
     {
