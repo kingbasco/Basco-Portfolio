@@ -3725,6 +3725,89 @@
           "alt": "Carousel slides for residents and event attendees",
           "size": "full"
         }
+      ],
+      "family": "Six-Eleven"
+    },
+    {
+      "slug": "six-eleven-concierge",
+      "category": "Branding & graphics",
+      "family": "Six-Eleven",
+      "title": "Six-Eleven Concierge Services Social Media",
+      "kind": "Social media carousels and posts",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#5C0A06",
+        "ink": "#FFFFFF",
+        "accent": "#F8C9A8"
+      },
+      "shape": "bars",
+      "summary": "Carousels and promotional posts for Six-Eleven Concierge Services, which books cars, boats and apartments in one place.",
+      "overview": "Six-Eleven Concierge Services sits alongside Six-Eleven Rentals and books more than cars: boats, apartments, airport transfers and full trips. I designed its feed: a '5 reasons to book' carousel, a 'how to plan a group vacation' carousel, and single posts for apartments, lifestyle packages, airport transfers and a monthly welcome.",
+      "problem": "The brand had to explain a broader, more premium service than car rental while still feeling like part of the Six-Eleven family.",
+      "decision": {
+        "title": "Same frame, bigger world",
+        "text": "I kept the Six-Eleven maroon, peach and frame corners from the rentals posts, then opened the photography up to apartments, boats and travellers. Carousels use a misty white fade so each photo sits under a bold heading, and promos use tilted peach highlight tags to pull out one key phrase."
+      },
+      "did": [
+        "Designed the '5 reasons to book' carousel.",
+        "Designed the group vacation planning carousel.",
+        "Designed promos for apartments, lifestyle packages and airport transfers.",
+        "Designed a monthly welcome post with the fleet.",
+        "Extended the Six-Eleven Rentals look into a concierge brand."
+      ],
+      "highlights": [
+        {
+          "title": "Two carousels",
+          "text": "Reasons to book and a group trip guide."
+        },
+        {
+          "title": "More than cars",
+          "text": "Boats, apartments and transfers in one feed."
+        },
+        {
+          "title": "Family look",
+          "text": "Clearly a sibling of Six-Eleven Rentals."
+        }
+      ],
+      "note": "Published on Six-Eleven Concierge Services' social media.",
+      "cover": "projects/six-eleven-concierge/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/six-eleven-concierge/row-1.webp",
+          "alt": "5 reasons carousel: cover, one-stop service and luxury and comfort",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-concierge/row-2.webp",
+          "alt": "5 reasons carousel: tailored to you, 24/7 support and unmatched experience",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-concierge/row-3.webp",
+          "alt": "Group vacation carousel: cover, decide on a destination and find accommodations",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-concierge/row-4.webp",
+          "alt": "Group vacation carousel: plan activities, group transport and let us handle the details",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-concierge/row-5.webp",
+          "alt": "Single posts: airport transfer and apartment booking",
+          "size": "full"
+        }
       ]
     },
     {
