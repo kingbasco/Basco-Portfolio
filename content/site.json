@@ -1158,6 +1158,78 @@
       ]
     },
     {
+      "slug": "innovborders-rock-paper-scissors",
+      "category": "Branding & graphics",
+      "family": "InnovBorders",
+      "title": "InnovBorders Rock, Paper, Scissors Carousel",
+      "kind": "Instagram carousel",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Graphic design",
+        "Copy layout"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Instagram carousel",
+        "4:5 slides"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#F5F6FA",
+        "ink": "#111111",
+        "accent": "#4B0D8A"
+      },
+      "shape": "bars",
+      "summary": "A 9-slide Instagram carousel for an InnovBorders gathering in Akure: a rock, paper, scissors game that sorts the reader by how they work, then invites them to register.",
+      "overview": "InnovBorders used this carousel to invite people working in startups, NGOs and tech to a gathering in Akure on Saturday, 31 October 2026. The cover is a collage of real hands on a clipped sheet of paper. Each slide after it pairs two moves, such as \"Paper: you manage projects even though nobody calls you a project manager\", so readers find themselves in the game. The last two slides make the invitation and give the date, place and registration call.",
+      "problem": "An event about project and community management can sound dry, and the carousel had to make people stop swiping and see themselves in it.",
+      "decision": {
+        "title": "Turn the audience into the game",
+        "text": "Rock, paper and scissors stand for the types of people the event is for. Purple highlights on condensed black type and a dot grid keep the slides quick to read, and the purple full stop from the InnovBorders style ties every heading to the brand."
+      },
+      "did": [
+        "Designed the collage cover with cut-out hands, paper and clips.",
+        "Designed six rock, paper, scissors slides from the brief's copy.",
+        "Designed the invitation and event details slides.",
+        "Set the type system: condensed black type, purple highlights and full stops on a dot grid."
+      ],
+      "highlights": [
+        {
+          "title": "A game, not a flyer",
+          "text": "Each slide is a move."
+        },
+        {
+          "title": "Nine slides",
+          "text": "Cover, six pairs, invitation and details."
+        },
+        {
+          "title": "On brand",
+          "text": "InnovBorders purple throughout."
+        }
+      ],
+      "note": "Published on InnovBorders' social media.",
+      "cover": "projects/innovborders-rock-paper-scissors/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/innovborders-rock-paper-scissors/row-1.webp",
+          "alt": "Cover slide with rock, paper and scissors hands, then the first two pairs",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-rock-paper-scissors/row-2.webp",
+          "alt": "Slides 4 to 6: more rock, paper and scissors pairs",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-rock-paper-scissors/row-3.webp",
+          "alt": "Last pair, the invitation and the date, place and registration call",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
