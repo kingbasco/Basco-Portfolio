@@ -1437,6 +1437,94 @@
       ]
     },
     {
+      "slug": "basco-creative",
+      "category": "Branding & graphics",
+      "title": "Basco Creative Brand Identity",
+      "kind": "Personal studio logo, social templates and content",
+      "featured": false,
+      "disciplines": [
+        "Logo design",
+        "Brand identity",
+        "Social media design"
+      ],
+      "role": "Designer and owner",
+      "status": "Live",
+      "stack": [
+        "Logo",
+        "Brand pattern",
+        "Social templates"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#4A35C4",
+        "ink": "#FFFFFF",
+        "accent": "#F0EFFC"
+      },
+      "shape": "bars",
+      "summary": "The identity for basco creative, my own design studio: a b and c monogram drawn as one rounded stroke, an indigo-to-violet gradient, a hand-drawn doodle pattern and a set of social templates.",
+      "overview": "basco creative is the name I publish my design work under on Instagram and X. I designed the monogram, a lowercase b whose bowl turns into a c, and built the brand around it: a deep indigo-to-violet gradient, a light lilac background, a hand-drawn doodle pattern, iridescent 3D shapes in the corners, profile pictures, headers, story backgrounds, and post templates for carousels and quotes.",
+      "problem": "A personal studio brand has to be recognisable at avatar size and flexible enough to carry everyday posts, from UI/UX explainers to Monday quotes.",
+      "decision": {
+        "title": "Two letters, one stroke",
+        "text": "The b's stem runs straight into a bowl that opens as a c, so one rounded line spells both initials and still reads at 40 pixels. The doodle pattern and 3D shapes do the decorating, so the mark can stay simple."
+      },
+      "did": [
+        "Designed the b and c monogram and the basco creative wordmark.",
+        "Set the palette: indigo-to-violet gradient on a light lilac background, with a mono version in charcoal.",
+        "Drew a doodle pattern used as a faint texture behind posts and stories.",
+        "Made profile pictures, an X header, a desktop wallpaper and four story backgrounds.",
+        "Designed post templates for a What is UI/UX design carousel, quote posts and a follow-us post."
+      ],
+      "highlights": [
+        {
+          "title": "One-stroke monogram",
+          "text": "A b that opens into a c."
+        },
+        {
+          "title": "Doodle texture",
+          "text": "A hand-drawn pattern behind every post."
+        },
+        {
+          "title": "Light, dark and mono",
+          "text": "Purple, lilac and charcoal versions."
+        }
+      ],
+      "note": "My own studio brand, basco_creative on Instagram and X.",
+      "cover": "projects/basco-creative/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/basco-creative/row-1.webp",
+          "alt": "Monogram on lilac, as a profile picture and a post",
+          "size": "full"
+        },
+        {
+          "image": "projects/basco-creative/row-2.webp",
+          "alt": "Desktop wallpaper and X header",
+          "size": "full"
+        },
+        {
+          "image": "projects/basco-creative/row-3.webp",
+          "alt": "Story backgrounds in white, purple, lilac pattern, mono and tall formats",
+          "size": "full"
+        },
+        {
+          "image": "projects/basco-creative/row-4.webp",
+          "alt": "What is UI/UX design carousel",
+          "size": "full"
+        },
+        {
+          "image": "projects/basco-creative/row-5.webp",
+          "alt": "Like and share, follow us and Monday motivation posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/basco-creative/row-6.webp",
+          "alt": "The doodle pattern on the brand gradient",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
