@@ -2940,6 +2940,96 @@
       ]
     },
     {
+      "slug": "hertisan-cohort-2",
+      "category": "Branding & graphics",
+      "family": "Hertisan",
+      "title": "Hertisan Cohort 2: Event and Social Campaign",
+      "kind": "Event branding and social media campaign",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design",
+        "Event graphics"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Livestream screens",
+        "Web forms"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#7A1A0E",
+        "ink": "#FFF4EE",
+        "accent": "#F7AE1B"
+      },
+      "shape": "bars",
+      "summary": "Event graphics, livestream screens and social posts for Hertisan Cohort 2, a business programme for 250 women artisans.",
+      "overview": "Hertisan is Emerging Communities' programme for women artisans, run with Fidelity Bank and LSETF. For Cohort 2, themed 'Beyond Skill: Building Financially Strong Women Artisans', I designed everything the 250 participants and the public saw: the onboarding takeoff, judge invitations, speaker and judge announcements, livestream screens for the closing pitch session, facilitator posts, class recap carousels and the waitlist header.",
+      "problem": "The programme ran for weeks across online classes and a live closing ceremony. Every touchpoint, from a judge's invitation letter to a 16:9 stage screen, had to feel like the same event.",
+      "decision": {
+        "title": "One red world, many formats",
+        "text": "Every piece sits on the same red grid background with soft curves, the Hertisan mark and a bold white and gold headline. Speakers always appear in the same rounded frame with an orange name tag, so a judge introduced on Instagram looks the same on the stage screen."
+      },
+      "did": [
+        "Designed the cohort onboarding and virtual takeoff visual.",
+        "Designed judge invitations, judges panel and keynote speaker posts, including a teaser.",
+        "Designed 16:9 livestream screens for judges and Now Speaking slots.",
+        "Designed facilitator introductions, bios and thank-you posts.",
+        "Designed class recap carousels and engagement posts.",
+        "Designed the waitlist form header."
+      ],
+      "highlights": [
+        {
+          "title": "250 women",
+          "text": "Business women in Cohort 2."
+        },
+        {
+          "title": "Post to stage",
+          "text": "The same look on Instagram and on the live screens."
+        },
+        {
+          "title": "Full journey",
+          "text": "Onboarding, classes, recaps and the closing ceremony."
+        }
+      ],
+      "note": "Published on Hertisan and Emerging Communities' channels and shown at the Cohort 2 closing ceremony.",
+      "cover": "projects/hertisan-cohort-2/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/hertisan-cohort-2/screens-1-wide.webp",
+          "alt": "Livestream screens: onboarding and virtual takeoff, and the judges panel",
+          "size": "full"
+        },
+        {
+          "image": "projects/hertisan-cohort-2/screens-2-wide.webp",
+          "alt": "Now Speaking screens used live during the closing ceremony",
+          "size": "full"
+        },
+        {
+          "image": "projects/hertisan-cohort-2/speakers-wide.webp",
+          "alt": "Guess the keynote speaker teaser, facilitator introduction and facilitator bio",
+          "size": "full"
+        },
+        {
+          "image": "projects/hertisan-cohort-2/icymi-wide.webp",
+          "alt": "In Case You Missed It carousel with key lessons on cost and pricing",
+          "size": "full"
+        },
+        {
+          "image": "projects/hertisan-cohort-2/engage-wide.webp",
+          "alt": "Thank-you post, Day 1 engagement post and participant notice",
+          "size": "full"
+        },
+        {
+          "image": "projects/hertisan-cohort-2/waitlist-wide.webp",
+          "alt": "Waitlist form header",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
@@ -4300,7 +4390,8 @@
           "size": "full"
         }
       ],
-      "cover": "projects/hertisan/cover.webp"
+      "cover": "projects/hertisan/cover.webp",
+      "family": "Hertisan"
     },
     {
       "slug": "morent-car-rent",
