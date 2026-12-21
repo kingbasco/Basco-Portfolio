@@ -1481,6 +1481,128 @@
       ]
     },
     {
+      "slug": "policy-conference-for-youth-2025",
+      "category": "Branding & graphics",
+      "title": "Policy Conference for Youth 2025 Event Branding",
+      "kind": "Event identity, screens, print, merchandise and social media",
+      "featured": false,
+      "disciplines": [
+        "Event branding",
+        "Print design",
+        "Social media design",
+        "Merchandise design"
+      ],
+      "role": "Brand designer",
+      "status": "Delivered",
+      "stack": [
+        "Screens",
+        "Posters and banners",
+        "Access cards",
+        "T-shirts"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#F3F7EC",
+        "ink": "#006837",
+        "accent": "#55AA3F"
+      },
+      "shape": "bars",
+      "summary": "Event branding for the Policy Conference for Youth 2025 and Policy Challenge Grand Finale in Abuja: posters, stage screens, speaker cards, countdowns, access cards, T-shirts and a prize cheque.",
+      "overview": "The Policy Conference for Youth 2025, run by Future Pathways Development Initiative and The Policy Challenge, took place at the Shehu Musa Yar'Adua Centre in Abuja on 12 August 2025, with the Policy Challenge Grand Finale. I designed the event's look and the pieces it needed: posters and a roll-up banner, wide stage screens, speaker cards for the chair, special guest, keynote speaker and organisers, a two-day countdown, the order of programme, media and all-access cards, cream and black T-shirts, a first-prize cheque and an International Youth Day banner.",
+      "problem": "Two organisers, a grand finale, three high-profile guests and a broadcast audience all had to sit in one identity that read clearly on a phone, a stage screen and a lanyard.",
+      "decision": {
+        "title": "Code braces around the conference",
+        "text": "The wordmark wraps CONFERENCE in curly braces and rings the year with a hand-drawn loop and arrow, giving a formal policy event a young, energetic tone. A cream top and a green gradient base run through every piece, with the theme, date, venue and time in the same fixed band."
+      },
+      "did": [
+        "Designed the event wordmark and layout system.",
+        "Designed posters, a roll-up banner and wide stage screens.",
+        "Designed speaker cards for the chair, special guest, keynote speaker and organisers.",
+        "Designed countdown posts and the order of programme.",
+        "Designed media and all-access cards.",
+        "Designed cream and black event T-shirts.",
+        "Designed the first-position prize cheque and an International Youth Day banner."
+      ],
+      "highlights": [
+        {
+          "title": "Braced wordmark",
+          "text": "CONFERENCE sits in curly braces."
+        },
+        {
+          "title": "Screen to lanyard",
+          "text": "One system from stage screens to access cards."
+        },
+        {
+          "title": "Broadcast ready",
+          "text": "Shown live on Channels TV and NTA."
+        }
+      ],
+      "note": "Delivered for Future Pathways Development Initiative and The Policy Challenge.",
+      "cover": "projects/policy-conference-for-youth-2025/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-1.webp",
+          "alt": "Venue poster, speaker poster and roll-up banner",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-2.webp",
+          "alt": "Event screen with the theme, date, venue and time",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-3.webp",
+          "alt": "Event screen with the chairman, special guest and keynote speaker",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-4.webp",
+          "alt": "Screen for the founder and convener, Ayokunnu Ojeniyi",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-5.webp",
+          "alt": "Screens for the special guest and the keynote speaker",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-6.webp",
+          "alt": "Speaker posters for the Executive Director, the conference chair and the keynote speaker",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-7.webp",
+          "alt": "Countdown posts: 2 days and 1 day to go",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-8.webp",
+          "alt": "Order of programme",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-9.webp",
+          "alt": "Media and all-access cards",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-10.webp",
+          "alt": "Event T-shirts in cream and black",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-11.webp",
+          "alt": "Prize cheque for first position",
+          "size": "full"
+        },
+        {
+          "image": "projects/policy-conference-for-youth-2025/row-12.webp",
+          "alt": "International Youth Day 2025 banner",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "daily-steeze",
       "category": "Web development",
       "title": "Daily Steeze",
