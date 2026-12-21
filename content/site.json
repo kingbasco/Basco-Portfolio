@@ -3117,6 +3117,63 @@
       ]
     },
     {
+      "slug": "bf-wears-promo",
+      "category": "Motion & video editing",
+      "title": "BF Wears Website Promo",
+      "kind": "Website promo video",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Published",
+      "stack": [
+        "16:9 video",
+        "1080p"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#2E6BC4",
+        "ink": "#FFFFFF",
+        "accent": "#FFFFFF"
+      },
+      "shape": "bars",
+      "summary": "A 43-second promo that walks through the BF Wears online store, from the homepage to product pages, wishlist, order tracking and checkout.",
+      "overview": "A landscape promo for bfwears.com, a fashion store selling shirts, sweatshirts, trousers and bags. The video opens on a laptop as the address types in, then glides across the site's screens in 3D: the hero banner, new arrivals, a product page, the wishlist, order tracking and the footer with the Paystack, Mastercard, Visa and Verve payment options. It closes on 'New product' and the BF Wears name.",
+      "problem": "A static screenshot could not show how much the store does, and the video had to make an online shop feel trustworthy to first-time buyers.",
+      "decision": {
+        "title": "Let the screens move",
+        "text": "Instead of cutting between flat screenshots, each page floats and tilts in 3D with motion blur on the transitions, so the tour feels like browsing the site. Ending on the payment logos shows buyers that checkout is secure."
+      },
+      "did": [
+        "Animated the website screens in 3D from the laptop opener to the closing title.",
+        "Built the typed address, motion-blur transitions and kinetic titles.",
+        "Edited the tour to music and exported in 16:9."
+      ],
+      "highlights": [
+        {
+          "title": "Full store tour",
+          "text": "Home to checkout in 43 seconds."
+        },
+        {
+          "title": "3D screen motion",
+          "text": "Pages float, tilt and blur."
+        }
+      ],
+      "note": "Made for BF Wears' social media and website launch.",
+      "cover": "projects/bf-wears-promo/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/bf-wears-promo/promo.mp4",
+          "poster": "projects/bf-wears-promo/poster.jpg",
+          "title": "Website promo",
+          "wide": true
+        }
+      ]
+    },
+    {
       "slug": "flutter-akure",
       "category": "Branding & graphics",
       "title": "Flutter Akure Community Brand",
