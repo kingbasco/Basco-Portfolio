@@ -2676,6 +2676,108 @@
       ]
     },
     {
+      "slug": "ec-career-launchpad",
+      "category": "Branding & graphics",
+      "title": "Career Launchpad Program: Expert-in-Residence",
+      "kind": "Social media campaign and impact reports",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design",
+        "Data visualisation"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "LinkedIn, Instagram and X"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#10482A",
+        "ink": "#F2F7EF",
+        "accent": "#F7AE1B"
+      },
+      "shape": "bars",
+      "summary": "Session announcements, expert spotlights and impact reports for Emerging Communities' Career Launchpad Program.",
+      "overview": "The Career Launchpad Program brings industry experts into Emerging Communities to coach fellows from its digital skills training. For each Expert-in-Residence session I designed the full set of posts: the session announcement, the expert's bio, a key quote from the session, and impact posts that report engagement and how fellows' answers changed before and after.",
+      "problem": "Funders and partners want proof that sessions work, and fellows need to know what's coming. Raw poll results and chat logs don't tell that story on their own.",
+      "decision": {
+        "title": "One template from announcement to results",
+        "text": "Every post shares the same white, green and gold layout with the Career Launchpad rocket badge, so a session reads as one story from invite to outcome. Poll answers became simple bar and pie charts, big percentage tiles and a before and after view of the live chat, so the impact is clear at a glance."
+      },
+      "did": [
+        "Designed session announcements with topic, date, time and the expert's photo.",
+        "Designed expert bio posts and pull-quote posts from each session.",
+        "Turned poll and chat data into impact charts and snapshot tiles.",
+        "Designed a before and after comparison of the live session chat.",
+        "Built a reusable template for each new expert and session."
+      ],
+      "highlights": [
+        {
+          "title": "Invite to impact",
+          "text": "Every stage of a session in one series."
+        },
+        {
+          "title": "Data made visual",
+          "text": "Polls turned into charts and stat tiles."
+        },
+        {
+          "title": "Reusable",
+          "text": "New experts drop straight into the template."
+        }
+      ],
+      "note": "Published on Emerging Communities' social media channels.",
+      "cover": "projects/ec-career-launchpad/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/ec-career-launchpad/impact-wide.webp",
+          "alt": "Impact snapshots for two sessions and the before and after chat comparison",
+          "size": "full"
+        },
+        {
+          "image": "projects/ec-career-launchpad/post-1-half.webp",
+          "alt": "Expert bio: Rukayat Jimoh (Bimmy), Data Analyst and Career Coach",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-career-launchpad/post-2-half.webp",
+          "alt": "Expert bio: Jennifer Obulo-Urueye, Senior Advisor, Talent and Leadership",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-career-launchpad/post-5-half.webp",
+          "alt": "Session quote from Jennifer Obulo-Urueye",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-career-launchpad/post-7-half.webp",
+          "alt": "Session quote from Rukayat Jimoh",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-career-launchpad/post-9-half.webp",
+          "alt": "Measured impact: value-based responses before and after the session",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-career-launchpad/post-11-half.webp",
+          "alt": "Measured impact: biggest interview presentation challenges",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-career-launchpad/post-12-half.webp",
+          "alt": "Measured impact: techniques fellows will use next",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-career-launchpad/post-13-half.webp",
+          "alt": "Measured impact: why visibility matters for employment, before and after",
+          "size": "half"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
