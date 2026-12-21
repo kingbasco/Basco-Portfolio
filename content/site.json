@@ -3544,6 +3544,92 @@
       ]
     },
     {
+      "slug": "project-axn",
+      "category": "Product design",
+      "title": "Project AXN: Analytics Engineer Portfolio",
+      "kind": "Personal portfolio website",
+      "featured": false,
+      "disciplines": [
+        "Web design",
+        "UI design",
+        "Responsive design"
+      ],
+      "role": "Web designer",
+      "status": "Designed",
+      "stack": [
+        "Figma",
+        "Desktop and mobile"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0A160E",
+        "ink": "#EAF5EE",
+        "accent": "#1F9D55"
+      },
+      "shape": "ring",
+      "summary": "A portfolio website for a senior analytics engineer, built to show business impact, not just tools.",
+      "overview": "Project AXN is a personal portfolio website for Daniel Olajide, a senior analytics engineer. It covers the homepage, a projects listing, a case study page, a blog and blog posts, each designed for desktop and mobile.",
+      "problem": "Data work is hard to show. Dashboards and pipelines don't look like much on a page, and hiring managers want to see the problem, the approach and the result.",
+      "decision": {
+        "title": "Lead with outcomes, write like case studies",
+        "text": "Every project opens with the business problem and the money or time it saved, then the approach and the stack. The dark, grid-lined layout with green accents feels technical without getting in the way of reading."
+      },
+      "did": [
+        "Designed the homepage: hero, about, projects, experience, skills, achievements, testimonials, speaking, contact and newsletter.",
+        "Designed the projects listing and a case study page template.",
+        "Designed the blog listing and single post pages.",
+        "Designed every page for mobile, including the navigation menu."
+      ],
+      "highlights": [
+        {
+          "title": "Outcome first",
+          "text": "Each project leads with the problem and result."
+        },
+        {
+          "title": "Five page types",
+          "text": "Home, projects, case study, blog and post."
+        },
+        {
+          "title": "Desktop and mobile",
+          "text": "Every page in both sizes."
+        }
+      ],
+      "note": "Shown from the Figma file. Some article copy is placeholder.",
+      "cover": "projects/project-axn/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/project-axn/home-full.jpg",
+          "alt": "The full homepage, from hero to newsletter",
+          "size": "page"
+        },
+        {
+          "image": "projects/project-axn/mobile-home-half.webp",
+          "alt": "Mobile hero and case study list",
+          "size": "half"
+        },
+        {
+          "image": "projects/project-axn/mobile-projects-half.webp",
+          "alt": "Mobile projects page and writing section",
+          "size": "half"
+        },
+        {
+          "image": "projects/project-axn/project-full.jpg",
+          "alt": "Case study page: Data Warehouse Modernization for FinTech",
+          "size": "page"
+        },
+        {
+          "image": "projects/project-axn/blogs-full.jpg",
+          "alt": "Blog listing page",
+          "size": "page"
+        },
+        {
+          "image": "projects/project-axn/post-full.jpg",
+          "alt": "Single blog post page",
+          "size": "page"
+        }
+      ]
+    },
+    {
       "slug": "mobile-ui-kit",
       "category": "Product design",
       "title": "Mobile Apps Prototyping Kit",
