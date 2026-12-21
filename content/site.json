@@ -3171,6 +3171,65 @@
           "title": "Website promo",
           "wide": true
         }
+      ],
+      "family": "BF Wears"
+    },
+    {
+      "slug": "bf-xpresso-lookbook",
+      "category": "Motion & video editing",
+      "family": "BF Wears",
+      "title": "BF Xpresso T-shirt Collection Lookbook",
+      "kind": "Collection lookbook video",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Published",
+      "stack": [
+        "16:9 video",
+        "1080p"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#141414",
+        "ink": "#FFFFFF",
+        "accent": "#E8E2DA"
+      },
+      "shape": "bars",
+      "summary": "A one-minute lookbook that shows every T-shirt in the BF Xpresso collection, front and back, one design at a time.",
+      "overview": "A landscape lookbook for BF Xpresso, a graphic T-shirt line from BF Wears. After the title card, each shirt hangs front and back on its own coloured backdrop: 'Tired' with the low battery, the pie chart, 'IDK, IDC, IDGAF', the chess queen, the black typographic tee, tic-tac-toe, the game controller shapes, the playlist, the days of the week, the logo tee and the planets. Page-peel transitions turn from one design to the next.",
+      "problem": "Each design is a small graphic or a short line of text, and it had to read clearly on screen at T-shirt scale without the collection feeling repetitive.",
+      "decision": {
+        "title": "One shirt, one backdrop",
+        "text": "Every design gets its own background colour picked from the shirt, and the front and back sit side by side so the print is the focus. A page-peel transition between designs keeps the pace up, like flipping through a printed lookbook."
+      },
+      "did": [
+        "Animated the collection on mock-up hangers, front and back.",
+        "Matched a backdrop colour to each design.",
+        "Built the title card and page-peel transitions, edited to music."
+      ],
+      "highlights": [
+        {
+          "title": "Whole collection",
+          "text": "Every design in one minute."
+        },
+        {
+          "title": "Page-peel transitions",
+          "text": "Like flipping a lookbook."
+        }
+      ],
+      "note": "Made for BF Wears' social media.",
+      "cover": "projects/bf-xpresso-lookbook/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/bf-xpresso-lookbook/lookbook.mp4",
+          "poster": "projects/bf-xpresso-lookbook/poster.jpg",
+          "title": "BF Xpresso lookbook",
+          "wide": true
+        }
       ]
     },
     {
