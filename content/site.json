@@ -3315,12 +3315,13 @@
     {
       "slug": "bring-it-on",
       "category": "Branding & graphics",
-      "title": "Bring It On: Social Carousels",
-      "kind": "Social media carousels",
+      "title": "Bring It On: Social Carousels and Creator Videos",
+      "kind": "Social media carousels and video",
       "featured": false,
       "disciplines": [
         "Graphic design",
-        "Social media design"
+        "Social media design",
+        "Video editing"
       ],
       "role": "Designer",
       "status": "Published",
@@ -3335,8 +3336,8 @@
         "accent": "#F7D84A"
       },
       "shape": "bars",
-      "summary": "Weekly content carousels for Bring It On: Network and Thrive, including trending music picks and indoor game recommendations.",
-      "overview": "Bring It On: Network and Thrive is a networking event brand, now in its 4th edition. Between events it keeps its audience engaged with light, shareable content. I designed its carousels: a Trending Music of the Week series laid out like a music player, and a list of indoor games to play with friends, ending with a prompt to like, comment, share and save.",
+      "summary": "Weekly carousels and short creator spotlight videos for Bring It On: Network and Thrive, covering trending music, indoor games, notable techies and philanthropist content creators.",
+      "overview": "Bring It On: Network and Thrive is a networking event brand, now in its 4th edition. Between events it keeps its audience engaged with light, shareable content. I designed its carousels, including a Trending Music of the Week series laid out like a music player and a list of indoor games, and edited short square videos spotlighting creators: 3 Notable Techies in Nigeria and 3 Philanthropist Content Creators You Should Know.",
       "problem": "An event brand goes quiet between editions. The feed needed fun, low-effort content people would swipe through and share, while still looking like Bring It On.",
       "decision": {
         "title": "Familiar formats, warm palette",
@@ -3345,7 +3346,8 @@
       "did": [
         "Designed the Trending Music of the Week carousel as a music player.",
         "Designed the indoor games carousel with a slide per game.",
-        "Designed the closing engagement slide.",
+        "Edited 20-second spotlight videos for six creators with branded lower thirds.",
+        "Designed the creator series cover and closing engagement slide.",
         "Kept a consistent template for weekly reuse."
       ],
       "highlights": [
@@ -3354,12 +3356,12 @@
           "text": "Song picks styled like a music app."
         },
         {
-          "title": "Swipe to read",
-          "text": "Carousels built to be swiped and saved."
+          "title": "Creator spotlights",
+          "text": "Six 20-second videos with a branded frame and name tags."
         },
         {
           "title": "Weekly",
-          "text": "A template the team can refresh every week."
+          "text": "Templates the team can refresh every week."
         }
       ],
       "note": "Published on Bring It On's social media.",
@@ -3374,6 +3376,55 @@
           "image": "projects/bring-it-on/games-wide.webp",
           "alt": "Indoor games slides: Gidi Games, One Chance, YellowLyfe and the closing engagement slide",
           "size": "full"
+        },
+        {
+          "image": "projects/bring-it-on/creators-wide.webp",
+          "alt": "3 Philanthropist Content Creators cover with stills of King Mitchy, Osita Popcorn and Asherkine",
+          "size": "full"
+        }
+      ],
+      "videos": [
+        {
+          "src": "projects/bring-it-on/fisayo.mp4",
+          "poster": "projects/bring-it-on/fisayo-poster.jpg",
+          "title": "Fisayo Fosudo",
+          "label": "3 Notable Techies",
+          "square": true
+        },
+        {
+          "src": "projects/bring-it-on/kagantech.mp4",
+          "poster": "projects/bring-it-on/kagantech-poster.jpg",
+          "title": "Kagantech",
+          "label": "3 Notable Techies",
+          "square": true
+        },
+        {
+          "src": "projects/bring-it-on/miss-techy.mp4",
+          "poster": "projects/bring-it-on/miss-techy-poster.jpg",
+          "title": "Miss Techy",
+          "label": "3 Notable Techies",
+          "square": true
+        },
+        {
+          "src": "projects/bring-it-on/king-mitchy.mp4",
+          "poster": "projects/bring-it-on/king-mitchy-poster.jpg",
+          "title": "King Mitchy",
+          "label": "Philanthropist creators, No. 3",
+          "square": true
+        },
+        {
+          "src": "projects/bring-it-on/osita-popcorn.mp4",
+          "poster": "projects/bring-it-on/osita-popcorn-poster.jpg",
+          "title": "Osita Popcorn",
+          "label": "Philanthropist creators, No. 2",
+          "square": true
+        },
+        {
+          "src": "projects/bring-it-on/asherkine.mp4",
+          "poster": "projects/bring-it-on/asherkine-poster.jpg",
+          "title": "Asherkine",
+          "label": "Philanthropist creators, No. 1",
+          "square": true
         }
       ]
     },
