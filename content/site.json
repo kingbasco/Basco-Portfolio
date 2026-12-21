@@ -4163,6 +4163,78 @@
       ]
     },
     {
+      "slug": "tricadia-six-eleven",
+      "category": "Branding & graphics",
+      "family": "Six-Eleven",
+      "title": "Tricadia Residences x Six-Eleven Partner Offers",
+      "kind": "Co-branded social media ads",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram",
+        "4:5 and 16:9"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#11423A",
+        "ink": "#FFFFFF",
+        "accent": "#F8C9A8"
+      },
+      "shape": "bars",
+      "summary": "Co-branded ads for a cross-promotion between Tricadia Residences and Six-Eleven Concierge Services, plus a property owner ad for Tricadia.",
+      "overview": "Tricadia Residences, a short-let apartment brand, and Six-Eleven Concierge Services offered each other's customers 5% off. I designed both sides: Six-Eleven car and boat rental ads in Tricadia green for Tricadia guests, and a Tricadia apartment ad in Six-Eleven maroon for Six-Eleven customers, each with its own coupon code. A landscape ad also invited property owners to list with Tricadia at a reduced service charge.",
+      "problem": "Each ad had to carry two brands without confusing who was making the offer, and the coupon codes had to be easy to read and copy.",
+      "decision": {
+        "title": "Host brand sets the colour",
+        "text": "Each ad takes the colours of the brand whose audience sees it, with the partner's logo shown large as the offer. So Six-Eleven ads for Tricadia guests are green, and the Tricadia ad for Six-Eleven customers is maroon. The coupon code sits in its own block under the call to action."
+      },
+      "did": [
+        "Designed Six-Eleven offer ads for Tricadia guests, with and without coupon codes.",
+        "Designed the Tricadia apartment offer for Six-Eleven customers.",
+        "Designed the Tricadia service charge ad for property owners.",
+        "Balanced two brand identities in one layout."
+      ],
+      "highlights": [
+        {
+          "title": "Two brands, one offer",
+          "text": "5% off both ways."
+        },
+        {
+          "title": "Coupon codes",
+          "text": "A clear block for each code."
+        },
+        {
+          "title": "Owner ad",
+          "text": "35% to 20% service charge."
+        }
+      ],
+      "note": "Published on Tricadia Residences' and Six-Eleven Concierge Services' social media.",
+      "cover": "projects/tricadia-six-eleven/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/tricadia-six-eleven/row-1.webp",
+          "alt": "Six-Eleven offer ads for Tricadia residents: boat, car, and car and boat",
+          "size": "full"
+        },
+        {
+          "image": "projects/tricadia-six-eleven/row-2.webp",
+          "alt": "Coupon versions: Six-Eleven offer with code TRI AP101, and Tricadia apartment offer with code 6/11 CB101",
+          "size": "full"
+        },
+        {
+          "image": "projects/tricadia-six-eleven/row-3.webp",
+          "alt": "Tricadia Residences property owner ad: service charge cut from 35% to 20%",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "six-eleven-rentals-story",
       "category": "Branding & graphics",
       "family": "Six-Eleven",
