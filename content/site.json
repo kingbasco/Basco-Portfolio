@@ -1096,6 +1096,68 @@
       ]
     },
     {
+      "slug": "innovborders-teaser",
+      "category": "Motion & video editing",
+      "family": "InnovBorders",
+      "title": "InnovBorders \"We Are Back\" Teaser",
+      "kind": "Teaser video",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram Reels and Stories",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#47126B",
+        "ink": "#FFFFFF",
+        "accent": "#FCA311"
+      },
+      "shape": "bars",
+      "summary": "An 8-second vertical teaser for InnovBorders: chat bubbles pile up with eager questions, then the answer types out, \"It's closer than you think. Stay tuned.\", and the logo lands.",
+      "overview": "A short teaser to bring the InnovBorders audience back before an announcement. Chat bubbles pop in one after another, each a question the audience might be asking. The screen clears, a bold line types out letter by letter, and the InnovBorders logo closes the video. It is built in the brand's purple with white type and the yellow from the logo.",
+      "problem": "The video had to build anticipation in a few seconds without giving away the announcement.",
+      "decision": {
+        "title": "Let the audience ask first",
+        "text": "Stacking chat bubbles turns the audience's impatience into the story, so the typed answer feels like a reply. One colour, one typeface and fast timing keep it to eight seconds."
+      },
+      "did": [
+        "Designed and animated the chat-bubble sequence.",
+        "Animated the typed headline.",
+        "Animated the logo end card.",
+        "Edited the video with sound for 9:16."
+      ],
+      "highlights": [
+        {
+          "title": "Eight seconds",
+          "text": "Questions, answer, logo."
+        },
+        {
+          "title": "Chat-style build",
+          "text": "Bubbles stack like a group chat."
+        },
+        {
+          "title": "On brand",
+          "text": "InnovBorders purple, white and yellow."
+        }
+      ],
+      "note": "Made for InnovBorders' social media.",
+      "cover": "projects/innovborders-teaser/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/innovborders-teaser/video.mp4",
+          "poster": "projects/innovborders-teaser/poster.jpg",
+          "title": "We are back"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
