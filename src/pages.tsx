@@ -432,7 +432,7 @@ function VideoGrid({ project }: { project: Project }) {
         <h2 className="h3 mb-8">Watch the videos</h2>
         <div ref={box} className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
           {vids.map((v) => (
-            <figure key={v.src} className="bg-paper-2 p-3">
+            <figure key={v.src} className={`bg-paper-2 p-3 ${v.wide ? "col-span-full" : ""}`}>
               <video
                 src={asset(v.src)}
                 poster={v.poster ? asset(v.poster) : undefined}
@@ -440,7 +440,7 @@ function VideoGrid({ project }: { project: Project }) {
                 playsInline
                 preload="none"
                 onPlay={only}
-                className="aspect-[9/16] w-full bg-ink/5 object-cover"
+                className={`${v.wide ? "aspect-video" : "aspect-[9/16]"} w-full bg-ink/5 object-cover`}
                 aria-label={v.title}
               />
               <figcaption className="pt-3">

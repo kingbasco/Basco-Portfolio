@@ -3030,6 +3030,75 @@
       ]
     },
     {
+      "slug": "buzzworthy-podcast-intro",
+      "category": "Branding & graphics",
+      "title": "Buzzworthy Podcast Intro",
+      "kind": "Video edit and motion graphics",
+      "featured": false,
+      "disciplines": [
+        "Video editing",
+        "Motion graphics"
+      ],
+      "role": "Video editor and motion designer",
+      "status": "Published",
+      "stack": [
+        "Video",
+        "YouTube and Spotify"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#18101A",
+        "ink": "#FFF8E6",
+        "accent": "#F7C21B"
+      },
+      "shape": "bars",
+      "summary": "A 14-second intro for the Buzzworthy podcast: studio footage, kinetic titles and an animated logo end card.",
+      "overview": "Buzzworthy is a monthly podcast filmed in a studio with two hosts. I edited its 14-second intro: studio footage cut to music, bold kinetic words that set up the show (monthly, insights, top guests, subscribe), and a closing card where the logo lands with YouTube and Spotify badges.",
+      "problem": "An intro plays before every episode, so it has to say what the show is and get out of the way within seconds.",
+      "decision": {
+        "title": "Five words, then the logo",
+        "text": "Instead of a voiceover, single words animate across the footage on the beat, each one a promise of the show. The cut ends on a dark card with the logo, so the brand is the last thing viewers see before the episode starts."
+      },
+      "did": [
+        "Cut the studio footage to music.",
+        "Animated the kinetic title words over the footage.",
+        "Designed the logo end card with listening platform badges.",
+        "Graded and exported the intro in 4K."
+      ],
+      "highlights": [
+        {
+          "title": "14 seconds",
+          "text": "Short enough to play before every episode."
+        },
+        {
+          "title": "No voiceover",
+          "text": "Five animated words carry the message."
+        },
+        {
+          "title": "4K",
+          "text": "Edited and exported for YouTube in 4K."
+        }
+      ],
+      "note": "Used as the opening of Buzzworthy podcast episodes.",
+      "cover": "projects/buzzworthy-podcast-intro/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/buzzworthy-podcast-intro/stills-wide.webp",
+          "alt": "Stills from the intro: host on set, both hosts with the Top Guests title, and the logo end card",
+          "size": "full"
+        }
+      ],
+      "videos": [
+        {
+          "src": "projects/buzzworthy-podcast-intro/intro.mp4",
+          "poster": "projects/buzzworthy-podcast-intro/poster.jpg",
+          "title": "Buzzworthy podcast intro",
+          "label": "14 seconds",
+          "wide": true
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
