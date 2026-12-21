@@ -3984,6 +3984,92 @@
       ]
     },
     {
+      "slug": "six-eleven-lifestyle",
+      "category": "Branding & graphics",
+      "family": "Six-Eleven",
+      "title": "Six-Eleven Lifestyle Packages and Car Owner Campaign",
+      "kind": "Social media carousels and posts",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#5C0A06",
+        "ink": "#FFFFFF",
+        "accent": "#F8C9A8"
+      },
+      "shape": "bars",
+      "summary": "Two carousels and a run of posts for Six-Eleven Concierge Services: one selling all-inclusive lifestyle packages, one inviting car owners to rent out their cars.",
+      "overview": "This campaign spoke to two audiences. Travellers got a lifestyle packages carousel covering accommodation, transportation and restaurants, ending on a booking card with the phone number and email. Car owners got a five-step carousel on putting a car on rent with Six-Eleven. Single posts filled the feed around them: a trip-booking promo, a special occasions poll, a corporate transport offer, a boat-or-car event post and a boat rental ad.",
+      "problem": "The same feed had to sell to renters and recruit car owners without the two messages getting mixed up.",
+      "decision": {
+        "title": "One frame, two stories",
+        "text": "Both carousels use the same misty white slides with bold maroon headings, so the feed stays consistent. The covers do the separating: the lifestyle carousel opens on a traveller, the car owner carousel opens on a large '5' over the fleet SUV."
+      },
+      "did": [
+        "Designed the lifestyle packages carousel and its booking back cover.",
+        "Designed the five-step car owner carousel.",
+        "Designed single posts for trip booking, special occasions, corporate transport, events and boat rental.",
+        "Kept the Six-Eleven maroon, peach and frame corners throughout."
+      ],
+      "highlights": [
+        {
+          "title": "Two audiences",
+          "text": "Renters and car owners."
+        },
+        {
+          "title": "Two carousels",
+          "text": "Lifestyle packages and five steps."
+        },
+        {
+          "title": "Same family",
+          "text": "Matches the other Six-Eleven work."
+        }
+      ],
+      "note": "Published on Six-Eleven Concierge Services' social media.",
+      "cover": "projects/six-eleven-lifestyle/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/six-eleven-lifestyle/row-1.webp",
+          "alt": "Lifestyle packages carousel: cover, accommodation and transportation",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-lifestyle/row-2.webp",
+          "alt": "Lifestyle packages carousel: relax and unwind, and the booking back cover",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-lifestyle/row-3.webp",
+          "alt": "Car owner carousel: 5 steps cover, prepare your car and set your terms",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-lifestyle/row-4.webp",
+          "alt": "Car owner carousel: take quality photos, write a detailed description and list your car",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-lifestyle/row-5.webp",
+          "alt": "Single posts: special occasions poll, corporate transport and boat or car for your next event",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-lifestyle/row-6.webp",
+          "alt": "Single posts: book your entire trip, and boat rental",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "six-eleven-rentals-story",
       "category": "Branding & graphics",
       "family": "Six-Eleven",
