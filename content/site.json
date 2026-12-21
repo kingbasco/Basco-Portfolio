@@ -3523,6 +3523,65 @@
       ]
     },
     {
+      "slug": "glams-realtor",
+      "category": "Branding & graphics",
+      "title": "The Glams Realtor Property Listing",
+      "kind": "Real estate social media carousel",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram, Facebook and X"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#1A1610",
+        "ink": "#FFFFFF",
+        "accent": "#C9A227"
+      },
+      "shape": "bars",
+      "summary": "A listing carousel for The Glams Realtor: a 4-bedroom maisonette penthouse for sale in Victoria Island, Lagos.",
+      "overview": "The Glams Realtor sells premium property in Lagos. I designed the listing carousel for a fully detached 4-bedroom maisonette penthouse with 2 BQ in Victoria Island: a cover with the building, then a slide for each space, including the living area, sitting room, kitchen and swimming pool.",
+      "problem": "Luxury listings sell on the photos. The design had to frame each room without covering it, while every slide still carries the brand and the property details.",
+      "decision": {
+        "title": "Let the rooms lead",
+        "text": "Each photo runs full bleed with a soft gold gradient rising from the bottom, where the listing title, location and handles sit. The gold ties to The Glams Realtor's logo, and the gradient keeps the text readable on any photo without boxes or panels."
+      },
+      "did": [
+        "Designed the listing carousel cover and room slides.",
+        "Built the gold gradient footer for titles, location and handles.",
+        "Laid out the property photos for a 4:5 feed."
+      ],
+      "highlights": [
+        {
+          "title": "Full-bleed rooms",
+          "text": "Photos fill every slide edge to edge."
+        },
+        {
+          "title": "Gold gradient",
+          "text": "Keeps text readable on any photo."
+        },
+        {
+          "title": "Room by room",
+          "text": "A slide per space to walk buyers through the home."
+        }
+      ],
+      "note": "Published on The Glams Realtor's social media.",
+      "cover": "projects/glams-realtor/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/glams-realtor/rooms-wide.webp",
+          "alt": "Room slides: sitting room, swimming pool and kitchen",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
