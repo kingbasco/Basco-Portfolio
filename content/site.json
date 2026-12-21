@@ -2778,6 +2778,96 @@
       ]
     },
     {
+      "slug": "ec-ibm-skillsbuild",
+      "category": "Branding & graphics",
+      "title": "IBM SkillsBuild Awareness Campaign",
+      "kind": "Social media carousels",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram, Facebook and X"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0E3A18",
+        "ink": "#F2F7EF",
+        "accent": "#F7AE1B"
+      },
+      "shape": "bars",
+      "summary": "Carousels and posts announcing free IBM SkillsBuild training for learners in Lagos and Kaduna through Emerging Communities.",
+      "overview": "Emerging Communities partnered with IBM to open IBM SkillsBuild to youths and young women in Lagos and Kaduna. I designed the awareness campaign: two six-slide carousels that explain what SkillsBuild is, what it offers, who can register and which courses it covers, plus a standalone post on access to education.",
+      "problem": "Most of the audience had never heard of IBM SkillsBuild. The posts had to explain a new platform, show it was free and get people to sign up, all inside a swipe on a phone.",
+      "decision": {
+        "title": "One idea per slide, then a clear way in",
+        "text": "Each slide carries one message on a bold green background, with a gold label marking the topic. Opening slides show the real SkillsBuild sign-up page on a laptop so people know what they are joining, and the last slide gives the link and a QR code for each state."
+      },
+      "did": [
+        "Designed two six-slide carousels for Instagram, Facebook and X.",
+        "Wrote the slide flow from introduction to registration.",
+        "Designed registration slides with links and QR codes for Lagos and Kaduna.",
+        "Designed a standalone post on access to education."
+      ],
+      "highlights": [
+        {
+          "title": "Swipe to sign up",
+          "text": "Each carousel moves from what it is to how to join."
+        },
+        {
+          "title": "Two states",
+          "text": "Separate links and QR codes for Lagos and Kaduna."
+        },
+        {
+          "title": "One idea per slide",
+          "text": "Short copy that reads at a glance."
+        }
+      ],
+      "note": "Published on Emerging Communities' social media channels.",
+      "cover": "projects/ec-ibm-skillsbuild/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/ec-ibm-skillsbuild/carousel-wide.webp",
+          "alt": "Carousel slides explaining IBM SkillsBuild, what it offers and who it is for",
+          "size": "full"
+        },
+        {
+          "image": "projects/ec-ibm-skillsbuild/slide-4-half.webp",
+          "alt": "Course list slide: cybersecurity, AI, data science and more",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-ibm-skillsbuild/slide-5-half.webp",
+          "alt": "Registration slide with Lagos and Kaduna links and QR codes",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-ibm-skillsbuild/slide-8-half.webp",
+          "alt": "What you stand to gain: free courses, in-demand skills and credentials",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-ibm-skillsbuild/slide-9-half.webp",
+          "alt": "Who can register: youths, underserved communities and job seekers",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-ibm-skillsbuild/slide-10-half.webp",
+          "alt": "What courses you learn: technical disciplines covered",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-ibm-skillsbuild/slide-11-half.webp",
+          "alt": "Closing call to action to register through the Instagram bio link",
+          "size": "half"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
