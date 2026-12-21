@@ -3099,6 +3099,74 @@
       ]
     },
     {
+      "slug": "flutter-akure",
+      "category": "Branding & graphics",
+      "title": "Flutter Akure Community Brand",
+      "kind": "Logo, brand identity and social media",
+      "featured": false,
+      "disciplines": [
+        "Logo design",
+        "Brand identity",
+        "Social media design"
+      ],
+      "role": "Brand designer",
+      "status": "Published",
+      "stack": [
+        "Logo",
+        "Social media",
+        "Merchandise"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0E47A1",
+        "ink": "#FFFFFF",
+        "accent": "#42A5F5"
+      },
+      "shape": "bars",
+      "summary": "Logo, launch posts and merchandise for Flutter Akure, a community for Flutter developers in Akure.",
+      "overview": "Flutter Akure is a developer community for people building with Flutter in Akure. I designed its identity from the ground up: the logo, a coming soon teaser, launch posts inviting developers to join, the announcement that it became part of the Flutter Meetup Network, and a community T-shirt.",
+      "problem": "A new community needed to look credible next to Flutter's own brand while still feeling local to Akure, and it had to work on dark code screenshots as well as on a white T-shirt.",
+      "decision": {
+        "title": "An A built from Flutter's shapes",
+        "text": "The mark is a triangle 'A' for Akure, cut into angled bands in Flutter's blues so it echoes the Flutter logo without copying it. Posts set the name in stacked blue blocks over tinted photos of real code, with one short line: Find, connect, build."
+      },
+      "did": [
+        "Designed the Flutter Akure logo and wordmark.",
+        "Designed the coming soon teaser.",
+        "Designed launch posts inviting developers to join.",
+        "Designed the Flutter Meetup Network announcement.",
+        "Designed the community T-shirt."
+      ],
+      "highlights": [
+        {
+          "title": "Local A",
+          "text": "A mark that reads as both 'A' for Akure and Flutter."
+        },
+        {
+          "title": "Find, connect, build",
+          "text": "One line that says what the community is for."
+        },
+        {
+          "title": "Screen to shirt",
+          "text": "The logo works on code screenshots and on fabric."
+        }
+      ],
+      "note": "Used on Flutter Akure's social media and community merchandise.",
+      "cover": "projects/flutter-akure/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/flutter-akure/tshirt-wide.webp",
+          "alt": "Community T-shirt mockup with the Akure Flutter Community logo",
+          "size": "full"
+        },
+        {
+          "image": "projects/flutter-akure/posts-wide.webp",
+          "alt": "Social posts inviting developers to join the community",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
