@@ -1230,6 +1230,77 @@
       ]
     },
     {
+      "slug": "innovborders-moonshot-2025-recap",
+      "category": "Branding & graphics",
+      "family": "InnovBorders",
+      "title": "InnovBorders Moonshot 2025 Recap Carousel",
+      "kind": "Instagram carousel",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Instagram carousel",
+        "4:5 slides"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#47126B",
+        "ink": "#FFFFFF",
+        "accent": "#FCA311"
+      },
+      "shape": "bars",
+      "summary": "An 8-slide Instagram carousel sharing InnovBorders' takeaways from Moonshot 2025 by TechCabal: event photos with a purple panel carrying one idea per slide.",
+      "overview": "After Moonshot 2025 by TechCabal, InnovBorders shared what it was still thinking about. The carousel opens with a cover, then gives one takeaway per slide: AI and who owns African data, digital platforms and culture, research and industry, Africa's place in global trade, what African customers want from tech, IP and governance for creators, and a closing thought on innovation built in Africa. Each slide pairs a photo from the event with a purple panel, the InnovBorders logo, a swipe cue and a social footer.",
+      "problem": "Event photos are busy and come in every colour, and seven dense takeaways had to read clearly over them while still looking like InnovBorders.",
+      "decision": {
+        "title": "One idea over one photo",
+        "text": "A slanted purple panel rises over the bottom of each photo, so the event stays visible above and the text sits on solid brand colour below. The same logo, swipe cue and footer appear on every slide, so the set reads as one piece."
+      },
+      "did": [
+        "Designed the cover slide.",
+        "Designed seven takeaway slides over event photos.",
+        "Built the purple panel, swipe cue and social footer template.",
+        "Kept the type and layout the same across all eight slides."
+      ],
+      "highlights": [
+        {
+          "title": "Eight slides",
+          "text": "A cover and seven takeaways."
+        },
+        {
+          "title": "Photo-led",
+          "text": "Real moments from Moonshot 2025."
+        },
+        {
+          "title": "Brand panel",
+          "text": "InnovBorders purple carries the text."
+        }
+      ],
+      "note": "Published on InnovBorders' social media.",
+      "cover": "projects/innovborders-moonshot-2025-recap/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/innovborders-moonshot-2025-recap/row-1.webp",
+          "alt": "Cover and the first two takeaways: AI and data, and digital platforms",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-moonshot-2025-recap/row-2.webp",
+          "alt": "Takeaways on research and industry, global trade, and what African consumers want",
+          "size": "full"
+        },
+        {
+          "image": "projects/innovborders-moonshot-2025-recap/row-3.webp",
+          "alt": "Takeaways on IP and governance, and the closing slide",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
