@@ -3582,6 +3582,70 @@
       ]
     },
     {
+      "slug": "six-eleven-rentals",
+      "category": "Branding & graphics",
+      "title": "Six-Eleven Rentals Social Media",
+      "kind": "Social media design",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#5C0A06",
+        "ink": "#FFFFFF",
+        "accent": "#F8C9A8"
+      },
+      "shape": "bars",
+      "summary": "Promotional posts and an explainer carousel for Six-Eleven Rentals, a car rental service.",
+      "overview": "Six-Eleven Rentals rents out cars for business and leisure. I designed its social posts: bold 'Need a car' and 'Best car for rent' promotions built around the fleet, and a 'Who can rent a car?' carousel that walks through each type of customer, from travellers and business professionals to residents and event goers.",
+      "problem": "Car rental feels like a big decision for people who have never done it. The posts had to sell the cars and also show everyday people that renting is meant for them.",
+      "decision": {
+        "title": "Big type, real people",
+        "text": "Promotions use huge condensed CAR lettering on a deep maroon panel, with the car or a happy customer breaking out of the frame. The carousel switches to calm, photo-led slides, one customer type each, so people can see themselves in the list."
+      },
+      "did": [
+        "Designed 'Need a car' and 'Best car for rent' promotional posts.",
+        "Designed the 'Who can rent a car?' carousel with a slide per customer type.",
+        "Composited cars and people into the brand's maroon and peach layouts."
+      ],
+      "highlights": [
+        {
+          "title": "Condensed type",
+          "text": "Oversized CAR lettering you notice in a scroll."
+        },
+        {
+          "title": "Customer stories",
+          "text": "A slide for each kind of renter."
+        },
+        {
+          "title": "Clear contacts",
+          "text": "Phone numbers and website on every post."
+        }
+      ],
+      "note": "Published on Six-Eleven Rentals' social media.",
+      "cover": "projects/six-eleven-rentals/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/six-eleven-rentals/who-wide.webp",
+          "alt": "Who can rent a car carousel: cover, traveller and business professional slides",
+          "size": "full"
+        },
+        {
+          "image": "projects/six-eleven-rentals/who-2-wide.webp",
+          "alt": "Carousel slides for residents and event attendees",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
