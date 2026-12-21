@@ -3429,6 +3429,100 @@
       ]
     },
     {
+      "slug": "nourish-med-pro",
+      "category": "Branding & graphics",
+      "title": "Nourish Med Pro Brand Identity",
+      "kind": "Logo and brand guidelines",
+      "featured": false,
+      "disciplines": [
+        "Logo design",
+        "Brand identity",
+        "Brand guidelines"
+      ],
+      "role": "Brand designer",
+      "status": "Delivered",
+      "stack": [
+        "Logo",
+        "Brand manual",
+        "Stationery"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#000085",
+        "ink": "#FFFFFF",
+        "accent": "#03FFB7"
+      },
+      "shape": "bars",
+      "summary": "Logo, brand guidelines and stationery for Nourish Med Pro, a platform that brings hospitals together so everyone can reach care.",
+      "overview": "Nourish Med Pro is a medical platform that brings various hospitals together within reach of everyone. I designed its identity and a 24-page brand manual: the logo and its story, logotype lockups and colour variations, clearspace and misuse rules, the Aileron type system, a four-colour palette, and applications on business cards, letterhead, coasters and a badge.",
+      "problem": "A platform that connects many hospitals needed a mark that says 'medical' at a glance and also says 'many coming together', without falling back on a red cross.",
+      "decision": {
+        "title": "Six stethoscopes, one meeting point",
+        "text": "The mark arranges six stethoscopes in a ring around a small pentagon. The stethoscopes stand for the doctors and hospitals, and the pentagon is the platform where they meet patients. Deep blue and bright mint keep it clinical but fresh, and the stethoscope curve became a repeat pattern for the rest of the system."
+      },
+      "did": [
+        "Designed the logo, brandmark and badge version.",
+        "Built logotype lockups in primary, secondary and mono colourways.",
+        "Set clearspace, misuse and brandmark rules.",
+        "Defined the Aileron type hierarchy and the four-colour palette with RGB, CMYK and HEX values.",
+        "Designed business cards, letterhead, coasters and other applications.",
+        "Wrote and laid out the 24-page brand manual."
+      ],
+      "highlights": [
+        {
+          "title": "Stethoscope ring",
+          "text": "Six stethoscopes meeting at one pentagon."
+        },
+        {
+          "title": "24-page manual",
+          "text": "Logo, type, colour and usage rules in one place."
+        },
+        {
+          "title": "Print ready",
+          "text": "CMYK values and stationery ready for production."
+        }
+      ],
+      "note": "Brand manual version 1.0, March 2024.",
+      "cover": "projects/nourish-med-pro/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/nourish-med-pro/spread-1.webp",
+          "alt": "Guideline cover and logo development page",
+          "size": "full"
+        },
+        {
+          "image": "projects/nourish-med-pro/spread-2.webp",
+          "alt": "Logotype and logo variation pages",
+          "size": "full"
+        },
+        {
+          "image": "projects/nourish-med-pro/spread-3.webp",
+          "alt": "Clearspace and brandmark pages",
+          "size": "full"
+        },
+        {
+          "image": "projects/nourish-med-pro/spread-4.webp",
+          "alt": "Typeface and type settings pages",
+          "size": "full"
+        },
+        {
+          "image": "projects/nourish-med-pro/spread-5.webp",
+          "alt": "Brand colours and coaster mockups",
+          "size": "full"
+        },
+        {
+          "image": "projects/nourish-med-pro/spread-6.webp",
+          "alt": "Stationery and badge applications",
+          "size": "full"
+        },
+        {
+          "image": "projects/nourish-med-pro/spread-7.webp",
+          "alt": "Business card mockups",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
