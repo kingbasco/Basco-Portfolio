@@ -3180,6 +3180,73 @@
       ]
     },
     {
+      "slug": "alinco-trade-hub",
+      "category": "Branding & graphics",
+      "title": "Alinco Trade Hub Social Campaign",
+      "kind": "Social media design",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design",
+        "Photo manipulation"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram and WhatsApp"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0A1260",
+        "ink": "#FFFFFF",
+        "accent": "#FFC400"
+      },
+      "shape": "bars",
+      "summary": "Promotional and seasonal posts for Alinco Trade Hub, a crypto and gift card exchange.",
+      "overview": "Alinco Trade Hub buys crypto and gift cards for naira. I designed its social posts: promotions that sell fast, fair trades, a monthly welcome post, and seasonal greetings for Eid and Easter that keep the brand in view between promotions.",
+      "problem": "Crypto and gift card trading is crowded and trust is thin. Every post had to look professional, say one clear thing, and make it easy to start a trade.",
+      "decision": {
+        "title": "Same frame, one big idea each",
+        "text": "Every post shares a deep blue background, the Alinco mark, bold white and gold headlines, and a fixed white footer with Trade Now, WhatsApp and Instagram. Inside that frame each post gets one strong image, like crypto turning into naira or a Bitcoin rolled away from the Easter tomb."
+      },
+      "did": [
+        "Designed promotional posts for crypto and gift card trading.",
+        "Designed a monthly welcome post.",
+        "Designed Eid al-Fitr and Easter greetings.",
+        "Built composite images of coins, cards and naira notes.",
+        "Set up a consistent footer with the trade contacts."
+      ],
+      "highlights": [
+        {
+          "title": "Trade Now",
+          "text": "Every post ends with a direct way to start a trade."
+        },
+        {
+          "title": "Crypto to cash",
+          "text": "Images show coins turning into naira."
+        },
+        {
+          "title": "Seasonal",
+          "text": "Holiday posts keep the brand present."
+        }
+      ],
+      "note": "Published on Alinco Trade Hub's social media.",
+      "cover": "projects/alinco-trade-hub/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/alinco-trade-hub/post-3-half.webp",
+          "alt": "Eid al-Fitr greeting with gift cards, crescent moon and lanterns",
+          "size": "half"
+        },
+        {
+          "image": "projects/alinco-trade-hub/post-5-half.webp",
+          "alt": "Easter greeting with a Bitcoin rolled away from a glowing tomb",
+          "size": "half"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
