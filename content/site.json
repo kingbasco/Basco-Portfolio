@@ -3247,6 +3247,72 @@
       ]
     },
     {
+      "slug": "uzy-medics",
+      "category": "Branding & graphics",
+      "title": "Uzy Medics Social Media",
+      "kind": "Social media design",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design",
+        "Product promotion"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram and WhatsApp"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#085C48",
+        "ink": "#F4FBF8",
+        "accent": "#D63F7C"
+      },
+      "shape": "bars",
+      "summary": "Health awareness, product promotion, hiring and seasonal posts for Uzy Medics, a health and wellness brand.",
+      "overview": "Uzy Medics sells health and wellness products under the line 'Your Health... Our Priority!'. I designed its social posts across the year: a World Health Day awareness post, a collagen product promotion styled as a movie poster to ride a cinema release trend, a sales rep job post, and greetings for Eid al-Fitr and Easter.",
+      "problem": "A health brand's feed mixes very different jobs, from selling supplements to hiring staff to marking holidays, and it still has to feel calm and trustworthy.",
+      "decision": {
+        "title": "Soft mint, sharp pink",
+        "text": "Most posts sit on a soft mint and teal base that feels clean and clinical, with the brand's pink saved for headlines, footers and calls to action. When a post needed attention, like the product promotion, it broke the pattern on purpose by borrowing the look of a trending film poster."
+      },
+      "did": [
+        "Designed a World Health Day awareness post.",
+        "Designed a collagen product promotion as a film poster, with prices for each product.",
+        "Designed a sales rep hiring post with requirements and contacts.",
+        "Designed Eid al-Fitr and Easter greetings."
+      ],
+      "highlights": [
+        {
+          "title": "Trend-led promo",
+          "text": "A product post styled after a cinema release."
+        },
+        {
+          "title": "Calm and clinical",
+          "text": "Mint and teal for a health brand people trust."
+        },
+        {
+          "title": "One brand, many jobs",
+          "text": "Awareness, sales, hiring and holidays."
+        }
+      ],
+      "note": "Published on Uzy Medics' social media.",
+      "cover": "projects/uzy-medics/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/uzy-medics/post-1-half.webp",
+          "alt": "Eid al-Fitr greeting with a crescent moon and lantern",
+          "size": "half"
+        },
+        {
+          "image": "projects/uzy-medics/post-2-half.webp",
+          "alt": "Easter greeting with a crown of thorns",
+          "size": "half"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
