@@ -1525,6 +1525,102 @@
       ]
     },
     {
+      "slug": "light-nation-akure",
+      "category": "Branding & graphics",
+      "title": "Light Nation Akure Church Graphics",
+      "kind": "Event flyers, celebration posts, carousels, screen slides and print",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Event design",
+        "Print design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Flyers",
+        "Carousels",
+        "Screen slides",
+        "Envelopes"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0E0B0A",
+        "ink": "#FFF7D6",
+        "accent": "#FF4500"
+      },
+      "shape": "bars",
+      "summary": "Graphics for Light Nation Akure, a church in Akure: Christmas and award-night flyers, an access card, birthday and ordination posts, children's church flyers, a five-slide Sunday carousel, TV screen slides and a tithe envelope.",
+      "overview": "Light Nation Akure needed graphics for its services, events and members all year. I designed the Steward Appreciation Dinner and Award Night flyer and access card, the Awards and Appreciation Sunday flyer and TV slide, the Carol Service flyer, a Merry Christmas story that stacks the team's photos into a tree, a birthday post, an ordination post, flyers for Light Nation Children Church Global's online meetings, a five-slide Therapy Sunday carousel that reads as one wide panorama, and a tithe and offering envelope.",
+      "problem": "A church posts for very different moods, from a gold award night to a children's Bible study on Google Meet, and every piece still has to read as Light Nation.",
+      "decision": {
+        "title": "One sun, many moods",
+        "text": "The orange sunburst logo and a bold grotesk tie everything together, while each event gets its own world: velvet curtains and gold for the award night, red and baubles for Christmas, soft yellow for the children's church, and black with cream type for Sunday."
+      },
+      "did": [
+        "Designed the award night flyer and a matching access card.",
+        "Made the Awards and Appreciation Sunday flyer and a 16:9 version for the church screens.",
+        "Designed the Carol Service flyer and a Merry Christmas story built from team photos.",
+        "Made birthday and ordination celebration posts.",
+        "Designed Divine Empowerment and Shining Stars flyers for the children's church.",
+        "Built a five-slide carousel that joins into one panorama when swiped.",
+        "Designed a tithe and offering envelope and its mockup."
+      ],
+      "highlights": [
+        {
+          "title": "Swipe-through panorama",
+          "text": "Five slides, one continuous banner."
+        },
+        {
+          "title": "Print and screen",
+          "text": "Envelope, access card and TV slides."
+        },
+        {
+          "title": "Season by season",
+          "text": "Christmas, awards and kids' events."
+        }
+      ],
+      "note": "Delivered for Light Nation Akure. The account number on the envelope is blurred here.",
+      "cover": "projects/light-nation-akure/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/light-nation-akure/row-1.webp",
+          "alt": "Award night access card and flyer, and Awards and Appreciation Sunday flyer",
+          "size": "full"
+        },
+        {
+          "image": "projects/light-nation-akure/row-2.webp",
+          "alt": "Awards Sunday and ordination slides for the church screens",
+          "size": "full"
+        },
+        {
+          "image": "projects/light-nation-akure/row-3.webp",
+          "alt": "Carol Service flyer, Merry Christmas photo tree and birthday post",
+          "size": "full"
+        },
+        {
+          "image": "projects/light-nation-akure/row-4.webp",
+          "alt": "Divine Empowerment and Shining Stars children's church flyers",
+          "size": "full"
+        },
+        {
+          "image": "projects/light-nation-akure/row-5.webp",
+          "alt": "Therapy Sunday carousel joined into one panorama",
+          "size": "full"
+        },
+        {
+          "image": "projects/light-nation-akure/row-6.webp",
+          "alt": "Tithe and offering envelope mockup",
+          "size": "full"
+        },
+        {
+          "image": "projects/light-nation-akure/row-7.webp",
+          "alt": "Tithe and offering envelope artwork",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
