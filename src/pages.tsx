@@ -196,11 +196,12 @@ function BlogTeaser() {
 
 /* ---------- Works ---------- */
 
-const trackSlug: Record<Project["category"], string> = { "Product design": "product-design", "Web development": "web-development", "Branding & graphics": "branding" };
+const trackSlug: Record<Project["category"], string> = { "Product design": "product-design", "Web development": "web-development", "Branding & graphics": "branding", "Motion & video editing": "motion-video" };
 const fallbackTracks: { category: Project["category"]; title: string; text: string }[] = [
   { category: "Product design", title: "Product & UI design", text: "" },
   { category: "Web development", title: "Web development", text: "" },
   { category: "Branding & graphics", title: "Branding & graphics", text: "" },
+  { category: "Motion & video editing", title: "Motion & video editing", text: "" },
 ];
 
 function WorkGrid({ list }: { list: Project[] }) {
@@ -683,7 +684,7 @@ export function CaseStudyPage() {
         <div className="rule px-4 py-[84px] md:px-8">
           <div className="mb-10 flex flex-wrap items-center justify-between gap-6">
             <h2 className="h3">More work</h2>
-            <Link to={`/work?group=${({ "Product design": "product-design", "Web development": "web-development", "Branding & graphics": "branding" } as const)[project.category]}`} className="link-arrow"><span>All {project.category} work</span><span><ArrowUpRightIcon size={18} aria-hidden="true" /></span></Link>
+            <Link to={`/work?group=${({ "Product design": "product-design", "Web development": "web-development", "Branding & graphics": "branding", "Motion & video editing": "motion-video" } as const)[project.category]}`} className="link-arrow"><span>All {project.category} work</span><span><ArrowUpRightIcon size={18} aria-hidden="true" /></span></Link>
           </div>
           <div className="grid gap-8 md:grid-cols-2">{others.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
         </div>

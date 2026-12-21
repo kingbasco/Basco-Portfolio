@@ -454,7 +454,7 @@ export const sections: Section[] = [
           { type: "text", key: "title", label: "Title" },
           { type: "text", key: "slug", label: "Web address", help: "Lowercase and dashes, e.g. daily-steeze." },
           { type: "text", key: "kind", label: "Type of project" },
-          { type: "select", key: "category", label: "Work group", options: ["Product design", "Web development", "Branding & graphics"], help: "Which group this work shows under on the Works page." },
+          { type: "select", key: "category", label: "Work group", options: ["Product design", "Web development", "Branding & graphics", "Motion & video editing"], help: "Which group this work shows under on the Works page." },
           { type: "text", key: "status", label: "Status" },
           { type: "text", key: "role", label: "Your role" },
         ] },
@@ -590,7 +590,7 @@ export const sections: Section[] = [
     fields: [
       { type: "text", key: "work.title", label: "Works page title" },
       { type: "repeat", key: "work.tracks", label: "Work groups", help: "The three groups on the Works page, in order. The group must match the one picked on each work.", fields: [
-        { type: "select", key: "category", label: "Group", options: ["Product design", "Web development", "Branding & graphics"] },
+        { type: "select", key: "category", label: "Group", options: ["Product design", "Web development", "Branding & graphics", "Motion & video editing"] },
         { type: "text", key: "title", label: "Heading" },
         { type: "textarea", key: "text", label: "One-line intro", rows: 2 },
       ], itemLabel: (v) => v.title || v.category || "Group", newItem: () => ({ category: "Product design", title: "", text: "" }) },

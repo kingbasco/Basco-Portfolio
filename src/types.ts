@@ -24,7 +24,7 @@ export interface ProjectLink {
 export interface Project {
   slug: string;
   /** used by the filter on the Work page */
-  category: "Product design" | "Web development" | "Branding & graphics";
+  category: "Product design" | "Web development" | "Branding & graphics" | "Motion & video editing";
   title: string;
   kind: string;
   featured: boolean;
