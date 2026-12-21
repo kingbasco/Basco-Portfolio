@@ -3313,6 +3313,71 @@
       ]
     },
     {
+      "slug": "bring-it-on",
+      "category": "Branding & graphics",
+      "title": "Bring It On: Social Carousels",
+      "kind": "Social media carousels",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram, TikTok and Facebook"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#E85C14",
+        "ink": "#FFFFFF",
+        "accent": "#F7D84A"
+      },
+      "shape": "bars",
+      "summary": "Weekly content carousels for Bring It On: Network and Thrive, including trending music picks and indoor game recommendations.",
+      "overview": "Bring It On: Network and Thrive is a networking event brand, now in its 4th edition. Between events it keeps its audience engaged with light, shareable content. I designed its carousels: a Trending Music of the Week series laid out like a music player, and a list of indoor games to play with friends, ending with a prompt to like, comment, share and save.",
+      "problem": "An event brand goes quiet between editions. The feed needed fun, low-effort content people would swipe through and share, while still looking like Bring It On.",
+      "decision": {
+        "title": "Familiar formats, warm palette",
+        "text": "The music series borrows the layout of a streaming app's now-playing screen, so each slide reads at a glance as a song pick. Everything sits on a warm, grainy yellow with palm and bird silhouettes and the brand's red, orange and blue bar, so posts feel like one summery series."
+      },
+      "did": [
+        "Designed the Trending Music of the Week carousel as a music player.",
+        "Designed the indoor games carousel with a slide per game.",
+        "Designed the closing engagement slide.",
+        "Kept a consistent template for weekly reuse."
+      ],
+      "highlights": [
+        {
+          "title": "Now playing",
+          "text": "Song picks styled like a music app."
+        },
+        {
+          "title": "Swipe to read",
+          "text": "Carousels built to be swiped and saved."
+        },
+        {
+          "title": "Weekly",
+          "text": "A template the team can refresh every week."
+        }
+      ],
+      "note": "Published on Bring It On's social media.",
+      "cover": "projects/bring-it-on/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/bring-it-on/music-wide.webp",
+          "alt": "Trending music slides: Fuji Vibe by Asake and Higher by Burna Boy",
+          "size": "full"
+        },
+        {
+          "image": "projects/bring-it-on/games-wide.webp",
+          "alt": "Indoor games slides: Gidi Games, One Chance, YellowLyfe and the closing engagement slide",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "creator-os",
       "category": "Web development",
       "title": "Creator OS",
