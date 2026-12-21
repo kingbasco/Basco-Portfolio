@@ -3498,6 +3498,68 @@
       ]
     },
     {
+      "slug": "tutolin-sale-and-products",
+      "category": "Branding & graphics",
+      "family": "Tutolin",
+      "title": "The Tutolin Company Mega Sale and Product Images",
+      "kind": "Sale flyer and product images",
+      "featured": false,
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Designer",
+      "status": "Published",
+      "stack": [
+        "Social media",
+        "Instagram",
+        "4:5"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#5C341E",
+        "ink": "#FFFFFF",
+        "accent": "#F7B500"
+      },
+      "shape": "bars",
+      "summary": "A Mega Sale flyer and a set of product images for The Tutolin Company's Brown Magic cocoa powder and honey.",
+      "overview": "The Mega Sale flyer announces up to 13% off all Brown Magic products from 15 to 17 August, listing the old and new price of each item, from BM Cocoa Powder to the Combo and Health Packs. Alongside it is a set of 4:5 product images: the cocoa pouch against a blue sky, BM Honey with dripping honey, and combo shots of the pouches and bottle on warm peach with plants and wooden spoons.",
+      "problem": "The sale had five products at five prices to show in one post, and the product images had to look premium enough to sell a local cocoa brand online.",
+      "decision": {
+        "title": "Loud headline, calm price list",
+        "text": "The flyer puts all its energy into the 'Mega Super Offer Sale' lockup and the 13% tag, then keeps the price list plain, with each old price struck through next to the new one. The product images stay on warm peach and cream so the brown packaging stands out."
+      },
+      "did": [
+        "Designed the Mega Sale flyer with the discounted price list.",
+        "Laid out the product images for a 4:5 feed.",
+        "Kept the Tutolin brown, gold and cocoa motifs across the set."
+      ],
+      "highlights": [
+        {
+          "title": "Five prices, one post",
+          "text": "Old and new side by side."
+        },
+        {
+          "title": "Product set",
+          "text": "Cocoa and honey, alone and together."
+        }
+      ],
+      "note": "Published on The Tutolin Company's social media.",
+      "cover": "projects/tutolin-sale-and-products/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/tutolin-sale-and-products/row-1.webp",
+          "alt": "BM Cocoa Powder against a blue sky, and BM Honey bottles with dripping honey",
+          "size": "full"
+        },
+        {
+          "image": "projects/tutolin-sale-and-products/row-2.webp",
+          "alt": "BM Cocoa Powder and BM Honey combo shots on warm peach",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "mama-afrika-montage",
       "category": "Motion & video editing",
       "title": "Mama Afrika Promo Videos",
@@ -3668,7 +3730,8 @@
           "poster": "projects/tutolin-website-walkthrough/poster.jpg",
           "title": "How to order"
         }
-      ]
+      ],
+      "family": "Tutolin"
     },
     {
       "slug": "nourish-med-pro",
