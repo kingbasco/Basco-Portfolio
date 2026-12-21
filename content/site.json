@@ -412,6 +412,19 @@
         "poster": "projects/creator-os/v09-poster.webp"
       },
       {
+        "title": "Podcast intro",
+        "client": "Buzzworthy Podcast",
+        "line": "Kinetic titles and logo end card",
+        "format": "landscape",
+        "palette": {
+          "bg": "#18101A",
+          "ink": "#FFF8E6",
+          "accent": "#F7C21B"
+        },
+        "video": "projects/buzzworthy-podcast-intro/intro.mp4",
+        "poster": "projects/buzzworthy-podcast-intro/poster.jpg"
+      },
+      {
         "title": "Advocacy & training",
         "client": "Beta Minds Africa",
         "line": "Animation for campaigns",
