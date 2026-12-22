@@ -1690,6 +1690,65 @@
       ]
     },
     {
+      "slug": "spotify-playlist-covers",
+      "category": "Branding & graphics",
+      "title": "Spotify Playlist Covers",
+      "kind": "Playlist cover art",
+      "featured": false,
+      "disciplines": [
+        "Cover art",
+        "Graphic design"
+      ],
+      "role": "Designer",
+      "status": "Concept",
+      "stack": [
+        "Playlist covers",
+        "1:1"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#181818",
+        "ink": "#FFFFFF",
+        "accent": "#E8172C"
+      },
+      "shape": "bars",
+      "summary": "Two square playlist covers: Depressed & Alone, a quiet photo with soft brown type, and Best of DJ, a neon DJ deck with white and red type.",
+      "overview": "Two cover designs for music playlists, each set on one photo with a short title and a round Spotify mark in the corner. Depressed & Alone pairs a calm, washed-out photo of a girl looking away with dark olive and warm brown type. Best of DJ uses a purple and red shot of a hand on a DJ mixer with the title in white and red.",
+      "problem": "A playlist cover is seen as a small square in a list, so the mood has to come across before anyone reads the title.",
+      "decision": {
+        "title": "Let the photo set the mood",
+        "text": "Each cover uses one photo and colours the type from it: muted browns for the quiet playlist, white and neon red for the DJ mix. The layout stays the same, so the two read as a set."
+      },
+      "did": [
+        "Chose and edited a photo for each mood.",
+        "Set the titles in a rounded geometric sans, coloured from each photo.",
+        "Placed a round Spotify mark in a matching colour on each cover."
+      ],
+      "highlights": [
+        {
+          "title": "Two moods",
+          "text": "Quiet and calm, loud and neon."
+        },
+        {
+          "title": "Readable small",
+          "text": "Short titles, big type."
+        },
+        {
+          "title": "One layout",
+          "text": "The covers work as a set."
+        }
+      ],
+      "note": "Concept covers.",
+      "cover": "projects/spotify-playlist-covers/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/spotify-playlist-covers/row-1.webp",
+          "alt": "Depressed & Alone and Best of DJ playlist covers",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
