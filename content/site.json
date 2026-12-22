@@ -2309,6 +2309,189 @@
           "alt": "Movie of the Day and website maintenance notice posts",
           "size": "full"
         }
+      ],
+      "family": "TVMovieSeries"
+    },
+    {
+      "slug": "tvmovieseries-promo",
+      "category": "Motion & video editing",
+      "family": "TVMovieSeries",
+      "title": "TVMovieSeries Website Promo",
+      "kind": "44-second website walkthrough video",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Delivered",
+      "stack": [
+        "Website promo",
+        "16:9 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0F1B28",
+        "ink": "#FFFFFF",
+        "accent": "#FFC400"
+      },
+      "shape": "bars",
+      "summary": "A 44-second promo that walks through the TVMovieSeries website on phone, laptop and desktop screens, from the first search to the closing logo.",
+      "overview": "The video opens on a search bar typing the site's address, then moves through the website one feature at a time: the home page, the player page, movie requests, sign-up and login, reporting a problem, account settings, the mailing list and the contact page. Each feature gets its own device, camera angle and short caption. It closes on three laptops and the logo.",
+      "problem": "A screen recording of a website gets dull quickly, so each feature needed its own shot and a reason to keep watching.",
+      "decision": {
+        "title": "One feature, one shot",
+        "text": "Every feature gets a new device or a new angle with a few words beside it. The dark blue background stays the same throughout, so the cuts feel like one continuous space."
+      },
+      "did": [
+        "Animated the typed search bar opening.",
+        "Placed the website screens on phone, laptop and desktop mockups.",
+        "Animated the device and camera moves for each feature.",
+        "Set the captions in yellow and white.",
+        "Edited the piece to 44 seconds with sound."
+      ],
+      "highlights": [
+        {
+          "title": "Three devices",
+          "text": "Phone, laptop and desktop."
+        },
+        {
+          "title": "Short captions",
+          "text": "One feature at a time."
+        },
+        {
+          "title": "44 seconds",
+          "text": "Search bar to logo."
+        }
+      ],
+      "note": "Made for TVMovieSeries.",
+      "cover": "projects/tvmovieseries-promo/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/tvmovieseries-promo/promo.mp4",
+          "poster": "projects/tvmovieseries-promo/promo-poster.jpg",
+          "title": "TVMovieSeries website promo",
+          "wide": true
+        }
+      ]
+    },
+    {
+      "slug": "printmlx-merch",
+      "category": "Branding & graphics",
+      "title": "PrintMLX Tech Merch Collection",
+      "kind": "Slogan graphics for clothing, mugs and tote bags",
+      "featured": false,
+      "disciplines": [
+        "Merchandise design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Hoodies",
+        "T-shirts",
+        "Mugs",
+        "Tote bags"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#E9EBEF",
+        "ink": "#1A1A1A",
+        "accent": "#DE1515"
+      },
+      "shape": "bars",
+      "summary": "Merch graphics for PrintMLX aimed at people in tech: eight slogan designs shown on hoodies, sweatshirts, T-shirts, mugs and tote bags, plus branded pieces for Vephla.",
+      "overview": "PrintMLX prints clothing and gifts, and this collection speaks to people who work in tech. There are eight slogans, from That Nigerian techie and Techies Assemble to Code sleep repeat and Sleep is for the weak. Most of them appear on several products. A set for Vephla carries Proudly Vephla techie and Proudly a Vephlan. The collection was promoted with a This or that post asking people to pick a favourite.",
+      "problem": "One slogan has to work on a wide hoodie, a small mug and a flat tote bag, on both light and dark material, and still be read from across a room.",
+      "decision": {
+        "title": "Type does the work",
+        "text": "Every design is built from lettering with one small idea in it: code brackets around a word, arrows inside the p of repeat, or a robot beside a line about sleep. That keeps each one simple to print and easy to move from one product to the next."
+      },
+      "did": [
+        "Designed eight slogan graphics for people in tech.",
+        "Prepared light and dark versions for different materials.",
+        "Applied the designs to hoodies, sweatshirts, T-shirts, mugs and tote bags.",
+        "Designed the Vephla techie and Vephlan pieces.",
+        "Designed the This or that promotional post."
+      ],
+      "highlights": [
+        {
+          "title": "Eight slogans",
+          "text": "Made for people in tech."
+        },
+        {
+          "title": "Five products",
+          "text": "From hoodies to mugs."
+        },
+        {
+          "title": "Light and dark",
+          "text": "Versions for each material."
+        }
+      ],
+      "note": "Made for PrintMLX. Products are shown on mockups.",
+      "cover": "projects/printmlx-merch/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/printmlx-merch/row-1.webp",
+          "alt": "That Nigerian techie hoodie, PrintMLX sweatshirt and Tech has changed my life sweatshirt",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-2.webp",
+          "alt": "Code sleep repeat on a blue hoodie, green T-shirt and tote bag",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-3.webp",
+          "alt": "Sleep is for the weak on a red sweatshirt, red T-shirt and light hoodie",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-4.webp",
+          "alt": "Techies Assemble on a black sweatshirt, dark hoodie and tote bag",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-5.webp",
+          "alt": "Tech has changed my life on a white hoodie, white T-shirt and tote bag",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-6.webp",
+          "alt": "Tech, the driving force of innovation on a green hoodie, white T-shirt and tote bag",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-7.webp",
+          "alt": "Tech it or leave it on a light hoodie, black T-shirt and mug",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-8.webp",
+          "alt": "Stacked mugs with five of the slogans",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-9.webp",
+          "alt": "Proudly Vephla techie on blue and light hoodies and a white sweatshirt",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-10.webp",
+          "alt": "Proudly Vephla techie on a blue hoodie and tote bag",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-11.webp",
+          "alt": "Proudly a Vephlan T-shirt, front and back",
+          "size": "full"
+        },
+        {
+          "image": "projects/printmlx-merch/row-12.webp",
+          "alt": "Programmer hoodie and the This or that post for PrintMLX",
+          "size": "full"
+        }
       ]
     },
     {
