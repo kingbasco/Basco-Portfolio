@@ -4103,6 +4103,257 @@
       "status": "Delivered"
     },
     {
+      "slug": "zent-outdoor-ads",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Outdoor Ads",
+      "kind": "Billboard and street banner concepts",
+      "disciplines": [
+        "Advertising design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Billboards",
+        "Street banners",
+        "Mockups"
+      ],
+      "palette": {
+        "bg": "#FBFFC2",
+        "ink": "#111111",
+        "accent": "#FF8A0D"
+      },
+      "summary": "Eight outdoor ad concepts for Zent, six billboards and two sets of street banners, built around short, cheeky lines about running a small business.",
+      "overview": "Each ad picks one thing small business owners get wrong or get tired of: replying too late, relying only on Instagram, sending product pictures one by one, or running everything from a spreadsheet. The line does the work, with one picture beside it. The designs are shown here on billboard and lamp post mockups.",
+      "problem": "People pass a billboard in a few seconds, so there is only time for one thought.",
+      "decision": {
+        "title": "One line, one picture",
+        "text": "Most of each board is empty space around a short sentence in heavy type. Bright, flat backgrounds and a curved shape in the corner keep the set together while every board has its own colours."
+      },
+      "did": [
+        "Designed six billboard concepts.",
+        "Designed two street banner concepts, one as a pair.",
+        "Set each message in heavy type for quick reading.",
+        "Presented the set on outdoor mockups."
+      ],
+      "highlights": [
+        {
+          "title": "Zent won’t ghost your customers",
+          "text": "Unlike you."
+        },
+        {
+          "title": "Speaks like its audience",
+          "text": "If business dey stress you, try Zent."
+        },
+        {
+          "title": "Read in seconds",
+          "text": "One line for each board."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-outdoor-ads/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-outdoor-ads/row-1.webp",
+          "alt": "Billboards: She asked for price, you replied 3 hours later, and No website? You are one IG ban away from starting afresh",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-outdoor-ads/row-2.webp",
+          "alt": "Billboards: If business dey stress you Try ZENT, and ZENT won't ghost your customers",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-outdoor-ads/row-3.webp",
+          "alt": "Billboards: That spreadsheet you're using? Let it rest, and Zent is not your boyfriend, Zent is reliable",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-outdoor-ads/row-4.webp",
+          "alt": "Street banners: Still sending product pictures one by one, and Download Zent now because you have sales to make",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "zent-feature-posts",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Feature and Holiday Posts",
+      "kind": "Social campaign for an online shop app",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Instagram carousels",
+        "4:5 posts"
+      ],
+      "palette": {
+        "bg": "#5E0733",
+        "ink": "#FFFFFF",
+        "accent": "#4661E8"
+      },
+      "summary": "Nineteen Instagram posts for Zent: a delivery carousel, a creator challenge, feature announcements, and Black Friday, Christmas and New Year posts.",
+      "overview": "The delivery carousel explains how Zent handles shipping for shop owners, from the fee at checkout to live tracking. The creator challenge invites people to make short videos about the app. Three single posts cover customer reviews, website templates and international payments. The rest follow the end of the year: Black Friday, the Christmas rush, Christmas, Boxing Day and New Year.",
+      "problem": "Zent does a lot for a shop, and putting everything in one post would leave people with nothing to remember.",
+      "decision": {
+        "title": "One feature for each post",
+        "text": "Every post makes one point in a large headline and shows it on a phone or tablet underneath. Green marks delivery, blue marks the creator challenge and wine red marks the bigger announcements."
+      },
+      "did": [
+        "Designed a six-slide carousel about automated delivery.",
+        "Designed five posts for the Grow With Zent creator challenge.",
+        "Designed announcements for reviews, website templates and international payments.",
+        "Designed Black Friday and Christmas rush posts.",
+        "Designed Christmas, Boxing Day and New Year greetings."
+      ],
+      "highlights": [
+        {
+          "title": "Delivery in six slides",
+          "text": "From checkout fee to live tracking."
+        },
+        {
+          "title": "Colour by topic",
+          "text": "Green, blue and wine red."
+        },
+        {
+          "title": "Year-end set",
+          "text": "Black Friday through New Year."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-feature-posts/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-feature-posts/row-1.webp",
+          "alt": "Delivery carousel: You sell we deliver, automatic shipping fees, and choosing the cheapest and fastest logistics",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-posts/row-2.webp",
+          "alt": "Delivery carousel: customer pays once, 40+ logistics partners, and real-time tracking",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-posts/row-3.webp",
+          "alt": "Creator challenge: Turn Your Content Into Cash, the launch, and what to make a video about",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-posts/row-4.webp",
+          "alt": "Creator challenge: Make Money From Your Phone, and Ready to earn",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-posts/row-5.webp",
+          "alt": "Feature posts: customer reviews, website templates and international payments",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-posts/row-6.webp",
+          "alt": "Peak Period No panic, and a post-Black Friday message",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-posts/row-7.webp",
+          "alt": "Merry Christmas, Happy Boxing Day and Happy New Year 2026 posts",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "zent-carousels",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Carousel Series",
+      "kind": "Three Instagram carousels",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Instagram carousels",
+        "Three colour sets"
+      ],
+      "palette": {
+        "bg": "#66004F",
+        "ink": "#FFFFFF",
+        "accent": "#D9FFF3"
+      },
+      "summary": "Three Instagram carousels for Zent: life before and after the app, how easy it is to start, and what makes it different.",
+      "overview": "Before Zent vs After Zent contrasts full DMs and scattered orders with one shop link and one dashboard. The second carousel tells beginners they can build a store without a web designer. The third walks through analytics, stock alerts and offline sales, then ends on downloading the app.",
+      "problem": "Many small shops sell through chats and DMs. The posts had to show those owners that an app is worth the change, in words they already use.",
+      "decision": {
+        "title": "Start with their day",
+        "text": "The first carousel opens on a familiar problem, with customers asking for the price again, before it shows any part of the app. The features come after the reader already sees themselves in it."
+      },
+      "did": [
+        "Designed a four-slide before and after carousel.",
+        "Designed a three-slide carousel for beginners.",
+        "Designed a six-slide carousel on what makes Zent different.",
+        "Gave each carousel its own colour set.",
+        "Placed the app screens on hand-held phones."
+      ],
+      "highlights": [
+        {
+          "title": "Before and after",
+          "text": "Full DMs to one dashboard."
+        },
+        {
+          "title": "Beginner first",
+          "text": "No web designer needed."
+        },
+        {
+          "title": "Local voice",
+          "text": "No wahala, straight to the point."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-carousels/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-carousels/row-1.webp",
+          "alt": "Before ZENT vs After ZENT cover, and the Before Zent slide",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-carousels/row-2.webp",
+          "alt": "After Zent slide, and Build your ZENT store in 5 mins",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-carousels/row-3.webp",
+          "alt": "Zent is beginner-friendly, Everything in One Place, and Start with Confidence",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-carousels/row-4.webp",
+          "alt": "What Makes ZENT Different, Track Your Business Like a Pro, and Never Run Out of Stock by Mistake",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-carousels/row-5.webp",
+          "alt": "Track Offline Sales Too, Zent helps you grow, and the closing download slide",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "montra-app",
       "category": "Web development",
       "title": "Montra for Android",
