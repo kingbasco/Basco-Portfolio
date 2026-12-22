@@ -1749,6 +1749,87 @@
       ]
     },
     {
+      "slug": "starboyy",
+      "category": "Branding & graphics",
+      "title": "Starboyy Social Media Campaign",
+      "kind": "Instagram posts for a kids' football gear brand",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Advertising design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram posts",
+        "4:5"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0C164A",
+        "ink": "#FFFFFF",
+        "accent": "#FBB42A"
+      },
+      "shape": "bars",
+      "summary": "Social posts for Starboyy, a brand of footballs, mini goal sets and training cones for young children: daily product and Did you know posts in navy and yellow, plus holiday and month posts.",
+      "overview": "Starboyy sells football gear for young children: a yellow ball, a foldable mini goal training set and training cones. I designed its social posts in two templates. The first puts a photo above a navy panel cut by a yellow lightning bolt, used for a daily run of product lines and Did you know facts in January. The second uses a striped navy background, a pill-shaped web address and the line Start young, Play Big, used for product posts, a Good Friday post, a Welcome to April post and more Did you know posts.",
+      "problem": "The audience is parents, so every post had to sell the gear through what it does for their child, while showing the same three products again and again without getting stale.",
+      "decision": {
+        "title": "A bolt that frames every post",
+        "text": "The yellow lightning bolt splits each post into a photo and a navy message panel, so a ball, a goal or a fact always reads as Starboyy. The second template keeps the navy and yellow but swaps the bolt for stripes and a pill button, giving the feed a change of pace."
+      },
+      "did": [
+        "Designed the lightning-bolt template and a daily January series.",
+        "Wrote layouts for product posts on the ball, goal set and cones.",
+        "Designed Did you know posts with a 3D question-mark icon.",
+        "Made a second striped template with the Start young, Play Big line.",
+        "Designed Good Friday and Welcome to April posts."
+      ],
+      "highlights": [
+        {
+          "title": "Two templates",
+          "text": "Lightning bolt and stripes."
+        },
+        {
+          "title": "Parent-first copy",
+          "text": "Gear framed as growth for kids."
+        },
+        {
+          "title": "Three products",
+          "text": "Ball, goal set and cones."
+        }
+      ],
+      "note": "Made for Starboyy.",
+      "cover": "projects/starboyy/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/starboyy/row-1.webp",
+          "alt": "January posts: what football can teach your child, Score More with Starboyy, Did you know",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy/row-2.webp",
+          "alt": "January posts: Did you know, perfect weight and bounce, dreams start with the right ball",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy/row-3.webp",
+          "alt": "Every goal builds belief, cone drills fact and gift post",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy/row-4.webp",
+          "alt": "Good Friday, Welcome to April and goal set posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy/row-5.webp",
+          "alt": "Training cones, two Did you know posts and the goal set box",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
