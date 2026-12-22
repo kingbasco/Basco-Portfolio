@@ -1918,6 +1918,94 @@
       ]
     },
     {
+      "slug": "starboyy-launch-and-shop",
+      "category": "Branding & graphics",
+      "family": "Starboyy",
+      "title": "Starboyy Launch and Shop Posts",
+      "kind": "Launch, buying guide, Black Friday and seasonal posts",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Advertising design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram posts",
+        "Carousel",
+        "4:5"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#04154F",
+        "ink": "#FFFFFF",
+        "accent": "#FFA61A"
+      },
+      "shape": "bars",
+      "summary": "Starboyy posts that sell: a coming soon teaser, a four-slide guide to buying sports kits for kids, two Black Friday offers, a November post and a Customer Service Week post.",
+      "overview": "This set covers Starboyy's teaser and its push to the shop. It opens with a Coming Soon post, then slogan posts such as Champions are built, not born. A four-slide carousel gives parents the do's and don'ts of buying a sports kit and ends on the product range. Two Black Friday posts carry a 20% offer on the ball and the cones, and seasonal posts mark November and Customer Service Week.",
+      "problem": "The posts had different jobs, from teasing to teaching to discounting, and a parent scrolling past still had to know they came from one brand.",
+      "decision": {
+        "title": "Diagonals that carry the eye",
+        "text": "Slanted blue bands cross almost every post, linking photo and message. On Black Friday they become three slanted windows that slice across the product, so the sale posts stand out without leaving the brand."
+      },
+      "did": [
+        "Designed the Coming Soon teaser and opening slogan posts.",
+        "Designed a four-slide carousel on buying sports kits for kids.",
+        "Designed two Black Friday offer posts from one layout.",
+        "Made a November post styled as a scrolling month picker with a full shopping cart.",
+        "Designed Customer Service Week and Do You Know posts."
+      ],
+      "highlights": [
+        {
+          "title": "Helpful first",
+          "text": "A buying guide that ends on the range."
+        },
+        {
+          "title": "One sale layout",
+          "text": "Swap the product, keep the offer."
+        },
+        {
+          "title": "Month picker",
+          "text": "November set like a phone date dial."
+        }
+      ],
+      "note": "Made for Starboyy.",
+      "cover": "projects/starboyy-launch-and-shop/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/starboyy-launch-and-shop/row-1.webp",
+          "alt": "Coming Soon, Fueling Every Kick With Passion and For Every Child With a Dream posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy-launch-and-shop/row-2.webp",
+          "alt": "Four-slide carousel: do's and don'ts of buying sports kits for kids",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy-launch-and-shop/row-3.webp",
+          "alt": "Black Friday 20% offers on the Scorer Ball and cones",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy-launch-and-shop/row-4.webp",
+          "alt": "Champions are built, not born; Practice Like a Pro; The Ball That Inspires Greatness",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy-launch-and-shop/row-5.webp",
+          "alt": "Goal, Dreams don't wait and two Do You Know posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy-launch-and-shop/row-6.webp",
+          "alt": "November and Customer Service Week posts",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
