@@ -288,24 +288,64 @@ function PageShot({ g, k, project, onOpen }: { g: GalleryImage; k: number; proje
   const site = (project.links || []).find((l) => /^https?:/.test(l.url) && !/figma\.com/.test(l.url))?.url;
   const host = site ? new URL(site).host.replace(/^www\./, "") : project.title.toLowerCase().replace(/\s+/g, "") + ".com";
   const [hint, setHint] = useState(true);
-  // When the inner page reaches its top or bottom mid-swipe, keep the same swipe
-  // moving the whole page. A swipe that starts at the edge is chained natively.
-  const touch = useRef<{ y: number; latched: boolean } | null>(null);
+  // Phones: once the inner page is at its top or bottom, the finger moves the whole page.
+  // A swipe that starts at the edge is normally handed over by the browser. Two cases are not, and are done here:
+  // a swipe that reaches the edge halfway, and a browser that keeps hold of the inner page while it bounces.
+  const touch = useRef<{ y: number; t: number; ours: boolean; moved: boolean; speed: number; pushed: number; since: number; pageY: number } | null>(null);
+  const coast = useRef(0), frame = useRef(0);
+  const halt = () => { clearTimeout(coast.current); cancelAnimationFrame(frame.current); };
+  useEffect(() => halt, []);
   const atEdge = (el: HTMLElement, down: boolean) =>
-    down ? el.scrollTop + el.clientHeight >= el.scrollHeight - 1 : el.scrollTop <= 0;
+    down ? el.scrollTop + el.clientHeight >= el.scrollHeight - 2 : el.scrollTop <= 1;
   function chainStart(e: import("react").TouchEvent<HTMLDivElement>) {
+    halt();
+    if (e.touches.length !== 1) { touch.current = null; return; }
     const el = e.currentTarget;
-    const canScroll = el.scrollHeight > el.clientHeight + 1 && !atEdge(el, true) && !atEdge(el, false);
-    touch.current = { y: e.touches[0].clientY, latched: canScroll };
+    const scrolls = el.scrollHeight > el.clientHeight + 2;
+    touch.current = { y: e.touches[0].clientY, t: e.timeStamp, ours: scrolls && !atEdge(el, true) && !atEdge(el, false), moved: false, speed: 0, pushed: 0, since: e.timeStamp, pageY: window.scrollY };
   }
   function chainMove(e: import("react").TouchEvent<HTMLDivElement>) {
     const t = touch.current;
-    if (!t) return;
+    if (!t || e.touches.length !== 1) return;
     const y = e.touches[0].clientY;
     const dy = t.y - y;
+    const dt = Math.max(1, e.timeStamp - t.t);
     t.y = y;
-    if (!t.latched || dy === 0) return;
-    if (atEdge(e.currentTarget, dy > 0)) window.scrollBy(0, dy);
+    t.t = e.timeStamp;
+    if (dy === 0) return;
+    if (!atEdge(e.currentTarget, dy > 0)) { t.moved = false; t.pushed = 0; t.since = e.timeStamp; t.pageY = window.scrollY; return; }
+    t.speed = t.speed * 0.6 + (dy / dt) * 0.4;
+    if (!t.ours) {
+      // the browser should be moving the page by now; if the finger has travelled and it has not, take over
+      t.pushed += dy;
+      if (Math.abs(t.pushed) < 28 || e.timeStamp - t.since < 140 || Math.abs(window.scrollY - t.pageY) > 1) return;
+      t.ours = true;
+    }
+    t.moved = true;
+    window.scrollBy(0, dy);
+  }
+  // let the page glide on after the finger lifts, as a normal swipe does
+  function chainEnd(e: import("react").TouchEvent<HTMLDivElement>) {
+    const t = touch.current;
+    touch.current = null;
+    if (!t || e.timeStamp - t.t > 80 || Math.abs(t.speed) < 0.15) return;
+    if (t.moved) glide(t.speed);
+    else if (!t.ours && Math.abs(t.pushed) >= 28) {
+      // a quick flick: give the browser a moment, and only step in if the page stayed put
+      const { pageY, speed } = t;
+      coast.current = window.setTimeout(() => { if (Math.abs(window.scrollY - pageY) <= 1) glide(speed); }, 90);
+    }
+  }
+  function glide(speed: number) {
+    let v = Math.max(-3, Math.min(3, speed)), last = performance.now();
+    const step = (now: number) => {
+      const dt = Math.min(40, now - last);
+      last = now;
+      window.scrollBy(0, v * dt);
+      v *= Math.pow(0.996, dt);
+      if (Math.abs(v) > 0.03) frame.current = requestAnimationFrame(step);
+    };
+    frame.current = requestAnimationFrame(step);
   }
   return (
     <motion.figure
@@ -333,6 +373,7 @@ function PageShot({ g, k, project, onOpen }: { g: GalleryImage; k: number; proje
         onScroll={() => hint && setHint(false)}
         onTouchStart={(e) => chainStart(e)}
         onTouchMove={(e) => chainMove(e)}
+        onTouchEnd={(e) => chainEnd(e)}
         className="relative h-[min(82vh,900px)] overflow-y-auto overscroll-y-auto [scrollbar-width:thin] [-webkit-overflow-scrolling:touch] max-md:h-[70vh]"
       >
         {g.image ? (
