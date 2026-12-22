@@ -3,7 +3,7 @@
 import { ArrowUpRightIcon, CheckIcon, LinkSimpleIcon, AsteriskIcon, ArrowsOutIcon } from "@phosphor-icons/react";
 import { Lightbox, type LightboxItem } from "./components/Lightbox";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { BtnInner, Roll, WaveLines } from "./components/fx";
 import { Poster } from "./components/Poster";
@@ -23,8 +23,10 @@ import {
   resumeUrl,
 } from "./components/Noir";
 import { WhatIDo } from "./components/WhatIDo";
+import { WorkBook } from "./components/WorkBook";
 import { Centred, DotTitle, Stagger } from "./components/Motion";
 import { sendMessage } from "./lib/contact";
+import { useScrollApi } from "./lib/scroll";
 import { asset, content, posts, projects, site } from "./content";
 import type { GalleryImage, Post, Project, Reel } from "./types";
 import { familyOf, nextWorks } from "./lib/family";
@@ -204,28 +206,6 @@ const fallbackTracks: { category: Project["category"]; title: string; text: stri
   { category: "Motion & video editing", title: "Motion & video editing", text: "" },
 ];
 
-function WorkGrid({ list }: { list: Project[] }) {
-  return (
-    <motion.div layout className="grid gap-8 md:grid-cols-2">
-      <AnimatePresence mode="popLayout">
-        {list.map((p, i) => (
-          <motion.div
-            key={p.slug}
-            layout
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            exit={{ opacity: 0, scale: 0.94 }}
-            transition={{ duration: 0.8, delay: (i % 2) * 0.1, ease }}
-          >
-            <ProjectCard p={p} />
-          </motion.div>
-        ))}
-      </AnimatePresence>
-    </motion.div>
-  );
-}
-
 function TrackHead({ title, text, count }: { title: string; text?: string; count: number }) {
   return (
     <div className="mb-10 max-w-[65ch]">
@@ -240,38 +220,50 @@ function TrackHead({ title, text, count }: { title: string; text?: string; count
 export function WorkPage() {
   const tracks = (content.pages.work.tracks?.length ? content.pages.work.tracks : fallbackTracks).filter((t) => projects.some((p) => p.category === t.category));
   const [params, setParams] = useSearchParams();
-  const active = tracks.find((t) => trackSlug[t.category] === params.get("group"));
-  const shown = projects;
-  const label = (t: (typeof tracks)[number]) => `${t.title} (${shown.filter((p) => p.category === t.category).length})`;
-  const options = [`All (${shown.length})`, ...tracks.map(label)];
+  const scroll = useScrollApi();
+  const group = params.get("group") ?? "";
+  const active = tracks.find((t) => trackSlug[t.category] === group);
+  const page = Math.max(0, (Number(params.get("page")) || 1) - 1);
+  // "All" keeps the groups together, in the order set in the admin
+  const list = useMemo(
+    () => (active ? projects.filter((p) => p.category === active.category) : tracks.flatMap((t) => projects.filter((p) => p.category === t.category))),
+    [active?.category], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const label = (t: (typeof tracks)[number]) => `${t.title} (${projects.filter((p) => p.category === t.category).length})`;
+  const options = [`All (${projects.length})`, ...tracks.map(label)];
   const value = active ? label(active) : options[0];
   const pick = (o: string) => {
     const t = tracks.find((x) => label(x) === o);
     setParams(t ? { group: trackSlug[t.category] } : {}, { replace: true });
   };
+  const turnTo = (n: number) => {
+    setParams({ ...(active ? { group } : {}), ...(n > 0 ? { page: String(n + 1) } : {}) });
+    const el = document.getElementById("works");
+    // the next page starts at its top, not halfway down
+    if (el && el.getBoundingClientRect().top < 0) scroll.toY(el.getBoundingClientRect().top + window.scrollY - 24);
+  };
+  // coming back from a project, or opening a link to a page: skip the title and land on the works
+  useEffect(() => {
+    if (!params.has("page")) return;
+    const t = setTimeout(() => {
+      const el = document.getElementById("works");
+      if (el) scroll.toY(el.getBoundingClientRect().top + window.scrollY - 24);
+    }, 80);
+    return () => clearTimeout(t);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useTitle(active ? `${active.title} Works, ${site.name}` : `Works, ${site.name}`);
   return (
     <>
       <PageTitle crumb={[{ label: "Works" }]} title={content.pages.work.title} />
       <section className="frame">
-        <div className="rule band py-[60px]">
+        <div className="rule band pb-0 pt-[60px]">
           <Filters options={options} value={value} onChange={pick} />
-          {active ? (
-            <div className="mt-14">
-              <TrackHead title={active.title} text={active.text} count={shown.filter((p) => p.category === active.category).length} />
-              <WorkGrid list={shown.filter((p) => p.category === active.category)} />
+          <div className="mt-14">
+            {active ? <TrackHead title={active.title} text={active.text} count={list.length} /> : <h2 className="sr-only">All works</h2>}
+            <div id="works">
+              <WorkBook list={list} group={active ? group : "all"} page={page} onPage={turnTo} />
             </div>
-          ) : (
-            tracks.map((t) => {
-              const list = shown.filter((p) => p.category === t.category);
-              return (
-                <div key={t.category} id={trackSlug[t.category]} className="mt-20 scroll-mt-28 first-of-type:mt-14">
-                  <TrackHead title={t.title} text={t.text} count={list.length} />
-                  <WorkGrid list={list} />
-                </div>
-              );
-            })
-          )}
+          </div>
         </div>
       </section>
     </>

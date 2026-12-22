@@ -56,7 +56,7 @@ export function BackToTop() {
           type="button"
           aria-label="Back to top"
           onClick={() => api.to("top")}
-          className="group fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-paper-2/90 text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:bg-purple hover:text-purple-ink md:bottom-8 md:right-8"
+          className="to-top group fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-paper-2/90 text-ink shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:bg-purple hover:text-purple-ink md:bottom-8 md:right-8"
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}

@@ -91,6 +91,9 @@
 }
 
 @layer components {
+  /* On phones the Works page dial needs the full width, so back-to-top sits above it */
+  @media (max-width: 767px) { body:has(.work-pager) .to-top { translate: 0 -84px; } body:has(.work-peek) .to-top { visibility: hidden; } }
+
   /* Names kept from the first build so the case-study overlay restyles itself */
   .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance; }
   .display-md { font-family: var(--font-display); font-weight: 500; line-height: 1.3; }
