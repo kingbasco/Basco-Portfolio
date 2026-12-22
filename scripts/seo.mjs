@@ -1,9 +1,10 @@
 /**
  * Runs after `vite build`. For every public page it writes an HTML file with that page's own
  * title, description, canonical link, Open Graph / Twitter tags and JSON-LD, so search engines
- * and link previews see real content before any JavaScript runs. It also writes sitemap.xml,
- * robots.txt, llms.txt and site.webmanifest. Everything comes from content/site.json, so pages
- * and projects added in the admin are covered on the next deploy.
+ * and link previews see real content before any JavaScript runs. It also writes the sitemaps
+ * (sitemap.xml is an index of sitemap-pages.xml and sitemap-images.xml), robots.txt, llms.txt
+ * and site.webmanifest. Everything comes from content/site.json, so pages and projects added
+ * in the admin are covered on the next deploy.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -220,23 +221,80 @@ function render(pg) {
 writeFileSync(join(DIST, "app.html"), template.replace(/<meta name="claude:search"[^>]*>\s*/, "").replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`));
 pages.forEach(render);
 
-/* ---------- sitemap, robots, llms, manifest ---------- */
-const lastmodFor = (pg) => pg.published || now.slice(0, 10);
+/* ---------- sitemaps, robots, llms, manifest ---------- */
+// /sitemap.xml is an index that points to two files: one with page links only, one with the
+// images on each page (Google's image sitemap format). Both are rebuilt from content/site.json
+// on every deploy, so pages and projects added in the admin show up without any extra step.
+// Each deploy comes from a content or code change, so the build date is the last change date.
+const BUILT = new Date().toISOString().slice(0, 10);
+const lastmodFor = (pg) => pg.published || (now.slice(0, 10) > BUILT ? now.slice(0, 10) : BUILT);
+const XML_HEAD = `<?xml version="1.0" encoding="UTF-8"?>`;
+const SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9";
+const IMAGE_NS = "http://www.google.com/schemas/sitemap-image/1.1";
+
+// Only list local images that are really in public/, so the images sitemap has no broken links.
+const imageIfReal = (p) => {
+  if (!p) return null;
+  if (/^https?:\/\//.test(p)) return p.startsWith(SITE) && !existsSync(join(PUBLIC, decodeURIComponent(p.slice(SITE.length)))) ? null : p;
+  return existsSync(join(PUBLIC, String(p).replace(/^\/+/, ""))) ? abs(p) : null;
+};
+const projectBySlug = new Map(projects.map((p) => [p.slug, p]));
+const imagesFor = (pg) => {
+  const list = [pg.image];
+  const project = pg.path.startsWith("/work/") ? projectBySlug.get(pg.path.slice("/work/".length)) : null;
+  if (project) list.push(project.cover, ...(project.gallery || []).map((g) => g && g.image));
+  const seen = new Set();
+  return list
+    .map(imageIfReal)
+    .filter((u) => u && /\.(jpe?g|png|webp|gif|svg|avif)$/i.test(u) && !seen.has(u) && seen.add(u))
+    .slice(0, 1000);
+};
+
 writeFileSync(
-  join(DIST, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  join(DIST, "sitemap-pages.xml"),
+  `${XML_HEAD}
+<urlset xmlns="${SITEMAP_NS}">
 ${pages
   .map((pg) => `  <url>
     <loc>${url(pg.path)}</loc>
     <lastmod>${lastmodFor(pg)}</lastmod>
-    <priority>${pg.priority}</priority>${pg.image ? `
-    <image:image><image:loc>${esc(pg.image)}</image:loc></image:image>` : ""}
+    <priority>${pg.priority}</priority>
   </url>`)
   .join("\n")}
 </urlset>
 `,
 );
+const imagePages = pages.map((pg) => ({ pg, images: imagesFor(pg) })).filter((x) => x.images.length);
+writeFileSync(
+  join(DIST, "sitemap-images.xml"),
+  `${XML_HEAD}
+<urlset xmlns="${SITEMAP_NS}" xmlns:image="${IMAGE_NS}">
+${imagePages
+  .map(({ pg, images }) => `  <url>
+    <loc>${url(pg.path)}</loc>
+${images.map((u) => `    <image:image><image:loc>${esc(u)}</image:loc></image:image>`).join("\n")}
+  </url>`)
+  .join("\n")}
+</urlset>
+`,
+);
+const newest = pages.map(lastmodFor).sort().at(-1);
+writeFileSync(
+  join(DIST, "sitemap.xml"),
+  `${XML_HEAD}
+<sitemapindex xmlns="${SITEMAP_NS}">
+  <sitemap>
+    <loc>${SITE}/sitemap-pages.xml</loc>
+    <lastmod>${newest}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${SITE}/sitemap-images.xml</loc>
+    <lastmod>${newest}</lastmod>
+  </sitemap>
+</sitemapindex>
+`,
+);
+const imageCount = imagePages.reduce((n, x) => n + x.images.length, 0);
 writeFileSync(
   join(DIST, "robots.txt"),
   `User-agent: *
@@ -293,4 +351,4 @@ writeFileSync(
     2,
   ),
 );
-console.log(`seo: ${pages.length} pages, sitemap, robots.txt, llms.txt, site.webmanifest`);
+console.log(`seo: ${pages.length} pages, sitemap index (pages + ${imageCount} images on ${imagePages.length} pages), robots.txt, llms.txt, site.webmanifest`);
