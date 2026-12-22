@@ -4024,6 +4024,92 @@
       "status": "Delivered"
     },
     {
+      "slug": "zent-order-milestones",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Order Milestone Badges",
+      "kind": "Milestone graphics for an online shop app",
+      "disciplines": [
+        "Graphic design",
+        "Social media design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Fourteen graphics",
+        "3D number art"
+      ],
+      "palette": {
+        "bg": "#A06414",
+        "ink": "#FFFFFF",
+        "accent": "#FFE7B8"
+      },
+      "summary": "Fourteen milestone graphics for Zent, marking a shop's orders from the very first one up to 50,000.",
+      "overview": "The first five cards count a shop up to its first badge, with lines like Your journey begins, Halfway to your first badge and One more order. From 100 onwards every card says We did it! and thanks the customers who made it happen. Each number is a glossy 3D shape wrapped in a ribbon, with confetti around it.",
+      "problem": "A new shop can wait a long time for its hundredth order. The early cards had to make small numbers feel worth celebrating too.",
+      "decision": {
+        "title": "The number is the hero",
+        "text": "Every card has the same layout with one huge number in the middle, so the set is easy to recognise. The colour and the finish change each time, from teal and red to silver, copper and gold, so each step feels new."
+      },
+      "did": [
+        "Designed fourteen milestone graphics from 1 to 50,000 orders.",
+        "Kept one layout across the whole set.",
+        "Gave each number its own colour and ribbon.",
+        "Set the count to the next goal on the early cards."
+      ],
+      "highlights": [
+        {
+          "title": "From 1 to 50,000",
+          "text": "Fourteen steps in one set."
+        },
+        {
+          "title": "Small wins count",
+          "text": "Five cards before the first badge."
+        },
+        {
+          "title": "Ribbon and confetti",
+          "text": "The same party at every step."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-order-milestones/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-order-milestones/row-1.webp",
+          "alt": "Cards for 1, 5 and 10 of 100 orders",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-order-milestones/row-2.webp",
+          "alt": "Cards for 50 and 99 of 100 orders, and the 100 orders badge",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-order-milestones/row-3.webp",
+          "alt": "We did it cards for 500 and 1,000 orders",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-order-milestones/row-4.webp",
+          "alt": "We did it cards for 5,000 and 10,000 orders",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-order-milestones/row-5.webp",
+          "alt": "We did it cards for 20,000, 30,000 and 40,000 orders",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-order-milestones/row-6.webp",
+          "alt": "The 100 orders badge beside the 50,000 orders badge",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "zent-outdoor-ads",
       "category": "Branding & graphics",
       "family": "Zent",
