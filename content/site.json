@@ -4354,6 +4354,103 @@
       ]
     },
     {
+      "slug": "zent-selling-tips",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Selling Tips Carousels",
+      "kind": "Four Instagram carousels",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Instagram carousels",
+        "Four colour sets"
+      ],
+      "palette": {
+        "bg": "#18007A",
+        "ink": "#FFFFFF",
+        "accent": "#9787F2"
+      },
+      "summary": "Twenty slides across four Instagram carousels for Zent: announcing a new store, writing a bio that sells, running a first promo, and four features worth using.",
+      "overview": "Three of the carousels teach shop owners something they can use straight away. One explains why a new store gets no sales and how to announce it. One fixes the Instagram bio, line by line. One deals with the fear of running a first promo. The fourth shows four Zent features: automatic discounts, rider assignment, staff roles and offline sales.",
+      "problem": "A feed that only advertises the app gives shop owners little reason to stop. These posts had to be useful first and still lead back to Zent.",
+      "decision": {
+        "title": "Teach first, sell last",
+        "text": "The lesson takes most of the slides and the app comes in near the end. The store launch carousel even includes a ready-made announcement that shop owners can copy for their own page."
+      },
+      "did": [
+        "Designed a six-slide carousel on announcing a new store.",
+        "Designed a five-slide carousel on writing a better bio.",
+        "Designed a four-slide carousel on running a first promo.",
+        "Designed a five-slide carousel on four app features.",
+        "Gave each carousel its own colour: blue, navy, brown or wine red."
+      ],
+      "highlights": [
+        {
+          "title": "Useful first",
+          "text": "Tips a shop owner can try today."
+        },
+        {
+          "title": "Colour by topic",
+          "text": "One colour for each carousel."
+        },
+        {
+          "title": "Ready to copy",
+          "text": "A launch post for shop owners."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-selling-tips/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-selling-tips/row-1.webp",
+          "alt": "Store launch carousel: Launch Your Website, You. Yes, YOU reading this, and Hard truth?",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-selling-tips/row-2.webp",
+          "alt": "Store launch carousel: Time to play the same game, two steps to announce a store, and a ready-made launch message",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-selling-tips/row-3.webp",
+          "alt": "Bio carousel: How to Turn Your Bio Into a Sales Machine, Your bio is as powerful as the contents you upload, and Clarity sells",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-selling-tips/row-4.webp",
+          "alt": "Bio carousel: Location builds trust, and Add CTA",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-selling-tips/row-5.webp",
+          "alt": "Promo carousel: Thinking of running a sales promo, and Let's be real",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-selling-tips/row-6.webp",
+          "alt": "Promo carousel: Here's the secret, and Set discounts in one click",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-selling-tips/row-7.webp",
+          "alt": "Features carousel: 4 Zent Features You Shouldn't Sleep On, Automatic discounts by order value, and Assign Riders Easily",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-selling-tips/row-8.webp",
+          "alt": "Features carousel: Staff roles, and Record offline sales",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "montra-app",
       "category": "Web development",
       "title": "Montra for Android",
