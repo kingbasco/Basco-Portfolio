@@ -2147,6 +2147,88 @@
       "family": "Sync"
     },
     {
+      "slug": "kyvo",
+      "category": "Branding & graphics",
+      "title": "Kyvo Brand Guidelines",
+      "kind": "Brand guidelines for an online marketplace",
+      "featured": false,
+      "disciplines": [
+        "Brand identity",
+        "Brand guidelines"
+      ],
+      "role": "Brand designer",
+      "status": "Version 1.0, 2026",
+      "stack": [
+        "Brand guidelines",
+        "11 pages"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#008A7B",
+        "ink": "#FFFFFF",
+        "accent": "#FFC200"
+      },
+      "shape": "bars",
+      "summary": "An 11-page brand guide for Kyvo, a marketplace on web and mobile. It covers the logo, colors, type, app icon, website header, splash screen and clothing.",
+      "overview": "Kyvo connects people who want to buy and sell everyday things. The guide opens with three ideas behind the brand: trusted, connected and effortless. It then sets out how the logo works on different backgrounds, what not to do with it, the teal and gold palette, the type scale, and how everything looks on an app icon, a website, a phone and a sweatshirt.",
+      "problem": "Kyvo appears on a website, in an app, in marketing and on clothing. Without one shared reference, each of those could end up with its own version of the logo and colors.",
+      "decision": {
+        "title": "Always the full name",
+        "text": "The guide keeps the full Kyvo wordmark together everywhere, including the app icon, so people read the name each time they see it. The gold arc in the K stands for the path between buyer and seller."
+      },
+      "did": [
+        "Set the rules for logo use, clear space and minimum size.",
+        "Prepared six logo variations for different backgrounds.",
+        "Illustrated six common logo mistakes to avoid.",
+        "Defined the color palette with HEX, RGB and CMYK values for the main colors.",
+        "Set the type scale with Proxima Nova Alt and Inter.",
+        "Applied the brand to the app icon, website header, splash screen and clothing."
+      ],
+      "highlights": [
+        {
+          "title": "Teal leads, gold accents",
+          "text": "Each color has a clear job."
+        },
+        {
+          "title": "One wordmark",
+          "text": "The full name, even on the app icon."
+        },
+        {
+          "title": "Screen to sweatshirt",
+          "text": "The same logo on every surface."
+        }
+      ],
+      "note": "Made for Kyvo.",
+      "cover": "projects/kyvo/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/kyvo/row-1.webp",
+          "alt": "Contents and brand overview pages",
+          "size": "full"
+        },
+        {
+          "image": "projects/kyvo/row-2.webp",
+          "alt": "Primary logo and logo variations on white, gold, teal and dark backgrounds",
+          "size": "full"
+        },
+        {
+          "image": "projects/kyvo/row-3.webp",
+          "alt": "Logo misuse examples and the color palette",
+          "size": "full"
+        },
+        {
+          "image": "projects/kyvo/row-4.webp",
+          "alt": "Typography, app icon, website header and splash screen",
+          "size": "full"
+        },
+        {
+          "image": "projects/kyvo/row-5.webp",
+          "alt": "Sweatshirt and T-shirt mockups with the closing page",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "sync-social-campaign",
       "category": "Branding & graphics",
       "family": "Sync",
