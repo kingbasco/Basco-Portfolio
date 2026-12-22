@@ -2226,6 +2226,89 @@
           "alt": "Sweatshirt and T-shirt mockups with the closing page",
           "size": "full"
         }
+      ],
+      "family": "Kyvo"
+    },
+    {
+      "slug": "kyvo-launch-campaign",
+      "category": "Branding & graphics",
+      "family": "Kyvo",
+      "title": "Kyvo Launch Campaign",
+      "kind": "Social media launch campaign for a marketplace",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram carousels",
+        "Posters"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#003C36",
+        "ink": "#FFFFFF",
+        "accent": "#F4FB74"
+      },
+      "shape": "bars",
+      "summary": "Eleven posts made ahead of the Kyvo marketplace launch: a carousel for buyers, a carousel for sellers, and three countdown posters.",
+      "overview": "The buyer carousel starts with a problem people know, searching TikTok, Instagram and WhatsApp and still not finding what they need, then introduces Kyvo and ends on the waitlist. The seller carousel explains what Kyvo is, how selling works in three steps and what can be sold there. The three posters announce the launch, then count down with four days and two days to go.",
+      "problem": "A marketplace needs buyers and sellers at the same time, and each group has a different reason to join. The posts had to speak to both before the app was available.",
+      "decision": {
+        "title": "One look, two stories",
+        "text": "Buyers and sellers each get their own four slides, but every post shares the same teal wave pattern, dark stacked panel and yellow button. The message changes and the campaign still looks like one thing."
+      },
+      "did": [
+        "Designed a four-slide carousel for buyers.",
+        "Designed a four-slide carousel for sellers.",
+        "Designed three launch and countdown posters.",
+        "Created one background and panel layout for the whole set.",
+        "Placed the Kyvo app screens on phone mockups."
+      ],
+      "highlights": [
+        {
+          "title": "Starts with the problem",
+          "text": "TikTok, Instagram, WhatsApp, still nothing."
+        },
+        {
+          "title": "Selling in three steps",
+          "text": "List, get discovered, start selling."
+        },
+        {
+          "title": "Countdown",
+          "text": "Coming soon, four days, two days."
+        }
+      ],
+      "note": "Made for Kyvo.",
+      "cover": "projects/kyvo-launch-campaign/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/kyvo-launch-campaign/row-1.webp",
+          "alt": "Buyer carousel, slides 1 and 2: Tired of searching everywhere, and Meet KYVO",
+          "size": "full"
+        },
+        {
+          "image": "projects/kyvo-launch-campaign/row-2.webp",
+          "alt": "Buyer carousel, slides 3 and 4: From hair to gadgets, and Join the waitlist",
+          "size": "full"
+        },
+        {
+          "image": "projects/kyvo-launch-campaign/row-3.webp",
+          "alt": "Seller carousel, slides 1 and 2: What Is Kyvo, and how selling works in three steps",
+          "size": "full"
+        },
+        {
+          "image": "projects/kyvo-launch-campaign/row-4.webp",
+          "alt": "Seller carousel, slides 3 and 4: Who is Kyvo for, and Ready to stop chasing buyers",
+          "size": "full"
+        },
+        {
+          "image": "projects/kyvo-launch-campaign/row-5.webp",
+          "alt": "Three launch posters: Kyvo is coming, 4 days to go and 2 days to go",
+          "size": "full"
+        }
       ]
     },
     {
