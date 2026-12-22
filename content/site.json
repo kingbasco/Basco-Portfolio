@@ -1827,6 +1827,94 @@
           "alt": "Training cones, two Did you know posts and the goal set box",
           "size": "full"
         }
+      ],
+      "family": "Starboyy"
+    },
+    {
+      "slug": "starboyy-football-dreams",
+      "category": "Branding & graphics",
+      "family": "Starboyy",
+      "title": "Starboyy Football Dreams Posts",
+      "kind": "Slogan, tip and product posts for a kids' football gear brand",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Advertising design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram posts",
+        "4:5"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#060A28",
+        "ink": "#FFFFFF",
+        "accent": "#F5B60A"
+      },
+      "shape": "bars",
+      "summary": "A second set of Starboyy posts built around short slogans: Kick Dreams into Reality, Every Child Is a Starboyy and Football Dreams Start Here, with training tips, drills and product posts alongside.",
+      "overview": "This set moves Starboyy from product lines to big, short slogans. Glowing goals, a city skyline, a stadium at sunset and a view from space turn the ball into a symbol of a child's ambition. Between the slogans sit posts parents can use or join in with: a training tip, a weekend cone drill, a Friday post asking for videos, and facts about what football builds in children.",
+      "problem": "Slogan posts can blur together in a feed, so each one needed its own scene while still reading as Starboyy at a glance.",
+      "decision": {
+        "title": "Let the player break the frame",
+        "text": "In several posts the child or the box stands taller than the photo behind it and overlaps the navy background. It adds depth to a flat post and puts the player or product first. Navy, yellow and the same bold sans hold the set together."
+      },
+      "did": [
+        "Designed slogan posts with glowing goals, skyline, stadium and space scenes.",
+        "Built a cut-out layout where the player or box breaks out of the photo frame.",
+        "Designed training tip, weekend drill, Friday Fun and Did you know posts.",
+        "Designed product posts for the goal set, balls and cones.",
+        "Used curved yellow shapes and the Start young, Play Big line on the later posts."
+      ],
+      "highlights": [
+        {
+          "title": "Big slogans",
+          "text": "Three to six words, one scene."
+        },
+        {
+          "title": "Out of the frame",
+          "text": "Players overlap the photo edge."
+        },
+        {
+          "title": "Posts to join in",
+          "text": "Drills, tips and a Friday prompt."
+        }
+      ],
+      "note": "Made for Starboyy.",
+      "cover": "projects/starboyy-football-dreams/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/starboyy-football-dreams/row-1.webp",
+          "alt": "Every Ball, A Step Toward Glory; Kick Dreams into Reality; Engineered for Energy, Designed for Stars",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy-football-dreams/row-2.webp",
+          "alt": "Precision Meets Passion, Ready to build a champion and consistency posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy-football-dreams/row-3.webp",
+          "alt": "Training Tip, Did you know, Weekend Drill and Friday Fun posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy-football-dreams/row-4.webp",
+          "alt": "Start Small, Dream Tall and Gear Up, Game On goal set posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy-football-dreams/row-5.webp",
+          "alt": "Every Child Is a Starboyy; Play, Laugh, Score, Repeat; Football Dreams Start Here",
+          "size": "full"
+        },
+        {
+          "image": "projects/starboyy-football-dreams/row-6.webp",
+          "alt": "Did you know and Fun fact posts with curved yellow shapes",
+          "size": "full"
+        }
       ]
     },
     {
