@@ -7697,8 +7697,8 @@
         "accent": "#FFC400"
       },
       "shape": "bars",
-      "summary": "Sixteen social posts for Vephla Group and three brands connected to it: Vephla University, Vephla Tech Community and Qnduit. The set covers new months, course adverts, tips, a quote, a birthday and an online event.",
-      "overview": "Each brand has its own page and its own audience. Vephla Group HQ speaks about business and oil, Vephla University speaks to people learning tech, Vephla Tech Community invites people to join, and Qnduit has a separate look of its own. The four December posts show this best: the same greeting, made four different ways. The rest of the set includes July and August greetings, course and career posts, quick tips, and a poster for the Invictus Class talk on life after graduation.",
+      "summary": "Thirty-one social posts for Vephla Group and three brands connected to it: Vephla University, Vephla Tech Community and Qnduit. The set covers new months, holidays, course adverts, tips, an infographic and online events.",
+      "overview": "Each brand has its own page and its own audience. Vephla Group HQ speaks about business and oil, Vephla University speaks to people learning tech, Vephla Tech Community invites people to join, and Qnduit has a separate look of its own. The four December posts show this best: the same greeting, made four different ways. The rest of the set includes a June greeting built as a boarding pass, Eid al-Adha and Democracy Day posts, course and career posts, quick tips, an infographic on oil and gas spending, and posters for two online talks about finding work in tech.",
       "problem": "Four pages often needed to post the same message on the same day, and copying one design across all of them would have made the brands blur together.",
       "decision": {
         "title": "Same greeting, different brand",
@@ -7706,10 +7706,10 @@
       },
       "did": [
         "Designed Welcome to December posts for four brands.",
-        "Designed July and August greetings in square and tall formats.",
-        "Designed course and career posts for Vephla University.",
-        "Designed tips and quote posts for Vephla Group HQ.",
-        "Designed the Invictus Class event poster with five speakers and hosts."
+        "Designed June, July and August greetings, plus Eid al-Adha and Democracy Day posts.",
+        "Designed course, career and tips posts for Vephla University.",
+        "Designed an infographic comparing oil and gas spending in six African countries.",
+        "Designed event posters for the Invictus Class and the Emerging Tech Conference."
       ],
       "highlights": [
         {
@@ -7721,7 +7721,7 @@
           "text": "The December set."
         },
         {
-          "title": "Event poster",
+          "title": "Event posters",
           "text": "Five people, clear roles."
         }
       ],
@@ -7751,6 +7751,36 @@
         {
           "image": "projects/vephla-group-social/row-5.webp",
           "alt": "How to invest in oil stocks cover, J. Paul Getty quote and a work tools post",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group-social/row-6.webp",
+          "alt": "Emerging Tech Conference event poster in purple and light versions",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group-social/row-7.webp",
+          "alt": "Welcome to June boarding pass post and two Eid al-Adha posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group-social/row-8.webp",
+          "alt": "Two Democracy Day posts and an oil and gas spending infographic",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group-social/row-9.webp",
+          "alt": "Specialized courses post, in-demand skills post and a student comparison post",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group-social/row-10.webp",
+          "alt": "4 Essential Figma Plugins and a Thursday Tech Tips post on CVs",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group-social/row-11.webp",
+          "alt": "Carousel covers: Mobile App UX Tips and Web Development vs. Web Design",
           "size": "full"
         }
       ]
