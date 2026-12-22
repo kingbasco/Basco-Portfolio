@@ -4372,6 +4372,98 @@
       ]
     },
     {
+      "slug": "zent-launch-posts",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Sign-up and Store Launch Posts",
+      "kind": "Social posts for an online shop app",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Instagram carousels",
+        "4:5 posts"
+      ],
+      "palette": {
+        "bg": "#00642F",
+        "ink": "#FFFFFF",
+        "accent": "#A0FFC8"
+      },
+      "summary": "Nineteen social posts for Zent: a sign-up guide, a carousel about ads that don't sell, a webinar flyer, a giveaway result, and website launch posts for three shops on the app.",
+      "overview": "The set follows a shop owner from joining Zent to opening a store. A five-slide guide walks through creating an account, one screen at a time. A second carousel explains why paid ads bring messages instead of sales, and what to change. Single posts cover an app update, a live webinar on Google Meet and the winners of a giveaway. The last three announce new websites for shops selling on Zent.",
+      "problem": "Signing up for a business app can sound like work. The posts had to make each step look small enough to do straight away.",
+      "decision": {
+        "title": "One screen for each step",
+        "text": "Every slide in the sign-up guide has a short instruction and a phone showing the exact screen that goes with it, so people know what to expect before they download the app."
+      },
+      "did": [
+        "Designed a five-slide sign-up guide.",
+        "Designed a five-slide carousel on ads that don't bring sales.",
+        "Designed posts about slow replies and lost sales, with two versions of the closing slide.",
+        "Designed an app update post, a webinar flyer and a giveaway winners post.",
+        "Designed website launch posts for three shops on Zent."
+      ],
+      "highlights": [
+        {
+          "title": "Three easy steps",
+          "text": "Form, email code, password."
+        },
+        {
+          "title": "Shops in the spotlight",
+          "text": "Launch posts for three stores."
+        },
+        {
+          "title": "Shown on real screens",
+          "text": "The app appears in most posts."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-launch-posts/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-launch-posts/row-1.webp",
+          "alt": "Sign-up guide: Create a ZENT account in 3 easy steps, Fill in the form details, and Check your email and verify",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-launch-posts/row-2.webp",
+          "alt": "Sign-up guide: Set your password, and Now you can create your store",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-launch-posts/row-3.webp",
+          "alt": "Ads carousel: How to make more sales this month, and Tired of running ads",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-launch-posts/row-4.webp",
+          "alt": "Ads carousel: Make Buying Easy, Fix Your CTA, and Download the Zent App today",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-launch-posts/row-5.webp",
+          "alt": "There's no greater pain for a business owner than this, and two versions of Ready to stop ghosting your sales",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-launch-posts/row-6.webp",
+          "alt": "Live webinar flyer, app update post, and giveaway winners post",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-launch-posts/row-7.webp",
+          "alt": "Website launch posts for Radiant Ewa Enterprise, Linaraybeauties and NFB Beauty Stores",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "commerce-illustrations",
       "category": "Branding & graphics",
       "family": "Zent",
