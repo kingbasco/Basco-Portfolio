@@ -2564,6 +2564,75 @@
       ]
     },
     {
+      "slug": "zcriptta-motion",
+      "category": "Motion & video editing",
+      "title": "Zcriptta Motion Posts",
+      "kind": "Two square motion posts for a software company",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram posts",
+        "1:1 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#1E1F1F",
+        "ink": "#FFFFFF",
+        "accent": "#3562F6"
+      },
+      "shape": "bars",
+      "summary": "Two short square animations for Zcriptta, a software company: a 14-second introduction to the name, and a 16-second post showing the kinds of websites and apps it offers.",
+      "overview": "The first video explains who Zcriptta is. The logo snaps into place, then the name appears with its pronunciation, like a dictionary entry, while a short description types itself out. The second video asks Need a website? one word at a time, then runs through company websites, portfolio websites, web applications and mobile applications, each shown on a screen. It ends on the web address and the logo.",
+      "problem": "Zcriptta is an unusual name, so people had to learn how to say it and what the company does before anything else.",
+      "decision": {
+        "title": "Explain the name, then the work",
+        "text": "The introduction borrows the dictionary layout because it answers both questions at once: how to say it and what it means. The second post then shows the services on real screens, with just two words above each one."
+      },
+      "did": [
+        "Animated the Zcriptta logo reveal.",
+        "Designed the dictionary-style introduction with typed text.",
+        "Animated the Need a website? opening.",
+        "Placed four types of product on computer, laptop and phone screens.",
+        "Edited both videos with sound for 1:1."
+      ],
+      "highlights": [
+        {
+          "title": "Dictionary entry",
+          "text": "The name, how to say it, what it means."
+        },
+        {
+          "title": "Typed text",
+          "text": "Reads like someone at a keyboard."
+        },
+        {
+          "title": "Four services",
+          "text": "Two words and a screen each."
+        }
+      ],
+      "note": "Made for Zcriptta.",
+      "cover": "projects/zcriptta-motion/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/zcriptta-motion/meet-zcriptta.mp4",
+          "poster": "projects/zcriptta-motion/meet-zcriptta-poster.jpg",
+          "title": "Meet Zcriptta",
+          "square": true
+        },
+        {
+          "src": "projects/zcriptta-motion/need-a-website.mp4",
+          "poster": "projects/zcriptta-motion/need-a-website-poster.jpg",
+          "title": "Need a website?",
+          "square": true
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
