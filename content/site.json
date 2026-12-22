@@ -2312,6 +2312,85 @@
       ]
     },
     {
+      "slug": "commerce-illustrations",
+      "category": "Branding & graphics",
+      "title": "Naira Commerce Illustrations",
+      "kind": "Illustration set for shopping and money",
+      "disciplines": [
+        "Illustration",
+        "Graphic design"
+      ],
+      "role": "Illustrator",
+      "stack": [
+        "Four illustrations",
+        "Pattern"
+      ],
+      "palette": {
+        "bg": "#E8297E",
+        "ink": "#000000",
+        "accent": "#F9C82B"
+      },
+      "summary": "Four illustrations about shopping and money: a shopping bag, a wallet, a naira coin and a pair of coins.",
+      "overview": "Each object is drawn as a thick, solid block seen at an angle, with flat colour, a black outline and heavy black bands on the side. The coins carry the naira sign. Here they are shown one at a time on bright backgrounds, together in one scene, and as a repeating pattern.",
+      "problem": "Products made for Nigeria need money icons that show the naira, not the dollar.",
+      "decision": {
+        "title": "Everyday things, drawn like blocks",
+        "text": "All four share the same thick sides, black outline and dark bands, so they look like one family even though each has its own colour."
+      },
+      "did": [
+        "Drew four objects in one shared style.",
+        "Used the naira sign on the coins.",
+        "Set them on bright backgrounds and in a repeating pattern."
+      ],
+      "highlights": [
+        {
+          "title": "Naira first",
+          "text": "Money that looks local."
+        },
+        {
+          "title": "One style",
+          "text": "Thick sides, black outline, dark bands."
+        },
+        {
+          "title": "Flat colour",
+          "text": "Pink, yellow, green and gold."
+        }
+      ],
+      "note": "An illustration set.",
+      "cover": "projects/commerce-illustrations/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/commerce-illustrations/row-1.webp",
+          "alt": "Yellow wallet with pink naira coins on green",
+          "size": "full"
+        },
+        {
+          "image": "projects/commerce-illustrations/row-2.webp",
+          "alt": "Pink naira coin on yellow",
+          "size": "full"
+        },
+        {
+          "image": "projects/commerce-illustrations/row-3.webp",
+          "alt": "Two green naira coins on pink",
+          "size": "full"
+        },
+        {
+          "image": "projects/commerce-illustrations/row-4.webp",
+          "alt": "Gold shopping bag on blue",
+          "size": "full"
+        },
+        {
+          "image": "projects/commerce-illustrations/row-5.webp",
+          "alt": "Repeating pattern of all four illustrations",
+          "size": "full"
+        }
+      ],
+      "featured": false,
+      "links": [],
+      "shape": "bars",
+      "status": "Delivered"
+    },
+    {
       "slug": "sync-social-campaign",
       "category": "Branding & graphics",
       "family": "Sync",
@@ -2796,6 +2875,72 @@
           "square": true
         }
       ]
+    },
+    {
+      "slug": "zent-download-animations",
+      "category": "Motion & video editing",
+      "family": "Zent",
+      "title": "Zent Download Animations",
+      "kind": "Two vertical app download animations",
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "stack": [
+        "9:16 video",
+        "Blue and white versions"
+      ],
+      "palette": {
+        "bg": "#4A56E0",
+        "ink": "#FFFFFF",
+        "accent": "#C9CEFA"
+      },
+      "summary": "Two six-second vertical animations asking people to download the Zent app, one in blue and one in white.",
+      "overview": "Two phones showing Zent on Google Play and the App Store rise into the frame, going from blurred to sharp. The headline, the store buttons and the web address then appear one after another, and the finished frame holds until the end. The blue and white versions carry the same message.",
+      "problem": "An app needs a short closing clip that tells people where to get it.",
+      "decision": {
+        "title": "Phones first, then the details",
+        "text": "The phones move and everything else fades in around them, so there is always one thing to look at. The last frame stays still long enough to read the web address."
+      },
+      "did": [
+        "Animated the two phones with a blur-to-sharp rise.",
+        "Timed the headline, store buttons and web address in order.",
+        "Made matching blue and white versions."
+      ],
+      "highlights": [
+        {
+          "title": "Six seconds",
+          "text": "Short enough to close any video."
+        },
+        {
+          "title": "Two versions",
+          "text": "Blue and white."
+        },
+        {
+          "title": "Still finish",
+          "text": "Time to read the address."
+        }
+      ],
+      "note": "Made for Zent.",
+      "cover": "projects/zent-download-animations/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/zent-download-animations/zent-blue.mp4",
+          "poster": "projects/zent-download-animations/zent-blue-poster.jpg",
+          "title": "Blue version"
+        },
+        {
+          "src": "projects/zent-download-animations/zent-white.mp4",
+          "poster": "projects/zent-download-animations/zent-white-poster.jpg",
+          "title": "White version"
+        }
+      ],
+      "featured": false,
+      "links": [],
+      "shape": "bars",
+      "status": "Delivered"
     },
     {
       "slug": "fraven-technologies",
@@ -3873,7 +4018,89 @@
           "alt": "Closing slide",
           "size": "full"
         }
-      ]
+      ],
+      "family": "Zent"
+    },
+    {
+      "slug": "zent-social-posts",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Social Posts",
+      "kind": "Instagram carousels and posts",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Instagram carousels",
+        "4:5 posts"
+      ],
+      "palette": {
+        "bg": "#4661E8",
+        "ink": "#FFFFFF",
+        "accent": "#E3334B"
+      },
+      "summary": "Fourteen Instagram posts for Zent, an app for running an online shop: a how-to carousel, a carousel about earning customer trust, and two single posts.",
+      "overview": "The first carousel shows shop owners how to record offline sales in Zent, one step per slide. The second explains why an About Us page and a return policy help a shop earn trust, and ends on where to edit both in the app. The two single posts are a checklist of questions every online shop should answer, and a joke about choosing between a pile of paper records and the app.",
+      "problem": "Small shop owners are busy, so advice about running a store has to be quick to read and easy to act on.",
+      "decision": {
+        "title": "One colour for each lesson",
+        "text": "The how-to carousel is blue and the trust carousel is red. Both keep the same large type, soft Z shape in the background and store buttons, so they are easy to tell apart and still look like Zent."
+      },
+      "did": [
+        "Designed a six-slide carousel on recording offline sales.",
+        "Designed a six-slide carousel on About Us pages and return policies.",
+        "Designed a checklist post in the style of a tweet.",
+        "Designed a meme post comparing paper records with the app."
+      ],
+      "highlights": [
+        {
+          "title": "One step per slide",
+          "text": "Recording a sale in four steps."
+        },
+        {
+          "title": "Trust, explained",
+          "text": "About Us plus a return policy."
+        },
+        {
+          "title": "Two colours",
+          "text": "Blue teaches, red builds trust."
+        }
+      ],
+      "note": "Made for Zent.",
+      "cover": "projects/zent-social-posts/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-social-posts/row-1.webp",
+          "alt": "How to Record Offline Sales carousel: cover, step 1 and step 2",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-social-posts/row-2.webp",
+          "alt": "How to Record Offline Sales carousel: step 3, step 4 and closing slide",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-social-posts/row-3.webp",
+          "alt": "Trust carousel: About Us plus Return Policy equals Trust, why your store needs an About Us, and customers want to know who they are buying from",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-social-posts/row-4.webp",
+          "alt": "Trust carousel: add a return policy, edit these in minutes, and Trust equals More Sales",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-social-posts/row-5.webp",
+          "alt": "Checklist post in tweet style and a Choose wisely meme post",
+          "size": "full"
+        }
+      ],
+      "featured": false,
+      "links": [],
+      "shape": "bars",
+      "status": "Delivered"
     },
     {
       "slug": "montra-app",
