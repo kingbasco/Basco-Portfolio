@@ -4275,6 +4275,334 @@
       ]
     },
     {
+      "slug": "zent-first-anniversary",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent First Anniversary Campaign",
+      "kind": "Countdown posts for a first anniversary",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Seven posts",
+        "Countdown series"
+      ],
+      "palette": {
+        "bg": "#04103F",
+        "ink": "#FFFFFF",
+        "accent": "#E6B23C"
+      },
+      "summary": "Seven posts for Zent's first anniversary: six thank-you letters that count down the days, and a final post for the day itself.",
+      "overview": "Each countdown post is a glowing envelope with a short letter inside, addressed to a different group: users, subscribers, the team, the community, the people who recommended Zent, and partners. The last post drops the envelope for a giant number one wearing a crown. For the campaign, the small bag in the Zent logo becomes a number one.",
+      "problem": "Anniversary posts are usually about the company. This campaign had to make other people the subject for five days before the celebration.",
+      "decision": {
+        "title": "One envelope, six letters",
+        "text": "The picture stays the same through the whole countdown and only the letter changes. People recognise the post straight away, and then read it to see who is being thanked today."
+      },
+      "did": [
+        "Designed six countdown posts as thank-you letters.",
+        "Designed the anniversary day post.",
+        "Used the anniversary version of the logo across the set.",
+        "Kept one dark blue and gold look from start to finish."
+      ],
+      "highlights": [
+        {
+          "title": "Six letters",
+          "text": "Each one thanks a different group."
+        },
+        {
+          "title": "Gold on midnight blue",
+          "text": "One look for the whole week."
+        },
+        {
+          "title": "The logo turns one",
+          "text": "The bag becomes a number."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-first-anniversary/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-first-anniversary/row-1.webp",
+          "alt": "Countdown letters at 5, 4 and 3 days, to users, subscribers and the Zent team",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-first-anniversary/row-2.webp",
+          "alt": "Countdown letters at 2 days and 1 day, to the Zent Tribe community, to everyone who recommended Zent, and to partners",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-first-anniversary/row-3.webp",
+          "alt": "The final letter beside the ZENT is 1 anniversary post with a crowned number one",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "zent-blog-covers",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Blog Post Covers",
+      "kind": "Blog covers and in-article images",
+      "disciplines": [
+        "Graphic design",
+        "Illustration"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Article covers",
+        "In-article images",
+        "Diagrams"
+      ],
+      "palette": {
+        "bg": "#2F55F0",
+        "ink": "#FFFFFF",
+        "accent": "#DCE4FF"
+      },
+      "summary": "Sixteen images for the Zent blog, covering six articles on product photos, abandoned carts, foreign payments, Instagram timing, business ideas and tracking sales.",
+      "overview": "Most articles get a cover and one or two images for the middle of the page. The covers set up the topic, and the images inside explain one point: what makes a product photo distracting, where a checkout loses people, how money reaches a Nigerian business from abroad. The article on tracking sales uses the real product screens instead.",
+      "problem": "Business advice is a lot of text. The images had to explain something, not just fill the space between paragraphs.",
+      "decision": {
+        "title": "Draw the point, not the topic",
+        "text": "Each in-article image takes one idea from the text and turns it into a comparison, a path or a diagram. A reader who only looks at the pictures still leaves with the main points."
+      },
+      "did": [
+        "Designed blog covers and in-article images for six articles.",
+        "Turned advice into diagrams, paths and comparisons.",
+        "Kept one blue palette across the set.",
+        "Prepared product screens for the article on tracking sales."
+      ],
+      "highlights": [
+        {
+          "title": "Six articles",
+          "text": "A set of images for each."
+        },
+        {
+          "title": "Pictures that explain",
+          "text": "Diagrams, paths and side-by-sides."
+        },
+        {
+          "title": "One blue palette",
+          "text": "The blog looks like the product."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-blog-covers/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-blog-covers/row-1.webp",
+          "alt": "15 Product Photography Tips cover, a distracting photo beside a clear one, and a bag shown from every angle",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-blog-covers/row-2.webp",
+          "alt": "Why Customers Abandon Their Cart cover, and a path that removes the obstacles between wanting and paying",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-blog-covers/row-3.webp",
+          "alt": "Best Ways to Collect Foreign Payments cover, five ways to get paid from abroad, and scattered information beside one connected record",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-blog-covers/row-4.webp",
+          "alt": "Best time to post on Instagram cover, and a diagram of morning, afternoon and evening audiences",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-blog-covers/row-5.webp",
+          "alt": "Small business ideas cover, a diagram of skills, budget and demand, and a Start Small map of business types",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-blog-covers/row-6.webp",
+          "alt": "Zent analytics, dashboard and orders screens for the article on tracking sales",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "zent-grant-holiday-posts",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Grant and Holiday Posts",
+      "kind": "Social posts for a grant challenge and public holidays",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Carousel covers",
+        "Flyers",
+        "4:5 posts"
+      ],
+      "palette": {
+        "bg": "#4661E8",
+        "ink": "#FFFFFF",
+        "accent": "#FFC400"
+      },
+      "summary": "Nine social posts for Zent: four for the ₦5,000,000 inventory grant, two carousel covers, a customer review post, and greetings for Workers' Day and Eid al-Adha.",
+      "overview": "The grant posts each do a different job. One asks a direct question, one puts the amount first, one announces who can win and one warns about the rules. The other designs keep the feed moving between grant posts, with a tip on negative feedback, a feature fact, two customer reviews and two holiday greetings.",
+      "problem": "A grant campaign has to repeat itself for weeks. The posts needed to say the same thing without looking like the same post.",
+      "decision": {
+        "title": "Start with a face",
+        "text": "Most of the posts lead with one person reacting, from open-mouthed surprise to a quiet frown at a phone. The expression tells people what kind of post it is before they read the headline."
+      },
+      "did": [
+        "Designed four posts for the inventory grant.",
+        "Designed carousel covers on feedback and cashless payment.",
+        "Designed a customer review post.",
+        "Designed Workers' Day and Eid al-Adha greetings."
+      ],
+      "highlights": [
+        {
+          "title": "Four ways to say ₦5M",
+          "text": "One campaign, four angles."
+        },
+        {
+          "title": "Faces first",
+          "text": "The reaction sets the tone."
+        },
+        {
+          "title": "A sign to rest",
+          "text": "A Workers' Day post with a pun."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-grant-holiday-posts/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-grant-holiday-posts/row-1.webp",
+          "alt": "Grant posts: 3 businesses will stand a chance to win a share of ₦5,000,000, Powering Business Growth in Nigeria, and a carousel cover for business owners",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-grant-holiday-posts/row-2.webp",
+          "alt": "Carousel covers: To qualify for the ₦5M grant this is non-negotiable, and Zent allows you to get paid without cash",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-grant-holiday-posts/row-3.webp",
+          "alt": "How to handle negative feedback like a professional cover, and a customer review post",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-grant-holiday-posts/row-4.webp",
+          "alt": "Happy Eid al-Adha Mubarak and Happy Workers' Day posts",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "zent-money-calendar-grants",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Money Calendar and Grants Carousels",
+      "kind": "Instagram carousels, a grant launch and seasonal posts",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Instagram carousels",
+        "Flyers",
+        "4:5 posts"
+      ],
+      "palette": {
+        "bg": "#5C0632",
+        "ink": "#FFFFFF",
+        "accent": "#4A62FF"
+      },
+      "summary": "Nineteen social posts for Zent: a 2026 sales calendar, a guide to grants for Nigerian businesses, two grant challenge flyers, a points game, and posts for March, Women's Day and Eid al-Fitr.",
+      "overview": "The calendar carousel lists the dates in 2026 when shops can expect people to buy. The grants carousel goes through seven funding options, one on each slide, and closes with advice on applying. Two flyers open applications for Zent's own inventory grant, one with a person and one with the app. The rest greet people through March and at Eid.",
+      "problem": "Dates and grant details are the kind of post people save for later. They had to be complete enough to be worth keeping, and clear enough to find again.",
+      "decision": {
+        "title": "Room around the facts",
+        "text": "These posts use a white background with two large, pale shapes from the brand in opposite corners. The middle stays empty for the text, so a list of dates or a grant amount is easy to read on a phone."
+      },
+      "did": [
+        "Designed a four-slide sales calendar carousel.",
+        "Designed a nine-slide carousel on business grants.",
+        "Designed two versions of the grant challenge flyer.",
+        "Designed a points game for business owners.",
+        "Designed posts for March, International Women's Day and Eid al-Fitr."
+      ],
+      "highlights": [
+        {
+          "title": "One grant, one slide",
+          "text": "The name, the amount and the logo."
+        },
+        {
+          "title": "Made to be saved",
+          "text": "Dates and details in plain lists."
+        },
+        {
+          "title": "Two flyers",
+          "text": "The same rules, two pictures."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-money-calendar-grants/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-money-calendar-grants/row-1.webp",
+          "alt": "Calendar carousel: The 2026 money calendar every Nigerian business owner needs, and two slides of dates",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-money-calendar-grants/row-2.webp",
+          "alt": "Want the full 2026 sales calendar slide, and a post that gives 5 points for good business habits",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-money-calendar-grants/row-3.webp",
+          "alt": "Grants carousel: If capital is the only thing standing between you and your next level, Zent Inventory Grant, and Tony Elumelu Foundation",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-money-calendar-grants/row-4.webp",
+          "alt": "Grants carousel: SMEDAN Conditional Grant Scheme, Niger Delta Digital Summit Seed Funding, and Flourish Africa Grant",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-money-calendar-grants/row-5.webp",
+          "alt": "Grants carousel: Lagos State Employment Trust Fund, Federal Government schemes, and actionable advice",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-money-calendar-grants/row-6.webp",
+          "alt": "Two versions of the Zent Inventory Grant Challenge flyer",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-money-calendar-grants/row-7.webp",
+          "alt": "Welcome to March, Happy International Women's Day, and Eid al-Fitr posts",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "zent-outdoor-ads",
       "category": "Branding & graphics",
       "family": "Zent",
