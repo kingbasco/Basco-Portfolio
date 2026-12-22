@@ -2492,6 +2492,75 @@
           "alt": "Programmer hoodie and the This or that post for PrintMLX",
           "size": "full"
         }
+      ],
+      "family": "PrintMLX"
+    },
+    {
+      "slug": "printmlx-promos",
+      "category": "Motion & video editing",
+      "family": "PrintMLX",
+      "title": "PrintMLX Merch Promos",
+      "kind": "Two vertical promo videos for a merch store",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Delivered",
+      "stack": [
+        "Vertical video",
+        "9:16"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#141414",
+        "ink": "#FFFFFF",
+        "accent": "#DE1515"
+      },
+      "shape": "bars",
+      "summary": "Two vertical promos for PrintMLX's tech merch: a 20-second piece led by animated words, and a 28-second fast-cut collage of hoodies, T-shirts, mugs and tote bags.",
+      "overview": "Both videos sell the same collection in different ways. The first opens on the logo, then introduces the merch one word at a time, Simple, Trendy, Clean, before showing the products full screen. The second moves straight into the products, with split screens and grids that slide and rebuild as new designs come in, and a store link part-way through. Both close on the PrintMLX logo.",
+      "problem": "A merch collection is a lot of still mockups, and stills shown one after another feel like a slideshow.",
+      "decision": {
+        "title": "Words first, then a wall of product",
+        "text": "One video slows down and lets a few words set the tone. The other fills the screen with several products at once and keeps them moving. That gives the store two different posts from the same set of images."
+      },
+      "did": [
+        "Animated the word-by-word introduction.",
+        "Added movement to still product images.",
+        "Built the split-screen and grid transitions.",
+        "Animated the PrintMLX logo at the close.",
+        "Edited both videos with sound for 9:16."
+      ],
+      "highlights": [
+        {
+          "title": "Animated words",
+          "text": "Simple, Trendy, Clean."
+        },
+        {
+          "title": "Moving grids",
+          "text": "Several products in one frame."
+        },
+        {
+          "title": "Built for phones",
+          "text": "Both are full-height vertical."
+        }
+      ],
+      "note": "Made for PrintMLX. Products are shown on mockups.",
+      "cover": "projects/printmlx-promos/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/printmlx-promos/techies.mp4",
+          "poster": "projects/printmlx-promos/techies-poster.jpg",
+          "title": "Merch for techies"
+        },
+        {
+          "src": "projects/printmlx-promos/collection.mp4",
+          "poster": "projects/printmlx-promos/collection-poster.jpg",
+          "title": "The full collection"
+        }
       ]
     },
     {
