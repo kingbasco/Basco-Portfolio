@@ -589,7 +589,8 @@ export const sections: Section[] = [
     route: "/work",
     fields: [
       { type: "text", key: "work.title", label: "Works page title" },
-      { type: "repeat", key: "work.tracks", label: "Work groups", help: "The three groups on the Works page, in order. The group must match the one picked on each work.", fields: [
+      { type: "list", key: "work.first", label: "Strongest works, shown first", options: slugs, help: "In order. The first one is the big piece on page 1. Every other work follows by itself, with works from the same series spread apart." },
+      { type: "repeat", key: "work.tracks", label: "Work groups", help: "The groups on the Works page, in order. The group must match the one picked on each work.", fields: [
         { type: "select", key: "category", label: "Group", options: ["Product design", "Web development", "Branding & graphics", "Motion & video editing"] },
         { type: "text", key: "title", label: "Heading" },
         { type: "textarea", key: "text", label: "One-line intro", rows: 2 },

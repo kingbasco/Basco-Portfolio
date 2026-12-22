@@ -91,8 +91,11 @@
 }
 
 @layer components {
-  /* On phones the Works page dial needs the full width, so back-to-top sits above it */
-  @media (max-width: 767px) { body:has(.work-pager) .to-top { translate: 0 -84px; } body:has(.work-peek) .to-top { visibility: hidden; } }
+  /* On phones the Works page ruler needs the full width, so back-to-top sits above it */
+  @media (max-width: 767px) { body:has(.work-pager) .to-top { translate: 0 -84px; } }
+  /* The strip of works runs rail to rail; each page keeps the band's side padding */
+  .work-strip, .work-pager { margin-inline: calc(-1 * clamp(20px, 5.8vw, 84px)); }
+  .work-leaf, .work-pager { padding-inline: clamp(20px, 5.8vw, 84px); }
 
   /* Names kept from the first build so the case-study overlay restyles itself */
   .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance; }

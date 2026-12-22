@@ -189,7 +189,7 @@ export interface SiteContent {
   };
   social: { label: string; url: string; icon: string }[];
   pages: {
-    work: { title: string; tracks?: { category: Project["category"]; title: string; text: string }[] };
+    work: { title: string; first?: string[]; tracks?: { category: Project["category"]; title: string; text: string }[] };
     about: { title: string; paragraphs: string[]; resume: string; contact: string; badge: string };
     blog: { title: string };
     contact: { title: string; intro: string; button: string; sent: string; hellos: string[] };

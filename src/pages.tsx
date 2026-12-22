@@ -217,6 +217,8 @@ function TrackHead({ title, text, count }: { title: string; text?: string; count
   );
 }
 
+const noFirst: string[] = [];
+
 export function WorkPage() {
   const tracks = (content.pages.work.tracks?.length ? content.pages.work.tracks : fallbackTracks).filter((t) => projects.some((p) => p.category === t.category));
   const [params, setParams] = useSearchParams();
@@ -224,11 +226,7 @@ export function WorkPage() {
   const group = params.get("group") ?? "";
   const active = tracks.find((t) => trackSlug[t.category] === group);
   const page = Math.max(0, (Number(params.get("page")) || 1) - 1);
-  // "All" keeps the groups together, in the order set in the admin
-  const list = useMemo(
-    () => (active ? projects.filter((p) => p.category === active.category) : tracks.flatMap((t) => projects.filter((p) => p.category === t.category))),
-    [active?.category], // eslint-disable-line react-hooks/exhaustive-deps
-  );
+  const list = useMemo(() => (active ? projects.filter((p) => p.category === active.category) : projects), [active?.category]); // eslint-disable-line react-hooks/exhaustive-deps
   const label = (t: (typeof tracks)[number]) => `${t.title} (${projects.filter((p) => p.category === t.category).length})`;
   const options = [`All (${projects.length})`, ...tracks.map(label)];
   const value = active ? label(active) : options[0];
@@ -236,11 +234,11 @@ export function WorkPage() {
     const t = tracks.find((x) => label(x) === o);
     setParams(t ? { group: trackSlug[t.category] } : {}, { replace: true });
   };
-  const turnTo = (n: number) => {
-    setParams({ ...(active ? { group } : {}), ...(n > 0 ? { page: String(n + 1) } : {}) });
+  const settled = (n: number) => setParams({ ...(active ? { group } : {}), ...(n > 0 ? { page: String(n + 1) } : {}) }, { replace: true });
+  // a page picked from halfway down starts at its top
+  const toWorks = () => {
     const el = document.getElementById("works");
-    // the next page starts at its top, not halfway down
-    if (el && el.getBoundingClientRect().top < 0) scroll.toY(el.getBoundingClientRect().top + window.scrollY - 24);
+    if (el && el.getBoundingClientRect().top < -40) scroll.toY(el.getBoundingClientRect().top + window.scrollY - 24, true);
   };
   // coming back from a project, or opening a link to a page: skip the title and land on the works
   useEffect(() => {
@@ -261,7 +259,7 @@ export function WorkPage() {
           <div className="mt-14">
             {active ? <TrackHead title={active.title} text={active.text} count={list.length} /> : <h2 className="sr-only">All works</h2>}
             <div id="works">
-              <WorkBook list={list} group={active ? group : "all"} page={page} onPage={turnTo} />
+              <WorkBook key={active ? group : "all"} list={list} first={content.pages.work.first ?? noFirst} start={page} onSettle={settled} onPick={toWorks} />
             </div>
           </div>
         </div>

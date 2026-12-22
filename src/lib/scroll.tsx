@@ -8,8 +8,8 @@ interface ScrollApi {
   lock: (locked: boolean) => void;
   /** jump to the top instantly (used on page changes) */
   top: () => void;
-  /** jump to a pixel position instantly */
-  toY: (y: number) => void;
+  /** jump to a pixel position instantly, or glide there */
+  toY: (y: number, smooth?: boolean) => void;
 }
 
 const Ctx = createContext<ScrollApi>({ to: () => {}, lock: () => {}, top: () => {}, toY: () => {} });
@@ -31,8 +31,8 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
       if (lenis.current) lenis.current.scrollTo(0, { immediate: true, force: true });
       else window.scrollTo(0, 0);
     },
-    toY: (y) => {
-      if (lenis.current) lenis.current.scrollTo(y, { immediate: true, force: true });
+    toY: (y, smooth) => {
+      if (lenis.current) lenis.current.scrollTo(y, smooth ? { duration: 0.9 } : { immediate: true, force: true });
       else window.scrollTo(0, y);
     },
     lock: (locked) => {
