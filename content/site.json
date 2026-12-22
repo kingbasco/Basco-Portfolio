@@ -2402,7 +2402,7 @@
       },
       "shape": "bars",
       "summary": "Merch graphics for PrintMLX aimed at people in tech: eight slogan designs shown on hoodies, sweatshirts, T-shirts, mugs and tote bags, plus branded pieces for Vephla.",
-      "overview": "PrintMLX prints clothing and gifts, and this collection speaks to people who work in tech. There are eight slogans, from That Nigerian techie and Techies Assemble to Code sleep repeat and Sleep is for the weak. Most of them appear on several products. A set for Vephla carries Proudly Vephla techie and Proudly a Vephlan. The collection was promoted with a This or that post asking people to pick a favourite.",
+      "overview": "PrintMLX prints clothing and gifts, and this collection speaks to people who work in tech. There are eight slogans, from That Nigerian techie and Techies Assemble to Code sleep repeat and Sleep is for the weak. Most of them appear on several products. A set for Vephla carries Proudly Vephla techie and Proudly a Vephlan. The posts promoting it include a This or that question and a quiz about what techies wear.",
       "problem": "One slogan has to work on a wide hoodie, a small mug and a flat tote bag, on both light and dark material, and still be read from across a room.",
       "decision": {
         "title": "Type does the work",
@@ -2413,7 +2413,7 @@
         "Prepared light and dark versions for different materials.",
         "Applied the designs to hoodies, sweatshirts, T-shirts, mugs and tote bags.",
         "Designed the Vephla techie and Vephlan pieces.",
-        "Designed the This or that promotional post."
+        "Designed the This or that and quiz posts."
       ],
       "highlights": [
         {
@@ -2489,7 +2489,7 @@
         },
         {
           "image": "projects/printmlx-merch/row-12.webp",
-          "alt": "Programmer hoodie and the This or that post for PrintMLX",
+          "alt": "Programmer hoodie, the This or that post and a fashion quiz post for PrintMLX",
           "size": "full"
         }
       ],
@@ -7576,6 +7576,99 @@
         {
           "image": "",
           "alt": "",
+          "size": "full"
+        }
+      ],
+      "family": "Vephla University"
+    },
+    {
+      "slug": "vephla-university-social",
+      "category": "Branding & graphics",
+      "family": "Vephla University",
+      "title": "Vephla University Social Posts 2024",
+      "kind": "Course ads, weekly series and holiday posts for a tech school",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Advertising design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram posts",
+        "1:1"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#DE1515",
+        "ink": "#FFFFFF",
+        "accent": "#FFCC00"
+      },
+      "shape": "bars",
+      "summary": "Nineteen social posts for Vephla University: bootcamp ads for three courses, a Creator of the week series, Did you know facts, new-month greetings, weekly encouragement and holiday posts.",
+      "overview": "Vephla University teaches tech skills online, and its pages had to sell courses without only posting adverts. The bootcamp ads for Data Analysis, Front-end Engineering and UI/UX share one layout, with the course name large and the price in a red band. Around them sit lighter posts: profiles of Nigerian creators, tech facts, an emoji question, Monday and weekend messages, new months, Workers' Day and Eid.",
+      "problem": "A feed made only of course adverts is easy to ignore, but a feed with too many different ideas stops looking like one school.",
+      "decision": {
+        "title": "Red, white and yellow every time",
+        "text": "Nearly every post is built from the same red, white and yellow, with rounded boxes and a paint-splash texture behind them. The subject and mood change from post to post, and the page still looks like Vephla."
+      },
+      "did": [
+        "Designed bootcamp ads for three courses on one layout.",
+        "Designed a Creator of the week series in red and white versions.",
+        "Designed Did you know and audience question posts.",
+        "Designed new-month, Workers' Day and Eid posts.",
+        "Designed Monday and weekend messages."
+      ],
+      "highlights": [
+        {
+          "title": "One ad layout",
+          "text": "Three courses, same structure."
+        },
+        {
+          "title": "Weekly series",
+          "text": "Four creators profiled."
+        },
+        {
+          "title": "Mixed feed",
+          "text": "Adverts, facts and greetings."
+        }
+      ],
+      "note": "Made for Vephla University.",
+      "cover": "projects/vephla-university-social/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/vephla-university-social/row-1.webp",
+          "alt": "Data Analyst, Front-end Engineer and UI/UX bootcamp posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university-social/row-2.webp",
+          "alt": "Creator of the week posts for Fisayo Fosudo and Ademuwagun Samuel",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university-social/row-3.webp",
+          "alt": "Creator of the week posts for Salem King and Abdulsalam Idris",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university-social/row-4.webp",
+          "alt": "Two Did you know posts and a registration reminder",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university-social/row-5.webp",
+          "alt": "Welcome to April, Welcome to May and Workers' Day posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university-social/row-6.webp",
+          "alt": "Weekly posts: Just like the clock, You can handle whatever this week throws at you, and Rest this weekend",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university-social/row-7.webp",
+          "alt": "Emoji question post and two Eid posts",
           "size": "full"
         }
       ]
