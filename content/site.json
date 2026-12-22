@@ -4735,6 +4735,88 @@
       ]
     },
     {
+      "slug": "zent-more-than-a-website",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent More Than a Website Posts",
+      "kind": "Instagram carousels, a launch post and hiring flyers",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Instagram carousels",
+        "Flyers",
+        "4:5 posts"
+      ],
+      "palette": {
+        "bg": "#5C0632",
+        "ink": "#FFFFFF",
+        "accent": "#4560E8"
+      },
+      "summary": "Thirteen Instagram posts for Zent: an eight-slide tour of features beyond the website, a spotlight on discount groups, a Meta Pixel launch post and two hiring flyers.",
+      "overview": "The main carousel speaks to people who only use Zent for their website and shows what else the app does: point of sale, invoices, orders, customer groups, wholesale requests and international payments. A green Feature Spotlight covers running several discounts at once. A blue post announces Meta Pixel. The hiring flyer comes in two versions, one built around an empty chair and one around a smiling candidate.",
+      "problem": "People who joined for one feature rarely go looking for the others. Eight slides had to introduce six of them without turning into a manual.",
+      "decision": {
+        "title": "One feature, one picture",
+        "text": "Each slide has the feature's name, a sentence or two on what it is for, and a single piece of the app shown large. Nothing else competes with it, so people can swipe quickly and still remember a few."
+      },
+      "did": [
+        "Designed an eight-slide feature carousel.",
+        "Designed a two-slide spotlight on discount groups.",
+        "Designed the Meta Pixel launch post.",
+        "Designed a hiring flyer in two versions."
+      ],
+      "highlights": [
+        {
+          "title": "Six features",
+          "text": "One slide for each."
+        },
+        {
+          "title": "The app up close",
+          "text": "One screen or card per slide."
+        },
+        {
+          "title": "Two hiring ideas",
+          "text": "An empty chair or a new face."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-more-than-a-website/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-more-than-a-website/row-1.webp",
+          "alt": "Feature carousel: If you've been using Zent for your website alone, Zent POS, and Invoice Generation",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-more-than-a-website/row-2.webp",
+          "alt": "Feature carousel: Create Order, Customer Group, and Wholesale Request",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-more-than-a-website/row-3.webp",
+          "alt": "Feature carousel: International Payments, and Zent is more than a website",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-more-than-a-website/row-4.webp",
+          "alt": "Feature Spotlight on Multiple Discount Group: cover and explanation",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-more-than-a-website/row-5.webp",
+          "alt": "Two versions of the We're Hiring flyer, and the Meta Pixel is now on Zent post",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "zent-shop-owner-carousels",
       "category": "Branding & graphics",
       "family": "Zent",
