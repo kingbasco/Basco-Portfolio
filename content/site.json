@@ -4550,6 +4550,191 @@
       ]
     },
     {
+      "slug": "zent-feature-spotlights",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Feature Spotlight Posts",
+      "kind": "Instagram carousels and photo posts",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Instagram carousels",
+        "Photo posts",
+        "4:5 posts"
+      ],
+      "palette": {
+        "bg": "#4560E8",
+        "ink": "#FFFFFF",
+        "accent": "#BC7600"
+      },
+      "summary": "Nineteen Instagram posts for Zent: two feature spotlights, a Girlfriend's Day story, a five-post keyboard set, a July recap and a question for shop owners.",
+      "overview": "Feature Spotlight is a repeatable format, used here for Abandoned Carts and Custom Pickup. The Girlfriend's Day carousel tells a short story about a late gift to explain automated delivery. In the keyboard set, one blue key carries a different goal each time, from recovering abandoned carts to turning followers into customers. The July recap rounds up new features and team news.",
+      "problem": "New features are easy to announce and easy to ignore. Each one needed a reason for a shop owner to care.",
+      "decision": {
+        "title": "A cover shaped like a folder",
+        "text": "The covers use a white card with a stepped top edge, like a tab on a folder. The step makes room for the app store buttons, so the headline and picture get the rest of the card."
+      },
+      "did": [
+        "Designed the Feature Spotlight format in amber and wine red.",
+        "Designed a four-slide Girlfriend's Day carousel.",
+        "Designed five keyboard posts with one changing key.",
+        "Designed a five-slide July recap.",
+        "Designed a question post about customer excuses."
+      ],
+      "highlights": [
+        {
+          "title": "A format to reuse",
+          "text": "New feature, same layout."
+        },
+        {
+          "title": "One blue key",
+          "text": "Five goals, one picture."
+        },
+        {
+          "title": "Story before feature",
+          "text": "A late gift explains delivery."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-feature-spotlights/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-feature-spotlights/row-1.webp",
+          "alt": "Feature Spotlight on Abandoned Carts: cover and explanation",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-spotlights/row-2.webp",
+          "alt": "Feature Spotlight on Custom Pickup, and What's the craziest lie a customer has told you",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-spotlights/row-3.webp",
+          "alt": "Girlfriend's Day carousel: cover, The boyfriend did everything right, automated delivery, and the closing slide",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-spotlights/row-4.webp",
+          "alt": "Keyboard posts: turn followers into customers, Recover abandoned carts, and More returning client",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-spotlights/row-5.webp",
+          "alt": "Keyboard posts: Making 10m everyday, and 150 daily website visits",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-spotlights/row-6.webp",
+          "alt": "July recap: cover, new features, and Team Zent touched grass together",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-feature-spotlights/row-7.webp",
+          "alt": "July recap: Game on, and And that's a wrap on July",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "zent-how-to-carousels",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent How-to and Story Carousels",
+      "kind": "Four Instagram carousels",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Instagram carousels",
+        "Four colour sets"
+      ],
+      "palette": {
+        "bg": "#00662E",
+        "ink": "#FFFFFF",
+        "accent": "#E2334B"
+      },
+      "summary": "Twenty slides across four Instagram carousels for Zent: setting up Custom Pickup, reading purchase history, a story about a lost sale, and a joke that keeps people swiping.",
+      "overview": "The red carousel is a three-step guide to Custom Pickup, with the right menu marked on each app screen. The blue one explains what labels like Restock Soon and Slow Moving mean and what to do about them. The amber one is told in the first person, by a seller who lost a customer paying from abroad. The green one promises three reasons not to use Zent, then teases the reader for swiping.",
+      "problem": "A how-to, a data lesson, a story and a joke all had to look like the same brand without feeling like the same post.",
+      "decision": {
+        "title": "Let the joke use the format",
+        "text": "The green carousel is built around the swipe itself. The cover makes an odd promise, each slide reacts to the reader for carrying on, and the last one tells them to start using the app."
+      },
+      "did": [
+        "Designed a five-slide guide to Custom Pickup.",
+        "Designed a six-slide carousel on purchase history.",
+        "Designed a four-slide story about international payments.",
+        "Designed a five-slide swipe joke.",
+        "Marked the right buttons on the app screens."
+      ],
+      "highlights": [
+        {
+          "title": "Marked screens",
+          "text": "A red box shows where to tap."
+        },
+        {
+          "title": "Labels explained",
+          "text": "What each stock alert means."
+        },
+        {
+          "title": "A joke in swipes",
+          "text": "The reader is the punchline."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-how-to-carousels/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-how-to-carousels/row-1.webp",
+          "alt": "Custom Pickup guide: Not every customer wants home delivery, step 1, and step 2",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-how-to-carousels/row-2.webp",
+          "alt": "Custom Pickup guide: step 3, and the closing slide",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-how-to-carousels/row-3.webp",
+          "alt": "Purchase history carousel: cover, Restock Soon, and High Demand",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-how-to-carousels/row-4.webp",
+          "alt": "Purchase history carousel: Slow Moving, Variant Performance Chart, and the closing slide",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-how-to-carousels/row-5.webp",
+          "alt": "Lost sale story: The most expensive NO I ever said, what happened, the lesson, and international payments on Zent",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-how-to-carousels/row-6.webp",
+          "alt": "Swipe joke: 3 reasons why you shouldn't use Zent, I can't believe you swiped, and See this guy o",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-how-to-carousels/row-7.webp",
+          "alt": "Swipe joke: Surprise surprise, and Oga, start using Zent for your business",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "zent-shop-owner-carousels",
       "category": "Branding & graphics",
       "family": "Zent",
