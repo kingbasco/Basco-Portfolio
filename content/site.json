@@ -7579,12 +7579,12 @@
           "size": "full"
         }
       ],
-      "family": "Vephla University"
+      "family": "Vephla"
     },
     {
       "slug": "vephla-university-social",
       "category": "Branding & graphics",
-      "family": "Vephla University",
+      "family": "Vephla",
       "title": "Vephla University Social Posts 2024",
       "kind": "Course ads, weekly series and holiday posts for a tech school",
       "featured": false,
@@ -7669,6 +7669,88 @@
         {
           "image": "projects/vephla-university-social/row-7.webp",
           "alt": "Emoji question post and two Eid posts",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "vephla-group-social",
+      "category": "Branding & graphics",
+      "family": "Vephla",
+      "title": "Vephla Group Social Posts",
+      "kind": "Social posts for four connected brands",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Advertising design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram posts",
+        "1:1 and 4:5"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#C41414",
+        "ink": "#FFFFFF",
+        "accent": "#FFC400"
+      },
+      "shape": "bars",
+      "summary": "Sixteen social posts for Vephla Group and three brands connected to it: Vephla University, Vephla Tech Community and Qnduit. The set covers new months, course adverts, tips, a quote, a birthday and an online event.",
+      "overview": "Each brand has its own page and its own audience. Vephla Group HQ speaks about business and oil, Vephla University speaks to people learning tech, Vephla Tech Community invites people to join, and Qnduit has a separate look of its own. The four December posts show this best: the same greeting, made four different ways. The rest of the set includes July and August greetings, course and career posts, quick tips, and a poster for the Invictus Class talk on life after graduation.",
+      "problem": "Four pages often needed to post the same message on the same day, and copying one design across all of them would have made the brands blur together.",
+      "decision": {
+        "title": "Same greeting, different brand",
+        "text": "Vephla University gets a cheerful cut-out photo on red and white. Group HQ gets an oil refinery under a deep red tint. The Tech Community gets friends on light blue, and Qnduit gets a grainy black and white photo with violet. You can tell them apart before reading the name."
+      },
+      "did": [
+        "Designed Welcome to December posts for four brands.",
+        "Designed July and August greetings in square and tall formats.",
+        "Designed course and career posts for Vephla University.",
+        "Designed tips and quote posts for Vephla Group HQ.",
+        "Designed the Invictus Class event poster with five speakers and hosts."
+      ],
+      "highlights": [
+        {
+          "title": "Four brands",
+          "text": "Each with its own look."
+        },
+        {
+          "title": "One greeting, four ways",
+          "text": "The December set."
+        },
+        {
+          "title": "Event poster",
+          "text": "Five people, clear roles."
+        }
+      ],
+      "note": "Made for Vephla Group.",
+      "cover": "projects/vephla-group-social/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/vephla-group-social/row-1.webp",
+          "alt": "Welcome to December posts for Vephla University, Vephla Group HQ, Vephla Tech Community and Qnduit",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group-social/row-2.webp",
+          "alt": "Welcome to July, Welcome to August and the Invictus Class event poster",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group-social/row-3.webp",
+          "alt": "Vephla Group HQ July post, TGIF post and a staff birthday post",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group-social/row-4.webp",
+          "alt": "Data Analyst course post, Don't let your CV end up like this, and How to install font on Figma",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-group-social/row-5.webp",
+          "alt": "How to invest in oil stocks cover, J. Paul Getty quote and a work tools post",
           "size": "full"
         }
       ]
