@@ -2006,6 +2006,146 @@
       ]
     },
     {
+      "slug": "sync",
+      "category": "Branding & graphics",
+      "title": "Sync Brand Identity and Guidelines",
+      "kind": "Logo, brand guidelines and smart card design",
+      "featured": false,
+      "disciplines": [
+        "Logo design",
+        "Brand identity",
+        "Brand guidelines"
+      ],
+      "role": "Brand designer",
+      "status": "Delivered",
+      "stack": [
+        "Logo",
+        "Brand guidelines",
+        "NFC cards",
+        "Mockups"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#113CFC",
+        "ink": "#FFFFFF",
+        "accent": "#FFC300"
+      },
+      "shape": "bars",
+      "summary": "The identity for Sync, an NFC smart card company: a mark of two interlocking links, a full set of brand guidelines, and card designs in blue, white, wood and black metal.",
+      "overview": "Sync replaces paper business cards with NFC cards that share contact details with a tap. I designed the logo and the brand guidelines: logo construction and clear space, brand personality and tone of voice, Darker Grotesque as the typeface, the colour palette, a pattern made from the mark, stationery and digital use. The identity carries onto the cards themselves, with wood and brushed black metal versions beside the blue and white ones, and is shown on the app and website.",
+      "problem": "The product is a card people hand to strangers, so the mark had to explain connection on sight and still work when it is printed on plastic, wood or metal in one colour.",
+      "decision": {
+        "title": "Two links, joined",
+        "text": "Two rounded shapes hook into each other, so the logo shows two sides coming into sync instead of leaning on a letter. It is drawn in a single line weight, so it holds up in one flat colour on any card material and repeats into the pattern along the card's edge."
+      },
+      "did": [
+        "Designed the logo and brandmark.",
+        "Set the logo construction and clear space rules.",
+        "Defined brand personality and tone of voice.",
+        "Built the palette: blue #113CFC, light blue #00DBFF, yellow #FFC300 and near-black #231F20.",
+        "Made a pattern from the brandmark for cards, stationery and digital use.",
+        "Designed smart cards in blue, white, wood and black metal."
+      ],
+      "highlights": [
+        {
+          "title": "Two links, one mark",
+          "text": "Connection shown without a letter."
+        },
+        {
+          "title": "Any material",
+          "text": "Plastic, wood or metal, one colour."
+        },
+        {
+          "title": "Pattern from the logo",
+          "text": "The mark repeats along each card."
+        }
+      ],
+      "note": "Made for Sync.",
+      "cover": "projects/sync/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/sync/row-1.webp",
+          "alt": "Sync logo in white on blue and on near-black",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-2.webp",
+          "alt": "Blue and white Sync smart cards on a red background",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-3.webp",
+          "alt": "Guidelines: cover",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-4.webp",
+          "alt": "Guidelines: welcome, company purpose and brand personality",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-5.webp",
+          "alt": "Guidelines: primary logo and brandmark",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-6.webp",
+          "alt": "Guidelines: logo construction and clear space",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-7.webp",
+          "alt": "Guidelines: brand imagery and tone of voice",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-8.webp",
+          "alt": "Guidelines: Darker Grotesque typeface",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-9.webp",
+          "alt": "Guidelines: colour palette",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-10.webp",
+          "alt": "Guidelines: brand graphic, pattern and app screens",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-11.webp",
+          "alt": "Guidelines: stationery and the brand in digital",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-12.webp",
+          "alt": "Wood and black metal card designs, front and back",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-13.webp",
+          "alt": "Wooden Sync cards, front and back",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-14.webp",
+          "alt": "Blue and black Sync cards held in hand",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-15.webp",
+          "alt": "Digital card profile screen on a phone",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync/row-16.webp",
+          "alt": "Sync website on a laptop and a phone",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
