@@ -4391,7 +4391,7 @@
         "ink": "#FFFFFF",
         "accent": "#A0FFC8"
       },
-      "summary": "Nineteen social posts for Zent: a sign-up guide, a carousel about ads that don't sell, a webinar flyer, a giveaway result, and website launch posts for three shops on the app.",
+      "summary": "Twenty social posts for Zent: a sign-up guide, a carousel about ads that don't sell, a webinar flyer, a giveaway result, and website launch posts for three shops on the app.",
       "overview": "The set follows a shop owner from joining Zent to opening a store. A five-slide guide walks through creating an account, one screen at a time. A second carousel explains why paid ads bring messages instead of sales, and what to change. Single posts cover an app update, a live webinar on Google Meet and the winners of a giveaway. The last three announce new websites for shops selling on Zent.",
       "problem": "Signing up for a business app can sound like work. The posts had to make each step look small enough to do straight away.",
       "decision": {
@@ -4401,7 +4401,7 @@
       "did": [
         "Designed a five-slide sign-up guide.",
         "Designed a five-slide carousel on ads that don't bring sales.",
-        "Designed posts about slow replies and lost sales, with two versions of the closing slide.",
+        "Designed a carousel about slow replies and lost sales, with two versions of the closing slide.",
         "Designed an app update post, a webinar flyer and a giveaway winners post.",
         "Designed website launch posts for three shops on Zent."
       ],
@@ -4448,7 +4448,7 @@
         },
         {
           "image": "projects/zent-launch-posts/row-5.webp",
-          "alt": "There's no greater pain for a business owner than this, and two versions of Ready to stop ghosting your sales",
+          "alt": "There's no greater pain for a business owner than this, Zent lets you, and two versions of Ready to stop ghosting your sales",
           "size": "full"
         },
         {
@@ -4459,6 +4459,92 @@
         {
           "image": "projects/zent-launch-posts/row-7.webp",
           "alt": "Website launch posts for Radiant Ewa Enterprise, Linaraybeauties and NFB Beauty Stores",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "zent-order-carousels",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Orders and Complaints Carousels",
+      "kind": "Four Instagram carousels",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Instagram carousels",
+        "4:5 posts"
+      ],
+      "palette": {
+        "bg": "#FFD303",
+        "ink": "#061539",
+        "accent": "#4A61E8"
+      },
+      "summary": "Sixteen slides across four Instagram carousels for Zent: handling customer complaints, tracking orders, opening a first store, and getting a business organised.",
+      "overview": "The complaints carousel gives shop owners four ways to respond, with an example of a wrong answer and a right one. The orders carousel is a short how-to for the Orders section of the app, from finding it to marking an order complete. The other two are shorter: one invites people to open the store they have been thinking about, and one lists common problems next to what Zent does about them.",
+      "problem": "Orders and complaints are the parts of running a shop that people put off. The posts had to make both feel manageable.",
+      "decision": {
+        "title": "Show it, then say it",
+        "text": "The orders slides pull the part that matters out of the phone screen and make it bigger, so people can see where to tap. The complaints slides use a chat between a customer and a shop instead of a long explanation."
+      },
+      "did": [
+        "Designed a five-slide carousel on handling complaints.",
+        "Designed a five-slide guide to managing orders in the app.",
+        "Designed a three-slide carousel on opening a first store.",
+        "Designed a three-slide carousel on common business problems."
+      ],
+      "highlights": [
+        {
+          "title": "Wrong and right",
+          "text": "One complaint, two replies."
+        },
+        {
+          "title": "Find it fast",
+          "text": "The Orders button, enlarged."
+        },
+        {
+          "title": "Bright and simple",
+          "text": "Flat colour behind every message."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-order-carousels/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-order-carousels/row-1.webp",
+          "alt": "Complaints carousel: Complaints fuel your business growth, Nobody loves to get complaints, and how to handle complaints",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-order-carousels/row-2.webp",
+          "alt": "Complaints carousel: a wrong and a right response, and Turn every complaint into a business upgrade",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-order-carousels/row-3.webp",
+          "alt": "Orders carousel: From Order to Delivery, Where to start with the Orders button, and all orders in one list",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-order-carousels/row-4.webp",
+          "alt": "Orders carousel: The details matter, and Managing sales doesn't have to be difficult",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-order-carousels/row-5.webp",
+          "alt": "First store carousel: What if your dream store was only a few clicks away, three features, and Try ZENT",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-order-carousels/row-6.webp",
+          "alt": "Business structure carousel: You need a better business structure, challenges and solutions, and Download ZENT today",
           "size": "full"
         }
       ]
