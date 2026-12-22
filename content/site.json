@@ -4110,6 +4110,171 @@
       ]
     },
     {
+      "slug": "zent-campaign-posts",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Campaign and Event Posts",
+      "kind": "Social campaign, event flyers and a web banner",
+      "disciplines": [
+        "Social media design",
+        "Graphic design",
+        "Advertising design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "4:5 posts",
+        "Event flyers",
+        "Wide banner"
+      ],
+      "palette": {
+        "bg": "#3E68FF",
+        "ink": "#FFFFFF",
+        "accent": "#FFCF00"
+      },
+      "summary": "Twelve designs for Zent: a wide banner, photo ads for the app and Zent POS, flyers for Moonshot and a TikTok Live, a grant launch and an Independence Day post.",
+      "overview": "The photo ads place Zent in real settings: a shop counter, a café till, a foldable phone, a late night on the sofa. The event flyers announce Zent at Moonshot in Lagos and a live session on TikTok. Two posts launch the ₦5M inventory grant, one as a teaser and one with the rules. Two more get their joke across with phone notifications and a chat.",
+      "problem": "Launches, events and everyday ads all run in the same feed. Each needed its own look without losing the brand.",
+      "decision": {
+        "title": "Let the picture lead",
+        "text": "Most of these designs drop the usual card and give the space to one strong image, such as the National Theatre in shades of blue or a huge chrome ₦5M. The logo, colours and type keep them recognisable as Zent."
+      },
+      "did": [
+        "Designed a wide banner for the Built for Africa message.",
+        "Designed four photo ads for the app and Zent POS.",
+        "Designed flyers for Moonshot and a TikTok Live session.",
+        "Designed a teaser and a rules post for the inventory grant.",
+        "Designed two chat-style posts and an Independence Day post."
+      ],
+      "highlights": [
+        {
+          "title": "Lagos in blue",
+          "text": "The National Theatre as the backdrop."
+        },
+        {
+          "title": "₦5M in chrome",
+          "text": "A big number wrapped in ribbon."
+        },
+        {
+          "title": "Told in messages",
+          "text": "Jokes set as chats and alerts."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-campaign-posts/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-campaign-posts/row-1.webp",
+          "alt": "Wide banner: Commerce. Payment. Finance. Built for Africa",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-campaign-posts/row-2.webp",
+          "alt": "Photo ads: Soft life with smart business management decisions, From online orders to offline sales, and Your customers see the store",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-campaign-posts/row-3.webp",
+          "alt": "Event flyers: Zent is coming to Moonshot, and a TikTok Live session on whether your business would survive without social media",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-campaign-posts/row-4.webp",
+          "alt": "Inventory grant posts: Something big is coming, and Why this grant and how to qualify",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-campaign-posts/row-5.webp",
+          "alt": "Your customers don't see the sleepless nights, a stack of phone notifications, and a chat about Zent point of sale",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-campaign-posts/row-6.webp",
+          "alt": "Happy Independence Day Nigeria post beside the Moonshot flyer",
+          "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "zent-handwritten-carousel",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Handwritten Carousel",
+      "kind": "Nine-slide Instagram carousel",
+      "disciplines": [
+        "Social media design",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Nine slides",
+        "Hand lettering"
+      ],
+      "palette": {
+        "bg": "#E2334B",
+        "ink": "#FFFFFF",
+        "accent": "#5C0632"
+      },
+      "summary": "A nine-slide Instagram carousel for Zent, written by hand, that pretends the social media manager is on leave and someone else got hold of the account.",
+      "overview": "The first slide says the social media manager is on leave. The next says she told everyone not to post before she gets back. Then: Oops, too late. From there the message turns to the reader, telling business owners to unwind too because running a business is not beans, and it ends on Zent and the link in bio.",
+      "problem": "A feed full of polished posts is easy to scroll past. This one had to look like something that should never have been posted.",
+      "decision": {
+        "title": "Take the design away",
+        "text": "There is no logo, picture or typeface, only uneven white handwriting on the brand's red. The rough look is the joke, and it only works because the rest of the feed is so tidy."
+      },
+      "did": [
+        "Designed a nine-slide carousel.",
+        "Lettered every slide by hand.",
+        "Paced the joke over one short line per slide.",
+        "Kept the brand's red paper texture behind the writing."
+      ],
+      "highlights": [
+        {
+          "title": "No logo, on purpose",
+          "text": "The red does the branding."
+        },
+        {
+          "title": "One line at a time",
+          "text": "Each swipe moves the joke along."
+        },
+        {
+          "title": "Not beans",
+          "text": "Local humour, plain words."
+        }
+      ],
+      "featured": false,
+      "status": "Delivered",
+      "links": [],
+      "shape": "bars",
+      "note": "Made for Zent.",
+      "cover": "projects/zent-handwritten-carousel/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/zent-handwritten-carousel/row-1.webp",
+          "alt": "Slides 1 to 3: Our social media manager is on leave, She told us not to post anything before she gets back, and Oops too late",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-handwritten-carousel/row-2.webp",
+          "alt": "Slides 4 to 6: So we wanted to tell you, that you should also unwind too, and You deserve it, running a business is not beans",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-handwritten-carousel/row-3.webp",
+          "alt": "Slides 7 to 9: Also, Why won't you burn out when you don't use Zent, and Link in bio",
+          "size": "full"
+        },
+        {
+          "image": "projects/zent-handwritten-carousel/row-4.webp",
+          "alt": "All nine handwritten slides in order",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "zent-outdoor-ads",
       "category": "Branding & graphics",
       "family": "Zent",
