@@ -2143,6 +2143,85 @@
           "alt": "Sync website on a laptop and a phone",
           "size": "full"
         }
+      ],
+      "family": "Sync"
+    },
+    {
+      "slug": "sync-social-campaign",
+      "category": "Branding & graphics",
+      "family": "Sync",
+      "title": "Sync Social Media Campaign",
+      "kind": "Launch, campus and seasonal posts for a smart card brand",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Advertising design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram posts",
+        "Carousel",
+        "4:5"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#1138EB",
+        "ink": "#FFFFFF",
+        "accent": "#FFC300"
+      },
+      "shape": "bars",
+      "summary": "Social posts for Sync, an NFC smart card brand: a We are Live Now launch post, a five-slide carousel aimed at campuses, headline posts on paper identity, and February and Eid al-Fitr greetings.",
+      "overview": "These posts take the Sync identity to social media. A launch post shows the website on laptop and phone. Three headline posts sell the idea of a tap instead of paper: The Death of Paper Identity in a Digital World, No gift? No problem. Share the tap, and Who Can Use a SYNC Card? A five-slide carousel makes the case to schools, from entering hostels and libraries to checking into classes. February and Eid al-Fitr posts use the same layout.",
+      "problem": "Most people have never used a smart card, so each post had to land one simple idea and still end on the same action: download the app.",
+      "decision": {
+        "title": "One frame, one button",
+        "text": "Every campaign post after the launch sits on the same frame: blue for the message, a light blue line, and a yellow band with the app store buttons. The message changes and the call to action stays put, so the feed reads as one campaign."
+      },
+      "did": [
+        "Designed the We are Live Now launch post.",
+        "Built a post template with a fixed download band.",
+        "Designed a five-slide carousel for campuses.",
+        "Designed three headline posts with the cards and app in hand.",
+        "Designed the Welcome to February and Eid al-Fitr posts."
+      ],
+      "highlights": [
+        {
+          "title": "Fixed download band",
+          "text": "The app buttons never move."
+        },
+        {
+          "title": "Campus carousel",
+          "text": "Five slides from question to answer."
+        },
+        {
+          "title": "Type first",
+          "text": "Large headlines on flat blue."
+        }
+      ],
+      "note": "Made for Sync.",
+      "cover": "projects/sync-social-campaign/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/sync-social-campaign/row-1.webp",
+          "alt": "We are Live Now, Welcome to February and Eid al-Fitr posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync-social-campaign/row-2.webp",
+          "alt": "The Death of Paper Identity, No gift? No problem, and Who Can Use a SYNC Card posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync-social-campaign/row-3.webp",
+          "alt": "Campus carousel, slides 1 to 3",
+          "size": "full"
+        },
+        {
+          "image": "projects/sync-social-campaign/row-4.webp",
+          "alt": "Campus carousel, slides 4 and 5",
+          "size": "full"
+        }
       ]
     },
     {
