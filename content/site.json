@@ -2312,85 +2312,6 @@
       ]
     },
     {
-      "slug": "commerce-illustrations",
-      "category": "Branding & graphics",
-      "title": "Naira Commerce Illustrations",
-      "kind": "Illustration set for shopping and money",
-      "disciplines": [
-        "Illustration",
-        "Graphic design"
-      ],
-      "role": "Illustrator",
-      "stack": [
-        "Four illustrations",
-        "Pattern"
-      ],
-      "palette": {
-        "bg": "#E8297E",
-        "ink": "#000000",
-        "accent": "#F9C82B"
-      },
-      "summary": "Four illustrations about shopping and money: a shopping bag, a wallet, a naira coin and a pair of coins.",
-      "overview": "Each object is drawn as a thick, solid block seen at an angle, with flat colour, a black outline and heavy black bands on the side. The coins carry the naira sign. Here they are shown one at a time on bright backgrounds, together in one scene, and as a repeating pattern.",
-      "problem": "Products made for Nigeria need money icons that show the naira, not the dollar.",
-      "decision": {
-        "title": "Everyday things, drawn like blocks",
-        "text": "All four share the same thick sides, black outline and dark bands, so they look like one family even though each has its own colour."
-      },
-      "did": [
-        "Drew four objects in one shared style.",
-        "Used the naira sign on the coins.",
-        "Set them on bright backgrounds and in a repeating pattern."
-      ],
-      "highlights": [
-        {
-          "title": "Naira first",
-          "text": "Money that looks local."
-        },
-        {
-          "title": "One style",
-          "text": "Thick sides, black outline, dark bands."
-        },
-        {
-          "title": "Flat colour",
-          "text": "Pink, yellow, green and gold."
-        }
-      ],
-      "note": "An illustration set.",
-      "cover": "projects/commerce-illustrations/cover-wide.webp",
-      "gallery": [
-        {
-          "image": "projects/commerce-illustrations/row-1.webp",
-          "alt": "Yellow wallet with pink naira coins on green",
-          "size": "full"
-        },
-        {
-          "image": "projects/commerce-illustrations/row-2.webp",
-          "alt": "Pink naira coin on yellow",
-          "size": "full"
-        },
-        {
-          "image": "projects/commerce-illustrations/row-3.webp",
-          "alt": "Two green naira coins on pink",
-          "size": "full"
-        },
-        {
-          "image": "projects/commerce-illustrations/row-4.webp",
-          "alt": "Gold shopping bag on blue",
-          "size": "full"
-        },
-        {
-          "image": "projects/commerce-illustrations/row-5.webp",
-          "alt": "Repeating pattern of all four illustrations",
-          "size": "full"
-        }
-      ],
-      "featured": false,
-      "links": [],
-      "shape": "bars",
-      "status": "Delivered"
-    },
-    {
       "slug": "sync-social-campaign",
       "category": "Branding & graphics",
       "family": "Sync",
@@ -4449,6 +4370,86 @@
           "size": "full"
         }
       ]
+    },
+    {
+      "slug": "commerce-illustrations",
+      "category": "Branding & graphics",
+      "family": "Zent",
+      "title": "Zent Commerce Illustrations",
+      "kind": "Illustration set for an online shop app",
+      "disciplines": [
+        "Illustration",
+        "Graphic design"
+      ],
+      "role": "Illustrator",
+      "stack": [
+        "Four illustrations",
+        "Pattern"
+      ],
+      "palette": {
+        "bg": "#E8297E",
+        "ink": "#000000",
+        "accent": "#F9C82B"
+      },
+      "summary": "Four illustrations for Zent about shopping and money: a shopping bag, a wallet, a naira coin and a pair of coins.",
+      "overview": "Each object is drawn as a thick, solid block seen at an angle, with flat colour, a black outline and heavy black bands on the side. The coins carry the naira sign. Here they are shown one at a time on bright backgrounds, together in one scene, and as a repeating pattern.",
+      "problem": "Zent is an online shop app for Nigerian sellers, so its money icons need to show the naira, not the dollar.",
+      "decision": {
+        "title": "Everyday things, drawn like blocks",
+        "text": "All four share the same thick sides, black outline and dark bands, so they look like one family even though each has its own colour."
+      },
+      "did": [
+        "Drew four objects in one shared style.",
+        "Used the naira sign on the coins.",
+        "Set them on bright backgrounds and in a repeating pattern."
+      ],
+      "highlights": [
+        {
+          "title": "Naira first",
+          "text": "Money that looks local."
+        },
+        {
+          "title": "One style",
+          "text": "Thick sides, black outline, dark bands."
+        },
+        {
+          "title": "Flat colour",
+          "text": "Pink, yellow, green and gold."
+        }
+      ],
+      "note": "Made for Zent.",
+      "cover": "projects/commerce-illustrations/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/commerce-illustrations/row-1.webp",
+          "alt": "Yellow wallet with pink naira coins on green",
+          "size": "full"
+        },
+        {
+          "image": "projects/commerce-illustrations/row-2.webp",
+          "alt": "Pink naira coin on yellow",
+          "size": "full"
+        },
+        {
+          "image": "projects/commerce-illustrations/row-3.webp",
+          "alt": "Two green naira coins on pink",
+          "size": "full"
+        },
+        {
+          "image": "projects/commerce-illustrations/row-4.webp",
+          "alt": "Gold shopping bag on blue",
+          "size": "full"
+        },
+        {
+          "image": "projects/commerce-illustrations/row-5.webp",
+          "alt": "Repeating pattern of all four illustrations",
+          "size": "full"
+        }
+      ],
+      "featured": false,
+      "links": [],
+      "shape": "bars",
+      "status": "Delivered"
     },
     {
       "slug": "montra-app",
