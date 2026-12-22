@@ -1151,6 +1151,75 @@
       ]
     },
     {
+      "slug": "peace-odili-birthday",
+      "category": "Motion & video editing",
+      "title": "Peace Odili Birthday Animations",
+      "kind": "Animated birthday posts for two organisations",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram posts",
+        "1:1 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#E8501E",
+        "ink": "#FFFFFF",
+        "accent": "#F2B21B"
+      },
+      "shape": "bars",
+      "summary": "Two 10-second square birthday animations for Peace Odili of EU Partnerships, one in Emerging Communities Africa's orange and one in Akure Tech Hub's style, each built on her photo.",
+      "overview": "For Peace Odili's birthday on 13 August, I made two animated posts, one for each organisation's page. The Emerging Communities Africa version opens on Happy Birthday over an orange grid, then her photo, her name, the date and her role build in around it. The Akure Tech Hub version starts on her photo, then the same Happy Birthday lockup, her name and role animate over it under a white grid.",
+      "problem": "Two organisations wanted to celebrate the same person on the same day, so each post had to feel like its own brand without redoing the idea from scratch.",
+      "decision": {
+        "title": "One lockup, two brands",
+        "text": "The Happy Birthday lockup, the name tag and the timing stay the same. Each version gets its own colour, background and logo, so one idea serves both pages."
+      },
+      "did": [
+        "Designed the Happy Birthday type lockup with sparkle accents.",
+        "Animated the photo, name tag, date and role reveals.",
+        "Made an orange version for Emerging Communities Africa.",
+        "Made a photo-led version for Akure Tech Hub.",
+        "Edited both to 10 seconds with sound for 1:1."
+      ],
+      "highlights": [
+        {
+          "title": "Ten seconds",
+          "text": "Title, photo, name, done."
+        },
+        {
+          "title": "Two brands",
+          "text": "Same idea, two looks."
+        },
+        {
+          "title": "Square format",
+          "text": "Built for the feed."
+        }
+      ],
+      "note": "Made for Emerging Communities Africa and Akure Tech Hub.",
+      "cover": "projects/peace-odili-birthday/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/peace-odili-birthday/emerging-communities.mp4",
+          "poster": "projects/peace-odili-birthday/emerging-communities-poster.jpg",
+          "title": "Emerging Communities Africa",
+          "square": true
+        },
+        {
+          "src": "projects/peace-odili-birthday/akure-tech-hub.mp4",
+          "poster": "projects/peace-odili-birthday/akure-tech-hub-poster.jpg",
+          "title": "Akure Tech Hub",
+          "square": true
+        }
+      ]
+    },
+    {
       "slug": "innovborders-rock-paper-scissors",
       "category": "Branding & graphics",
       "family": "InnovBorders",
