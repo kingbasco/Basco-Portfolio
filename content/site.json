@@ -7866,6 +7866,76 @@
       ]
     },
     {
+      "slug": "vephla-university-youtube",
+      "category": "Motion & video editing",
+      "family": "Vephla",
+      "title": "Vephla University YouTube Animations",
+      "kind": "Logo intro and subscribe animation",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Delivered",
+      "stack": [
+        "YouTube",
+        "16:9 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#DE1515",
+        "ink": "#FFFFFF",
+        "accent": "#FFD93B"
+      },
+      "shape": "bars",
+      "summary": "Two short animations for Vephla University's YouTube channel: an 8-second logo intro and a 5-second animation asking viewers to subscribe.",
+      "overview": "The logo intro builds the Vephla Uni.com logo from pale outlines and shadows until the full colour comes in, then types the line Empowering Futures, Transforming Careers underneath. The subscribe animation spins a red channel badge into view, then a bell, a thumbs up and a play button sweep across the screen and leave the channel address behind.",
+      "problem": "Every video on a channel needs the same opening and the same reminder to subscribe, so both had to be short enough to watch again and again.",
+      "decision": {
+        "title": "Clean background, one idea each",
+        "text": "Both animations sit on white with nothing else on screen. The intro only shows the logo and its line, and the subscribe animation only asks for one thing."
+      },
+      "did": [
+        "Animated the Vephla Uni logo build.",
+        "Added the typed line under the logo.",
+        "Animated the subscribe badge with a spinning ring.",
+        "Animated the bell, like and play icons as a transition.",
+        "Edited both with sound for 16:9."
+      ],
+      "highlights": [
+        {
+          "title": "Logo intro",
+          "text": "Outline to full colour in 8 seconds."
+        },
+        {
+          "title": "Subscribe animation",
+          "text": "One request in 5 seconds."
+        },
+        {
+          "title": "Made to reuse",
+          "text": "Works in any channel video."
+        }
+      ],
+      "note": "Made for Vephla University.",
+      "cover": "projects/vephla-university-youtube/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/vephla-university-youtube/logo-intro.mp4",
+          "poster": "projects/vephla-university-youtube/logo-intro-poster.jpg",
+          "title": "Logo intro",
+          "wide": true
+        },
+        {
+          "src": "projects/vephla-university-youtube/subscribe.mp4",
+          "poster": "projects/vephla-university-youtube/subscribe-poster.jpg",
+          "title": "Subscribe animation",
+          "wide": true
+        }
+      ]
+    },
+    {
       "category": "Web development",
       "featured": false,
       "links": [
