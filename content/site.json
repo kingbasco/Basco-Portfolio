@@ -2225,6 +2225,93 @@
       ]
     },
     {
+      "slug": "tvmovieseries",
+      "category": "Branding & graphics",
+      "title": "TVMovieSeries Social Media Design",
+      "kind": "Social posts for a film and TV website",
+      "featured": false,
+      "disciplines": [
+        "Social media design",
+        "Advertising design"
+      ],
+      "role": "Graphic designer",
+      "status": "Delivered",
+      "stack": [
+        "Instagram posts",
+        "Feed banner",
+        "1:1"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#1F1D1B",
+        "ink": "#FFFFFF",
+        "accent": "#FFC400"
+      },
+      "shape": "bars",
+      "summary": "Social media posts for TVMovieSeries, a film and TV website: a three-post feed banner, film and series recommendations, New Movies round-ups and a service notice, all built on torn paper in black, yellow and purple.",
+      "overview": "TVMovieSeries posts about films and series people could watch next. The set covers single recommendations with a rating and a short synopsis, round-ups that list five or six new films at once, a Movie of the Day post and a notice about website maintenance. Three outline posts sit side by side in the feed and join into one wide banner carrying the site name and its clapperboard camera icon.",
+      "problem": "Every film poster arrives with its own colours and lettering, so the posts needed a frame strong enough to look like one page whichever film was inside it.",
+      "decision": {
+        "title": "Torn paper as the frame",
+        "text": "Each post is built from torn sheets of black, yellow or purple paper. The film poster sits inside a thin white outline with its title in yellow, so the artwork can change from post to post while the page still looks like the same brand."
+      },
+      "did": [
+        "Designed a three-post banner that joins up in the feed.",
+        "Built a recommendation layout with poster, title, rating and synopsis.",
+        "Designed recommendation posts for eight films and series.",
+        "Designed two New Movies round-ups.",
+        "Designed the Movie of the Day and maintenance notice posts."
+      ],
+      "highlights": [
+        {
+          "title": "Joined feed banner",
+          "text": "Three posts read as one image."
+        },
+        {
+          "title": "Repeatable layout",
+          "text": "One frame for any film or series."
+        },
+        {
+          "title": "Ratings at a glance",
+          "text": "A score and stars beside the title."
+        }
+      ],
+      "note": "Made for TVMovieSeries. Film and series posters belong to their studios.",
+      "cover": "projects/tvmovieseries/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/tvmovieseries/row-1.webp",
+          "alt": "TVMovieSeries.com outline banner made from three joined posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/tvmovieseries/row-2.webp",
+          "alt": "Recommendation posts for Wrath of Man, Without Remorse and Outside the Wire",
+          "size": "full"
+        },
+        {
+          "image": "projects/tvmovieseries/row-3.webp",
+          "alt": "Recommendation posts for Nobody, Loki and Infinite",
+          "size": "full"
+        },
+        {
+          "image": "projects/tvmovieseries/row-4.webp",
+          "alt": "Recommendation posts for Black Box and Sir Alex Ferguson: Never Give In",
+          "size": "full"
+        },
+        {
+          "image": "projects/tvmovieseries/row-5.webp",
+          "alt": "Two New Movies round-up posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/tvmovieseries/row-6.webp",
+          "alt": "Movie of the Day and website maintenance notice posts",
+          "size": "full"
+        }
+      ]
+    },
+    {
       "slug": "fraven-technologies",
       "category": "Branding & graphics",
       "title": "Fraven Technologies Brand Guidelines",
