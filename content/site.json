@@ -7605,8 +7605,8 @@
         "accent": "#FFCC00"
       },
       "shape": "bars",
-      "summary": "Nineteen social posts for Vephla University: bootcamp ads for three courses, a Creator of the week series, Did you know facts, new-month greetings, weekly encouragement and holiday posts.",
-      "overview": "Vephla University teaches tech skills online, and its pages had to sell courses without only posting adverts. The bootcamp ads for Data Analysis, Front-end Engineering and UI/UX share one layout, with the course name large and the price in a red band. Around them sit lighter posts: profiles of Nigerian creators, tech facts, an emoji question, Monday and weekend messages, new months, Workers' Day and Eid.",
+      "summary": "Twenty-three social posts for Vephla University: bootcamp ads for three courses, a Creator of the week series, Did you know facts, new-month greetings, weekly encouragement, holiday posts and two merch adverts.",
+      "overview": "Vephla University teaches tech skills online, and its pages had to sell courses without only posting adverts. The bootcamp ads for Data Analysis, Front-end Engineering and UI/UX share one layout, with the course name large and the price in a red band. Around them sit lighter posts: profiles of Nigerian creators, tech facts, an emoji question, Monday and weekend messages, new months, Workers' Day and Eid, and two adverts for a branded starter pack.",
       "problem": "A feed made only of course adverts is easy to ignore, but a feed with too many different ideas stops looking like one school.",
       "decision": {
         "title": "Red, white and yellow every time",
@@ -7617,7 +7617,8 @@
         "Designed a Creator of the week series in red and white versions.",
         "Designed Did you know and audience question posts.",
         "Designed new-month, Workers' Day and Eid posts.",
-        "Designed Monday and weekend messages."
+        "Designed Monday and weekend messages.",
+        "Designed two starter pack adverts for Vephla merch."
       ],
       "highlights": [
         {
@@ -7669,6 +7670,16 @@
         {
           "image": "projects/vephla-university-social/row-7.webp",
           "alt": "Emoji question post and two Eid posts",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university-social/row-8.webp",
+          "alt": "Monday posts: You are braver than you believe, and You snooze, you lose",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university-social/row-9.webp",
+          "alt": "Two Vephla Techie Outfit starter pack posts with branded merch",
           "size": "full"
         }
       ]
