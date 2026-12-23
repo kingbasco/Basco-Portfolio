@@ -6,7 +6,6 @@
 import data from "../content/site.json";
 import type { SiteContent } from "./types";
 
-export const REPO = "kingbasco/Basco-Portfolio";
 export const DRAFT_KEY = "admin-draft";
 
 /** True when the page is opened from the admin's preview button. */
@@ -27,12 +26,12 @@ function load(): SiteContent {
 export const content: SiteContent = load();
 
 /** Resolve a stored path (e.g. "uploads/x.webp", "portrait.jpg") or full URL to something the browser can load.
-    In preview, freshly uploaded files are read straight from GitHub because the site has not rebuilt yet. */
+    In preview, freshly uploaded files are read through /api/media because the site has not rebuilt yet. */
 export function asset(p: string) {
   if (!p) return "";
   if (/^(https?:|data:|blob:|mailto:)/.test(p)) return p;
   const clean = p.replace(/^\/+/, "");
-  if (isPreview && clean.startsWith("uploads/")) return `https://raw.githubusercontent.com/${REPO}/main/public/${clean}`;
+  if (isPreview && clean.startsWith("uploads/")) return `/api/media?path=${encodeURIComponent(clean)}`;
   return `${import.meta.env.BASE_URL}${clean}`;
 }
 

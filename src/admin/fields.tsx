@@ -16,7 +16,6 @@ import {
 import { AnimatePresence, motion, Reorder, useDragControls } from "motion/react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { toolCatalog, toolNames } from "../catalog";
-import { REPO } from "../content";
 import type { SiteContent, ToolItem } from "../types";
 import { api, prepareFile } from "./api";
 import type { Field, Opt } from "./schema";
@@ -42,7 +41,7 @@ export function previewSrc(p?: string) {
   if (!p) return "";
   if (/^(https?:|data:|blob:)/.test(p)) return p;
   const clean = p.replace(/^\/+/, "");
-  if (clean.startsWith("uploads/")) return `https://raw.githubusercontent.com/${REPO}/main/public/${clean}`;
+  if (clean.startsWith("uploads/")) return `/api/media?path=${encodeURIComponent(clean)}`;
   return `/${clean}`;
 }
 
