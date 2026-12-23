@@ -282,7 +282,8 @@ function Editor({ onSignOut, setup }: { onSignOut: () => void; setup: Setup | nu
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  const section = sections.find((s) => s.id === active)!;
+  // the Connections page ("__setup") has no section of its own, so fall back to the first one
+  const section = sections.find((s) => s.id === active) ?? sections[0];
 
   const publish = async () => {
     if (!draft || !dirty) return;
