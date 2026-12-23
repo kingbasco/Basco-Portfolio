@@ -1,4 +1,4 @@
-/* Sections rebuilt from the Noirspace Framer template, filled with Basco's own content. */
+/* The home page sections. */
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -1419,7 +1419,7 @@ export function Faq() {
   );
 }
 
-/* ---------- footer (Noirspace layout) ---------- */
+/* ---------- footer ---------- */
 
 function FooterLink({ to, label, external = false }: { to: string; label: string; external?: boolean }) {
   // Template hover: the whole row fills with the accent, text turns dark, the arrow turns 45° to point right.

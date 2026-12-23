@@ -1,4 +1,4 @@
-/* Interaction pieces rebuilt from the Noirspace template:
+/* Interaction pieces:
    - WaveLines: vertical hairlines that drift with noise and bend away from the cursor
    - Roll: letters that roll down one by one on hover, swapping to the accent colour
    - ArrowSwap: the arrow that exits top-right while a new one enters bottom-left */

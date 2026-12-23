@@ -1,4 +1,4 @@
-/* Page-level routes, laid out like the Noirspace template:
+/* Page-level routes:
    Home, Works, a page per project, About, Blog, a page per post, Contact. */
 import { ArrowUpRightIcon, CheckIcon, LinkSimpleIcon, AsteriskIcon, ArrowsOutIcon } from "@phosphor-icons/react";
 import { Lightbox, type LightboxItem } from "./components/Lightbox";

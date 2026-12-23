@@ -3789,7 +3789,8 @@
       "category": "Web development",
       "also": [
         "Product design"
-      ]
+      ],
+      "prototype": "https://www.figma.com/proto/vRmOG6ValNn5fTfuoiszof/Postpilot?node-id=10-11875&starting-point-node-id=10%3A11875"
     },
     {
       "slug": "basco-portfolio",
@@ -3852,7 +3853,6 @@
           "text": "Edit, preview, then publish."
         }
       ],
-      "note": "The visual style began as a remix of the free Noirspace template for Framer. I rebuilt it in code and changed it from there.",
       "cover": "projects/basco-portfolio/cover-wide.webp",
       "gallery": [
         {
@@ -3901,7 +3901,8 @@
       "category": "Web development",
       "also": [
         "Product design"
-      ]
+      ],
+      "prototype": "https://www.figma.com/proto/8HbOKDgkF9WEn5rCxJ9Im1/Cyril-Adesegha-Portfolio?node-id=23-7410&starting-point-node-id=23%3A7410"
     },
     {
       "slug": "qnduit",
