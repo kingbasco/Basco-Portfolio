@@ -25,6 +25,8 @@ export interface Project {
   slug: string;
   /** used by the filter on the Work page */
   category: "Product design" | "Web development" | "Branding & graphics" | "Motion & video editing";
+  /** other groups on the Works page this work also shows under */
+  also?: Project["category"][];
   title: string;
   kind: string;
   featured: boolean;

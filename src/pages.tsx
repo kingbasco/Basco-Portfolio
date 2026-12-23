@@ -218,16 +218,18 @@ function TrackHead({ title, text, count }: { title: string; text?: string; count
 }
 
 const noFirst: string[] = [];
+/** a work shows under its own group, and under any others it also belongs to */
+const inGroup = (p: Project, c: Project["category"]) => p.category === c || !!p.also?.includes(c);
 
 export function WorkPage() {
-  const tracks = (content.pages.work.tracks?.length ? content.pages.work.tracks : fallbackTracks).filter((t) => projects.some((p) => p.category === t.category));
+  const tracks = (content.pages.work.tracks?.length ? content.pages.work.tracks : fallbackTracks).filter((t) => projects.some((p) => inGroup(p, t.category)));
   const [params, setParams] = useSearchParams();
   const scroll = useScrollApi();
   const group = params.get("group") ?? "";
   const active = tracks.find((t) => trackSlug[t.category] === group);
   const page = Math.max(0, (Number(params.get("page")) || 1) - 1);
-  const list = useMemo(() => (active ? projects.filter((p) => p.category === active.category) : projects), [active?.category]); // eslint-disable-line react-hooks/exhaustive-deps
-  const label = (t: (typeof tracks)[number]) => `${t.title} (${projects.filter((p) => p.category === t.category).length})`;
+  const list = useMemo(() => (active ? projects.filter((p) => inGroup(p, active.category)) : projects), [active?.category]); // eslint-disable-line react-hooks/exhaustive-deps
+  const label = (t: (typeof tracks)[number]) => `${t.title} (${projects.filter((p) => inGroup(p, t.category)).length})`;
   const options = [`All (${projects.length})`, ...tracks.map(label)];
   const value = active ? label(active) : options[0];
   const pick = (o: string) => {

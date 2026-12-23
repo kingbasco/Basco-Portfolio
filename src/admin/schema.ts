@@ -455,6 +455,7 @@ export const sections: Section[] = [
           { type: "text", key: "slug", label: "Web address", help: "Lowercase and dashes, e.g. daily-steeze." },
           { type: "text", key: "kind", label: "Type of project" },
           { type: "select", key: "category", label: "Work group", options: ["Product design", "Web development", "Branding & graphics", "Motion & video editing"], help: "Which group this work shows under on the Works page." },
+          { type: "list", key: "also", label: "Also show in", options: ["Product design", "Web development", "Branding & graphics", "Motion & video editing"], help: "Other groups this work belongs to. It still appears once under All." },
           { type: "text", key: "status", label: "Status" },
           { type: "text", key: "role", label: "Your role" },
         ] },

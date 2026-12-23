@@ -547,10 +547,12 @@
         "vephla-group",
         "montra-app",
         "sync",
+        "postpilot",
         "grasy",
         "zent-order-milestones",
         "seedworld-spaces",
         "daily-steeze",
+        "basco-portfolio",
         "idealya",
         "zent-outdoor-ads",
         "nourish-med-pro-motion",
@@ -3656,6 +3658,250 @@
         }
       ],
       "cover": "projects/daily-steeze/home-wide.webp"
+    },
+    {
+      "slug": "postpilot",
+      "title": "Postpilot",
+      "kind": "Social media planning app",
+      "disciplines": [
+        "Product design",
+        "UI/UX",
+        "Front-end development",
+        "AI-assisted build"
+      ],
+      "role": "Product design and implementation",
+      "status": "Live, invite only",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "Cloudflare R2",
+        "Vercel",
+        "Figma"
+      ],
+      "links": [
+        {
+          "label": "Visit Postpilot",
+          "url": "https://postpilot.cyriladesegha.com"
+        }
+      ],
+      "palette": {
+        "bg": "#FFD60E",
+        "ink": "#0E0D0C",
+        "accent": "#0E0D0C"
+      },
+      "summary": "One place to take a video or a design post from the first idea to the numbers it brings back.",
+      "overview": "Postpilot is a web app for people who plan and make their own content. Ideas, research, scripts, filming, editing, captions, covers and the calendar sit in one place, next to the results for YouTube, TikTok, Instagram and X. It has a public landing page, and people join by invite, each with their own private space.",
+      "problem": "Making one video meant a sheet for ideas, a document for scripts, another app for the teleprompter and one more for the numbers. Every step lived somewhere else, so it was hard to see what to do next.",
+      "decision": {
+        "title": "The script holds only what you say",
+        "text": "Filming notes and edit instructions have their own screens. The script keeps the spoken words and nothing else, so it can go straight to the teleprompter and be read as it is."
+      },
+      "did": [
+        "Designed the app in light and dark, for desktop, tablet and phone.",
+        "Designed the path from idea to research, script, filming, editing and posting.",
+        "Built a teleprompter that can scroll by itself or follow your voice.",
+        "Built an overview that puts today's work above the results.",
+        "Designed and built the landing page, with one video told as a story.",
+        "Made a component library in Figma with 59 components, and every screen beside it."
+      ],
+      "highlights": [
+        {
+          "title": "Today first",
+          "text": "What to film, edit and post, and what is late."
+        },
+        {
+          "title": "Voice-following teleprompter",
+          "text": "The words move as you speak."
+        },
+        {
+          "title": "Measured against your usual",
+          "text": "Each post is compared with your own normal."
+        },
+        {
+          "title": "Ask Claude",
+          "text": "Open it from any screen, with your work already written in."
+        }
+      ],
+      "note": "The screens use sample data. The look builds on MontraParse, another product of mine.",
+      "cover": "projects/postpilot/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/postpilot/landing-full.jpg",
+          "alt": "The full landing page, from the headline to the invite form",
+          "size": "page"
+        },
+        {
+          "image": "projects/postpilot/overview-wide.webp",
+          "alt": "Overview: what to film, edit and post today, and what is late",
+          "size": "full"
+        },
+        {
+          "image": "projects/postpilot/develop-full.jpg",
+          "alt": "Develop: the brief, hook, script, caption and shot list for one video",
+          "size": "page"
+        },
+        {
+          "image": "projects/postpilot/read-wide.webp",
+          "alt": "The teleprompter in reading mode, with speed, size and voice-following controls",
+          "size": "full"
+        },
+        {
+          "image": "projects/postpilot/phones-wide.webp",
+          "alt": "Four phone screens: landing page, overview, ideas and teleprompter",
+          "size": "full"
+        },
+        {
+          "image": "projects/postpilot/calendar-wide.webp",
+          "alt": "Calendar with filming and posting days",
+          "size": "full"
+        },
+        {
+          "image": "projects/postpilot/posts-wide.webp",
+          "alt": "Posts, each compared with the usual result",
+          "size": "full"
+        },
+        {
+          "image": "projects/postpilot/design-wide.webp",
+          "alt": "Design: the cover for each video and the slides for each carousel",
+          "size": "full"
+        },
+        {
+          "image": "projects/postpilot/claude-wide.webp",
+          "alt": "The Ask Claude panel, open over the overview",
+          "size": "full"
+        },
+        {
+          "image": "projects/postpilot/dark-wide.webp",
+          "alt": "The overview in dark mode",
+          "size": "full"
+        },
+        {
+          "image": "projects/postpilot/colour-wide.webp",
+          "alt": "The design system in Figma: colours for light and dark",
+          "size": "full"
+        }
+      ],
+      "featured": false,
+      "shape": "bars",
+      "category": "Web development",
+      "also": [
+        "Product design"
+      ]
+    },
+    {
+      "slug": "basco-portfolio",
+      "title": "Basco Creative Portfolio",
+      "kind": "Portfolio website and admin",
+      "disciplines": [
+        "UI/UX",
+        "Front-end development",
+        "Design system",
+        "AI-assisted build"
+      ],
+      "role": "UI design, build and content",
+      "status": "Live",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Motion",
+        "Vercel",
+        "Figma"
+      ],
+      "links": [
+        {
+          "label": "Visit cyriladesegha.com",
+          "url": "https://www.cyriladesegha.com"
+        }
+      ],
+      "palette": {
+        "bg": "#3A188C",
+        "ink": "#FFFFFF",
+        "accent": "#B99CFF"
+      },
+      "summary": "The site you are on: a portfolio with a ruler you can drag through the work, light and dark modes, and its own admin.",
+      "overview": "This is my own portfolio, designed and built as one product. It has a home page, a Works page, case studies, a blog and a contact form, plus a private admin where I edit all of it. The same screens are set up in Figma, with a design system, components, and desktop, tablet and phone layouts.",
+      "problem": "My work covers products, websites, branding and video. In one long list, the strongest pieces got lost, and ten designs for the same client sat side by side.",
+      "decision": {
+        "title": "Scroll the work like a ruler",
+        "text": "The Works page is a strip that moves sideways, six works at a time. A ruler under it has one line for each work, so you can drag it to move through everything. The strongest work comes first, and works for the same client are spread apart."
+      },
+      "did": [
+        "Set up the colours, type and spacing, with a light and a dark mode.",
+        "Designed and built the pages for desktop, tablet and phone.",
+        "Built the Works strip, which moves with the arrows, a swipe, a trackpad or the ruler.",
+        "Built a hero with switches visitors can play with.",
+        "Built an admin with a live preview, so the content can change without touching code.",
+        "Put the design system, components, pages and admin into one Figma file."
+      ],
+      "highlights": [
+        {
+          "title": "Draggable ruler",
+          "text": "One line for each work, and the strip follows your hand."
+        },
+        {
+          "title": "Two modes, one design",
+          "text": "Light and dark share the same screens and colour names."
+        },
+        {
+          "title": "Own admin",
+          "text": "Edit, preview, then publish."
+        }
+      ],
+      "note": "The visual style began as a remix of the free Noirspace template for Framer. I rebuilt it in code and changed it from there.",
+      "cover": "projects/basco-portfolio/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/basco-portfolio/home-full.jpg",
+          "alt": "The full home page in dark mode, from hero to footer",
+          "size": "page"
+        },
+        {
+          "image": "projects/basco-portfolio/light-wide.webp",
+          "alt": "The home page in light mode, with the switches in the hero",
+          "size": "full"
+        },
+        {
+          "image": "projects/basco-portfolio/works-wide.webp",
+          "alt": "The Works page: six works at a time, with the ruler underneath",
+          "size": "full"
+        },
+        {
+          "image": "projects/basco-portfolio/phones-wide.webp",
+          "alt": "Four phone screens: home, works, a case study and contact, in dark and light",
+          "size": "full"
+        },
+        {
+          "image": "projects/basco-portfolio/about-full.jpg",
+          "alt": "The full About page",
+          "size": "page"
+        },
+        {
+          "image": "projects/basco-portfolio/admin-wide.webp",
+          "alt": "The admin: editing the hero with a live preview beside it",
+          "size": "full"
+        },
+        {
+          "image": "projects/basco-portfolio/colour-wide.webp",
+          "alt": "The design system in Figma: the same colour names in dark and light",
+          "size": "full"
+        },
+        {
+          "image": "projects/basco-portfolio/type-wide.webp",
+          "alt": "The type styles: Doto for display, Manrope for headings and a mono for text",
+          "size": "full"
+        }
+      ],
+      "featured": false,
+      "shape": "bars",
+      "category": "Web development",
+      "also": [
+        "Product design"
+      ]
     },
     {
       "slug": "qnduit",
