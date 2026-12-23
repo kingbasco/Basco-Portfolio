@@ -738,6 +738,11 @@
       "note": "Screens are from the GetMontra Figma file with sample data. The live site may differ slightly.",
       "gallery": [
         {
+          "image": "projects/getmontra/dashboard-wide.webp",
+          "alt": "The GetMontra dashboard: balance, income, expenses and spending",
+          "size": "full"
+        },
+        {
           "image": "projects/getmontra/home-full.jpg",
           "alt": "The full GetMontra homepage, from hero to footer",
           "size": "page"
@@ -833,7 +838,7 @@
           "size": "page"
         }
       ],
-      "cover": "projects/getmontra/dashboard-wide.webp",
+      "cover": "projects/getmontra/cover-design.webp",
       "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=272-46626&starting-point-node-id=272%3A46626",
       "family": "GetMontra"
     },
@@ -1089,8 +1094,13 @@
         }
       ],
       "note": "This identity carries through the InnovBorders campaign work.",
-      "cover": "projects/innovborders-logo/cover-wide.webp",
+      "cover": "projects/innovborders-logo/cover-design.webp",
       "gallery": [
+        {
+          "image": "projects/innovborders-logo/cover-wide.webp",
+          "alt": "The logo, stationery and hoodies",
+          "size": "full"
+        },
         {
           "image": "projects/innovborders-logo/row-1.webp",
           "alt": "Logo construction grid and the final InnovBorders logo",
@@ -2570,7 +2580,7 @@
         }
       ],
       "note": "Made for TVMovieSeries.",
-      "cover": "projects/tvmovieseries-promo/cover-wide.webp",
+      "cover": "projects/tvmovieseries-promo/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -2820,7 +2830,7 @@
         }
       ],
       "note": "Made for Zcriptta.",
-      "cover": "projects/zcriptta-motion/cover-wide.webp",
+      "cover": "projects/zcriptta-motion/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -2884,7 +2894,7 @@
         }
       ],
       "note": "Made for Zent.",
-      "cover": "projects/zent-download-animations/cover-wide.webp",
+      "cover": "projects/zent-download-animations/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -3209,8 +3219,13 @@
         }
       ],
       "note": "Delivered for Dee-Shade Apartment, Akure.",
-      "cover": "projects/dee-shade-apartment/cover-wide.webp",
+      "cover": "projects/dee-shade-apartment/cover-design.webp",
       "gallery": [
+        {
+          "image": "projects/dee-shade-apartment/cover-wide.webp",
+          "alt": "The logo, security uniform and flyer",
+          "size": "full"
+        },
         {
           "image": "projects/dee-shade-apartment/row-1.webp",
           "alt": "The Dee-Shade Apartment logo on dark green, and a facilities post",
@@ -3347,8 +3362,13 @@
         }
       ],
       "note": "Delivered for Future Pathways Development Initiative and The Policy Challenge.",
-      "cover": "projects/policy-conference-for-youth-2025/cover-wide.webp",
+      "cover": "projects/policy-conference-for-youth-2025/cover-design.webp",
       "gallery": [
+        {
+          "image": "projects/policy-conference-for-youth-2025/cover-wide.webp",
+          "alt": "The flyer, banner and T-shirts",
+          "size": "full"
+        },
         {
           "image": "projects/policy-conference-for-youth-2025/row-1.webp",
           "alt": "Venue poster, speaker poster and roll-up banner",
@@ -3627,6 +3647,11 @@
       "note": "The paid-order rule is shown as a design requirement. Payment reconciliation was still being verified in production.",
       "gallery": [
         {
+          "image": "projects/daily-steeze/home-wide.webp",
+          "alt": "The Daily Steeze home page on desktop",
+          "size": "full"
+        },
+        {
           "image": "projects/daily-steeze/home-full.jpg",
           "alt": "The full Daily Steeze home page, from hero to footer",
           "size": "page"
@@ -3657,7 +3682,7 @@
           "size": "full"
         }
       ],
-      "cover": "projects/daily-steeze/home-wide.webp"
+      "cover": "projects/daily-steeze/cover-design.webp"
     },
     {
       "slug": "postpilot",
@@ -3965,6 +3990,11 @@
       "note": "Design and research work, shown from the Figma file with sample content. Names and photos are placeholders.",
       "gallery": [
         {
+          "image": "projects/qnduit/employer-dashboard-wide.webp",
+          "alt": "The Qnduit employer dashboard",
+          "size": "full"
+        },
+        {
           "image": "projects/qnduit/home-full.jpg",
           "alt": "The full Qnduit homepage, from hero to footer",
           "size": "page"
@@ -4081,7 +4111,7 @@
         }
       ],
       "prototype": "https://www.figma.com/proto/WYxxB8qhuJaOox2EZlFIW5/Qnduit?node-id=142-2158&starting-point-node-id=142%3A2158",
-      "cover": "projects/qnduit/employer-dashboard-wide.webp"
+      "cover": "projects/qnduit/cover-design.webp"
     },
     {
       "slug": "zent-brand",
@@ -6524,6 +6554,11 @@
       "note": "Birthday Studio and the champion email flow are shown as design examples. Dashboard screens are shown with sample data, not real applicants.",
       "gallery": [
         {
+          "image": "projects/apply-flow/dash-wide.webp",
+          "alt": "The Apply Flow dashboard",
+          "size": "full"
+        },
+        {
           "image": "projects/apply-flow/landing-full.jpg",
           "alt": "The full Apply Flow landing page, from hero to footer",
           "size": "page"
@@ -6579,7 +6614,7 @@
           "size": "full"
         }
       ],
-      "cover": "projects/apply-flow/dash-wide.webp"
+      "cover": "projects/apply-flow/cover-design.webp"
     },
     {
       "slug": "montraparse",
@@ -7194,8 +7229,13 @@
         }
       ],
       "note": "Shown from the Figma file. Partner names and logos belong to their owners.",
-      "cover": "projects/gamer-benefits/cover-wide.webp",
+      "cover": "projects/gamer-benefits/cover-design.webp",
       "gallery": [
+        {
+          "image": "projects/gamer-benefits/cover-wide.webp",
+          "alt": "Gamer Benefits, with eight partner games",
+          "size": "full"
+        },
         {
           "image": "projects/gamer-benefits/1-4-wide.webp",
           "alt": "Gamer Benefits banner: Golden Tides, Palio, Overtrip, Blocklords and Xociety",
@@ -7778,7 +7818,7 @@
         }
       ],
       "note": "Used as the opening of Buzzworthy podcast episodes.",
-      "cover": "projects/buzzworthy-podcast-intro/cover-wide.webp",
+      "cover": "projects/buzzworthy-podcast-intro/cover-design.webp",
       "gallery": [
         {
           "image": "projects/buzzworthy-podcast-intro/stills-wide.webp",
@@ -7842,7 +7882,7 @@
         }
       ],
       "note": "Made for BF Wears' social media and website launch.",
-      "cover": "projects/bf-wears-promo/cover-wide.webp",
+      "cover": "projects/bf-wears-promo/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -7901,7 +7941,7 @@
         }
       ],
       "note": "Made for BF Wears' social media.",
-      "cover": "projects/bf-xpresso-lookbook/cover-wide.webp",
+      "cover": "projects/bf-xpresso-lookbook/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -7966,8 +8006,13 @@
         }
       ],
       "note": "Used on Flutter Akure's social media and community merchandise.",
-      "cover": "projects/flutter-akure/cover-wide.webp",
+      "cover": "projects/flutter-akure/cover-design.webp",
       "gallery": [
+        {
+          "image": "projects/flutter-akure/cover-wide.webp",
+          "alt": "The logo, a community post and a launch graphic",
+          "size": "full"
+        },
         {
           "image": "projects/flutter-akure/tshirt-wide.webp",
           "alt": "Community T-shirt mockup with the Akure Flutter Community logo",
@@ -8278,7 +8323,7 @@
         }
       ],
       "note": "Published on the client's social media.",
-      "cover": "projects/bring-it-on-tag-that-friend/cover-wide.webp",
+      "cover": "projects/bring-it-on-tag-that-friend/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -8401,7 +8446,7 @@
         }
       ],
       "note": "Published on the client's social media.",
-      "cover": "projects/mama-afrika-montage/cover-wide.webp",
+      "cover": "projects/mama-afrika-montage/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -8518,7 +8563,7 @@
         }
       ],
       "note": "Published on The Tutolin Company's social media.",
-      "cover": "projects/tutolin-website-walkthrough/cover-wide.webp",
+      "cover": "projects/tutolin-website-walkthrough/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -8584,8 +8629,13 @@
         }
       ],
       "note": "Brand manual version 1.0, March 2024.",
-      "cover": "projects/nourish-med-pro/cover-wide.webp",
+      "cover": "projects/nourish-med-pro/cover-design.webp",
       "gallery": [
+        {
+          "image": "projects/nourish-med-pro/cover-wide.webp",
+          "alt": "The Nourish Med Pro seal",
+          "size": "full"
+        },
         {
           "image": "projects/nourish-med-pro/spread-1.webp",
           "alt": "Guideline cover and logo development page",
@@ -8756,7 +8806,7 @@
         }
       ],
       "note": "Published on Nourish Med Pro's social media.",
-      "cover": "projects/nourish-med-pro-walkthroughs/cover-wide.webp",
+      "cover": "projects/nourish-med-pro-walkthroughs/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -8833,7 +8883,7 @@
         }
       ],
       "note": "Published on Nourish Med Pro's social media.",
-      "cover": "projects/nourish-med-pro-kinetic/cover-wide.webp",
+      "cover": "projects/nourish-med-pro-kinetic/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -8894,8 +8944,13 @@
         }
       ],
       "note": "Published on The Glams Realtor's social media.",
-      "cover": "projects/glams-realtor/cover-wide.webp",
+      "cover": "projects/glams-realtor/cover-design.webp",
       "gallery": [
+        {
+          "image": "projects/glams-realtor/cover-wide.webp",
+          "alt": "The building and two of the rooms",
+          "size": "full"
+        },
         {
           "image": "projects/glams-realtor/rooms-wide.webp",
           "alt": "Room slides: sitting room, swimming pool and kitchen",
@@ -8956,8 +9011,13 @@
         }
       ],
       "note": "This identity carries through all the Six-Eleven social media work.",
-      "cover": "projects/six-eleven-logo/cover-wide.webp",
+      "cover": "projects/six-eleven-logo/cover-design.webp",
       "gallery": [
+        {
+          "image": "projects/six-eleven-logo/cover-wide.webp",
+          "alt": "The logo mark, full logo and colours",
+          "size": "full"
+        },
         {
           "image": "projects/six-eleven-logo/row-1.webp",
           "alt": "The Six-Eleven mark: three tapered speed lines, on maroon and on peach",
@@ -9518,6 +9578,11 @@
       ],
       "gallery": [
         {
+          "image": "projects/creator-os/cover-wide.webp",
+          "alt": "Episodes from the series",
+          "size": "full"
+        },
+        {
           "image": "projects/creator-os/episodes-wide.webp",
           "alt": "Frames from four Creator OS episodes",
           "size": "full"
@@ -9567,7 +9632,7 @@
           "label": "Episode 12"
         }
       ],
-      "cover": "projects/creator-os/cover-wide.webp"
+      "cover": "projects/creator-os/cover-design.webp"
     },
     {
       "slug": "taskest",
@@ -9621,8 +9686,13 @@
         }
       ],
       "note": "Shown from the Figma file with sample content.",
-      "cover": "projects/taskest/cover-wide.webp",
+      "cover": "projects/taskest/cover-design.webp",
       "gallery": [
+        {
+          "image": "projects/taskest/cover-wide.webp",
+          "alt": "The full Taskest dashboard",
+          "size": "full"
+        },
         {
           "image": "projects/taskest/project-wide.webp",
           "alt": "Project view for Travel App Mobile v1 with ongoing tasks, performance and today's tasks",
@@ -9798,9 +9868,14 @@
         }
       ],
       "note": "Screens are from the GetMontra Figma file with sample data. Nothing shown is a real customer.",
-      "cover": "projects/getmontra-admin/command-wide.webp",
+      "cover": "projects/getmontra-admin/cover-design.webp",
       "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=214-55265&starting-point-node-id=214%3A55265",
       "gallery": [
+        {
+          "image": "projects/getmontra-admin/command-wide.webp",
+          "alt": "The Command Center in GetMontra Admin",
+          "size": "full"
+        },
         {
           "image": "projects/getmontra-admin/analytics-wide.webp",
           "alt": "Admin analytics with the activation funnel",
@@ -10045,7 +10120,8 @@
           "size": "full"
         }
       ],
-      "family": "Vephla"
+      "family": "Vephla",
+      "cover": "projects/vephla-university/cover-design.webp"
     },
     {
       "slug": "vephla-university-social",
@@ -10315,7 +10391,7 @@
         }
       ],
       "note": "Made for Vephla University.",
-      "cover": "projects/vephla-university-youtube/cover-wide.webp",
+      "cover": "projects/vephla-university-youtube/cover-design.webp",
       "gallery": [],
       "videos": [
         {
@@ -10391,9 +10467,14 @@
         }
       ],
       "note": "Screens are from the GetMontra Figma file with sample content.",
-      "cover": "projects/getmontra-studio/overview-wide.webp",
+      "cover": "projects/getmontra-studio/cover-design.webp",
       "prototype": "https://www.figma.com/proto/8zyyuoHAGXbNcwews0anWd/Get-Montra?node-id=214-61084&starting-point-node-id=214%3A61084",
       "gallery": [
+        {
+          "image": "projects/getmontra-studio/overview-wide.webp",
+          "alt": "The Content Studio overview",
+          "size": "full"
+        },
         {
           "image": "projects/getmontra-studio/library-full.jpg",
           "alt": "Money Notes article library, full page",
@@ -10605,7 +10686,8 @@
           "alt": "",
           "size": "full"
         }
-      ]
+      ],
+      "cover": "projects/career-move-strategy/cover-design.webp"
     },
     {
       "slug": "emmy-portfolio",
@@ -10930,7 +11012,7 @@
         "accent": "#7C3AED"
       },
       "shape": "ring",
-      "cover": "projects/vephla-university/cover-dark-hero.webp",
+      "cover": "projects/vephla-uni-revamp/cover-design.webp",
       "summary": "A full redesign of Vephla University’s website, in dark and light, from the landing page to every faculty and course.",
       "overview": "I redesigned Vephla University’s website from the ground up: the landing page, seven faculty pages, around twenty nano-degree course pages, and the about, contact, FAQ, blog, scholarship, payment and help-centre pages. Every screen exists in a dark and a light theme, built on one style guide, component library and grid.",
       "problem": "A prospective student arrives with one question: which course gets me into tech, and can I trust this school? The site has to answer that quickly, across many faculties and programmes, without turning into a wall of course cards.",
@@ -10963,6 +11045,11 @@
         }
       ],
       "gallery": [
+        {
+          "image": "projects/vephla-university/cover-dark-hero.webp",
+          "alt": "The home page hero in dark mode",
+          "size": "full"
+        },
         {
           "image": "projects/vephla-university/landing-dark-full.jpg",
           "alt": "The full Vephla University landing page in dark mode, from hero to footer",
