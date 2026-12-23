@@ -10095,28 +10095,28 @@
       ],
       "gallery": [
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/vephla-university/posts-1.webp",
+          "alt": "Data Analyst, Front-end Engineer and UI/UX bootcamp posts",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
+          "image": "projects/vephla-university/posts-2.webp",
+          "alt": "Welcome to April and Welcome to May posts",
           "size": "full"
         },
         {
-          "image": "",
-          "alt": "",
+          "image": "projects/vephla-university/posts-3.webp",
+          "alt": "Monday posts: You are braver than you believe, and You snooze, you lose",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university/posts-5.webp",
+          "alt": "Weekly posts: Just like the clock, You can handle whatever this week throws at you, and Rest this weekend",
+          "size": "full"
+        },
+        {
+          "image": "projects/vephla-university/posts-4.webp",
+          "alt": "Two Vephla Techie Outfit starter pack posts with branded merch",
           "size": "full"
         }
       ],
@@ -10622,72 +10622,6 @@
           "size": "half"
         }
       ]
-    },
-    {
-      "slug": "career-move-strategy",
-      "category": "Branding & graphics",
-      "title": "Career Move Strategy",
-      "kind": "Brand identity",
-      "featured": false,
-      "disciplines": [
-        "Brand identity",
-        "Art direction"
-      ],
-      "role": "Identity study",
-      "status": "In progress",
-      "stack": [
-        "Identity",
-        "Social",
-        "Brand deck"
-      ],
-      "links": [],
-      "palette": {
-        "bg": "#0E6E6A",
-        "ink": "#F4FBFA",
-        "accent": "#E63946"
-      },
-      "shape": "circle",
-      "summary": "Helping a buyer tell, before any sales call, whether the service is for them.",
-      "overview": "The brief asked how a buyer could recognise whether a service fits before speaking to sales. The identity pairs teal layouts with red, black, striped and halftone circles.",
-      "problem": "Buyers waste time on calls for services that were never right for them.",
-      "decision": {
-        "title": "For me, or not for me",
-        "text": "A flat interface with two choices. The layout gives “For me” more visual weight to show the intended reading. That is an art direction choice, not measured customer behaviour."
-      },
-      "did": [
-        "Explored the decision graphic.",
-        "Built the identity study.",
-        "Applied it to social posts and a long brand presentation."
-      ],
-      "highlights": [],
-      "gallery": [
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "half"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        },
-        {
-          "image": "",
-          "alt": "",
-          "size": "full"
-        }
-      ],
-      "cover": "projects/career-move-strategy/cover-design.webp"
     },
     {
       "slug": "emmy-portfolio",
