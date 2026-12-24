@@ -39,9 +39,7 @@
         "Adesegha Cyril",
         "Cyril Abayomi Adesegha"
       ],
-      "profiles": [
-        "https://www.instagram.com/basco_creative/"
-      ],
+      "profiles": [],
       "titles": {
         "work": "Works by Cyril Adesegha (Basco): UI/UX, branding, web, motion",
         "about": "About Cyril Adesegha (Basco), product designer in Nigeria",
@@ -312,6 +310,12 @@
     "link": "My Resume",
     "entries": [
       {
+        "org": "InnovBorders",
+        "role": "Design Lead & IT",
+        "when": "2026",
+        "what": "Part-time. Brand, campaign and social media design, video editing, building and managing the website, and running the IT and email systems."
+      },
+      {
         "org": "Vephla Group",
         "role": "Director of Design & Media",
         "when": "Since 2024",
@@ -327,17 +331,17 @@
         "org": "Emerging Communities",
         "role": "Lead Designer & Technical Lead",
         "when": "Since 2021",
-        "what": "Visual strategy for incubation programmes and NGO campaigns. Designed Apply Flow."
+        "what": "Visual strategy for incubation programmes and NGO campaigns. Designed Apply Flow, built and manage the website, code and hosting, and run the email system."
       },
       {
         "org": "Zcriptta",
         "role": "Design & Media Executive",
-        "when": "Since 2025",
+        "when": "2025",
         "what": "UI/UX, graphics, motion and branding for client projects, and mentoring design interns."
       },
       {
         "org": "Zent",
-        "role": "Product, Graphic & Motion Designer",
+        "role": "Graphic & Motion Designer",
         "when": "2025-2026",
         "what": "Merchant dashboards for small businesses, plus launch explainers and campaign visuals."
       },
@@ -355,9 +359,15 @@
       },
       {
         "org": "Akure Tech Hub",
-        "role": "Graphic Designer & Assistant Hub Manager",
+        "role": "Assistant Hub Manager",
+        "when": "2023-2024",
+        "what": "Helped run the hub from day to day alongside the design work."
+      },
+      {
+        "org": "Akure Tech Hub",
+        "role": "Graphic Designer",
         "when": "2021-2025",
-        "what": "Designed the hub’s graphics and helped manage the hub."
+        "what": "Designed graphics and social media visuals for the hub."
       },
       {
         "org": "Chuuse",
@@ -558,8 +568,13 @@
       "icon": "x"
     },
     {
-      "label": "Instagram",
+      "label": "Instagram: Basco",
       "url": "https://www.instagram.com/king_basco1/",
+      "icon": "instagram"
+    },
+    {
+      "label": "Instagram: Basco Creative",
+      "url": "https://www.instagram.com/basco_creative/",
       "icon": "instagram"
     },
     {
@@ -1188,6 +1203,81 @@
           "image": "projects/innovborders-logo/row-7.webp",
           "alt": "Hoodies and stationery",
           "size": "full"
+        }
+      ]
+    },
+    {
+      "slug": "innovborders-founder-reels",
+      "category": "Motion & video editing",
+      "family": "InnovBorders",
+      "title": "InnovBorders Founder Reels",
+      "kind": "Three talking-head reels",
+      "featured": false,
+      "disciplines": [
+        "Video editing",
+        "Motion graphics"
+      ],
+      "role": "Video editor and motion designer",
+      "status": "Delivered",
+      "stack": [
+        "HyperFrames",
+        "FFmpeg",
+        "Whisper",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#47126B",
+        "ink": "#FFFFFF",
+        "accent": "#C18FEF"
+      },
+      "shape": "bars",
+      "summary": "Three vertical reels with InnovBorders founder Peace Odili: her introduction, the company's services, and a set of questions for the people it helps. Edited with word-by-word captions and motion graphics.",
+      "overview": "Each reel starts from one seated recording of Peace Odili speaking to camera. The first introduces her and why InnovBorders exists. The second walks through its six services and how it works, from identifying an opportunity to executing it. The third asks viewers four quick questions and ends on booking a consultation. The edits remove the pauses, add captions that follow her voice, and cut to simple graphics when an idea is easier to see than to hear.",
+      "problem": "One person in one chair can lose a phone viewer in seconds, and services like capacity building are hard to picture from speech alone.",
+      "decision": {
+        "title": "Show the idea, keep the face",
+        "text": "The captions highlight key words in purple as she says them. When she lists or explains something, a small graphic builds above her head or takes over the screen, then the video returns to her. All three share the same captions, colours and end card, so they read as one series."
+      },
+      "did": [
+        "Edited the recordings and cut out the pauses.",
+        "Added word-by-word captions timed to her voice.",
+        "Designed and animated the service cards, process steps, icons and logo end cards.",
+        "Graded the footage to a calm, warm look.",
+        "Mixed the music and sound effects under her voice."
+      ],
+      "highlights": [
+        {
+          "title": "One series",
+          "text": "Three reels, one style."
+        },
+        {
+          "title": "Captions in time",
+          "text": "Key words turn purple as she speaks."
+        },
+        {
+          "title": "Graphics that explain",
+          "text": "Services and steps appear as she names them."
+        }
+      ],
+      "note": "Made for InnovBorders. Edited with an AI-assisted video workflow.",
+      "cover": "projects/innovborders-founder-reels/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/innovborders-founder-reels/meet-peace.mp4",
+          "poster": "projects/innovborders-founder-reels/meet-peace-poster.jpg",
+          "title": "Meet Peace Odili"
+        },
+        {
+          "src": "projects/innovborders-founder-reels/services.mp4",
+          "poster": "projects/innovborders-founder-reels/services-poster.jpg",
+          "title": "Our services"
+        },
+        {
+          "src": "projects/innovborders-founder-reels/questions.mp4",
+          "poster": "projects/innovborders-founder-reels/questions-poster.jpg",
+          "title": "Who we help"
         }
       ]
     },

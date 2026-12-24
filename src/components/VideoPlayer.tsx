@@ -235,12 +235,33 @@ export function VideoPlayer({ src, poster, title, className = "", autoPlay = fal
 
 /** A short silent loop. It only exists while it is on screen, and slow or data-saving connections keep the still picture. */
 export function LoopClip({ src, on }: { src: string; on: boolean }) {
-  const loop = videoInfo(src)?.loop;
+  // a video too new to have its short loop yet plays its own file, muted
+  const loop = videoInfo(src)?.loop ?? src;
   const [seen, setSeen] = useState(false);
-  useEffect(() => { if (!on) setSeen(false); }, [on]);
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (!on) return setSeen(false);
+    const v = ref.current;
+    if (!v) return;
+    // iPhones only autoplay a video that carries the muted attribute itself, which React leaves off.
+    v.muted = true;
+    v.setAttribute("muted", "");
+    const go = () => { if (v.paused) void v.play().catch(() => {}); };
+    go();
+    // If the browser still refuses (battery saver, tab in the background), try again at the next chance.
+    v.addEventListener("canplay", go);
+    document.addEventListener("visibilitychange", go);
+    window.addEventListener("touchend", go, { passive: true });
+    return () => {
+      v.removeEventListener("canplay", go);
+      document.removeEventListener("visibilitychange", go);
+      window.removeEventListener("touchend", go);
+    };
+  }, [on]);
   if (!loop || !on || canSave()) return null;
   return (
     <video
+      ref={ref}
       muted loop autoPlay playsInline disablePictureInPicture preload="auto" aria-hidden="true" tabIndex={-1}
       onPlaying={() => setSeen(true)}
       src={asset(loop)}

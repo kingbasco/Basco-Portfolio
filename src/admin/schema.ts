@@ -373,17 +373,18 @@ export const sections: Section[] = [
     anchor: "reels",
     group: "Home page",
     title: "Motion & reels",
+    help: "Every video you add to a project shows here by itself. Use the list below only to choose which ones come first.",
     path: ["reels"],
     route: "/",
     fields: [
       { type: "text", key: "title", label: "Section title" },
       { type: "textarea", key: "intro", label: "Intro", rows: 2 },
-      { type: "repeat", key: "items", label: "Reels", fields: [
+      { type: "repeat", key: "items", label: "Shown first", fields: [
         { type: "group", key: "", columns: true, fields: [
           { type: "text", key: "client", label: "Client" },
           { type: "text", key: "title", label: "Title" },
           { type: "text", key: "line", label: "Small line" },
-          { type: "select", key: "format", label: "Shape", options: ["vertical", "landscape"] },
+          { type: "select", key: "format", label: "Shape", options: ["vertical", "landscape", "square"] },
         ] },
         { type: "media", key: "video", label: "Video", help: "Paste a YouTube, Vimeo, Google Drive or .mp4 link, or upload a clip under 3 MB." },
         { type: "image", key: "poster", label: "Cover image (optional)" },
@@ -507,6 +508,7 @@ export const sections: Section[] = [
           { type: "image", key: "poster", label: "Still shown before it plays" },
           { type: "toggle", key: "wide", label: "Landscape (16:9)", help: "Turn on for wide videos. They play full width instead of as a phone-shaped card." },
           { type: "toggle", key: "square", label: "Square (1:1)", help: "Turn on for square videos, such as Instagram feed clips." },
+          { type: "toggle", key: "offHome", label: "Keep off the home page", help: "Every video also plays in the Motion & Reels strip unless this is on." },
         ], itemLabel: (v) => v.title || "Video", newItem: () => ({ title: "", label: "", src: "", poster: "" }) },
         { type: "text", key: "prototype", label: "Figma prototype link (optional)", wide: true, help: "Paste a Figma prototype or design link to embed it after the images. In Figma, set Share to “Anyone with the link can view”, or visitors see a sign-in screen." },
         { type: "group", key: "quote", label: "Client quote (optional)", help: "Shown near the end of the case study. Leave the quote empty to hide it.", fields: [

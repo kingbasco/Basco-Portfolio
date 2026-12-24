@@ -210,7 +210,7 @@ export function Player({ req, onClose }: { req: PlayRequest | null; onClose: () 
           </button>
           <motion.div
             className={`relative max-w-full overflow-hidden rounded-[28px] ${
-              req.reel?.format === "landscape" ? "aspect-video w-[min(92vw,1280px,calc(76vh*16/9))]" : "aspect-[9/16] h-[min(76vh,760px)]"
+              req.reel?.format === "landscape" ? "aspect-video w-[min(92vw,1280px,calc(76vh*16/9))]" : req.reel?.format === "square" ? "aspect-square w-[min(92vw,76vh)]" : "aspect-[9/16] h-[min(76vh,760px)]"
             }`}
             initial={{ scale: 0.9, y: 20 }}
             animate={{ scale: 1, y: 0 }}

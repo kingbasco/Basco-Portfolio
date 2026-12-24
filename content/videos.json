@@ -22,7 +22,8 @@
     297
    ]
   ],
-  "loop": "projects/betaminds-africa-promo/video.loop.mp4"
+  "loop": "projects/betaminds-africa-promo/video.loop.mp4",
+  "size": 3680594
  },
  "projects/bf-wears-promo/promo.mp4": {
   "tiers": [
@@ -46,7 +47,9 @@
     "projects/bf-wears-promo/promo.360.mp4",
     176
    ]
-  ]
+  ],
+  "size": 2843144,
+  "loop": "projects/bf-wears-promo/promo.loop.mp4"
  },
  "projects/bf-xpresso-lookbook/lookbook.mp4": {
   "tiers": [
@@ -70,7 +73,9 @@
     "projects/bf-xpresso-lookbook/lookbook.360.mp4",
     192
    ]
-  ]
+  ],
+  "size": 5077900,
+  "loop": "projects/bf-xpresso-lookbook/lookbook.loop.mp4"
  },
  "projects/bring-it-on-tag-that-friend/music-of-the-week.mp4": {
   "tiers": [
@@ -84,7 +89,9 @@
     "projects/bring-it-on-tag-that-friend/music-of-the-week.360.mp4",
     86
    ]
-  ]
+  ],
+  "size": 170725,
+  "loop": "projects/bring-it-on-tag-that-friend/music-of-the-week.loop.mp4"
  },
  "projects/bring-it-on-tag-that-friend/video.mp4": {
   "tiers": [
@@ -108,7 +115,9 @@
     "projects/bring-it-on-tag-that-friend/video.360.mp4",
     235
    ]
-  ]
+  ],
+  "size": 2313068,
+  "loop": "projects/bring-it-on-tag-that-friend/video.loop.mp4"
  },
  "projects/bring-it-on/asherkine.mp4": {
   "tiers": [
@@ -127,7 +136,9 @@
     "projects/bring-it-on/asherkine.360.mp4",
     409
    ]
-  ]
+  ],
+  "size": 3975515,
+  "loop": "projects/bring-it-on/asherkine.loop.mp4"
  },
  "projects/bring-it-on/fisayo.mp4": {
   "tiers": [
@@ -146,7 +157,9 @@
     "projects/bring-it-on/fisayo.360.mp4",
     228
    ]
-  ]
+  ],
+  "size": 1669822,
+  "loop": "projects/bring-it-on/fisayo.loop.mp4"
  },
  "projects/bring-it-on/kagantech.mp4": {
   "tiers": [
@@ -165,7 +178,9 @@
     "projects/bring-it-on/kagantech.360.mp4",
     281
    ]
-  ]
+  ],
+  "size": 1979645,
+  "loop": "projects/bring-it-on/kagantech.loop.mp4"
  },
  "projects/bring-it-on/king-mitchy.mp4": {
   "tiers": [
@@ -184,7 +199,9 @@
     "projects/bring-it-on/king-mitchy.360.mp4",
     405
    ]
-  ]
+  ],
+  "size": 4183818,
+  "loop": "projects/bring-it-on/king-mitchy.loop.mp4"
  },
  "projects/bring-it-on/miss-techy.mp4": {
   "tiers": [
@@ -203,7 +220,9 @@
     "projects/bring-it-on/miss-techy.360.mp4",
     311
    ]
-  ]
+  ],
+  "size": 2489140,
+  "loop": "projects/bring-it-on/miss-techy.loop.mp4"
  },
  "projects/bring-it-on/osita-popcorn.mp4": {
   "tiers": [
@@ -222,7 +241,9 @@
     "projects/bring-it-on/osita-popcorn.360.mp4",
     331
    ]
-  ]
+  ],
+  "size": 2537909,
+  "loop": "projects/bring-it-on/osita-popcorn.loop.mp4"
  },
  "projects/buzzworthy-podcast-intro/intro.mp4": {
   "tiers": [
@@ -247,7 +268,8 @@
     358
    ]
   ],
-  "loop": "projects/buzzworthy-podcast-intro/intro.loop.mp4"
+  "loop": "projects/buzzworthy-podcast-intro/intro.loop.mp4",
+  "size": 7274987
  },
  "projects/creator-os/v01.mp4": {
   "tiers": [
@@ -266,7 +288,9 @@
     "projects/creator-os/v01.360.mp4",
     140
    ]
-  ]
+  ],
+  "size": 3024294,
+  "loop": "projects/creator-os/v01.loop.mp4"
  },
  "projects/creator-os/v07.mp4": {
   "tiers": [
@@ -285,7 +309,9 @@
     "projects/creator-os/v07.360.mp4",
     126
    ]
-  ]
+  ],
+  "size": 3036435,
+  "loop": "projects/creator-os/v07.loop.mp4"
  },
  "projects/creator-os/v08.mp4": {
   "tiers": [
@@ -304,7 +330,9 @@
     "projects/creator-os/v08.360.mp4",
     125
    ]
-  ]
+  ],
+  "size": 3021952,
+  "loop": "projects/creator-os/v08.loop.mp4"
  },
  "projects/creator-os/v09.mp4": {
   "tiers": [
@@ -324,7 +352,8 @@
     101
    ]
   ],
-  "loop": "projects/creator-os/v09.loop.mp4"
+  "loop": "projects/creator-os/v09.loop.mp4",
+  "size": 2518487
  },
  "projects/creator-os/v10.mp4": {
   "tiers": [
@@ -343,7 +372,9 @@
     "projects/creator-os/v10.360.mp4",
     105
    ]
-  ]
+  ],
+  "size": 2633758,
+  "loop": "projects/creator-os/v10.loop.mp4"
  },
  "projects/creator-os/v11.mp4": {
   "tiers": [
@@ -362,7 +393,9 @@
     "projects/creator-os/v11.360.mp4",
     97
    ]
-  ]
+  ],
+  "size": 2393237,
+  "loop": "projects/creator-os/v11.loop.mp4"
  },
  "projects/creator-os/v12.mp4": {
   "tiers": [
@@ -381,7 +414,9 @@
     "projects/creator-os/v12.360.mp4",
     101
    ]
-  ]
+  ],
+  "size": 2527299,
+  "loop": "projects/creator-os/v12.loop.mp4"
  },
  "projects/innovborders-teaser/video.mp4": {
   "tiers": [
@@ -401,7 +436,8 @@
     108
    ]
   ],
-  "loop": "projects/innovborders-teaser/video.loop.mp4"
+  "loop": "projects/innovborders-teaser/video.loop.mp4",
+  "size": 199427
  },
  "projects/mama-afrika-montage/promo.mp4": {
   "tiers": [
@@ -425,7 +461,9 @@
     "projects/mama-afrika-montage/promo.360.mp4",
     212
    ]
-  ]
+  ],
+  "size": 4505650,
+  "loop": "projects/mama-afrika-montage/promo.loop.mp4"
  },
  "projects/mama-afrika-montage/video.mp4": {
   "tiers": [
@@ -449,7 +487,9 @@
     "projects/mama-afrika-montage/video.360.mp4",
     394
    ]
-  ]
+  ],
+  "size": 9694862,
+  "loop": "projects/mama-afrika-montage/video.loop.mp4"
  },
  "projects/nourish-med-pro-kinetic/ad.mp4": {
   "tiers": [
@@ -468,7 +508,9 @@
     "projects/nourish-med-pro-kinetic/ad.360.mp4",
     92
    ]
-  ]
+  ],
+  "size": 650057,
+  "loop": "projects/nourish-med-pro-kinetic/ad.loop.mp4"
  },
  "projects/nourish-med-pro-motion/heart-health.mp4": {
   "tiers": [
@@ -487,7 +529,9 @@
     "projects/nourish-med-pro-motion/heart-health.360.mp4",
     184
    ]
-  ]
+  ],
+  "size": 695316,
+  "loop": "projects/nourish-med-pro-motion/heart-health.loop.mp4"
  },
  "projects/nourish-med-pro-motion/live-chat-blue.mp4": {
   "tiers": [
@@ -506,7 +550,9 @@
     "projects/nourish-med-pro-motion/live-chat-blue.360.mp4",
     289
    ]
-  ]
+  ],
+  "size": 1427774,
+  "loop": "projects/nourish-med-pro-motion/live-chat-blue.loop.mp4"
  },
  "projects/nourish-med-pro-motion/live-chat.mp4": {
   "tiers": [
@@ -525,7 +571,9 @@
     "projects/nourish-med-pro-motion/live-chat.360.mp4",
     199
    ]
-  ]
+  ],
+  "size": 487054,
+  "loop": "projects/nourish-med-pro-motion/live-chat.loop.mp4"
  },
  "projects/nourish-med-pro-walkthroughs/book-appointment.mp4": {
   "tiers": [
@@ -544,7 +592,9 @@
     "projects/nourish-med-pro-walkthroughs/book-appointment.360.mp4",
     235
    ]
-  ]
+  ],
+  "size": 1580354,
+  "loop": "projects/nourish-med-pro-walkthroughs/book-appointment.loop.mp4"
  },
  "projects/nourish-med-pro-walkthroughs/chat-with-doctor.mp4": {
   "tiers": [
@@ -563,7 +613,9 @@
     "projects/nourish-med-pro-walkthroughs/chat-with-doctor.360.mp4",
     214
    ]
-  ]
+  ],
+  "size": 1098486,
+  "loop": "projects/nourish-med-pro-walkthroughs/chat-with-doctor.loop.mp4"
  },
  "projects/nourish-med-pro-walkthroughs/crisis-live-chat.mp4": {
   "tiers": [
@@ -582,7 +634,9 @@
     "projects/nourish-med-pro-walkthroughs/crisis-live-chat.360.mp4",
     225
    ]
-  ]
+  ],
+  "size": 1163003,
+  "loop": "projects/nourish-med-pro-walkthroughs/crisis-live-chat.loop.mp4"
  },
  "projects/nourish-med-pro-walkthroughs/find-hospitals.mp4": {
   "tiers": [
@@ -601,7 +655,9 @@
     "projects/nourish-med-pro-walkthroughs/find-hospitals.360.mp4",
     238
    ]
-  ]
+  ],
+  "size": 1277670,
+  "loop": "projects/nourish-med-pro-walkthroughs/find-hospitals.loop.mp4"
  },
  "projects/nourish-med-pro-walkthroughs/nearest-hospitals.mp4": {
   "tiers": [
@@ -625,7 +681,9 @@
     "projects/nourish-med-pro-walkthroughs/nearest-hospitals.360.mp4",
     238
    ]
-  ]
+  ],
+  "size": 2595291,
+  "loop": "projects/nourish-med-pro-walkthroughs/nearest-hospitals.loop.mp4"
  },
  "projects/peace-odili-birthday/akure-tech-hub.mp4": {
   "tiers": [
@@ -649,7 +707,9 @@
     "projects/peace-odili-birthday/akure-tech-hub.360.mp4",
     371
    ]
-  ]
+  ],
+  "size": 3805482,
+  "loop": "projects/peace-odili-birthday/akure-tech-hub.loop.mp4"
  },
  "projects/peace-odili-birthday/emerging-communities.mp4": {
   "tiers": [
@@ -673,7 +733,9 @@
     "projects/peace-odili-birthday/emerging-communities.360.mp4",
     366
    ]
-  ]
+  ],
+  "size": 2781230,
+  "loop": "projects/peace-odili-birthday/emerging-communities.loop.mp4"
  },
  "projects/printmlx-promos/collection.mp4": {
   "tiers": [
@@ -697,7 +759,9 @@
     "projects/printmlx-promos/collection.360.mp4",
     379
    ]
-  ]
+  ],
+  "size": 13307850,
+  "loop": "projects/printmlx-promos/collection.loop.mp4"
  },
  "projects/printmlx-promos/techies.mp4": {
   "tiers": [
@@ -721,7 +785,9 @@
     "projects/printmlx-promos/techies.360.mp4",
     251
    ]
-  ]
+  ],
+  "size": 4837092,
+  "loop": "projects/printmlx-promos/techies.loop.mp4"
  },
  "projects/six-eleven-rentals-story/drive-video.mp4": {
   "tiers": [
@@ -740,7 +806,9 @@
     "projects/six-eleven-rentals-story/drive-video.360.mp4",
     269
    ]
-  ]
+  ],
+  "size": 1971064,
+  "loop": "projects/six-eleven-rentals-story/drive-video.loop.mp4"
  },
  "projects/six-eleven-rentals-story/prado-video.mp4": {
   "tiers": [
@@ -759,7 +827,9 @@
     "projects/six-eleven-rentals-story/prado-video.360.mp4",
     413
    ]
-  ]
+  ],
+  "size": 2829898,
+  "loop": "projects/six-eleven-rentals-story/prado-video.loop.mp4"
  },
  "projects/six-eleven-rentals-story/video.mp4": {
   "tiers": [
@@ -773,7 +843,9 @@
     "projects/six-eleven-rentals-story/video.mp4",
     196
    ]
-  ]
+  ],
+  "size": 1467523,
+  "loop": "projects/six-eleven-rentals-story/video.loop.mp4"
  },
  "projects/tutolin-website-walkthrough/video.mp4": {
   "tiers": [
@@ -792,7 +864,9 @@
     "projects/tutolin-website-walkthrough/video.360.mp4",
     188
    ]
-  ]
+  ],
+  "size": 1502486,
+  "loop": "projects/tutolin-website-walkthrough/video.loop.mp4"
  },
  "projects/tvmovieseries-promo/promo.mp4": {
   "tiers": [
@@ -816,7 +890,9 @@
     "projects/tvmovieseries-promo/promo.360.mp4",
     229
    ]
-  ]
+  ],
+  "size": 7320041,
+  "loop": "projects/tvmovieseries-promo/promo.loop.mp4"
  },
  "projects/vephla-university-youtube/logo-intro.mp4": {
   "tiers": [
@@ -840,7 +916,9 @@
     "projects/vephla-university-youtube/logo-intro.360.mp4",
     123
    ]
-  ]
+  ],
+  "size": 486533,
+  "loop": "projects/vephla-university-youtube/logo-intro.loop.mp4"
  },
  "projects/vephla-university-youtube/subscribe.mp4": {
   "tiers": [
@@ -864,7 +942,9 @@
     "projects/vephla-university-youtube/subscribe.360.mp4",
     167
    ]
-  ]
+  ],
+  "size": 448265,
+  "loop": "projects/vephla-university-youtube/subscribe.loop.mp4"
  },
  "projects/zcriptta-motion/meet-zcriptta.mp4": {
   "tiers": [
@@ -883,7 +963,9 @@
     "projects/zcriptta-motion/meet-zcriptta.360.mp4",
     168
    ]
-  ]
+  ],
+  "size": 722727,
+  "loop": "projects/zcriptta-motion/meet-zcriptta.loop.mp4"
  },
  "projects/zcriptta-motion/need-a-website.mp4": {
   "tiers": [
@@ -902,7 +984,9 @@
     "projects/zcriptta-motion/need-a-website.360.mp4",
     172
    ]
-  ]
+  ],
+  "size": 1027944,
+  "loop": "projects/zcriptta-motion/need-a-website.loop.mp4"
  },
  "projects/zent-download-animations/zent-blue.mp4": {
   "tiers": [
@@ -926,7 +1010,9 @@
     "projects/zent-download-animations/zent-blue.360.mp4",
     145
    ]
-  ]
+  ],
+  "size": 518205,
+  "loop": "projects/zent-download-animations/zent-blue.loop.mp4"
  },
  "projects/zent-download-animations/zent-white.mp4": {
   "tiers": [
@@ -950,6 +1036,86 @@
     "projects/zent-download-animations/zent-white.360.mp4",
     142
    ]
-  ]
+  ],
+  "size": 520509,
+  "loop": "projects/zent-download-animations/zent-white.loop.mp4"
+ },
+ "projects/innovborders-founder-reels/meet-peace.mp4": {
+  "size": 10031342,
+  "tiers": [
+   [
+    1080,
+    "projects/innovborders-founder-reels/meet-peace.1080.mp4",
+    2439
+   ],
+   [
+    720,
+    "projects/innovborders-founder-reels/meet-peace.mp4",
+    1073
+   ],
+   [
+    480,
+    "projects/innovborders-founder-reels/meet-peace.480.mp4",
+    374
+   ],
+   [
+    360,
+    "projects/innovborders-founder-reels/meet-peace.360.mp4",
+    211
+   ]
+  ],
+  "loop": "projects/innovborders-founder-reels/meet-peace.loop.mp4"
+ },
+ "projects/innovborders-founder-reels/questions.mp4": {
+  "size": 3697180,
+  "tiers": [
+   [
+    1080,
+    "projects/innovborders-founder-reels/questions.1080.mp4",
+    2631
+   ],
+   [
+    720,
+    "projects/innovborders-founder-reels/questions.mp4",
+    1346
+   ],
+   [
+    480,
+    "projects/innovborders-founder-reels/questions.480.mp4",
+    473
+   ],
+   [
+    360,
+    "projects/innovborders-founder-reels/questions.360.mp4",
+    260
+   ]
+  ],
+  "loop": "projects/innovborders-founder-reels/questions.loop.mp4"
+ },
+ "projects/innovborders-founder-reels/services.mp4": {
+  "size": 4336911,
+  "tiers": [
+   [
+    1080,
+    "projects/innovborders-founder-reels/services.1080.mp4",
+    2339
+   ],
+   [
+    720,
+    "projects/innovborders-founder-reels/services.mp4",
+    1017
+   ],
+   [
+    480,
+    "projects/innovborders-founder-reels/services.480.mp4",
+    351
+   ],
+   [
+    360,
+    "projects/innovborders-founder-reels/services.360.mp4",
+    204
+   ]
+  ],
+  "loop": "projects/innovborders-founder-reels/services.loop.mp4"
  }
 }

@@ -17,10 +17,10 @@ export function lineSpeed(): number | null {
   const cap = { "slow-2g": 100, "2g": 200, "3g": 900 }[c.effectiveType ?? ""] ?? Infinity;
   return Math.min(cap, (c.downlink ?? 5) * 1000);
 }
-/** True when background clips would waste someone's data. */
+/** Background clips play for everyone except people who asked for less data or less motion, or who are on 2G. */
 export function canSave() {
-  const s = lineSpeed();
-  return (s !== null && s < 1200) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const c = line();
+  return !!c?.saveData || /2g/.test(c?.effectiveType ?? "") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 /** The sharpest size that the line can carry and the screen can show. */
 export function best(tiers: Tier[], kbps: number | null, px: number): Tier {

@@ -1306,9 +1306,11 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
   const cards = (copy: number) =>
     reels.map((r) => {
       const wide = r.format === "landscape";
+      const square = r.format === "square";
       return (
         <button
-          key={`${copy}-${r.title}`}
+          key={`${copy}-${r.video || r.title}`}
+          aria-label={`Play ${r.title}, ${r.client}`}
           type="button"
           onClick={() => onPlay(r)}
           data-cursor="Play"
@@ -1319,15 +1321,15 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
           onBlur={() => (hovered.current = false)}
           className="group shrink-0 bg-paper-2 p-4 text-left"
         >
-          <span className={`relative block overflow-hidden ${wide ? "aspect-video" : "aspect-[9/16]"} h-[360px] md:h-[480px]`}>
+          <span className={`relative block overflow-hidden ${wide ? "aspect-video" : square ? "aspect-square" : "aspect-[9/16]"} h-[360px] md:h-[480px]`}>
             <ReelMedia reel={r} />
             <span className="absolute right-3 top-3 grid size-12 place-items-center bg-purple text-purple-ink transition-transform duration-500 ease-out-expo group-hover:scale-110"><PlayIcon size={18} weight="fill" aria-hidden="true" /></span>
           </span>
-          <span className="flex items-center justify-between gap-4 pt-4">
-            <span className="font-display text-xl font-medium">{r.client}</span>
-            <span className="inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.04em] text-muted">
-              <span className={`inline-block border border-current ${wide ? "h-2.5 w-4" : "h-4 w-2.5"}`} aria-hidden="true" />
-              {wide ? "16:9" : "9:16"}
+          <span className="flex w-0 min-w-full items-center justify-between gap-4 pt-4">
+            <span className="truncate font-display text-xl font-medium">{r.client}</span>
+            <span className="inline-flex shrink-0 items-center gap-2 font-mono text-[12px] uppercase tracking-[0.04em] text-muted">
+              <span className={`inline-block border border-current ${wide ? "h-2.5 w-4" : square ? "size-3.5" : "h-4 w-2.5"}`} aria-hidden="true" />
+              {wide ? "16:9" : square ? "1:1" : "9:16"}
             </span>
           </span>
         </button>
@@ -1371,7 +1373,8 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
           <motion.div className="flex w-max gap-6 pl-[clamp(20px,5.8vw,84px)] will-change-transform" style={{ x }}>
             <div ref={set} className="flex gap-6 pr-0">{cards(0)}</div>
             <div className="flex gap-6" aria-hidden="true">{cards(1)}</div>
-            <div className="flex gap-6" aria-hidden="true">{cards(2)}</div>
+            {/* a short strip needs a third copy to fill a wide screen */}
+            {reels.length < 8 && <div className="flex gap-6" aria-hidden="true">{cards(2)}</div>}
           </motion.div>
         </div>
         <div className="mt-6 h-px w-full bg-line" aria-hidden="true">

@@ -5,7 +5,7 @@
    ===================================================================== */
 import data from "../content/site.json";
 import received from "../content/testimonials.json";
-import type { SiteContent, Testimonial } from "./types";
+import type { Reel, SiteContent, Testimonial } from "./types";
 
 export const DRAFT_KEY = "admin-draft";
 
@@ -42,7 +42,30 @@ export const site = {
 };
 export const projects = content.projects;
 export const posts = content.posts;
-export const reels = content.reels.items;
+/**
+ * The home page strip: the reels picked in the admin, then every video from every project, so a new
+ * video shows up here on its own. Each project's videos are spread out rather than bunched together.
+ */
+export const reels: Reel[] = (() => {
+  const picked = content.reels.items;
+  const taken = new Set(picked.map((r) => r.video));
+  const rest = content.projects.flatMap((p, k) => {
+    const list = (p.videos ?? []).filter((v) => v.src && !v.offHome && !taken.has(v.src) && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(v.src));
+    return list.map((v, i) => ({
+      at: (i + 0.5) / list.length + ((k * 0.618) % 1) / list.length / 2,
+      reel: {
+        title: v.title || p.title,
+        client: p.family || p.title.split(":")[0],
+        line: v.label || "",
+        video: v.src,
+        poster: v.poster,
+        format: v.wide ? "landscape" : v.square ? "square" : "vertical",
+        palette: { bg: "#1b1030", ink: "#f3eeff", accent: "#8b5cf6" },
+      } satisfies Reel,
+    }));
+  });
+  return [...picked, ...rest.sort((a, b) => a.at - b.at).map((x) => x.reel)];
+})();
 /* Quotes marked as samples stay in the admin but are not shown on the site. */
 /** What people sent through the private link comes first, then quotes added by hand. */
 export const testimonials: Testimonial[] = [...(received.items as (Testimonial & { hidden?: boolean })[]).filter((t) => !t.hidden), ...content.stories.testimonials.filter((t) => !t.sample)];

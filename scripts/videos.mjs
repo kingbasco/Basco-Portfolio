@@ -22,10 +22,12 @@ const originals = Object.fromEntries((process.env.ORIGINALS ? readFileSync(proce
 
 const TIERS = { 1080: [23, 2600, 128], 720: [24, 1500, 112], 480: [26, 700, 80], 360: [28, 330, 56] }; // crf, max kbps, audio kbps
 const list = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
-const files = walk(join(PUB, "projects")).filter((f) => f.endsWith(".mp4") && !/\.(\d+|loop|tmp)\.mp4$/.test(f)).sort();
+const files = ["projects", "uploads"].map((d) => join(PUB, d)).filter(existsSync).flatMap(walk).filter((f) => f.endsWith(".mp4") && !/\.(\d+|loop|tmp)\.mp4$/.test(f)).sort();
 
 for (const f of files) {
   const key = f.slice(PUB.length + 1);
+  const size = statSync(f).size;
+  if (list[key]?.size === size && list[key].tiers.every(([, x]) => existsSync(join(PUB, x)))) continue; // already done
   const own = probe(f);
   const src = originals[key] ?? f;
   const from = originals[key] ? probe(src) : own;
@@ -44,25 +46,25 @@ for (const f of files) {
     if (t < own.short) above = k;
     tiers.push([t, out.slice(PUB.length + 1), k]);
   }
-  list[key] = { ...list[key], tiers: tiers.sort((a, b) => b[0] - a[0]) };
+  list[key] = { ...list[key], size, tiers: tiers.sort((a, b) => b[0] - a[0]) };
   writeFileSync(OUT, JSON.stringify(list, null, 1) + "\n");
   console.log(key, JSON.stringify(list[key].tiers.map(([t, , k]) => `${t}:${k}`)));
 }
 for (const k of Object.keys(list)) if (!existsSync(join(PUB, k))) delete list[k];
 
-// Motion strip: 8 seconds, no sound, sharp at twice the card's size.
-const START = { "projects/creator-os/v09.mp4": 4, "projects/betaminds-africa-promo/video.mp4": 8, "projects/buzzworthy-podcast-intro/intro.mp4": 2 };
-for (const r of JSON.parse(readFileSync("content/site.json", "utf8")).reels.items) {
-  const key = r.video;
-  if (!key || !list[key]) continue;
-  const src = originals[key] ?? join(PUB, key);
-  const p = probe(src);
-  const vf = `${p.w < p.h ? "scale=608:-2" : "scale=-2:720"}:flags=lanczos,fps=30`;
-  const base = join(PUB, key).replace(/\.mp4$/, ".loop");
-  const cut = ["-ss", String(START[key] ?? 0), "-t", "8", "-i", src, "-an", "-vf", vf, "-pix_fmt", "yuv420p", "-map_metadata", "-1"];
-  if (!existsSync(`${base}.mp4`)) ff([...cut, "-c:v", "libx264", "-preset", "slower", "-crf", "23", "-maxrate", "950k", "-bufsize", "1900k", "-movflags", "+faststart"], `${base}.mp4`);
-  list[key].loop = `${base}.mp4`.slice(PUB.length + 1);
-  console.log("loop", key, statSync(`${base}.mp4`).size >> 10, "KB");
+// Motion strip on the home page: 8 seconds of every video, no sound, sharp at twice the card's size.
+const START = { "projects/innovborders-founder-reels/meet-peace.mp4": 0, "projects/innovborders-founder-reels/services.mp4": 13, "projects/innovborders-founder-reels/questions.mp4": 0, "projects/creator-os/v09.mp4": 4, "projects/betaminds-africa-promo/video.mp4": 8, "projects/buzzworthy-podcast-intro/intro.mp4": 2 };
+for (const key of Object.keys(list)) {
+  const out = key.replace(/\.mp4$/, ".loop.mp4");
+  if (!existsSync(join(PUB, out))) {
+    const src = originals[key] ?? join(PUB, key);
+    const p = probe(src);
+    const from = START[key] ?? (p.dur > 14 ? p.dur * 0.2 : 0); // skip past the opening on longer pieces
+    const fit = p.w < p.h ? "scale=608:-2" : p.w === p.h ? "scale=720:720" : "scale=-2:720";
+    ff(["-ss", String(from), "-t", "8", "-i", src, "-an", "-vf", `${fit}:flags=lanczos,fps=30`, "-pix_fmt", "yuv420p", "-map_metadata", "-1", "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-maxrate", "950k", "-bufsize", "1900k", "-movflags", "+faststart"], join(PUB, out));
+    console.log("loop", key, statSync(join(PUB, out)).size >> 10, "KB");
+  }
+  list[key].loop = out;
 }
 writeFileSync(OUT, JSON.stringify(list, null, 1) + "\n");
 console.log("done", Object.keys(list).length);

@@ -48,7 +48,7 @@ export interface Project {
   /** case study images, in order. Two "half" images in a row sit side by side. */
   gallery?: GalleryImage[];
   /** optional videos shown as a grid of players after the gallery */
-  videos?: { src: string; poster?: string; title: string; label?: string; wide?: boolean; square?: boolean }[];
+  videos?: { src: string; poster?: string; title: string; label?: string; wide?: boolean; square?: boolean; offHome?: boolean }[];
   /** optional Figma prototype or design link, embedded after the gallery */
   prototype?: string;
   /** optional client quote shown near the end of the case study */
@@ -66,8 +66,8 @@ export interface Reel {
   /** optional mp4 in /public, e.g. "reels/innovborders.mp4" */
   video?: string;
   poster?: string;
-  /** vertical 9:16 (default) or landscape 16:9 */
-  format?: "vertical" | "landscape";
+  /** vertical 9:16 (default), landscape 16:9 or square */
+  format?: "vertical" | "landscape" | "square";
 }
 
 export interface Testimonial {
