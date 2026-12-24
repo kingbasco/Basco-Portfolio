@@ -1,0 +1,617 @@
+{
+ "/": {
+  "hash": "64c5973aa90c",
+  "added": "2026-12-10",
+  "changed": "2026-12-24"
+ },
+ "/work": {
+  "hash": "3b1489b8a2ad",
+  "added": "2026-12-10",
+  "changed": "2026-12-23"
+ },
+ "/about": {
+  "hash": "98519ff744d4",
+  "added": "2026-12-10",
+  "changed": "2026-12-24"
+ },
+ "/blog": {
+  "hash": "5981fb8377b5",
+  "added": "2026-12-10",
+  "changed": "2026-12-10"
+ },
+ "/contact": {
+  "hash": "8b56e339609d",
+  "added": "2026-12-10",
+  "changed": "2026-12-24"
+ },
+ "/work/getmontra": {
+  "hash": "729c043cf429",
+  "added": "2026-12-10",
+  "changed": "2026-12-23"
+ },
+ "/work/vephla-group": {
+  "hash": "91226e0cf5b2",
+  "added": "2026-12-19",
+  "changed": "2026-12-19"
+ },
+ "/work/innovborders": {
+  "hash": "95c5766206d0",
+  "added": "2026-12-10",
+  "changed": "2026-12-22"
+ },
+ "/work/innovborders-logo": {
+  "hash": "e9fa35823582",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/innovborders-teaser": {
+  "hash": "908876f03736",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/peace-odili-birthday": {
+  "hash": "48e92b3c2b4e",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/innovborders-rock-paper-scissors": {
+  "hash": "ccbec0e6f000",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/innovborders-moonshot-2025-recap": {
+  "hash": "513258b43aaf",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/innovborders-hackathon-application-tips": {
+  "hash": "76aeb54415fd",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/innovborders-propaganda-carousel": {
+  "hash": "045c40d56aa7",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/basco-creative": {
+  "hash": "eafbf1b51991",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/light-nation-akure": {
+  "hash": "e123eebf7c6a",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/spotify-playlist-covers": {
+  "hash": "9ea0cba0d3b9",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/starboyy": {
+  "hash": "3a0630d7f7b9",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/starboyy-football-dreams": {
+  "hash": "39cf8c2b18c2",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/starboyy-launch-and-shop": {
+  "hash": "8ca3d02aadb2",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/sync": {
+  "hash": "0d760d39ba7a",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/kyvo": {
+  "hash": "c971f93e489e",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/kyvo-launch-campaign": {
+  "hash": "45a870576a78",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/sync-social-campaign": {
+  "hash": "3a52c8d6e212",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/tvmovieseries": {
+  "hash": "c3391b809fa1",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/tvmovieseries-promo": {
+  "hash": "4adf37ae9c11",
+  "added": "2026-12-22",
+  "changed": "2026-12-23"
+ },
+ "/work/printmlx-merch": {
+  "hash": "a14f52652af6",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/printmlx-promos": {
+  "hash": "c3539ec3728f",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zcriptta-motion": {
+  "hash": "eb0b94050334",
+  "added": "2026-12-22",
+  "changed": "2026-12-23"
+ },
+ "/work/zent-download-animations": {
+  "hash": "5aa4d713b4c9",
+  "added": "2026-12-22",
+  "changed": "2026-12-23"
+ },
+ "/work/fraven-technologies": {
+  "hash": "3d9cc9dbf393",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/chuuse-social": {
+  "hash": "a56e66280bc3",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/thrive-innovation-garden": {
+  "hash": "16603baf8153",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/dee-shade-apartment": {
+  "hash": "858c6a27da92",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/policy-conference-for-youth-2025": {
+  "hash": "12b7bb36ec29",
+  "added": "2026-12-22",
+  "changed": "2026-12-23"
+ },
+ "/work/future-pathways-development-initiative": {
+  "hash": "682e46dec061",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/daily-steeze": {
+  "hash": "478c54abf57c",
+  "added": "2026-12-10",
+  "changed": "2026-12-23"
+ },
+ "/work/postpilot": {
+  "hash": "d6185c54f7e1",
+  "added": "2026-12-23",
+  "changed": "2026-12-23"
+ },
+ "/work/basco-portfolio": {
+  "hash": "09094644ba90",
+  "added": "2026-12-23",
+  "changed": "2026-12-23"
+ },
+ "/work/qnduit": {
+  "hash": "e9fe907662fc",
+  "added": "2026-12-10",
+  "changed": "2026-12-23"
+ },
+ "/work/zent-brand": {
+  "hash": "c0239b0834cf",
+  "added": "2026-12-18",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-social-posts": {
+  "hash": "a46252532c40",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-order-milestones": {
+  "hash": "4dc644b9d579",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-campaign-posts": {
+  "hash": "a8bbb2f7ded0",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-handwritten-carousel": {
+  "hash": "fe80752d85d6",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-first-anniversary": {
+  "hash": "aff29aaa4206",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-blog-covers": {
+  "hash": "0076169aafde",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-grant-holiday-posts": {
+  "hash": "4a0bcf408f5a",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-money-calendar-grants": {
+  "hash": "42cf2dbff8ce",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-outdoor-ads": {
+  "hash": "84254fa1fb45",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-feature-posts": {
+  "hash": "8bb74e13c53d",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-carousels": {
+  "hash": "0298ef3c8d2b",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-selling-tips": {
+  "hash": "8ff4009c860f",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-launch-posts": {
+  "hash": "678757056328",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-order-carousels": {
+  "hash": "dd73d4012443",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-feature-spotlights": {
+  "hash": "fdb2c19c96c6",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-how-to-carousels": {
+  "hash": "9cc10fde6fd5",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-more-than-a-website": {
+  "hash": "d8837e162d7e",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-shop-owner-carousels": {
+  "hash": "8d2f2b4ed4d2",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-grant-carousels": {
+  "hash": "1a0c94bc8393",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-growth-carousels": {
+  "hash": "15f462d51ed9",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/zent-business-clinic": {
+  "hash": "810757db936b",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/commerce-illustrations": {
+  "hash": "16a1782a58c1",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/montra-app": {
+  "hash": "c668b470f697",
+  "added": "2026-12-18",
+  "changed": "2026-12-19"
+ },
+ "/work/pea-agency": {
+  "hash": "b492696bbf0f",
+  "added": "2026-12-18",
+  "changed": "2026-12-19"
+ },
+ "/work/solstice": {
+  "hash": "3250bfac8a3e",
+  "added": "2026-12-18",
+  "changed": "2026-12-19"
+ },
+ "/work/apply-flow": {
+  "hash": "a39b3516e87c",
+  "added": "2026-12-10",
+  "changed": "2026-12-23"
+ },
+ "/work/montraparse": {
+  "hash": "024f4b38d856",
+  "added": "2026-12-19",
+  "changed": "2026-12-19"
+ },
+ "/work/devfest-akure-24": {
+  "hash": "70c66a50ad0e",
+  "added": "2026-12-18",
+  "changed": "2026-12-19"
+ },
+ "/work/getmontra-mobile": {
+  "hash": "12ea0449275a",
+  "added": "2026-12-18",
+  "changed": "2026-12-19"
+ },
+ "/work/ksu-lms": {
+  "hash": "b50f41be4f99",
+  "added": "2026-12-18",
+  "changed": "2026-12-19"
+ },
+ "/work/gamer-benefits": {
+  "hash": "5bef8f5388ef",
+  "added": "2026-12-19",
+  "changed": "2026-12-23"
+ },
+ "/work/ec-meet-our-fellows": {
+  "hash": "8151a9553902",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/ec-career-launchpad": {
+  "hash": "ba988bebe7e7",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/ec-ibm-skillsbuild": {
+  "hash": "ccd10d1ea758",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/ec-skillsbuild-rra": {
+  "hash": "609bcabfb16c",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/hertisan-cohort-2": {
+  "hash": "278d67729202",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/buzzworthy-podcast-intro": {
+  "hash": "9a7325ad3f1d",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/bf-wears-promo": {
+  "hash": "6cb6bc659f78",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/bf-xpresso-lookbook": {
+  "hash": "f4f89219322e",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/flutter-akure": {
+  "hash": "805c034d202f",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/alinco-trade-hub": {
+  "hash": "8d3eb1766bfa",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/uzy-medics": {
+  "hash": "69c039dac303",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/bring-it-on": {
+  "hash": "023c3b236fd7",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/bring-it-on-tag-that-friend": {
+  "hash": "e0f37a3007e8",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/tutolin-sale-and-products": {
+  "hash": "acc7e2cf2556",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/mama-afrika-montage": {
+  "hash": "4fb639bff4f1",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/betaminds-africa-promo": {
+  "hash": "77339a1d4c8b",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/tutolin-website-walkthrough": {
+  "hash": "6695d42251f4",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/nourish-med-pro": {
+  "hash": "53628b1899a0",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/nourish-med-pro-motion": {
+  "hash": "c07b00cd9c04",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/nourish-med-pro-walkthroughs": {
+  "hash": "e1c234b2930b",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/nourish-med-pro-kinetic": {
+  "hash": "d8e6fbcaf9d9",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/glams-realtor": {
+  "hash": "8d05c08c1dd5",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/six-eleven-logo": {
+  "hash": "aec09451ed95",
+  "added": "2026-12-21",
+  "changed": "2026-12-23"
+ },
+ "/work/six-eleven-rentals": {
+  "hash": "a26897f3a98e",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/six-eleven-concierge": {
+  "hash": "0e1decb7241d",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/six-eleven-lifestyle": {
+  "hash": "77a873b47712",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/six-eleven-boat-cruise": {
+  "hash": "b234eee192a6",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/tricadia-six-eleven": {
+  "hash": "4fc7f6141f57",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/six-eleven-rentals-story": {
+  "hash": "7627fb6456ba",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/creator-os": {
+  "hash": "784f95839476",
+  "added": "2026-12-10",
+  "changed": "2026-12-23"
+ },
+ "/work/taskest": {
+  "hash": "d56a1d68a247",
+  "added": "2026-12-19",
+  "changed": "2026-12-23"
+ },
+ "/work/seedworld-spaces": {
+  "hash": "978f2591f8d4",
+  "added": "2026-12-19",
+  "changed": "2026-12-19"
+ },
+ "/work/getmontra-admin": {
+  "hash": "4c0439bc5778",
+  "added": "2026-12-18",
+  "changed": "2026-12-23"
+ },
+ "/work/grasy": {
+  "hash": "682a8f4eeb7e",
+  "added": "2026-12-19",
+  "changed": "2026-12-19"
+ },
+ "/work/vephla-university": {
+  "hash": "c9a57d4f692c",
+  "added": "2026-12-10",
+  "changed": "2026-12-23"
+ },
+ "/work/vephla-university-social": {
+  "hash": "27373518f96e",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/vephla-group-social": {
+  "hash": "beb14c2dbf46",
+  "added": "2026-12-22",
+  "changed": "2026-12-22"
+ },
+ "/work/vephla-university-youtube": {
+  "hash": "cc9098e69048",
+  "added": "2026-12-22",
+  "changed": "2026-12-23"
+ },
+ "/work/getmontra-studio": {
+  "hash": "b383d02803a4",
+  "added": "2026-12-18",
+  "changed": "2026-12-23"
+ },
+ "/work/idealya": {
+  "hash": "a30efbbd769c",
+  "added": "2026-12-19",
+  "changed": "2026-12-19"
+ },
+ "/work/emmy-portfolio": {
+  "hash": "43404abde0c6",
+  "added": "2026-12-19",
+  "changed": "2026-12-19"
+ },
+ "/work/project-axn": {
+  "hash": "5b07381aadb1",
+  "added": "2026-12-21",
+  "changed": "2026-12-21"
+ },
+ "/work/mobile-ui-kit": {
+  "hash": "ffc44fb64433",
+  "added": "2026-12-19",
+  "changed": "2026-12-19"
+ },
+ "/work/vephla-uni-revamp": {
+  "hash": "7cb77e32a188",
+  "added": "2026-12-11",
+  "changed": "2026-12-23"
+ },
+ "/work/hertisan": {
+  "hash": "5e40ae747717",
+  "added": "2026-12-10",
+  "changed": "2026-12-21"
+ },
+ "/work/morent-car-rent": {
+  "hash": "e8c6670b497c",
+  "added": "2026-12-19",
+  "changed": "2026-12-19"
+ },
+ "/blog/colour-first-shopping": {
+  "hash": "f5e6198318d7",
+  "added": "2026-12-10",
+  "changed": "2026-12-10"
+ },
+ "/blog/design-by-role": {
+  "hash": "3a3e1ef62f1e",
+  "added": "2026-12-10",
+  "changed": "2026-12-10"
+ },
+ "/blog/video-as-code": {
+  "hash": "9d5f69ed14c4",
+  "added": "2026-12-10",
+  "changed": "2026-12-10"
+ },
+ "/blog/ai-on-the-timeline": {
+  "hash": "ebefecdae611",
+  "added": "2026-12-10",
+  "changed": "2026-12-10"
+ }
+}

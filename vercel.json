@@ -1,7 +1,38 @@
 {
+  "redirects": [
+    {
+      "source": "/works",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/cv",
+      "destination": "/Cyril-Adesegha-CV.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/resume",
+      "destination": "/Cyril-Adesegha-CV.pdf",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/admin",
+      "destination": "/app"
+    },
+    {
+      "source": "/admin/:path*",
       "destination": "/app"
     }
   ],

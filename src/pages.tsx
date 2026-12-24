@@ -251,7 +251,7 @@ export function WorkPage() {
     }, 80);
     return () => clearTimeout(t);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  useTitle(active ? `${active.title} Works, ${site.name}` : `Works, ${site.name}`);
+  useTitle(active ? `${active.title} Works, ${site.name}` : site.seo?.titles?.work || `Works, ${site.name}`);
   return (
     <>
       <PageTitle crumb={[{ label: "Works" }]} title={content.pages.work.title} />
@@ -774,7 +774,7 @@ function Portrait({ photo, onError }: { photo: boolean; onError: () => void }) {
 export function AboutPage() {
   const navigate = useNavigate();
   const [photo, setPhoto] = useState(true);
-  useTitle(`About, ${site.name}`);
+  useTitle(site.seo?.titles?.about || `About, ${site.name}`);
   return (
     <>
       <PageTitle crumb={[{ label: "About" }]} title={content.pages.about.title} />
@@ -863,7 +863,7 @@ function PostCard({ post, compact = false }: { post: Post; compact?: boolean }) 
 
 export function BlogPage() {
   const [tag, setTag] = useState("All");
-  useTitle(`Blog, ${site.name}`);
+  useTitle(site.seo?.titles?.blog || `Blog, ${site.name}`);
   const list = posts.filter((p) => tag === "All" || p.tags.includes(tag));
   return (
     <>
@@ -978,7 +978,7 @@ export function ContactPage() {
   const [hp, setHp] = useState("");
   const shownAt = useRef(Date.now());
   const cp = content.pages.contact;
-  useTitle(`Contact, ${site.name}`, content.pages.contact.intro);
+  useTitle(site.seo?.titles?.contact || `Contact, ${site.name}`, content.pages.contact.intro);
   const field = (k: keyof typeof form) => ({
     id: `c-${k}`,
     value: form[k],

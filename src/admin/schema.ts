@@ -101,6 +101,17 @@ export const sections: Section[] = [
     route: "/",
     fields: [
       { type: "textarea", key: "description", label: "Site description", rows: 3, help: "The line under your name in Google results. About 150 characters works best." },
+      { type: "group", key: "", columns: true, fields: [
+        { type: "text", key: "fullName", label: "Full name", help: "As on your documents, so people who search it find you." },
+      ] },
+      { type: "list", key: "otherNames", label: "Other names people search", help: "Nicknames and brand names." },
+      { type: "list", key: "profiles", label: "Your other profiles", help: "Links to LinkedIn, Instagram and so on. Not shown on the site; they tell Google these are all you." },
+      { type: "group", key: "titles", label: "Page titles in Google", help: "Under 60 characters works best.", fields: [
+        { type: "text", key: "work", label: "Works page" },
+        { type: "text", key: "about", label: "About page" },
+        { type: "text", key: "blog", label: "Blog page" },
+        { type: "text", key: "contact", label: "Contact page" },
+      ] },
       { type: "image", key: "image", label: "Share image (optional)", help: "Shown when the home page link is shared. 1200 × 630 px. Leave empty to use the built-in card with your photo." },
       { type: "group", key: "", columns: true, fields: [
         { type: "text", key: "locality", label: "City", help: "Helps people nearby find you." },

@@ -1,7 +1,7 @@
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, XIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { projects } from "../content";
+import { content, projects } from "../content";
 import type { Project, Reel } from "../types";
 import { Poster } from "./Poster";
 import { ReelFace } from "./Reels";
@@ -26,7 +26,7 @@ export function Spotlight({ project, onClose, onNext }: { project: Project; onCl
     scroller.current?.scrollTo({ top: 0 });
     backBtn.current?.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
     document.title = `${project.title}, Cyril Adesegha`;
-    return () => { document.title = "Cyril Adesegha, designer & creative technologist"; };
+    return () => { document.title = content.settings.pageTitle; };
   }, [project]);
 
   const meta: [string, string][] = [

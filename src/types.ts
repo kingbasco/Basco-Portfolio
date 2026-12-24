@@ -144,6 +144,11 @@ export interface SiteContent {
       twitter?: string;
       googleVerification?: string;
       bingVerification?: string;
+      fullName?: string;
+      otherNames?: string[];
+      /** profiles elsewhere that belong to you; told to search engines, not shown on the site */
+      profiles?: string[];
+      titles?: { work?: string; about?: string; blog?: string; contact?: string };
     };
   };
   nav: { cta: string };

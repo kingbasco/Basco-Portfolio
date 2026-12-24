@@ -8,6 +8,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { pageHash } from "./page-hash.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const DIST = join(ROOT, "dist");
@@ -19,7 +20,6 @@ const SITE = "https://www.cyriladesegha.com";
 const s = content.settings;
 const seo = s.seo || {};
 const NAME = s.name;
-const now = (content.meta?.updatedAt ? new Date(content.meta.updatedAt) : new Date()).toISOString();
 
 const esc = (t = "") => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const clip = (t = "", n = 158) => {
@@ -37,26 +37,44 @@ const isoDate = (d) => {
   return isNaN(t) ? undefined : t.toISOString().slice(0, 10);
 };
 
+/* ---------- when each page was added and last changed (see scripts/seo-dates.mjs) ---------- */
+const TODAY = new Date().toISOString().slice(0, 10);
+const DATES = existsSync(join(ROOT, "content/seo-dates.json")) ? JSON.parse(readFileSync(join(ROOT, "content/seo-dates.json"), "utf8")) : {};
+const HASHES = pageHash(content);
+const added = (path) => DATES[path]?.added;
+const changed = (path) => (DATES[path]?.hash === HASHES[path] ? DATES[path]?.changed : TODAY) || TODAY;
+
 /* ---------- structured data shared by every page ---------- */
 const person = {
   "@type": "Person",
   "@id": `${SITE}/#person`,
   name: NAME,
-  alternateName: s.alias,
+  alternateName: [...new Set([seo.fullName, s.alias, ...(seo.otherNames || [])].filter(Boolean))],
   jobTitle: s.title,
   description: clip(seo.description || content.hero.intro, 300),
   url: `${SITE}/`,
   image: abs(s.portrait) || undefined,
   email: s.email ? `mailto:${s.email}` : undefined,
   address: seo.locality || seo.country ? { "@type": "PostalAddress", addressLocality: seo.locality || undefined, addressCountry: seo.country || undefined } : undefined,
-  sameAs: (content.social || []).map((x) => x.url).filter((u) => /^https?:/.test(u) && !/\/reel\//.test(u)),
+  sameAs: [...(content.social || []).map((x) => x.url), ...(seo.profiles || [])].filter((u) => /^https?:/.test(u) && !/\/reel\//.test(u)),
   knowsAbout: seo.knowsAbout?.length ? seo.knowsAbout : undefined,
+};
+const practice = {
+  "@type": "Organization",
+  "@id": `${SITE}/#practice`,
+  name: "Basco Creative",
+  url: `${SITE}/`,
+  logo: `${SITE}/icon-512.png`,
+  foundingDate: s.since ? String(s.since) : undefined,
+  founder: { "@id": `${SITE}/#person` },
+  address: person.address,
 };
 const website = {
   "@type": "WebSite",
   "@id": `${SITE}/#website`,
   url: `${SITE}/`,
-  name: `${NAME} (${s.alias})`,
+  name: NAME,
+  alternateName: ["Basco", "Basco Creative"],
   description: clip(seo.description || content.hero.intro, 300),
   inLanguage: "en",
   publisher: { "@id": `${SITE}/#person` },
@@ -75,6 +93,9 @@ const P = content.pages;
 const projects = content.projects || [];
 const posts = content.posts || [];
 const pages = [];
+const workLinks = (list) => `<ul>${list.map((p) => `<li><a href="/work/${p.slug}">${esc(p.title)}</a>: ${esc(p.summary)}</li>`).join("")}</ul>`;
+const timeline = () => `<h2>${esc(content.timeline.title)}</h2><ul>${content.timeline.entries.map((e) => `<li>${esc(e.role)}, ${esc(e.org)} (${esc(e.when)}). ${esc(e.what)}</li>`).join("")}</ul>`;
+const faq = () => `<h2>${esc(content.faq.title)}</h2>${content.faq.items.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join("")}`;
 
 pages.push({
   path: "/",
@@ -83,12 +104,12 @@ pages.push({
   image: DEFAULT_IMAGE,
   type: "profile",
   priority: "1.0",
-  graph: [website, person, { "@type": "ProfilePage", "@id": `${SITE}/#home`, url: `${SITE}/`, name: s.pageTitle, mainEntity: { "@id": `${SITE}/#person` }, isPartOf: { "@id": `${SITE}/#website` } }],
-  body: `<h1>${esc(NAME)}, ${esc(s.title)}</h1><p>${esc(content.hero.intro)}</p>`,
+  graph: [website, person, practice, { "@type": "ProfilePage", dateModified: changed("/"), "@id": `${SITE}/#home`, url: `${SITE}/`, name: s.pageTitle, mainEntity: { "@id": `${SITE}/#person` }, isPartOf: { "@id": `${SITE}/#website` } }],
+  body: `<h1>${esc(NAME)} (${esc(s.alias)}), ${esc(s.title)}</h1><p>${esc(content.hero.intro)}</p><h2>${esc(content.whatIDo.title)}</h2>${(content.whatIDo.pillars || []).map((x) => `<h3>${esc(x.name)}</h3><p>${esc(x.line)} ${esc((x.skills || []).join(", "))}.</p>`).join("")}<h2>${esc(content.work.title)}</h2>${workLinks(projects.filter((p) => p.featured).slice(0, 12))}${timeline()}${faq()}`,
 });
 pages.push({
   path: "/work",
-  title: `Work, ${NAME}`,
+  title: seo.titles?.work || `Works, ${NAME}`,
   description: `${P.work.title}. Case studies by ${NAME} (${s.alias}): ${projects.slice(0, 6).map((p) => p.title).join(", ")}.`,
   image: DEFAULT_IMAGE,
   priority: "0.9",
@@ -101,17 +122,17 @@ pages.push({
 });
 pages.push({
   path: "/about",
-  title: `About, ${NAME}`,
+  title: seo.titles?.about || `About, ${NAME}`,
   description: (P.about.paragraphs || [])[0] || content.hero.intro,
   image: DEFAULT_IMAGE,
   type: "profile",
   priority: "0.8",
   graph: [{ "@type": "AboutPage", url: url("/about"), name: `About ${NAME}`, mainEntity: { "@id": `${SITE}/#person` }, isPartOf: { "@id": `${SITE}/#website` } }, person, crumbs([["Home", "/"], ["About", "/about"]])],
-  body: `<h1>${esc(P.about.title)}</h1>${(P.about.paragraphs || []).map((t) => `<p>${esc(t)}</p>`).join("")}`,
+  body: `<h1>${esc(P.about.title)}</h1>${(P.about.paragraphs || []).map((t) => `<p>${esc(t)}</p>`).join("")}${timeline()}`,
 });
 pages.push({
   path: "/blog",
-  title: `Blog, ${NAME}`,
+  title: seo.titles?.blog || `Blog, ${NAME}`,
   description: `${P.blog.title}: notes by ${NAME} on design, code and motion. ${posts.slice(0, 3).map((p) => p.title).join(". ")}.`,
   image: DEFAULT_IMAGE,
   priority: "0.8",
@@ -124,13 +145,18 @@ pages.push({
 });
 pages.push({
   path: "/contact",
-  title: `Contact, ${NAME}`,
+  title: seo.titles?.contact || `Contact, ${NAME}`,
   description: `${P.contact.intro} Hire ${NAME} for product design, UI/UX, front-end, branding and motion.`,
   image: DEFAULT_IMAGE,
   priority: "0.7",
   graph: [{ "@type": "ContactPage", url: url("/contact"), name: `Contact ${NAME}`, mainEntity: { "@id": `${SITE}/#person` } }, crumbs([["Home", "/"], ["Contact", "/contact"]])],
-  body: `<h1>${esc(P.contact.title)}</h1><p>${esc(P.contact.intro)}</p>`,
+  body: `<h1>${esc(P.contact.title)}</h1><p>${esc(P.contact.intro)}</p><p><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></p>${faq()}`,
 });
+const related = (p) => {
+  const i = projects.indexOf(p);
+  const rest = [...projects.slice(i + 1), ...projects.slice(0, i)];
+  return [...rest.filter((x) => p.family && x.family === p.family), ...rest.filter((x) => !(p.family && x.family === p.family) && x.category === p.category)].slice(0, 6);
+};
 for (const p of projects) {
   const image = og(`${p.slug}.jpg`) || abs(p.cover) || DEFAULT_IMAGE;
   pages.push({
@@ -144,11 +170,16 @@ for (const p of projects) {
       { "@type": "CreativeWork", "@id": `${url(`/work/${p.slug}`)}#work`, name: p.title, headline: `${p.title}: ${p.kind}`, description: clip(p.summary + " " + (p.overview || ""), 300),
         url: url(`/work/${p.slug}`), image: [image, ...(p.gallery || []).filter((g) => g.image).slice(0, 4).map((g) => abs(g.image))],
         genre: p.category, keywords: [...(p.disciplines || []), ...(p.stack || [])].join(", "),
+        datePublished: added(`/work/${p.slug}`), dateModified: changed(`/work/${p.slug}`),
         creator: { "@id": `${SITE}/#person` }, author: { "@id": `${SITE}/#person` },
         sameAs: (p.links || []).map((l) => l.url).filter((u) => /^https?:/.test(u)) },
+      // Google needs a title, thumbnail and upload date before it will show a video in results.
+      ...(added(`/work/${p.slug}`) ? (p.videos || []).filter((v) => v.poster && /\.(mp4|webm)$/.test(v.src || "")).map((v) => ({
+        "@type": "VideoObject", name: `${v.title || p.title}, ${p.title}`, description: clip(p.summary, 200), thumbnailUrl: abs(v.poster), contentUrl: abs(v.src),
+        uploadDate: `${added(`/work/${p.slug}`)}T09:00:00+01:00`, creator: { "@id": `${SITE}/#person` } })) : []),
       crumbs([["Home", "/"], ["Work", "/work"], [p.title, `/work/${p.slug}`]]),
     ],
-    body: `<h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p><p>${esc(p.overview || "")}</p><h2>The problem</h2><p>${esc(p.problem || "")}</p><h2>What I did</h2><ul>${(p.did || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ul>`,
+    body: `<h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p><p>${esc(p.overview || "")}</p><h2>The problem</h2><p>${esc(p.problem || "")}</p><h2>What I did</h2><ul>${(p.did || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ul>${p.decision ? `<h2>${esc(p.decision.title)}</h2><p>${esc(p.decision.text)}</p>` : ""}${(p.highlights || []).map((h) => `<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p>`).join("")}<h2>More work</h2>${workLinks(related(p))}`,
   });
 }
 for (const p of posts) {
@@ -183,6 +214,7 @@ function render(pg) {
     `<title>${title}</title>`,
     `<meta name="description" content="${desc}" />`,
     `<link rel="canonical" href="${canonical}" />`,
+    ...(s.portrait && (pg.path === "/" || pg.path === "/about") ? [`<link rel="preload" as="image" href="${esc(/^https?:/.test(s.portrait) ? s.portrait : `/${s.portrait.replace(/^\/+/, "")}`)}" fetchpriority="high" />`] : []),
     `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
     `<meta name="author" content="${esc(NAME)}" />`,
     `<meta property="og:site_name" content="${esc(NAME)}" />`,
@@ -211,23 +243,24 @@ function render(pg) {
     .replace(/<meta property="og:[^>]*>\s*/g, "")
     .replace(/<meta name="claude:search"[^>]*>\s*/, "")
     .replace("</head>", `    ${head}\n  </head>`);
-  // Readable copy of the page for crawlers and previews that don't run JavaScript.
-  html = html.replace('<div id="root"></div>', `<div id="root"></div>\n    <noscript>${nav}<main>${pg.body}</main></noscript>`);
+  // The page's text and links, in the HTML itself for crawlers that don't run JavaScript. React replaces it on load.
+  html = html.replace('<div id="root"></div>', `<div id="root"><div id="static" style="opacity:0">${nav}<main>${pg.body}</main></div></div>\n    <noscript><style>#static{opacity:1!important;padding:24px;max-width:70ch}</style></noscript>`);
   const file = pg.path === "/" ? join(DIST, "index.html") : join(DIST, `${pg.path.slice(1)}.html`);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }
 // Keep an untouched shell for the admin and unknown routes.
-writeFileSync(join(DIST, "app.html"), template.replace(/<meta name="claude:search"[^>]*>\s*/, "").replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`));
+const shell =  template.replace(/<meta name="claude:search"[^>]*>\s*/, "").replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`);
+writeFileSync(join(DIST, "app.html"), shell);
+// Vercel serves this with a real 404 status for addresses that don't exist.
+writeFileSync(join(DIST, "404.html"), shell);
 pages.forEach(render);
 
 /* ---------- sitemaps, robots, llms, manifest ---------- */
 // /sitemap.xml is an index that points to two files: one with page links only, one with the
 // images on each page (Google's image sitemap format). Both are rebuilt from content/site.json
 // on every deploy, so pages and projects added in the admin show up without any extra step.
-// Each deploy comes from a content or code change, so the build date is the last change date.
-const BUILT = new Date().toISOString().slice(0, 10);
-const lastmodFor = (pg) => pg.published || (now.slice(0, 10) > BUILT ? now.slice(0, 10) : BUILT);
+const lastmodFor = (pg) => changed(pg.path);
 const XML_HEAD = `<?xml version="1.0" encoding="UTF-8"?>`;
 const SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9";
 const IMAGE_NS = "http://www.google.com/schemas/sitemap-image/1.1";
@@ -310,6 +343,8 @@ writeFileSync(
   `# ${NAME} (${s.alias})
 
 > ${clip(seo.description || content.hero.intro, 400)}
+
+Also known as: ${[seo.fullName, ...(seo.otherNames || [])].filter(Boolean).join(", ")}.
 
 ${s.title}. Designing since ${s.since}. Contact: ${s.email}. Resume: ${abs(s.resume)}
 

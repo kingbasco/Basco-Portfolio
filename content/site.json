@@ -4,7 +4,7 @@
     "alias": "Basco",
     "title": "Product designer & creative technologist",
     "email": "adeseghacyril@gmail.com",
-    "pageTitle": "Cyril Adesegha, designer & creative technologist",
+    "pageTitle": "Cyril Adesegha (Basco), designer & creative technologist",
     "resume": "Cyril-Adesegha-CV.pdf",
     "portrait": "uploads/2026/pp-f9049c.webp",
     "logo": "",
@@ -13,7 +13,7 @@
     "showreel": "reels/showreel.mp4",
     "since": 2016,
     "seo": {
-      "description": "Cyril Adesegha (Basco) is a product designer and creative technologist in Nigeria. UI/UX design, front-end development, branding and motion for teams worldwide.",
+      "description": "Cyril Adesegha, known as Basco, is a product designer and creative technologist in Akure, Nigeria: UI/UX, front-end development, branding and motion.",
       "image": "",
       "locality": "Akure",
       "country": "NG",
@@ -30,7 +30,26 @@
       ],
       "twitter": "",
       "googleVerification": "",
-      "bingVerification": ""
+      "bingVerification": "",
+      "fullName": "Adesegha Cyril Abayomi",
+      "otherNames": [
+        "Basco",
+        "King Basco",
+        "Basco Creative",
+        "Adesegha Cyril",
+        "Cyril Abayomi Adesegha"
+      ],
+      "profiles": [
+        "https://www.linkedin.com/in/cyril-adesegha",
+        "https://www.instagram.com/basco_creative/",
+        "https://www.instagram.com/king_basco1/"
+      ],
+      "titles": {
+        "work": "Works by Cyril Adesegha (Basco): UI/UX, branding, web, motion",
+        "about": "About Cyril Adesegha (Basco), product designer in Nigeria",
+        "blog": "Blog by Cyril Adesegha (Basco) on design, code and motion",
+        "contact": "Contact Cyril Adesegha (Basco), designer in Nigeria"
+      }
     }
   },
   "nav": {
@@ -434,6 +453,10 @@
     "intro": "Quick answers about how I work and what I do.",
     "items": [
       {
+        "q": "Who is Basco?",
+        "a": "That’s me, Cyril Adesegha. My full name is Adesegha Cyril Abayomi, and some people know me as King Basco. I’m a product designer and creative technologist in Akure, Nigeria, and I run Basco Creative, my independent practice since 2016."
+      },
+      {
         "q": "What do you work on?",
         "a": "Product and UI/UX design, front-end builds in React and TypeScript, brand identities and campaigns, and motion: video editing, explainers and reels."
       },
@@ -582,7 +605,8 @@
       "paragraphs": [
         "I’m a product designer and creative technologist in Nigeria with a computer science degree from FUTA, and I’ve been designing since 2016.",
         "I’ve worked on both sides of the screen: the shopper choosing a shirt on Daily Steeze and the team keeping its sizes in stock, the learner submitting work on Apply Flow and the staff reviewing it.",
-        "I also edit video and build motion. At Zent that meant designing the merchant dashboard and making the explainers for its launch. In my own work it means testing AI tools on real edits, and showing where I still had to make the call myself."
+        "I also edit video and build motion. At Zent that meant designing the merchant dashboard and making the explainers for its launch. In my own work it means testing AI tools on real edits, and showing where I still had to make the call myself.",
+        "My full name is Adesegha Cyril Abayomi. Online you’ll also find me as King Basco, and Basco Creative is my independent practice."
       ],
       "resume": "My resume",
       "contact": "Get in touch",
