@@ -202,6 +202,7 @@ export interface SiteContent {
     about: { title: string; paragraphs: string[]; resume: string; contact: string; badge: string };
     blog: { title: string };
     contact: { title: string; intro: string; button: string; sent: string; hellos: string[] };
+    testimonial: { title: string; intro: string; hint: string; consent: string; button: string; sentTitle: string; sent: string };
     notFound: { title: string; sub: string };
   };
   projects: Project[];

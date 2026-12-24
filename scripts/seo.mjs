@@ -255,6 +255,20 @@ writeFileSync(join(DIST, "app.html"), shell);
 // Vercel serves this with a real 404 status for addresses that don't exist.
 writeFileSync(join(DIST, "404.html"), shell);
 pages.forEach(render);
+// The private testimonial form: a proper preview when its link is shared, but never listed on Google.
+{
+  const t = P.testimonial;
+  const tags = [
+    `<title>${esc(t.title)} | ${esc(NAME)}</title>`,
+    `<meta name="robots" content="noindex, nofollow" />`,
+    `<meta name="description" content="${esc(t.intro)}" />`,
+    `<meta property="og:title" content="${esc(t.title)}" />`,
+    `<meta property="og:description" content="${esc(t.intro)}" />`,
+    `<meta property="og:image" content="${esc(DEFAULT_IMAGE)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+  ].join("\n    ");
+  writeFileSync(join(DIST, "testimonial.html"), template.replace(/<title>[\s\S]*?<\/title>\s*/, "").replace(/<meta name="description"[^>]*>\s*/, "").replace(/<meta name="claude:search"[^>]*>\s*/, "").replace("</head>", `    ${tags}\n  </head>`));
+}
 
 /* ---------- sitemaps, robots, llms, manifest ---------- */
 // /sitemap.xml is an index that points to two files: one with page links only, one with the

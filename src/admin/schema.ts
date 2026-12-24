@@ -353,11 +353,11 @@ export const sections: Section[] = [
     anchor: "stories",
     group: "Home page",
     title: "Testimonials",
-    help: "The moving quote card. Turn off “Sample” once a quote is real.",
+    help: "The moving quote card, and the page where people write theirs.",
     path: ["stories"],
     route: "/",
     fields: [
-      { type: "repeat", key: "testimonials", label: "Quotes", open: true, fields: [
+      { type: "repeat", key: "testimonials", label: "Quotes you added yourself", open: true, fields: [
         { type: "textarea", key: "quote", label: "Quote", rows: 3 },
         { type: "group", key: "", columns: true, fields: [
           { type: "text", key: "name", label: "Name" },
@@ -592,6 +592,23 @@ export const sections: Section[] = [
         { type: "text", key: "sent", label: "Thank-you message" },
       ] },
       { type: "list", key: "hellos", label: "Greetings on the sticker" },
+    ],
+  },
+  {
+    id: "testimonialPage",
+    group: "Pages",
+    title: "Testimonial page",
+    help: "The private page people open from your link to write a testimonial. The link itself is under Home page, Testimonials.",
+    path: ["pages", "testimonial"],
+    route: "/testimonial",
+    fields: [
+      { type: "text", key: "title", label: "Big title" },
+      { type: "textarea", key: "intro", label: "Intro", rows: 2 },
+      { type: "textarea", key: "hint", label: "Question above the box", rows: 2 },
+      { type: "textarea", key: "consent", label: "Permission tick box", rows: 2 },
+      { type: "text", key: "button", label: "Send button" },
+      { type: "text", key: "sentTitle", label: "Thank-you title" },
+      { type: "textarea", key: "sent", label: "Thank-you message", rows: 2 },
     ],
   },
   {

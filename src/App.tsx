@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
+import TestimonialPage from "./TestimonialPage";
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Loader } from "./components/Chrome";
 import { Cursor } from "./components/Cursor";
@@ -100,6 +101,7 @@ function Layout() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/testimonial/:key?" element={<TestimonialPage />} />
           <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

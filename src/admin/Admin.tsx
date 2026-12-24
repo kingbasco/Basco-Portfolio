@@ -26,6 +26,7 @@ import { DRAFT_KEY } from "../content";
 import type { SiteContent } from "../types";
 import { api, type Setup } from "./api";
 import { Fields, getIn, inputCls, previewSrc, setIn } from "./fields";
+import { Received } from "./Received";
 import { groups, sections, type Section } from "./schema";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -500,6 +501,7 @@ function Editor({ onSignOut, setup }: { onSignOut: () => void; setup: Setup | nu
                   <h1 className="h2 mt-2">{section.title}</h1>
                   {section.help && <p className="mt-3 max-w-[60ch] text-muted">{section.help}</p>}
                   <div className="mt-10 grid min-w-0 gap-7 [&>*]:min-w-0">
+                    {section.id === "testimonials" && <Received />}
                     {section.collection ? (
                       <Collection section={section} items={sectionValue ?? []} onChange={setSection} onOpen={setItem} content={draft} />
                     ) : (

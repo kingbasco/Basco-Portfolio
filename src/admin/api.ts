@@ -17,6 +17,8 @@ async function call<T>(url: string, init: RequestInit = {}): Promise<Ok<T> | Err
 
 export type Setup = { password: boolean; github: boolean; email: boolean; emailVia?: "resend" | "gmail" | null };
 
+export type ReceivedItem = { id: string; name: string; role: string; quote: string; photo?: string; date: string; hidden?: boolean };
+
 export const api = {
   session: () => call<{ authed: boolean; setup: Setup }>("/api/session"),
   login: (password: string) => call<object>("/api/login", { method: "POST", body: JSON.stringify({ password }) }),
@@ -25,6 +27,8 @@ export const api = {
   publish: (content: SiteContent, sha: string, summary: string) =>
     call<{ sha: string; commit: string }>("/api/content", { method: "PUT", body: JSON.stringify({ content, sha, summary }) }),
   upload: (filename: string, data: string) => call<{ path: string }>("/api/upload", { method: "POST", body: JSON.stringify({ filename, data }) }),
+  received: () => call<{ items: ReceivedItem[]; open: boolean; sha: string }>("/api/testimonial"),
+  saveReceived: (b: { items?: ReceivedItem[]; sha?: string; key?: string }) => call<{ sha: string }>("/api/testimonial", { method: "PUT", body: JSON.stringify(b) }),
   live: () => call<{ updatedAt: string | null }>(`/api/live?t=${Date.now()}`),
 };
 

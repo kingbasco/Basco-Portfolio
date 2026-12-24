@@ -4,7 +4,8 @@
    exposes typed pieces to the components.
    ===================================================================== */
 import data from "../content/site.json";
-import type { SiteContent } from "./types";
+import received from "../content/testimonials.json";
+import type { SiteContent, Testimonial } from "./types";
 
 export const DRAFT_KEY = "admin-draft";
 
@@ -43,7 +44,8 @@ export const projects = content.projects;
 export const posts = content.posts;
 export const reels = content.reels.items;
 /* Quotes marked as samples stay in the admin but are not shown on the site. */
-export const testimonials = content.stories.testimonials.filter((t) => !t.sample);
+/** What people sent through the private link comes first, then quotes added by hand. */
+export const testimonials: Testimonial[] = [...(received.items as (Testimonial & { hidden?: boolean })[]).filter((t) => !t.hidden), ...content.stories.testimonials.filter((t) => !t.sample)];
 export const pillars = content.whatIDo.pillars;
 export const experience = content.timeline.entries;
 export const credits = content.clients;

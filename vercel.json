@@ -34,6 +34,10 @@
     {
       "source": "/admin/:path*",
       "destination": "/app"
+    },
+    {
+      "source": "/testimonial/:key",
+      "destination": "/testimonial"
     }
   ],
   "functions": {
@@ -66,6 +70,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/testimonial(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
         }
       ]
     }

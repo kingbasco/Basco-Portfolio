@@ -1,10 +1,11 @@
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, XIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { content, projects } from "../content";
 import type { Project, Reel } from "../types";
 import { Poster } from "./Poster";
 import { ReelFace } from "./Reels";
+import { VideoPlayer } from "./VideoPlayer";
 import { asset } from "../content";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -180,10 +181,8 @@ export function embedUrl(url: string): string | null {
 }
 
 export function Player({ req, onClose }: { req: PlayRequest | null; onClose: () => void }) {
-  const [hasVideo, setHasVideo] = useState(false);
   const closeBtn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    setHasVideo(false);
     if (req) closeBtn.current?.focus({ focusVisible: false } as FocusOptions);
   }, [req]);
   const fallback: Reel = req?.reel ?? {
@@ -224,22 +223,14 @@ export function Player({ req, onClose }: { req: PlayRequest | null; onClose: () 
                 title={req.title}
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowFullScreen
-                onLoad={() => setHasVideo(true)}
                 className="absolute inset-0 size-full bg-black"
               />
             )}
             {req.video && !embedUrl(req.video) && (
-              <video
-                src={asset(req.video)}
-                autoPlay
-                controls
-                playsInline
-                onLoadedData={() => setHasVideo(true)}
-                className={`absolute inset-0 size-full bg-black object-cover transition-opacity ${hasVideo ? "opacity-100" : "opacity-0"}`}
-              />
+              <VideoPlayer src={req.video} poster={req.reel?.poster} title={req.title} autoPlay className="!absolute inset-0 size-full" />
             )}
           </motion.div>
-          <p className="text-[15px] text-white/75">{hasVideo ? req.title : `${req.title}. The full cut is coming soon.`}</p>
+          <p className="text-[15px] text-white/75">{req.video ? req.title : `${req.title}. The full cut is coming soon.`}</p>
         </motion.div>
       )}
     </AnimatePresence>

@@ -1,3 +1,4 @@
+import { VideoPlayer } from "./components/VideoPlayer";
 /* Page-level routes:
    Home, Works, a page per project, About, Blog, a page per post, Contact. */
 import { ArrowUpRightIcon, CheckIcon, LinkSimpleIcon, AsteriskIcon, ArrowsOutIcon } from "@phosphor-icons/react";
@@ -455,27 +456,22 @@ function figmaEmbed(link: string) {
 /* Interactive Figma prototype. Loads only when asked, so the page stays fast. */
 function VideoGrid({ project }: { project: Project }) {
   const vids = (project.videos || []).filter((v) => v.src);
-  const box = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState("");
   if (!vids.length) return null;
-  const only = (e: React.SyntheticEvent<HTMLVideoElement>) => {
-    box.current?.querySelectorAll("video").forEach((v) => { if (v !== e.currentTarget) v.pause(); });
-  };
   return (
     <section className="frame">
       <div className="rule px-4 py-[72px] md:px-8">
         <h2 className="h3 mb-8">Watch the videos</h2>
-        <div ref={box} className={`grid grid-cols-2 gap-4 md:grid-cols-3 ${vids.every((v) => v.square) ? "" : "xl:grid-cols-4"}`}>
+        <div className={`grid grid-cols-2 gap-4 md:grid-cols-3 ${vids.every((v) => v.square) ? "" : "xl:grid-cols-4"}`}>
           {vids.map((v) => (
-            <figure key={v.src} className={`bg-paper-2 p-3 ${v.wide ? "col-span-full" : ""}`}>
-              <video
-                src={asset(v.src)}
-                poster={v.poster ? asset(v.poster) : undefined}
-                controls
-                playsInline
-                preload="none"
-                onPlay={only}
-                className={`${v.wide ? "aspect-video" : v.square ? "aspect-square" : "aspect-[9/16]"} w-full bg-ink/5 object-cover`}
-                aria-label={v.title}
+            <figure key={v.src} className={`bg-paper-2 p-3 ${v.wide ? "col-span-full" : active === v.src || vids.length === 1 ? "max-md:col-span-2" : ""}`}>
+              <VideoPlayer
+                src={v.src}
+                poster={v.poster}
+                title={v.title || project.title}
+                fit="object-cover"
+                onStart={() => setActive(v.src)}
+                className={`${v.wide ? "aspect-video" : v.square ? "aspect-square" : "aspect-[9/16]"} w-full`}
               />
               <figcaption className="pt-3">
                 {v.label && <span className="block text-[13px] text-muted">{v.label}</span>}
@@ -801,7 +797,7 @@ export function AboutPage() {
 
 const tagsAll = ["All", ...Array.from(new Set(posts.flatMap((p) => p.tags)))];
 
-/* Blog grid card, as in the template: small square cover top left, arrow top right, date and title at the bottom. */
+/* Blog grid card: small square cover top left, arrow top right, date and title at the bottom. */
 function PostTile({ post }: { post: Post }) {
   const cover = postCover(post);
   return (
@@ -995,7 +991,7 @@ export function ContactPage() {
   return (
     <>
     <section className="frame relative overflow-hidden pt-[136px] lg:pt-[92px]">
-      {/* soft spotlight glow, top-left, as in the template */}
+      {/* soft spotlight glow, top-left */}
       <div
         className="pointer-events-none absolute -left-40 -top-40 size-[900px] rounded-full opacity-60"
         style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--purple) 22%, transparent), transparent)" }}

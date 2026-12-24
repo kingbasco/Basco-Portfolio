@@ -40,7 +40,6 @@
         "Cyril Abayomi Adesegha"
       ],
       "profiles": [
-        "https://github.com/kingbasco",
         "https://www.instagram.com/basco_creative/"
       ],
       "titles": {
@@ -319,10 +318,22 @@
         "what": "Lead design and media staff, map learner journeys, review prototypes and produce media."
       },
       {
+        "org": "Vephla University",
+        "role": "Product Design Tutor",
+        "when": "Since 2024",
+        "what": "Teach and mentor aspiring UI/UX designers through hands-on projects, and bring design principles into the curriculum."
+      },
+      {
         "org": "Emerging Communities",
         "role": "Lead Designer & Technical Lead",
         "when": "Since 2021",
         "what": "Visual strategy for incubation programmes and NGO campaigns. Designed Apply Flow."
+      },
+      {
+        "org": "Zcriptta",
+        "role": "Design & Media Executive",
+        "when": "Since 2025",
+        "what": "UI/UX, graphics, motion and branding for client projects, and mentoring design interns."
       },
       {
         "org": "Zent",
@@ -331,10 +342,46 @@
         "what": "Merchant dashboards for small businesses, plus launch explainers and campaign visuals."
       },
       {
+        "org": "Nigerian American Football Association",
+        "role": "Graphic Designer",
+        "when": "2025",
+        "what": "Digital visuals, campaign materials and website content."
+      },
+      {
+        "org": "Cosmo & Uni Services",
+        "role": "Content Creator",
+        "when": "2025",
+        "what": "Video production and editing."
+      },
+      {
+        "org": "Akure Tech Hub",
+        "role": "Graphic Designer & Assistant Hub Manager",
+        "when": "2021-2025",
+        "what": "Designed the hub’s graphics and helped manage the hub."
+      },
+      {
         "org": "Chuuse",
         "role": "Product & Graphics Designer",
         "when": "2021-2025",
         "what": "A platform connecting early-career tech talent with employers, and client launches."
+      },
+      {
+        "org": "Beta Minds Africa",
+        "role": "Motion Graphic Designer",
+        "when": "2024",
+        "what": "Animation and video for advocacy, awareness and training campaigns."
+      },
+      {
+        "org": "Brands Mind Agency",
+        "role": "Creative Lead",
+        "when": "2024",
+        "what": "Directed logo, social, UI/UX and digital marketing work across client brands."
+      },
+      {
+        "org": "Nobox Labs",
+        "role": "Graphic Designer",
+        "when": "2024",
+        "what": "Contract graphic design work."
       },
       {
         "org": "Fredacom",
@@ -501,10 +548,6 @@
       {
         "label": "Resume",
         "url": "resume"
-      },
-      {
-        "label": "GitHub",
-        "url": "https://github.com/kingbasco"
       }
     ]
   },
@@ -533,6 +576,11 @@
       "label": "TikTok",
       "url": "https://www.tiktok.com/@kingbasco",
       "icon": "tiktok"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/kingbasco",
+      "icon": "github"
     }
   ],
   "pages": {
@@ -661,6 +709,15 @@
     "notFound": {
       "title": "This page doesn’t exist.",
       "sub": "The link may be old, or the page has moved."
+    },
+    "testimonial": {
+      "title": "How was it working with me?",
+      "intro": "Thank you for taking a minute. A few honest sentences are perfect, and they’ll go on my portfolio website.",
+      "hint": "What did we work on, and what was it like? What changed after?",
+      "consent": "I’m happy for Cyril to show my words, name, role and photo on his website.",
+      "button": "Send testimonial",
+      "sentTitle": "Thank you!",
+      "sent": "Your words mean a lot. They’ll be on my website in a couple of minutes."
     }
   },
   "projects": [

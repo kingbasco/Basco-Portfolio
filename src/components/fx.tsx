@@ -220,7 +220,7 @@ export function ArrowSwap({ size = 18 }: { size?: number }) {
   );
 }
 
-/** Template-style button content: label + swapping arrow. Put inside an element with .btn */
+/** Button content: label + swapping arrow. Put inside an element with .btn */
 export function BtnInner({ children, arrow = true }: { children: ReactNode; arrow?: boolean }) {
   return (
     <>

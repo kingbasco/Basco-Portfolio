@@ -42,12 +42,13 @@ import { ReelFace } from "./Reels";
 import { onSoundChange, setSound, soundOn, tick } from "../lib/tick";
 import { sendMessage } from "../lib/contact";
 import { Centred, useCentered } from "./Motion";
+import { LoopClip } from "./VideoPlayer";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /* ---------- shared bits ---------- */
 
-/** The 4-point star used across the template. */
+/** The 4-point star used across the site. */
 export function Star({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
@@ -694,7 +695,7 @@ const career = experience
   .sort((a, b) => Number(a.year) - Number(b.year));
 
 export { resumeUrl };
-const STEP = 402; // px between timeline entries (template spacing)
+const STEP = 402; // px between timeline entries
 const PER = 11; // notches per entry
 const TICK = STEP / PER; // ruler notch spacing, so every entry sits on a notch
 
@@ -744,7 +745,7 @@ function MobileTimeline() {
     <div className="band pb-24 md:hidden">
       <ol ref={ref} className="relative grid gap-12 border-l border-line">
         <motion.span className="absolute -left-px top-0 h-full w-0.5 origin-top bg-purple" style={{ scaleY: scrollYProgress }} aria-hidden="true" />
-        {career.map((c) => <MobileEntry key={c.org} c={c} />)}
+        {career.map((c, i) => <MobileEntry key={i} c={c} />)}
       </ol>
     </div>
   );
@@ -821,7 +822,7 @@ export function Timeline() {
       <div className="rule hidden md:block" aria-hidden="true" />
 
       {/* Desktop: the heading stays pinned while the ruler pans sideways under it. */}
-      <div ref={wrap} className="relative hidden md:block" style={{ height: `calc(100vh + ${dist}px)` }}>
+      <div ref={wrap} className="relative hidden md:block" style={{ height: `calc(100vh + ${Math.round(dist * (career.length > 9 ? 0.6 : 1))}px)` }}>
         <div className="sticky top-0 flex h-screen flex-col overflow-hidden pt-[120px]">
           <div className="band">
             <SectionHead title={content.timeline.title} link={content.timeline.link ? { label: content.timeline.link, href: resumeUrl, newTab: true } : undefined} />
@@ -833,7 +834,7 @@ export function Timeline() {
                   const on = hover === i;
                   return (
                     <li
-                      key={c.org}
+                      key={i}
                       className="relative shrink-0 cursor-default pl-[6px]"
                       style={{ width: STEP }}
                     >
@@ -917,10 +918,11 @@ function QuoteCarousel() {
   const n = testimonials.length;
   const go = (k: number) => setI(((k % n) + n) % n);
   const running = inView && !paused && n > 1;
+  const slideMs = Math.max(SLIDE_MS, testimonials[i].quote.split(" ").length * 280); // long quotes stay up longer
 
   useEffect(() => {
     if (!running) return;
-    const id = window.setTimeout(() => go(i + 1), SLIDE_MS);
+    const id = window.setTimeout(() => go(i + 1), slideMs);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i, running]);
@@ -1001,7 +1003,7 @@ function QuoteCarousel() {
           const on = k === i;
           return (
             <button
-              key={p.name}
+              key={k}
               type="button"
               onClick={() => go(k)}
               aria-label={`Show story from ${p.name}`}
@@ -1026,17 +1028,17 @@ function QuoteCarousel() {
                     cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" strokeWidth="2"
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: running ? 1 : 0 }}
-                    transition={{ duration: running ? SLIDE_MS / 1000 : 0.2, ease: "linear" }}
+                    transition={{ duration: running ? slideMs / 1000 : 0.2, ease: "linear" }}
                   />
                 </svg>
               )}
             </button>
           );
         })}
-        <span className="ml-auto flex gap-2">
+        {n > 1 && <span className="ml-auto flex gap-2">
           <button type="button" aria-label="Previous story" onClick={() => go(i - 1)} className="grid size-11 place-items-center border border-current transition-colors hover:bg-purple-ink hover:text-purple"><ArrowLeftIcon size={18} /></button>
           <button type="button" aria-label="Next story" onClick={() => go(i + 1)} className="grid size-11 place-items-center border border-current transition-colors hover:bg-purple-ink hover:text-purple"><ArrowRightIcon size={18} /></button>
-        </span>
+        </span>}
       </div>
     </motion.div>
   );
@@ -1238,6 +1240,18 @@ export function Stories() {
 
 /* ---------- motion reels ---------- */
 
+/* A reel's cover, with its silent loop on top while the card is on screen. */
+function ReelMedia({ reel }: { reel: Reel }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const on = useInView(ref, { amount: 0.05 });
+  return (
+    <span ref={ref} className="relative block size-full transition-transform duration-700 ease-out-expo group-hover:scale-105">
+      <ReelFace reel={reel} />
+      {reel.video && <LoopClip src={reel.video} on={on} />}
+    </span>
+  );
+}
+
 const REEL_SPEED = 38; // px per second: slow enough to read, quick enough to feel alive
 
 export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
@@ -1250,9 +1264,16 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
   const reduce = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
   const inView = useInView(box, { amount: 0.1 });
+  const span = useRef(1); // one copy plus the gap to the next, measured once rather than on every frame
+  useEffect(() => {
+    if (!set.current) return;
+    const ro = new ResizeObserver(() => { span.current = (set.current?.offsetWidth ?? 1) + 24; });
+    ro.observe(set.current);
+    return () => ro.disconnect();
+  }, []);
 
   const wrap = (v: number) => {
-    const w = (set.current?.offsetWidth ?? 1) + 24; // one copy plus the gap to the next
+    const w = span.current;
     let n = v % w;
     if (n > 0) n -= w;
     return n;
@@ -1261,12 +1282,12 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
   // The strip drifts on its own in a seamless loop; it pauses while hovered, dragged or off screen.
   useAnimationFrame((_, delta) => {
     if (reduce || !inView || hovered.current || drag.current.down || nudge.current) return;
-    const nx = wrap(x.get() - (REEL_SPEED * delta) / 1000);
+    // a late frame (tab switch, slow phone) must not make the strip jump
+    const nx = wrap(x.get() - (REEL_SPEED * Math.min(delta, 50)) / 1000);
     x.set(nx);
   });
   useMotionValueEvent(x, "change", (v) => {
-    const w = (set.current?.offsetWidth ?? 1) + 24;
-    progress.set(-wrap(v) / w);
+    progress.set(-wrap(v) / span.current);
   });
 
   const step = (dir: number) => {
@@ -1299,7 +1320,7 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
           className="group shrink-0 bg-paper-2 p-4 text-left"
         >
           <span className={`relative block overflow-hidden ${wide ? "aspect-video" : "aspect-[9/16]"} h-[360px] md:h-[480px]`}>
-            <span className="block size-full transition-transform duration-700 ease-out-expo group-hover:scale-105"><ReelFace reel={r} /></span>
+            <ReelMedia reel={r} />
             <span className="absolute right-3 top-3 grid size-12 place-items-center bg-purple text-purple-ink transition-transform duration-500 ease-out-expo group-hover:scale-110"><PlayIcon size={18} weight="fill" aria-hidden="true" /></span>
           </span>
           <span className="flex items-center justify-between gap-4 pt-4">
@@ -1347,7 +1368,7 @@ export function MotionReels({ onPlay }: { onPlay: (r: Reel) => void }) {
             if (drag.current.moved > 6) { e.preventDefault(); e.stopPropagation(); drag.current.moved = 0; }
           }}
         >
-          <motion.div className="flex w-max gap-6 pl-[clamp(20px,5.8vw,84px)]" style={{ x }}>
+          <motion.div className="flex w-max gap-6 pl-[clamp(20px,5.8vw,84px)] will-change-transform" style={{ x }}>
             <div ref={set} className="flex gap-6 pr-0">{cards(0)}</div>
             <div className="flex gap-6" aria-hidden="true">{cards(1)}</div>
             <div className="flex gap-6" aria-hidden="true">{cards(2)}</div>
@@ -1422,7 +1443,7 @@ export function Faq() {
 /* ---------- footer ---------- */
 
 function FooterLink({ to, label, external = false }: { to: string; label: string; external?: boolean }) {
-  // Template hover: the whole row fills with the accent, text turns dark, the arrow turns 45° to point right.
+  // Hover: the whole row fills with the accent, text turns dark, the arrow turns 45° to point right.
   const cls =
     "group flex items-center justify-between border-b border-dashed border-line px-2 py-4 uppercase transition-colors duration-300 ease-out-expo hover:border-purple hover:bg-purple hover:text-purple-ink focus-visible:bg-purple focus-visible:text-purple-ink";
   const inner = (
@@ -1564,9 +1585,9 @@ export function NoirFooter() {
                 rel="noopener noreferrer"
                 aria-label={s.label}
                 title={s.label}
-                className="social-cell group relative grid h-full min-h-[96px] place-items-center overflow-hidden px-4 sm:px-8"
+                className="social-cell group relative grid h-full min-h-[96px] place-items-center overflow-hidden px-2 sm:px-8"
               >
-                <SocialIcon name={s.icon} className="relative size-9 transition-transform duration-500 ease-out-expo group-hover:-rotate-12 group-hover:scale-110" />
+                <SocialIcon name={s.icon} className="relative size-7 sm:size-9 transition-transform duration-500 ease-out-expo group-hover:-rotate-12 group-hover:scale-110" />
               </a>
             </motion.li>
           ))}
