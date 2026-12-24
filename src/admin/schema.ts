@@ -352,7 +352,7 @@ export const sections: Section[] = [
           { type: "text", key: "role", label: "Role and company" },
         ] },
         { type: "image", key: "photo", label: "Photo (optional)" },
-        { type: "toggle", key: "sample", label: "Sample", help: "Shows a small “Sample” tag on the site." },
+        { type: "toggle", key: "sample", label: "Sample", help: "Sample quotes are hidden on the site. Turn this off to show the quote." },
       ], itemLabel: (v) => `${v.name}${v.sample ? " (sample)" : ""}`, newItem: () => ({ quote: "", name: "", role: "" }) },
     ],
   },

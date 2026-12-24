@@ -379,25 +379,16 @@
     "intro": "Vertical cuts for social, and landscape motion graphics for launches, explainers and campaigns. Hover to pause, drag or use the arrows.",
     "items": [
       {
-        "title": "Editorial reel",
+        "title": "We Are Back teaser",
         "client": "InnovBorders",
-        "line": "Highlighted type, timed captions",
+        "line": "Relaunch teaser",
         "palette": {
           "bg": "#F3E7D6",
           "ink": "#47126B",
           "accent": "#FCA311"
-        }
-      },
-      {
-        "title": "Launch explainers",
-        "client": "Zent",
-        "line": "Merchant dashboard, explained",
-        "format": "landscape",
-        "palette": {
-          "bg": "#0F1B2D",
-          "ink": "#E8F0FF",
-          "accent": "#4F8CFF"
-        }
+        },
+        "video": "projects/innovborders-teaser/video.mp4",
+        "poster": "projects/innovborders-teaser/poster.jpg"
       },
       {
         "title": "Vertical, in scenes",
@@ -425,36 +416,16 @@
         "poster": "projects/buzzworthy-podcast-intro/poster.jpg"
       },
       {
-        "title": "Advocacy & training",
+        "title": "Campaign promo",
         "client": "Beta Minds Africa",
         "line": "Animation for campaigns",
-        "format": "landscape",
         "palette": {
           "bg": "#FDF0DA",
           "ink": "#2B1A0E",
           "accent": "#D9480F"
-        }
-      },
-      {
-        "title": "AI on the timeline",
-        "client": "Creator practice",
-        "line": "Same edit, two tools",
-        "palette": {
-          "bg": "#DCCFFB",
-          "ink": "#1E0B3B",
-          "accent": "#6A2BE0"
-        }
-      },
-      {
-        "title": "Programme motion",
-        "client": "Emerging Communities",
-        "line": "Incubation and NGO campaign films",
-        "format": "landscape",
-        "palette": {
-          "bg": "#10241C",
-          "ink": "#E6F5EC",
-          "accent": "#2FBF71"
-        }
+        },
+        "video": "projects/betaminds-africa-promo/video.mp4",
+        "poster": "projects/betaminds-africa-promo/poster.jpg"
       }
     ]
   },

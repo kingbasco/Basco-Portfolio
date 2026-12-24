@@ -42,7 +42,8 @@ export const site = {
 export const projects = content.projects;
 export const posts = content.posts;
 export const reels = content.reels.items;
-export const testimonials = content.stories.testimonials;
+/* Quotes marked as samples stay in the admin but are not shown on the site. */
+export const testimonials = content.stories.testimonials.filter((t) => !t.sample);
 export const pillars = content.whatIDo.pillars;
 export const experience = content.timeline.entries;
 export const credits = content.clients;
