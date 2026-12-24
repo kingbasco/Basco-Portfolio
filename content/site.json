@@ -40,9 +40,8 @@
         "Cyril Abayomi Adesegha"
       ],
       "profiles": [
-        "https://www.linkedin.com/in/cyril-adesegha",
-        "https://www.instagram.com/basco_creative/",
-        "https://www.instagram.com/king_basco1/"
+        "https://github.com/kingbasco",
+        "https://www.instagram.com/basco_creative/"
       ],
       "titles": {
         "work": "Works by Cyril Adesegha (Basco): UI/UX, branding, web, motion",
@@ -50,7 +49,8 @@
         "blog": "Blog by Cyril Adesegha (Basco) on design, code and motion",
         "contact": "Contact Cyril Adesegha (Basco), designer in Nigeria"
       }
-    }
+    },
+    "portraitY": "14"
   },
   "nav": {
     "cta": "Let’s talk"
@@ -505,33 +505,34 @@
       {
         "label": "GitHub",
         "url": "https://github.com/kingbasco"
-      },
-      {
-        "label": "Behance",
-        "url": "https://behance.net/bascocreative"
       }
     ]
   },
   "social": [
     {
-      "label": "Behance (product & UI)",
-      "url": "https://behance.net/bascocreative",
-      "icon": "behance"
+      "label": "X",
+      "url": "https://x.com/basco_creative",
+      "icon": "x"
     },
     {
-      "label": "GitHub",
-      "url": "https://github.com/kingbasco",
-      "icon": "github"
-    },
-    {
-      "label": "Behance (brand & graphics)",
-      "url": "https://behance.net/kingbasco",
-      "icon": "behance"
-    },
-    {
-      "label": "Instagram showreel",
-      "url": "https://www.instagram.com/reel/DgMu4UVxxKb/",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/king_basco1/",
       "icon": "instagram"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/cyril-adesegha/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@Bascocreative",
+      "icon": "youtube"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@kingbasco",
+      "icon": "tiktok"
     }
   ],
   "pages": {

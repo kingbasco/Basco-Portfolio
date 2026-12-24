@@ -129,6 +129,8 @@ export interface SiteContent {
     pageTitle: string;
     resume: string;
     portrait: string;
+    /** which part of the photo the hero badge shows: 0 = top, 100 = bottom */
+    portraitY?: string;
     logo: string;
     icon: string;
     favicon: string;

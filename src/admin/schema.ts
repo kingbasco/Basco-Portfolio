@@ -86,6 +86,7 @@ export const sections: Section[] = [
       ] },
       { type: "file", key: "resume", label: "Resume (PDF)", accept: "application/pdf", help: "Every “Resume” button opens this." },
       { type: "image", key: "portrait", label: "Your photo", help: "Shown on the hero badge and the About page." },
+      { type: "text", key: "portraitY", label: "Photo position on the home badge", help: "0 shows the top of the photo, 100 the bottom. Lower it if your head is cut off." },
       { type: "image", key: "logo", label: "Full logo (optional)", help: "Replaces the built-in basco creative logo in the menu and footer. SVG or PNG with a transparent background." },
       { type: "image", key: "icon", label: "Logo mark (optional)", help: "Replaces the small b mark in the toolkit and footer." },
       { type: "image", key: "favicon", label: "Browser tab icon (optional)", help: "Square image. SVG or PNG." },

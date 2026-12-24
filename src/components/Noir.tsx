@@ -293,7 +293,7 @@ function Badge({ ready, onPlay }: { ready: boolean; onPlay: () => void }) {
       >
         <span className="relative block aspect-[4/3.3] bg-[#1d1430]">
           {photo ? (
-            <img fetchPriority="high" src={asset(site.portrait)} alt={site.name} className="size-full object-cover" onError={() => setPhoto(false)} />
+            <img fetchPriority="high" src={asset(site.portrait)} alt={site.name} className="size-full object-cover" style={{ objectPosition: `50% ${Number(site.portraitY ?? 50) || 0}%` }} onError={() => setPhoto(false)} />
           ) : (
             <span className="grid size-full place-items-center font-display text-[110px] font-bold text-[#cbb8f5]">CA</span>
           )}
