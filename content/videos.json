@@ -1117,5 +1117,31 @@
    ]
   ],
   "loop": "projects/innovborders-founder-reels/services.loop.mp4"
+ },
+ "projects/pluhg-app-promo/promo.mp4": {
+  "size": 8101452,
+  "tiers": [
+   [
+    1080,
+    "projects/pluhg-app-promo/promo.mp4",
+    827
+   ],
+   [
+    720,
+    "projects/pluhg-app-promo/promo.720.mp4",
+    514
+   ],
+   [
+    480,
+    "projects/pluhg-app-promo/promo.480.mp4",
+    295
+   ],
+   [
+    360,
+    "projects/pluhg-app-promo/promo.360.mp4",
+    190
+   ]
+  ],
+  "loop": "projects/pluhg-app-promo/promo.loop.mp4"
  }
 }

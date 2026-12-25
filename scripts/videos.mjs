@@ -53,7 +53,7 @@ for (const f of files) {
 for (const k of Object.keys(list)) if (!existsSync(join(PUB, k))) delete list[k];
 
 // Motion strip on the home page: 8 seconds of every video, no sound, sharp at twice the card's size.
-const START = { "projects/innovborders-founder-reels/meet-peace.mp4": 0, "projects/innovborders-founder-reels/services.mp4": 13, "projects/innovborders-founder-reels/questions.mp4": 0, "projects/creator-os/v09.mp4": 4, "projects/betaminds-africa-promo/video.mp4": 8, "projects/buzzworthy-podcast-intro/intro.mp4": 2 };
+const START = { "projects/pluhg-app-promo/promo.mp4": 30, "projects/innovborders-founder-reels/meet-peace.mp4": 0, "projects/innovborders-founder-reels/services.mp4": 13, "projects/innovborders-founder-reels/questions.mp4": 0, "projects/creator-os/v09.mp4": 4, "projects/betaminds-africa-promo/video.mp4": 8, "projects/buzzworthy-podcast-intro/intro.mp4": 2 };
 for (const key of Object.keys(list)) {
   const out = key.replace(/\.mp4$/, ".loop.mp4");
   if (!existsSync(join(PUB, out))) {

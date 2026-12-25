@@ -2346,6 +2346,70 @@
       "family": "Sync"
     },
     {
+      "slug": "pluhg-app-promo",
+      "category": "Motion & video editing",
+      "family": "Pluhg",
+      "title": "Pluhg App Promo",
+      "kind": "78-second app promo video",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "16:9 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0B0B78",
+        "ink": "#FFFFFF",
+        "accent": "#D6B632"
+      },
+      "shape": "bars",
+      "summary": "A 78-second promo for Pluhg, an app for connecting two people from your phone contacts without sharing their contact details. It opens with a short cartoon story, then tours the app.",
+      "overview": "The video starts in a cartoon city and moves into an office, where Mark messages Mary because he needs a proofreader. Mary has a friend who does that, but her friend doesn't like her contact being sent out, so Mary connects them on Pluhg. The logo then leads into the app itself: connecting two contacts, sending a message with the recommendation, accepting or declining it, signing up, creating a profile and getting in touch. It closes on the Pluhg logo and \"Coming soon\" badges for the App Store and Google Play.",
+      "problem": "Introducing two people through an app is hard to grasp from screens alone, so viewers needed to see why someone would use it first.",
+      "decision": {
+        "title": "Story first, app second",
+        "text": "The first 24 seconds show the everyday problem as a chat between two people. Only then does the app appear, so each feature answers something the viewer has just seen."
+      },
+      "did": [
+        "Animated the city and office scenes that open the story.",
+        "Animated the chat bubbles that carry the conversation.",
+        "Animated the logo reveal.",
+        "Set the app screens into moving phone scenes with short captions.",
+        "Edited the piece to 78 seconds with sound."
+      ],
+      "highlights": [
+        {
+          "title": "A story to start",
+          "text": "One chat explains the problem."
+        },
+        {
+          "title": "App tour",
+          "text": "One feature at a time."
+        },
+        {
+          "title": "Brand colours",
+          "text": "Pluhg blue and white throughout the tour."
+        }
+      ],
+      "note": "Made for Pluhg.",
+      "cover": "projects/pluhg-app-promo/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/pluhg-app-promo/promo.mp4",
+          "poster": "projects/pluhg-app-promo/promo-poster.jpg",
+          "title": "Pluhg app promo",
+          "wide": true
+        }
+      ]
+    },
+    {
       "slug": "kyvo",
       "category": "Branding & graphics",
       "title": "Kyvo Brand Guidelines",

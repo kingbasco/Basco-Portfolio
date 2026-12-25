@@ -5,9 +5,9 @@
   "changed": "2026-12-24"
  },
  "/work": {
-  "hash": "30bfb1fcfaea",
+  "hash": "7df290608571",
   "added": "2026-12-10",
-  "changed": "2026-12-24"
+  "changed": "2026-12-25"
  },
  "/about": {
   "hash": "554153757a54",
@@ -113,6 +113,11 @@
   "hash": "0d760d39ba7a",
   "added": "2026-12-22",
   "changed": "2026-12-22"
+ },
+ "/work/pluhg-app-promo": {
+  "hash": "748a6f118833",
+  "added": "2026-12-25",
+  "changed": "2026-12-25"
  },
  "/work/kyvo": {
   "hash": "c971f93e489e",
