@@ -53,7 +53,7 @@ for (const f of files) {
 for (const k of Object.keys(list)) if (!existsSync(join(PUB, k))) delete list[k];
 
 // Motion strip on the home page: 8 seconds of every video, no sound, sharp at twice the card's size.
-const START = { "projects/pluhg-app-promo/promo.mp4": 30, "projects/innovborders-founder-reels/meet-peace.mp4": 0, "projects/innovborders-founder-reels/services.mp4": 13, "projects/innovborders-founder-reels/questions.mp4": 0, "projects/creator-os/v09.mp4": 4, "projects/betaminds-africa-promo/video.mp4": 8, "projects/buzzworthy-podcast-intro/intro.mp4": 2 };
+const START = { "projects/betaminds-africa-feed-showcase/video.mp4": 0, "projects/foremost-institute-website-mockup/video.mp4": 0, "projects/zent-store-setup-intro/video.mp4": 0, "projects/bring-it-on-follow-us/video.mp4": 2, "projects/light-nation-akure-logo-intro/video.mp4": 0, "projects/lily-app-promo/video.mp4": 7, "projects/worksphere-by-eridan/video.mp4": 1, "projects/nobox-search/video.mp4": 18, "projects/nobox-introduction/video.mp4": 9, "projects/innovborders-100-dollar-challenge/video.mp4": 2, "projects/pluhg-app-promo/promo.mp4": 30, "projects/innovborders-founder-reels/meet-peace.mp4": 0, "projects/innovborders-founder-reels/services.mp4": 13, "projects/innovborders-founder-reels/questions.mp4": 0, "projects/creator-os/v09.mp4": 4, "projects/betaminds-africa-promo/video.mp4": 8, "projects/buzzworthy-podcast-intro/intro.mp4": 2 };
 for (const key of Object.keys(list)) {
   const out = key.replace(/\.mp4$/, ".loop.mp4");
   if (!existsSync(join(PUB, out))) {

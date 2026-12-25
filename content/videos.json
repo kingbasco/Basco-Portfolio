@@ -1143,5 +1143,265 @@
    ]
   ],
   "loop": "projects/pluhg-app-promo/promo.loop.mp4"
+ },
+ "projects/betaminds-africa-feed-showcase/video.mp4": {
+  "size": 2100511,
+  "tiers": [
+   [
+    1080,
+    "projects/betaminds-africa-feed-showcase/video.1080.mp4",
+    1571
+   ],
+   [
+    720,
+    "projects/betaminds-africa-feed-showcase/video.mp4",
+    852
+   ],
+   [
+    480,
+    "projects/betaminds-africa-feed-showcase/video.480.mp4",
+    360
+   ],
+   [
+    360,
+    "projects/betaminds-africa-feed-showcase/video.360.mp4",
+    199
+   ]
+  ],
+  "loop": "projects/betaminds-africa-feed-showcase/video.loop.mp4"
+ },
+ "projects/bring-it-on-follow-us/video.mp4": {
+  "size": 2918781,
+  "tiers": [
+   [
+    1080,
+    "projects/bring-it-on-follow-us/video.1080.mp4",
+    1076
+   ],
+   [
+    720,
+    "projects/bring-it-on-follow-us/video.mp4",
+    622
+   ],
+   [
+    480,
+    "projects/bring-it-on-follow-us/video.480.mp4",
+    292
+   ],
+   [
+    360,
+    "projects/bring-it-on-follow-us/video.360.mp4",
+    178
+   ]
+  ],
+  "loop": "projects/bring-it-on-follow-us/video.loop.mp4"
+ },
+ "projects/foremost-institute-website-mockup/video.mp4": {
+  "size": 851471,
+  "tiers": [
+   [
+    1080,
+    "projects/foremost-institute-website-mockup/video.1080.mp4",
+    817
+   ],
+   [
+    720,
+    "projects/foremost-institute-website-mockup/video.mp4",
+    454
+   ],
+   [
+    480,
+    "projects/foremost-institute-website-mockup/video.480.mp4",
+    206
+   ],
+   [
+    360,
+    "projects/foremost-institute-website-mockup/video.360.mp4",
+    113
+   ]
+  ],
+  "loop": "projects/foremost-institute-website-mockup/video.loop.mp4"
+ },
+ "projects/light-nation-akure-logo-intro/video.mp4": {
+  "size": 838002,
+  "tiers": [
+   [
+    1080,
+    "projects/light-nation-akure-logo-intro/video.1080.mp4",
+    1393
+   ],
+   [
+    720,
+    "projects/light-nation-akure-logo-intro/video.mp4",
+    838
+   ],
+   [
+    480,
+    "projects/light-nation-akure-logo-intro/video.480.mp4",
+    372
+   ],
+   [
+    360,
+    "projects/light-nation-akure-logo-intro/video.360.mp4",
+    217
+   ]
+  ],
+  "loop": "projects/light-nation-akure-logo-intro/video.loop.mp4"
+ },
+ "projects/lily-app-promo/video.mp4": {
+  "size": 5650781,
+  "tiers": [
+   [
+    1080,
+    "projects/lily-app-promo/video.mp4",
+    915
+   ],
+   [
+    720,
+    "projects/lily-app-promo/video.720.mp4",
+    560
+   ],
+   [
+    480,
+    "projects/lily-app-promo/video.480.mp4",
+    318
+   ],
+   [
+    360,
+    "projects/lily-app-promo/video.360.mp4",
+    196
+   ]
+  ],
+  "loop": "projects/lily-app-promo/video.loop.mp4"
+ },
+ "projects/nobox-introduction/video.mp4": {
+  "size": 7805993,
+  "tiers": [
+   [
+    1080,
+    "projects/nobox-introduction/video.1080.mp4",
+    2468
+   ],
+   [
+    720,
+    "projects/nobox-introduction/video.mp4",
+    1579
+   ],
+   [
+    480,
+    "projects/nobox-introduction/video.480.mp4",
+    779
+   ],
+   [
+    360,
+    "projects/nobox-introduction/video.360.mp4",
+    399
+   ]
+  ],
+  "loop": "projects/nobox-introduction/video.loop.mp4"
+ },
+ "projects/nobox-search/video.mp4": {
+  "size": 6247985,
+  "tiers": [
+   [
+    1080,
+    "projects/nobox-search/video.1080.mp4",
+    1990
+   ],
+   [
+    720,
+    "projects/nobox-search/video.mp4",
+    1280
+   ],
+   [
+    480,
+    "projects/nobox-search/video.480.mp4",
+    671
+   ],
+   [
+    360,
+    "projects/nobox-search/video.360.mp4",
+    357
+   ]
+  ],
+  "loop": "projects/nobox-search/video.loop.mp4"
+ },
+ "projects/worksphere-by-eridan/video.mp4": {
+  "size": 6204905,
+  "tiers": [
+   [
+    1080,
+    "projects/worksphere-by-eridan/video.1080.mp4",
+    2362
+   ],
+   [
+    720,
+    "projects/worksphere-by-eridan/video.mp4",
+    1414
+   ],
+   [
+    480,
+    "projects/worksphere-by-eridan/video.480.mp4",
+    610
+   ],
+   [
+    360,
+    "projects/worksphere-by-eridan/video.360.mp4",
+    328
+   ]
+  ],
+  "loop": "projects/worksphere-by-eridan/video.loop.mp4"
+ },
+ "projects/zent-store-setup-intro/video.mp4": {
+  "size": 607408,
+  "tiers": [
+   [
+    1080,
+    "projects/zent-store-setup-intro/video.mp4",
+    324
+   ],
+   [
+    720,
+    "projects/zent-store-setup-intro/video.720.mp4",
+    190
+   ],
+   [
+    480,
+    "projects/zent-store-setup-intro/video.480.mp4",
+    106
+   ],
+   [
+    360,
+    "projects/zent-store-setup-intro/video.360.mp4",
+    67
+   ]
+  ],
+  "loop": "projects/zent-store-setup-intro/video.loop.mp4"
+ },
+ "projects/innovborders-100-dollar-challenge/video.mp4": {
+  "size": 2875350,
+  "tiers": [
+   [
+    1080,
+    "projects/innovborders-100-dollar-challenge/video.1080.mp4",
+    780
+   ],
+   [
+    720,
+    "projects/innovborders-100-dollar-challenge/video.mp4",
+    525
+   ],
+   [
+    480,
+    "projects/innovborders-100-dollar-challenge/video.480.mp4",
+    232
+   ],
+   [
+    360,
+    "projects/innovborders-100-dollar-challenge/video.360.mp4",
+    126
+   ]
+  ],
+  "loop": "projects/innovborders-100-dollar-challenge/video.loop.mp4"
  }
 }

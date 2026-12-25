@@ -2493,6 +2493,68 @@
       "family": "Kyvo"
     },
     {
+      "slug": "nobox-introduction",
+      "category": "Motion & video editing",
+      "family": "Nobox",
+      "title": "Meet Nobox",
+      "kind": "Animated brand introduction",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#1A1712",
+        "ink": "#FFFFFF",
+        "accent": "#FBB216"
+      },
+      "shape": "bars",
+      "summary": "A 40-second vertical video in which a 3D character introduces Nobox, a backend-as-a-service tool for front-end developers.",
+      "overview": "The character waves and speaks as Nobox itself. He welcomes viewers to 'a world of endless possibilities', explains that Nobox helps front-end developers build products without a backend or DevOps engineer, says why to choose him, and ends by asking people to follow Nobox for updates.",
+      "problem": "Backend-as-a-service is an abstract idea, and a technical explanation can lose people before they understand the benefit.",
+      "decision": {
+        "title": "Let the product speak for itself",
+        "text": "Everything is written in the first person, so a technical service comes across as a friendly helper. Black and yellow scenes alternate to separate each message."
+      },
+      "did": [
+        "Animated the character's entrances and position in each scene.",
+        "Animated the headlines, speech card and highlighted words.",
+        "Built the scenes in Nobox's black and yellow.",
+        "Edited the video with sound."
+      ],
+      "highlights": [
+        {
+          "title": "A friendly guide",
+          "text": "Nobox speaks in the first person."
+        },
+        {
+          "title": "Two colours",
+          "text": "Black and yellow throughout."
+        },
+        {
+          "title": "Four messages",
+          "text": "Welcome, what, why and follow."
+        }
+      ],
+      "note": "Made for Nobox.",
+      "cover": "projects/nobox-introduction/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/nobox-introduction/video.mp4",
+          "poster": "projects/nobox-introduction/video-poster.jpg",
+          "title": "Meet Nobox"
+        }
+      ]
+    },
+    {
       "slug": "kyvo-launch-campaign",
       "category": "Branding & graphics",
       "family": "Kyvo",
@@ -2739,6 +2801,67 @@
         }
       ],
       "family": "TVMovieSeries"
+    },
+    {
+      "slug": "innovborders-100-dollar-challenge",
+      "category": "Motion & video editing",
+      "family": "InnovBorders",
+      "title": "InnovBorders: How to Apply for the $100 Challenge",
+      "kind": "Application walkthrough video",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#2A0A4A",
+        "ink": "#FFFFFF",
+        "accent": "#F5A623"
+      },
+      "shape": "bars",
+      "summary": "A 44-second vertical guide that shows applicants how to enter the InnovBorders $100 Challenge, step by step, on a phone.",
+      "overview": "The video keeps one phone on a purple InnovBorders background and plays the real application journey on its screen. The captions below give the steps in order: visit the website, click Apply Now, read the eligibility criteria, fill in the form and upload a proposal, then submit.",
+      "problem": "An application with a website page, a set of criteria and a separate form is easy to abandon if people don't know what comes next.",
+      "decision": {
+        "title": "One phone, one step at a time",
+        "text": "The headline and phone stay in place for the whole video, so the only things that change are the screen and one short instruction."
+      },
+      "did": [
+        "Placed the screen recording inside an animated phone.",
+        "Animated the step-by-step captions.",
+        "Set the video in the InnovBorders colours, with the logo and contact strip always visible."
+      ],
+      "highlights": [
+        {
+          "title": "Real screens",
+          "text": "The actual website and form."
+        },
+        {
+          "title": "Clear steps",
+          "text": "From website to submit."
+        },
+        {
+          "title": "44 seconds",
+          "text": "The whole process."
+        }
+      ],
+      "note": "Made for InnovBorders. An email address on the form is blurred here.",
+      "cover": "projects/innovborders-100-dollar-challenge/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/innovborders-100-dollar-challenge/video.mp4",
+          "poster": "projects/innovborders-100-dollar-challenge/video-poster.jpg",
+          "title": "How to apply"
+        }
+      ]
     },
     {
       "slug": "tvmovieseries-promo",
@@ -3057,6 +3180,69 @@
           "poster": "projects/zcriptta-motion/need-a-website-poster.jpg",
           "title": "Need a website?",
           "square": true
+        }
+      ]
+    },
+    {
+      "slug": "lily-app-promo",
+      "category": "Motion & video editing",
+      "family": "Lily",
+      "title": "Lily App Promo",
+      "kind": "49-second app promo video",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "16:9 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#F05E05",
+        "ink": "#FFFFFF",
+        "accent": "#FFFFFF"
+      },
+      "shape": "bars",
+      "summary": "A 49-second promo for Lily, a savings and investment app, that tours its savings plans, wallets and investments.",
+      "overview": "The video starts on the Lily logo inside a phone, then moves through the app in a grid of rounded panels. It covers the three savings plans (Vanilla Savings, Retirement Savings and Lily Lock), the Naira and Dollar wallets, and investments from Treasury Bills to Euro Bonds, before asking viewers to download the app.",
+      "problem": "The app offers several savings and investment products, and listing them all at once would be hard to follow.",
+      "decision": {
+        "title": "A grid that keeps rearranging",
+        "text": "Each product gets its own arrangement of panels: one orange panel for the message, others for the phone and the details. The layout changes but the style doesn't, so the tour feels like one piece."
+      },
+      "did": [
+        "Animated the panels, phones and transitions between products.",
+        "Placed the app screens inside moving phones.",
+        "Animated the headlines and short descriptions.",
+        "Edited the video to 49 seconds with sound."
+      ],
+      "highlights": [
+        {
+          "title": "Three savings plans",
+          "text": "Each explained in a line."
+        },
+        {
+          "title": "Moving grid",
+          "text": "Panels rearrange for every product."
+        },
+        {
+          "title": "One accent",
+          "text": "Lily orange leads the eye."
+        }
+      ],
+      "note": "Made for Lily.",
+      "cover": "projects/lily-app-promo/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/lily-app-promo/video.mp4",
+          "poster": "projects/lily-app-promo/video-poster.jpg",
+          "title": "Lily app promo",
+          "wide": true
         }
       ]
     },
@@ -8108,6 +8294,68 @@
       "family": "BF Wears"
     },
     {
+      "slug": "worksphere-by-eridan",
+      "category": "Motion & video editing",
+      "family": "Eridan",
+      "title": "Worksphere by Eridan Launch Video",
+      "kind": "Launch teaser video",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#5A0A35",
+        "ink": "#FFFFFF",
+        "accent": "#D75A30"
+      },
+      "shape": "bars",
+      "summary": "A 35-second vertical teaser announcing Worksphere by Eridan, a co-working space, to people in Ibadan.",
+      "overview": "The video opens over Ibadan with a Yoruba greeting to the city, 'Ìbàdàn, kí ni sóo!', then asks 'Are you ready!' on a full orange screen. It moves inside for a look at the space, announces that Worksphere by Eridan is coming to take over your city, and ends with the website address.",
+      "problem": "A new workspace has to feel local and exciting before most people have seen inside it.",
+      "decision": {
+        "title": "Greet the city first",
+        "text": "The opening speaks to Ibadan in Yoruba over views of the city, so the announcement feels like it belongs there. Solid orange title screens then break up the footage and build anticipation."
+      },
+      "did": [
+        "Edited the city and interior footage into one sequence.",
+        "Animated the titles, coloured labels and transitions.",
+        "Kept the logo on screen from start to finish.",
+        "Edited the video with sound."
+      ],
+      "highlights": [
+        {
+          "title": "Local opening",
+          "text": "A Yoruba greeting to Ibadan."
+        },
+        {
+          "title": "Bold colour",
+          "text": "Orange, magenta and green labels."
+        },
+        {
+          "title": "A look inside",
+          "text": "The space before the call to join."
+        }
+      ],
+      "note": "Made for Eridan.",
+      "cover": "projects/worksphere-by-eridan/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/worksphere-by-eridan/video.mp4",
+          "poster": "projects/worksphere-by-eridan/video-poster.jpg",
+          "title": "Worksphere by Eridan"
+        }
+      ]
+    },
+    {
       "slug": "bf-xpresso-lookbook",
       "category": "Motion & video editing",
       "family": "BF Wears",
@@ -8489,6 +8737,63 @@
       "family": "Bring It On"
     },
     {
+      "slug": "zent-store-setup-intro",
+      "category": "Motion & video editing",
+      "family": "Zent",
+      "title": "Zent: How to Set Up Your Store Intro",
+      "kind": "Tutorial opening animation",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "16:9 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0E86FB",
+        "ink": "#FFFFFF",
+        "accent": "#FFFFFF"
+      },
+      "shape": "bars",
+      "summary": "A short opening animation for a Zent tutorial on how to set up a store.",
+      "overview": "A phone turns in beside a blue panel that carries the title 'How To Set Up Your Zent Store'. The Zent for Business logo appears on the phone and the Zent logo sits below the title. The scene then holds still, leaving room for a voice or the start of the tutorial.",
+      "problem": "A tutorial needs to say what it teaches within the first seconds, without distracting from the lesson.",
+      "decision": {
+        "title": "Title, phone, logo",
+        "text": "Only three things appear: the title, the phone and the logo. They arrive together in clean panels and then stay still."
+      },
+      "did": [
+        "Animated the phone and panels into place.",
+        "Set the title and logos in Zent's blue, black and white."
+      ],
+      "highlights": [
+        {
+          "title": "Quick to read",
+          "text": "The title lands in the first seconds."
+        },
+        {
+          "title": "Room to speak",
+          "text": "The scene holds after the animation."
+        }
+      ],
+      "note": "Made for Zent.",
+      "cover": "projects/zent-store-setup-intro/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/zent-store-setup-intro/video.mp4",
+          "poster": "projects/zent-store-setup-intro/video-poster.jpg",
+          "title": "How to set up your Zent store",
+          "wide": true
+        }
+      ]
+    },
+    {
       "slug": "bring-it-on-tag-that-friend",
       "category": "Motion & video editing",
       "family": "Bring It On",
@@ -8788,6 +9093,67 @@
       "family": "Tutolin"
     },
     {
+      "slug": "light-nation-akure-logo-intro",
+      "category": "Motion & video editing",
+      "family": "Light Nation Akure",
+      "title": "Light Nation Akure Logo Intro",
+      "kind": "8-second logo animation",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#B8330A",
+        "ink": "#FFFFFF",
+        "accent": "#FF4500"
+      },
+      "shape": "bars",
+      "summary": "An 8-second vertical logo intro for Light Nation Akure, a church in Akure, built from rays of light.",
+      "overview": "Small sparks drift across a black screen and gather into glowing outlines, with beams of light spreading out behind them. The light then sweeps past and the Light Nation Akure logo settles in the centre, in orange and white, before fading out.",
+      "problem": "A logo intro has only a few seconds to set a mood before the main video starts.",
+      "decision": {
+        "title": "Start from light",
+        "text": "The church's name is Light Nation, so the logo is revealed by light itself, starting from darkness and ending on the bright orange symbol."
+      },
+      "did": [
+        "Animated the light build-up and logo reveal.",
+        "Timed the reveal and fade to sound.",
+        "Set it in 9:16 for vertical videos."
+      ],
+      "highlights": [
+        {
+          "title": "Light first",
+          "text": "Rays build before the logo."
+        },
+        {
+          "title": "8 seconds",
+          "text": "Short enough to open any video."
+        },
+        {
+          "title": "Clean finish",
+          "text": "The logo alone on black."
+        }
+      ],
+      "note": "Made for Light Nation Akure.",
+      "cover": "projects/light-nation-akure-logo-intro/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/light-nation-akure-logo-intro/video.mp4",
+          "poster": "projects/light-nation-akure-logo-intro/video-poster.jpg",
+          "title": "Logo intro"
+        }
+      ]
+    },
+    {
       "slug": "nourish-med-pro",
       "category": "Branding & graphics",
       "title": "Nourish Med Pro Brand Identity",
@@ -8968,6 +9334,68 @@
       ]
     },
     {
+      "slug": "nobox-search",
+      "category": "Motion & video editing",
+      "family": "Nobox",
+      "title": "Nobox: Go the Nobox Way",
+      "kind": "Animated product promo",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#FFFFFF",
+        "ink": "#1A1712",
+        "accent": "#FBB216"
+      },
+      "shape": "bars",
+      "summary": "A 39-second vertical promo that sends developers to the Nobox website, with a waving character, a flying rocket and an animated search.",
+      "overview": "After a short welcome, the video tells developers to avoid the complexities of backend development and 'go the Nobox way'. A rocket flies through, then a search bar types nobox.cloud and opens the website, where a cursor heads for the button to start a first project. It closes on the line 'Nobox the better, cheaper and faster way'.",
+      "problem": "People may remember an advert but never look the product up, so the video needed to show exactly where to go.",
+      "decision": {
+        "title": "Show the search",
+        "text": "Instead of only printing the web address, the video types it into a search bar, clicks and lands on the site, so viewers see the step they should take."
+      },
+      "did": [
+        "Animated the character, rocket and headlines.",
+        "Animated the typed search and the cursor click.",
+        "Brought the Nobox website into the scene.",
+        "Edited the video with sound."
+      ],
+      "highlights": [
+        {
+          "title": "Typed search",
+          "text": "From search bar to website."
+        },
+        {
+          "title": "One rocket",
+          "text": "Speed without explaining it."
+        },
+        {
+          "title": "39 seconds",
+          "text": "Welcome to call to action."
+        }
+      ],
+      "note": "Made for Nobox.",
+      "cover": "projects/nobox-search/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/nobox-search/video.mp4",
+          "poster": "projects/nobox-search/video-poster.jpg",
+          "title": "Go the Nobox way"
+        }
+      ]
+    },
+    {
       "slug": "nourish-med-pro-walkthroughs",
       "category": "Motion & video editing",
       "family": "Nourish Med Pro",
@@ -9104,6 +9532,63 @@
           "poster": "projects/nourish-med-pro-kinetic/poster.jpg",
           "title": "Kinetic type ad",
           "wide": true
+        }
+      ]
+    },
+    {
+      "slug": "foremost-institute-website-mockup",
+      "category": "Motion & video editing",
+      "family": "Foremost Institute",
+      "title": "Foremost Institute Website on Mobile",
+      "kind": "Website showcase animation",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#F26A12",
+        "ink": "#FFFFFF",
+        "accent": "#2D3441"
+      },
+      "shape": "bars",
+      "summary": "A 15-second vertical animation that shows the Foremost Institute website on a phone.",
+      "overview": "A phone rises out of a dark, folded background and turns to face the viewer. The website then scrolls on its screen, from the opening banner through the list of departments to the institute's mission, vision and objectives.",
+      "problem": "A static screenshot shows one part of a mobile page, not how the page feels to use.",
+      "decision": {
+        "title": "Set the phone into the background",
+        "text": "The phone sits partly behind the background's folds, which gives a simple screen recording some depth."
+      },
+      "did": [
+        "Placed the website recording inside an animated phone.",
+        "Animated the phone's entrance.",
+        "Set it in 9:16 for social media."
+      ],
+      "highlights": [
+        {
+          "title": "Full scroll",
+          "text": "Banner to objectives."
+        },
+        {
+          "title": "Added depth",
+          "text": "The phone emerges from the background."
+        }
+      ],
+      "note": "Made to show the Foremost Institute website.",
+      "cover": "projects/foremost-institute-website-mockup/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/foremost-institute-website-mockup/video.mp4",
+          "poster": "projects/foremost-institute-website-mockup/video-poster.jpg",
+          "title": "Website on mobile"
         }
       ]
     },
@@ -9725,6 +10210,63 @@
           "src": "projects/six-eleven-rentals-story/video.mp4",
           "poster": "projects/six-eleven-rentals-story/poster.jpg",
           "title": "Need to rent a car?"
+        }
+      ]
+    },
+    {
+      "slug": "betaminds-africa-feed-showcase",
+      "category": "Motion & video editing",
+      "family": "Betaminds Africa",
+      "title": "Betaminds Africa Instagram Feed Showcase",
+      "kind": "Social feed showcase animation",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#0F5E86",
+        "ink": "#FFFFFF",
+        "accent": "#6BE34F"
+      },
+      "shape": "bars",
+      "summary": "A 20-second vertical animation that scrolls through the Betaminds Africa Instagram page on a phone.",
+      "overview": "The Betaminds Africa profile appears on a phone in front of a round gold stage. The page scrolls down through its grid of posts, showing how the blue, green and orange designs work together across the feed.",
+      "problem": "Single posts don't show how consistent a page looks as a whole.",
+      "decision": {
+        "title": "Let the feed move",
+        "text": "The camera and stage stay still so all the attention goes to the scrolling grid."
+      },
+      "did": [
+        "Placed the Instagram recording inside a phone.",
+        "Set the phone on a gold stage.",
+        "Set it in 9:16 for social media."
+      ],
+      "highlights": [
+        {
+          "title": "The whole feed",
+          "text": "Post after post in one scroll."
+        },
+        {
+          "title": "Calm setting",
+          "text": "Only the screen moves."
+        }
+      ],
+      "note": "Made for Betaminds Africa.",
+      "cover": "projects/betaminds-africa-feed-showcase/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/betaminds-africa-feed-showcase/video.mp4",
+          "poster": "projects/betaminds-africa-feed-showcase/video-poster.jpg",
+          "title": "Instagram feed"
         }
       ]
     },
@@ -10618,6 +11160,68 @@
           "poster": "projects/vephla-university-youtube/subscribe-poster.jpg",
           "title": "Subscribe animation",
           "wide": true
+        }
+      ]
+    },
+    {
+      "slug": "bring-it-on-follow-us",
+      "category": "Motion & video editing",
+      "family": "Bring It On",
+      "title": "Bring It On: How to Follow",
+      "kind": "Instagram follow guide",
+      "featured": false,
+      "disciplines": [
+        "Motion graphics",
+        "Video editing"
+      ],
+      "role": "Motion designer",
+      "status": "Completed",
+      "stack": [
+        "After Effects",
+        "9:16 video"
+      ],
+      "links": [],
+      "palette": {
+        "bg": "#241A02",
+        "ink": "#FFFFFF",
+        "accent": "#F7D84A"
+      },
+      "shape": "bars",
+      "summary": "A 38-second vertical video that shows people how to follow Bring It On on Instagram and turn on notifications.",
+      "overview": "A phone turns to face the viewer on a gold stage, then plays the steps on screen: search for the account, open the profile, tap Follow and switch on notifications for posts, stories, reels and live videos. It ends on the profile with the message 'Follow Us and turn on notifications to never miss an announcement.'",
+      "problem": "People often follow an event page but still miss its announcements, because notifications stay off.",
+      "decision": {
+        "title": "Show every tap",
+        "text": "The video demonstrates the whole process on a real Instagram screen instead of only asking for a follow, so anyone can copy it."
+      },
+      "did": [
+        "Placed the Instagram screen recording inside an animated phone.",
+        "Matched the gold stage to the Bring It On look.",
+        "Animated the closing message and phone.",
+        "Edited the video with sound."
+      ],
+      "highlights": [
+        {
+          "title": "Real screens",
+          "text": "Search, follow, notifications."
+        },
+        {
+          "title": "Gold stage",
+          "text": "In keeping with the event's colours."
+        },
+        {
+          "title": "One request",
+          "text": "Follow and switch on alerts."
+        }
+      ],
+      "note": "Made for Bring It On.",
+      "cover": "projects/bring-it-on-follow-us/cover-wide.webp",
+      "gallery": [],
+      "videos": [
+        {
+          "src": "projects/bring-it-on-follow-us/video.mp4",
+          "poster": "projects/bring-it-on-follow-us/video-poster.jpg",
+          "title": "How to follow"
         }
       ]
     },
