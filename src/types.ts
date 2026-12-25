@@ -154,6 +154,8 @@ export interface SiteContent {
     };
   };
   nav: { cta: string };
+  /** the Christmas touch: shows only between the two dates (YYYY-MM-DD) */
+  christmas?: { enabled: boolean; message: string; from: string; until: string };
   hero: {
     lines: string[];
     intro: string;

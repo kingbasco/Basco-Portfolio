@@ -52,6 +52,12 @@
   "nav": {
     "cta": "Let’s talk"
   },
+  "christmas": {
+    "enabled": true,
+    "message": "Merry Christmas from Basco",
+    "from": "2026-12-20",
+    "until": "2027-01-01"
+  },
   "hero": {
     "lines": [
       "I design.",

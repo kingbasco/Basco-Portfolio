@@ -91,6 +91,11 @@
 }
 
 @layer components {
+  /* Christmas lights */
+  .xmas-bulb { animation: xmas-twinkle 4.2s ease-in-out infinite; }
+  @keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .xmas-bulb { animation: none; } }
+
   /* On phones the Works page ruler needs the full width, so back-to-top sits above it */
   @media (max-width: 767px) { body:has(.work-pager) .to-top { translate: 0 -84px; } }
   /* The strip of works runs rail to rail; each page keeps the band's side padding */

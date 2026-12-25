@@ -127,6 +127,22 @@ export const sections: Section[] = [
     ],
   },
   {
+    id: "christmas",
+    group: "Site",
+    title: "Christmas",
+    help: "Lights under the menu, a hat on your badge, snow behind the top of the home page and a greeting. It comes on and goes off by itself on these dates.",
+    path: ["christmas"],
+    route: "/",
+    fields: [
+      { type: "toggle", key: "enabled", label: "Show the Christmas touch" },
+      { type: "text", key: "message", label: "Greeting", help: "Shown above the headline. Leave empty for no greeting." },
+      { type: "group", key: "", columns: true, fields: [
+        { type: "text", key: "from", label: "First day", help: "Year-month-day, like 2026-12-20." },
+        { type: "text", key: "until", label: "Last day", help: "Year-month-day, like 2027-01-01. Change both dates next year to use it again." },
+      ] },
+    ],
+  },
+  {
     id: "nav",
     anchor: "footer",
     group: "Site",

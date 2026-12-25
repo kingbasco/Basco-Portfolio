@@ -43,6 +43,7 @@ import { onSoundChange, setSound, soundOn, tick } from "../lib/tick";
 import { sendMessage } from "../lib/contact";
 import { Centred, useCentered } from "./Motion";
 import { LoopClip } from "./VideoPlayer";
+import { BadgeHat, FairyLights, Snow, greeting } from "./Christmas";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -189,6 +190,7 @@ export function NoirNav() {
           <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (isActive ? "text-purple" : "")}>{l}</NavLink>
         ))}
       </nav>
+      <FairyLights />
     </motion.header>
   );
 }
@@ -205,9 +207,15 @@ export function NoirHero({ ready, onPlayReel }: { ready: boolean; onPlayReel: ()
   return (
     <section ref={area} id="top" className="frame relative overflow-hidden pt-[136px] lg:pt-[92px]">
       {play.mode === "lines" ? <WaveLines gapX={WAVE_GAP[play.density - 1]} strength={play.pull / 60} pulse={play.pulse} /> : <FieldCanvas play={play} />}
+      <Snow />
       {on && ready && <PlayFloat play={play} set={set} area={area} />}
       <div className="band relative grid items-center gap-14 pb-24 pt-16 lg:min-h-[860px] lg:grid-cols-[1.15fr_0.85fr] lg:pt-0">
         <div data-hero-copy>
+          {greeting && (
+            <motion.p className="mb-5 flex items-center gap-3" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ duration: 0.9, ease }}>
+              <Star className="size-5 shrink-0 fill-[#f2b632] text-[#f2b632]" /> {greeting}
+            </motion.p>
+          )}
           <h1 className="font-dot text-[clamp(52px,7vw,96px)] font-[600] leading-[1.05] tracking-[-0.01em] [font-variation-settings:'ROND'_100]">
             <span className="sr-only">{site.name} ({site.alias}), {site.title}. </span>
             {content.hero.lines.map((l, i) => (
@@ -285,6 +293,7 @@ function Badge({ ready, onPlay }: { ready: boolean; onPlay: () => void }) {
       <div className="mx-auto h-[110px] w-[64px] bg-[#1c1c1c]" aria-hidden="true" />
       <div className="mx-auto -mt-3 h-6 w-[78px] rounded-sm bg-[#2a2a2a] shadow-[inset_0_-4px_0_#111]" aria-hidden="true" />
       <div className="mx-auto h-8 w-3 bg-[#2a2a2a]" aria-hidden="true" />
+      <BadgeHat />
       <button
         type="button"
         onClick={onPlay}
