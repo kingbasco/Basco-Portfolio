@@ -4513,6 +4513,127 @@
       "cover": "projects/qnduit/cover-design.webp"
     },
     {
+      "slug": "ec-illustrations",
+      "category": "Branding & graphics",
+      "family": "Emerging Communities",
+      "title": "Emerging Communities Illustrations",
+      "kind": "Illustrations from the social media posts",
+      "disciplines": [
+        "Illustration",
+        "Graphic design"
+      ],
+      "role": "Graphic designer",
+      "stack": [
+        "Two characters",
+        "Six objects and scenes",
+        "Pattern"
+      ],
+      "palette": {
+        "bg": "#DE3522",
+        "ink": "#13144B",
+        "accent": "#F6B406"
+      },
+      "summary": "The illustrations from Emerging Communities and Hertisan posts, taken out of the layouts and shown by themselves.",
+      "overview": "The set has two parts. Amaka and Sade are the two tailors in a Hertisan story about pricing. The rest are objects and scenes: a gift, a letter held in two hands, a chat bubble, a share button and naira coins. Each one is shown here with no post text, on Emerging Communities brand colours.",
+      "problem": "Hertisan posts teach women artisans about pricing, saving and customers. Pictures make those lessons quicker to follow on a phone.",
+      "decision": {
+        "title": "Same clothes in every scene",
+        "text": "Amaka always wears yellow and burgundy, and Sade always wears teal and navy. You can tell who is who before reading a word."
+      },
+      "did": [
+        "Gathered the illustrations from the Emerging Communities and Hertisan posts.",
+        "Set each one on the brand colours, without the post text.",
+        "Made a repeating pattern from the smaller objects."
+      ],
+      "highlights": [
+        {
+          "title": "Amaka and Sade",
+          "text": "Two tailors, one pricing story."
+        },
+        {
+          "title": "Gold and black",
+          "text": "Thick sides and black outlines on the objects."
+        },
+        {
+          "title": "Local money",
+          "text": "Coins that carry the naira sign."
+        }
+      ],
+      "note": "Used in Emerging Communities and Hertisan social media posts.",
+      "cover": "projects/ec-illustrations/cover-wide.webp",
+      "gallery": [
+        {
+          "image": "projects/ec-illustrations/pair.webp",
+          "alt": "Sade and Amaka standing side by side on red",
+          "size": "full"
+        },
+        {
+          "image": "projects/ec-illustrations/amaka-half.webp",
+          "alt": "Amaka speaking with one palm up",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-illustrations/worry-half.webp",
+          "alt": "Amaka worried, with a hand on her forehead",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-illustrations/difference.webp",
+          "alt": "Sade with folded arms beside Amaka deep in thought",
+          "size": "full"
+        },
+        {
+          "image": "projects/ec-illustrations/letter-red-half.webp",
+          "alt": "Two hands with red nails holding a letter in a gold envelope",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-illustrations/letter-green-half.webp",
+          "alt": "Two hands with green nails holding a letter in a gold envelope",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-illustrations/sade.webp",
+          "alt": "Sade with a hand on her chest, between a chat bubble and a naira coin",
+          "size": "full"
+        },
+        {
+          "image": "projects/ec-illustrations/chat-half.webp",
+          "alt": "Gold chat bubble with three dots on navy",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-illustrations/share-half.webp",
+          "alt": "Round share button on gold",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-illustrations/gift.webp",
+          "alt": "Gold gift box with a red ribbon, baubles and stars",
+          "size": "full"
+        },
+        {
+          "image": "projects/ec-illustrations/coin-half.webp",
+          "alt": "Gold naira coin on green",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-illustrations/coins-half.webp",
+          "alt": "Two gold naira coins on red",
+          "size": "half"
+        },
+        {
+          "image": "projects/ec-illustrations/pattern.webp",
+          "alt": "Repeating pattern of the coins, chat bubble and share button",
+          "size": "full"
+        }
+      ],
+      "featured": false,
+      "links": [],
+      "shape": "circle",
+      "status": "Delivered"
+    },
+    {
       "slug": "zent-brand",
       "category": "Branding & graphics",
       "title": "Zent Brand Guidelines",

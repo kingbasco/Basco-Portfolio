@@ -5,7 +5,7 @@
   "changed": "2026-12-24"
  },
  "/work": {
-  "hash": "2a29aa60a865",
+  "hash": "6469c4f9bd1b",
   "added": "2026-12-10",
   "changed": "2026-12-25"
  },
@@ -228,6 +228,11 @@
   "hash": "e9fe907662fc",
   "added": "2026-12-10",
   "changed": "2026-12-23"
+ },
+ "/work/ec-illustrations": {
+  "hash": "d9c20a72b274",
+  "added": "2026-12-25",
+  "changed": "2026-12-25"
  },
  "/work/zent-brand": {
   "hash": "c0239b0834cf",
