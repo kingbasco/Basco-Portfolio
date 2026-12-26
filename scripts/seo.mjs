@@ -59,6 +59,9 @@ const person = {
   sameAs: [...(content.social || []).map((x) => x.url), ...(seo.profiles || [])].filter((u) => /^https?:/.test(u) && !/\/reel\//.test(u)),
   knowsAbout: seo.knowsAbout?.length ? seo.knowsAbout : undefined,
 };
+// Google reads each page on its own, so a video has to name its creator in full: a bare link to the
+// person described on the home page is reported as an invalid type.
+const creator = { "@type": "Person", "@id": person["@id"], name: NAME, url: person.url };
 const practice = {
   "@type": "Organization",
   "@id": `${SITE}/#practice`,
@@ -104,7 +107,7 @@ pages.push({
   image: DEFAULT_IMAGE,
   type: "profile",
   priority: "1.0",
-  graph: [website, person, practice, { "@type": "ProfilePage", dateModified: changed("/"), "@id": `${SITE}/#home`, url: `${SITE}/`, name: s.pageTitle, mainEntity: { "@id": `${SITE}/#person` }, isPartOf: { "@id": `${SITE}/#website` } }],
+  graph: [website, person, practice, { "@type": "ProfilePage", dateModified: `${changed("/")}T00:00:00+01:00`, "@id": `${SITE}/#home`, url: `${SITE}/`, name: s.pageTitle, mainEntity: { "@id": `${SITE}/#person` }, isPartOf: { "@id": `${SITE}/#website` } }],
   body: `<h1>${esc(NAME)} (${esc(s.alias)}), ${esc(s.title)}</h1><p>${esc(content.hero.intro)}</p><h2>${esc(content.whatIDo.title)}</h2>${(content.whatIDo.pillars || []).map((x) => `<h3>${esc(x.name)}</h3><p>${esc(x.line)} ${esc((x.skills || []).join(", "))}.</p>`).join("")}<h2>${esc(content.work.title)}</h2>${workLinks(projects.filter((p) => p.featured).slice(0, 12))}${timeline()}${faq()}`,
 });
 pages.push({
@@ -176,7 +179,7 @@ for (const p of projects) {
       // Google needs a title, thumbnail and upload date before it will show a video in results.
       ...(added(`/work/${p.slug}`) ? (p.videos || []).filter((v) => v.poster && /\.(mp4|webm)$/.test(v.src || "")).map((v) => ({
         "@type": "VideoObject", name: `${v.title || p.title}, ${p.title}`, description: clip(p.summary, 200), thumbnailUrl: abs(v.poster), contentUrl: abs(v.src),
-        uploadDate: `${added(`/work/${p.slug}`)}T09:00:00+01:00`, creator: { "@id": `${SITE}/#person` } })) : []),
+        uploadDate: `${added(`/work/${p.slug}`)}T09:00:00+01:00`, creator })) : []),
       crumbs([["Home", "/"], ["Work", "/work"], [p.title, `/work/${p.slug}`]]),
     ],
     body: `<h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p><p>${esc(p.overview || "")}</p><h2>The problem</h2><p>${esc(p.problem || "")}</p><h2>What I did</h2><ul>${(p.did || []).map((d) => `<li>${esc(d)}</li>`).join("")}</ul>${p.decision ? `<h2>${esc(p.decision.title)}</h2><p>${esc(p.decision.text)}</p>` : ""}${(p.highlights || []).map((h) => `<h3>${esc(h.title)}</h3><p>${esc(h.text)}</p>`).join("")}<h2>More work</h2>${workLinks(related(p))}`,
